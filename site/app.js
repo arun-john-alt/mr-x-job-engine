@@ -5,11 +5,13 @@ const $ = selector => document.querySelector(selector);
 const escape = text => String(text ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
 const date = stamp => new Date(stamp).toLocaleString('en-IN', {timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
 let research;
+let companyResearch;
 let view = 'jobs';
 let storage;
 try {storage = window.localStorage;} catch {storage = null;}
 let saved = storage ? loadSaved(storage) : {};
 const expanded = new Set();
+const companyExpanded = new Set();
 const readerStates = new Map();
 const viewFilters = new Map();
 let toastTimer;
@@ -55,14 +57,38 @@ async function ensureReader(job, restoreFocus = false) {
   }
 }
 
+function sourceLinks(sources) {
+  return sources.map(source => {
+    try {
+      const url = new URL(source.url);
+      if (url.protocol !== 'https:' || url.username || url.password) return '';
+      return `<a href="${escape(url.href)}" target="_blank" rel="noopener noreferrer">${escape(source.label)}</a>`;
+    } catch {return '';}
+  }).filter(Boolean).join(' · ');
+}
+
+function companyContext(job) {
+  const company = companyResearch?.companies?.[job.company];
+  if (!company) return `<details class="company-research"><summary>Company research · ${escape(companyResearch ? 'not reviewed' : 'unavailable')}</summary><p>Company research ${companyResearch ? 'has not been prepared for this employer yet.' : 'could not be loaded. Choose Refresh listings to retry.'} Vacancy evidence remains available.</p></details>`;
+  const age = Date.now() - new Date(companyResearch.reviewedAt).getTime();
+  const stale = !Number.isFinite(age) || age < 0 || age >= 7 * 86400000;
+  return `<details class="company-research" data-company-context="${escape(job.id)}"${companyExpanded.has(job.id) ? ' open' : ''}><summary>Company research <span>Revenue, funding, reviews and news</span></summary><div class="company-context"><h3>${escape(job.company)}: company context</h3><p class="research-date">Reviewed ${escape(date(companyResearch.reviewedAt))} IST${stale ? ' · Review is over 7 days old or has an invalid date; recheck before relying on it.' : ' · Public-source snapshot'}</p><p class="research-method">Company claims, financial estimates and anonymous reviews are labelled. Sources were checked separately from vacancy scans.</p><dl class="company-facts">${company.facts.map(fact => `<div><dt>${escape(fact.label)} <span>${escape(fact.status)}</span></dt><dd><p>${escape(fact.text)}</p>${fact.sources.length ? `<div class="research-sources">${sourceLinks(fact.sources)}</div>` : ''}</dd></div>`).join('')}</dl><h4>Recent news and dated context</h4>${company.news.length ? `<ul class="company-news">${company.news.map(item => `<li><time datetime="${escape(item.date)}">${escape(item.date)}</time><p>${escape(item.text)}</p>${sourceLinks([{label:item.source,url:item.url}])}</li>`).join('')}</ul>` : '<p>No independently matched material announcement from the 90-day news window was verified in this review. Older developments and review concerns appear above.</p>'}<details class="research-methodology"><summary>How this research was prepared</summary><p>${escape(companyResearch.methodology)}</p></details><h4>Questions for the recruiter</h4><p>Confirm the hiring entity, funded headcount, reporting line, team turnover and working hours. For equity, ask about the instrument, grant size, vesting, exercise cost and liquidity. A funding round does not establish an employee equity offer.</p></div></details>`;
+}
+
+function compensationContent(job) {
+  const terms = job.compensation;
+  return `<section class="compensation-details"><h3>Compensation and equity</h3><p>${terms?.pay?.length ? `Published pay: ${escape(terms.pay.join(' · '))}. Country, period, base versus total pay and applicability to this role must be confirmed.` : 'No numeric pay range was extracted from the employer listing. Total compensation is unconfirmed; unknown pay does not exclude this role.'}</p><p>${terms?.equity?.length ? terms.equity.map(item => `<strong>${escape(item.label)}</strong>: ${escape(item.evidence)}`).join('<br>') + '. Grant size, eligibility and terms need confirmation.' : 'No explicit ESOP, stock-option or RSU offer was identified in this vacancy. This means not stated, not that equity is unavailable.'}</p><p class="evidence-date">${terms?.checkedAt ? `Vacancy terms checked ${escape(date(terms.checkedAt))} IST. ` : ''}<a href="${escape(job.url)}" target="_blank" rel="noopener noreferrer">Employer source</a>. Tags describe published wording, not a verified offer.</p></section>`;
+}
+
 function jobRow(job) {
   const isExpanded = expanded.has(job.id);
   const isSaved = Boolean(saved[job.id]);
   return `<article class="job">
-    <div><p class="company">${escape(job.company)}</p><h2>${escape(job.title)}</h2><div class="job-meta"><span>${escape(job.location)}</span><span>Pay not verified</span></div><div class="tags">${job.fit.supported.slice(0,4).map(skill => `<span class="tag">${escape(skill)}</span>`).join('')}</div>${job.lane === 'international' ? '<p class="lane-label">Global remote · separate search</p>' : ''}${job.fit.gaps.length ? `<p class="gap-note">${job.fit.gaps.length} point${job.fit.gaps.length === 1 ? '' : 's'} to confirm</p>` : ''}</div>
+    <div><p class="company">${escape(job.company)}</p><h2>${escape(job.title)}</h2><div class="job-meta"><span>${escape(job.location)}</span><span>${escape(job.compensation?.pay?.join(' · ') || 'Pay range not found')}</span></div><div class="tags">${(job.compensation?.equity || []).map(item => `<span class="tag equity-tag">${escape(item.label)} · listing</span>`).join('')}${job.fit.supported.slice(0,4).map(skill => `<span class="tag">${escape(skill)}</span>`).join('')}</div>${job.lane === 'international' ? '<p class="lane-label">Global remote · separate search</p>' : ''}${job.fit.gaps.length ? `<p class="gap-note">${job.fit.gaps.length} point${job.fit.gaps.length === 1 ? '' : 's'} to confirm</p>` : ''}</div>
     <div class="fit"><strong>${escape(job.fit.total)}%</strong><span>evidence match</span><button class="save" data-save="${escape(job.id)}" aria-pressed="${isSaved}" aria-label="${isSaved ? 'Unsave' : 'Save'} ${escape(job.title)} at ${escape(job.company)}">${isSaved ? 'Saved' : 'Save role'}</button></div>
     <div class="row-actions"><button class="details-toggle" data-details="${escape(job.id)}" aria-expanded="${isExpanded}" aria-controls="detail-${escape(job.id)}">${isExpanded ? 'Hide role details' : 'Read role details'}</button></div>
-    ${isExpanded ? `<section class="details" id="detail-${escape(job.id)}"><div class="reader-heading"><h3>Employer listing</h3><a href="#match-${escape(job.id)}">Skip to match evidence</a></div><div id="reader-${escape(job.id)}" class="listing-reader">${readerContent(job)}</div><h3 id="match-${escape(job.id)}">Why this role surfaced</h3><p>${escape(job.fit.supported.join(', '))} overlap with CV-supported experience. This is an automated comparison of the full employer description; requirements and role scope still need review.</p><table class="breakdown"><thead><tr><th scope="col">Match component</th><th scope="col">Points</th><th scope="col">Evidence</th></tr></thead><tbody>${job.fit.categories.map(category => `<tr><th scope="row">${escape(category.name)}</th><td>${escape(category.points)}/${escape(category.weight)}</td><td>${escape(category.evidence)}</td></tr>`).join('')}</tbody></table><h3>Confirm before pursuing</h3><ul>${(job.fit.gaps.length ? job.fit.gaps : ['No additional named gaps were detected by these rules; independently review the full requirements.']).map(gap => `<li>${escape(gap)}</li>`).join('')}<li>Annual total compensation, working hours and team culture are not verified.</li></ul><div class="reader-end"><button class="details-toggle" data-details="${escape(job.id)}">Close role details</button><a href="${escape(job.url)}" target="_blank" rel="noopener noreferrer">Open employer page</a></div><p class="evidence-date">Exact application evidence checked ${escape(date(job.lastConfirmedOpenAt))} IST. ${escape(job.refreshState)}. Confirmations expire after 48 hours.</p></section>` : ''}
+    ${companyContext(job)}
+    ${isExpanded ? `<section class="details" id="detail-${escape(job.id)}">${compensationContent(job)}<div class="reader-heading"><h3>Employer listing</h3><a href="#match-${escape(job.id)}">Skip to match evidence</a></div><div id="reader-${escape(job.id)}" class="listing-reader">${readerContent(job)}</div><h3 id="match-${escape(job.id)}">Why this role surfaced</h3><p>${escape(job.fit.supported.join(', '))} overlap with CV-supported experience. This is an automated comparison of the full employer description; requirements and role scope still need review.</p><table class="breakdown"><thead><tr><th scope="col">Match component</th><th scope="col">Points</th><th scope="col">Evidence</th></tr></thead><tbody>${job.fit.categories.map(category => `<tr><th scope="row">${escape(category.name)}</th><td>${escape(category.points)}/${escape(category.weight)}</td><td>${escape(category.evidence)}</td></tr>`).join('')}</tbody></table><h3>Confirm before pursuing</h3><ul>${(job.fit.gaps.length ? job.fit.gaps : ['No additional named gaps were detected by these rules; independently review the full requirements.']).map(gap => `<li>${escape(gap)}</li>`).join('')}<li>Annual total compensation, working hours and team culture are not verified.</li></ul><div class="reader-end"><button class="details-toggle" data-details="${escape(job.id)}">Close role details</button><a href="${escape(job.url)}" target="_blank" rel="noopener noreferrer">Open employer page</a></div><p class="evidence-date">Exact application evidence checked ${escape(date(job.lastConfirmedOpenAt))} IST. ${escape(job.refreshState)}. Confirmations expire after 48 hours.</p></section>` : ''}
   </article>`;
 }
 
@@ -122,6 +148,13 @@ async function load() {
     const response = await fetch(`data/jobs.json?refresh=${Date.now()}`, {signal:controller.signal,cache:'no-store'});
     if (!response.ok) throw new Error('Employer research could not be loaded');
     const incoming = await response.json();
+    try {
+      const context = await fetch(`data/companies.json?refresh=${Date.now()}`, {signal:controller.signal,cache:'no-store'});
+      if (!context.ok) throw new Error('Company research unavailable');
+      const incomingContext = await context.json();
+      if (incomingContext.schemaVersion !== 1 || !incomingContext.companies) throw new Error('Unexpected company research');
+      companyResearch = incomingContext;
+    } catch {companyResearch = null;}
     if (incoming.candidate !== 'mr.x' || !Array.isArray(incoming.jobs)) throw new Error('Unexpected research dataset');
     if (research && research.checkedAt !== incoming.checkedAt) {readerStates.clear();clearReaderCache();}
     research = incoming;
@@ -135,6 +168,11 @@ async function load() {
     $('#reload').disabled = false;
   }
 }
+
+document.addEventListener('toggle',event => {
+  const id=event.target.dataset.companyContext;
+  if (id) {if (event.target.open) companyExpanded.add(id); else companyExpanded.delete(id);}
+},true);
 
 document.addEventListener('click', event => {
   const button = event.target.closest('button');

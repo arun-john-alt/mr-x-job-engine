@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-ALLOWED = {'index.html', 'styles.css', 'app.js', 'model.js', 'reader.js', 'favicon.svg', 'data/jobs.json'}
+ALLOWED = {'index.html', 'styles.css', 'app.js', 'model.js', 'reader.js', 'favicon.svg', 'data/jobs.json', 'data/companies.json'}
 BLOCKED = {'email', 'phone', 'resume', 'master', 'contact', 'currentCtcLpa', 'employmentHistory', 'education', 'privateNotes'}
 
 
@@ -40,12 +40,29 @@ def validate(payload):
                 raise ValueError('Invalid match component')
 
 
+def validate_companies(payload):
+    if payload.get('schemaVersion') != 1 or not payload.get('reviewedAt') or not isinstance(payload.get('companies'), dict):
+        raise ValueError('Unexpected company research schema')
+    for company in payload['companies'].values():
+        if {fact['label'] for fact in company['facts']} != {'Product scope','Revenue','Funding','Business growth','Employee sentiment','Layoffs'}:
+            raise ValueError('Incomplete company research')
+        for fact in company['facts']:
+            if fact['status'] not in ('Not verified',) and not fact['sources']:
+                raise ValueError('Company claims need sources')
+        urls = [source['url'] for fact in company['facts'] for source in fact['sources']] + [item['url'] for item in company['news']]
+        for value in urls:
+            url = urlsplit(value)
+            if url.scheme != 'https' or not url.hostname or url.username or url.password or url.port not in (None,443):
+                raise ValueError('Unsafe research source URL')
+
+
 def build():
     source = ROOT / 'site'
     actual = {path.relative_to(source).as_posix() for path in source.rglob('*') if path.is_file()}
     if actual != ALLOWED or any(path.is_symlink() for path in source.rglob('*')):
         raise ValueError('Unexpected or missing public files')
     validate(json.loads((source / 'data/jobs.json').read_text()))
+    validate_companies(json.loads((source / 'data/companies.json').read_text()))
     for path in source.rglob('*'):
         if path.is_file() and re.search(r'gh[pousr]_[A-Za-z0-9]{20,}|-----BEGIN .*PRIVATE KEY', path.read_text()):
             raise ValueError('Credential-like text in public output')

@@ -15,3 +15,5 @@ FIRST VIEWPORT: Fixed left navigation on desktop, compact navigation in two rows
 FORM: Inherits the incumbent engine's operational navigation and listing pattern. Seed: none, established workflow extension. No new visual-world selection or comp-led build.
 
 INTERACTION: Saved roles persist locally. Details expand inline with published terms and the complete employer description before the match breakdown. Direct employer loads show loading, error, retry and refresh states. Links open the employer page only after an explicit click. Error and empty states offer a specific recovery. The canvas remains readable with motion disabled.
+
+Company context opens independently inside each role, with six factual categories, source links, dates and explicit unknowns. Native disclosures preserve keyboard behavior and stay open while role details are toggled. Company research has a separate review timestamp and a seven-day stale notice. Vacancy-specific equity tags sit alongside capability tags; financial figures never imply an equity offer.

@@ -7,8 +7,10 @@ import datetime as dt
 from concurrent.futures import ThreadPoolExecutor
 try:
     from scripts import workday_connector as workday
+    from scripts.compensation import extract as compensation_terms
 except ModuleNotFoundError:
     import workday_connector as workday
+    from compensation import extract as compensation_terms
 import hashlib
 import json
 import re
@@ -38,7 +40,7 @@ def api_url(kind,slug,ident=None,offset=0):
     if not re.fullmatch(r'[A-Za-z0-9_-]+',slug):raise ValueError('Invalid board identifier')
     if ident and not re.fullmatch(r'[A-Za-z0-9_-]+',str(ident)):raise ValueError('Invalid posting identifier')
     if kind=='smart':return f'https://api.smartrecruiters.com/v1/companies/{slug}/postings'+(f'/{ident}' if ident else f'?limit=100&offset={offset}&country=in')
-    if kind=='ashby':return f'https://api.ashbyhq.com/posting-api/job-board/{slug}'
+    if kind=='ashby':return f'https://api.ashbyhq.com/posting-api/job-board/{slug}?includeCompensation=true'
     if kind=='lever':return f'https://api.lever.co/v0/postings/{slug}'+(f'/{ident}' if ident else f'?mode=json&limit=20&skip={offset}')
     if kind=='greenhouse':return f'https://boards-api.greenhouse.io/v1/boards/{slug}/jobs'+(f'/{ident}' if ident else '')
     raise ValueError('Unsupported public API')
@@ -72,7 +74,7 @@ def normalize(board,row,scan):
         if row.get('isListed') is False:return None
     elif kind=='lever':
         loc=row.get('categories',{}).get('location','');remote=row.get('workplaceType')=='remote'
-        desc=scan.plain(row.get('description',''))+' '+' '.join(scan.plain(x.get('content','')) for x in row.get('lists',[]))
+        desc=scan.plain(row.get('description',''))+' '+' '.join(scan.plain(x.get('content','')) for x in row.get('lists',[]))+' '+scan.plain(row.get('additional',''))
         url=row.get('hostedUrl','');req=ident;posted='';company=board['company']
     else:
         loc=row.get('location',{}).get('name','');remote=bool(re.search(r'remote',loc,re.I))
@@ -81,7 +83,7 @@ def normalize(board,row,scan):
     if remote and re.search(r'india',loc,re.I):loc+=' (fully remote India)'
     elif remote and not re.search(r'remote',loc,re.I):loc+=' (remote)'
     if not ident or not title or not scan.valid_url(url,JOB_HOSTS):return None
-    return dict(id=ident,title=title.strip(),company=company,location=loc,remote=remote,description=desc,url=url,requisition=str(req),posted=posted[:10],api=api_url(kind,slug,ident),kind=kind,slug=slug)
+    return dict(id=ident,title=title.strip(),company=company,location=loc,remote=remote,description=desc,url=url,requisition=str(req),posted=posted[:10],api=api_url(kind,slug,ident),kind=kind,slug=slug,compensation=compensation_terms(row,desc))
 
 def relevant(row,scan):
     if not scan.ROLE.search(row['title']):return False

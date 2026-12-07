@@ -1,0 +1,842 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-07T14:19:23+00:00",
+  "newsWindowDays": 90,
+  "methodology": "Manual public-source review. News window: 8 September to 7 December 2026. Older context is dated separately. Financial estimates, employer claims and anonymous employee reviews are labelled. Review snapshots may be indexed or cached, are self-selected and may not represent the India or marketing team. Missing reports do not establish safety or absence of layoffs. Company research does not affect evidence-match percentages. Hourly vacancy scans do not refresh this research.",
+  "companies": {
+    "Almabase": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Alumni engagement and fundraising software for education institutions and healthcare foundations.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Almabase announcements",
+              "url": "https://www.almabase.com/blog-categories/announcement"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "$3.8M annual revenue for June 2024, estimated by Latka. This is an older estimate, not audited 2026 revenue.",
+          "status": "Provider estimate",
+          "sources": [
+            {
+              "label": "Latka estimate",
+              "url": "https://getlatka.com/companies/almabase"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "No recent primary funding announcement verified. Provider totals differ; a current funding total is not established.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Business growth",
+          "text": "An August 2026 healthcare-foundations launch broadens the customer segment. Revenue impact is not disclosed.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Employer announcement",
+              "url": "https://www.almabase.com/blog-categories/announcement"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor public snapshot: 4.6/5 from 77 reviews; 92% recommend. Visible reviews praise colleagues and flexibility, with concerns about pay competitiveness and decision processes.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor, 77 reviews",
+              "url": "https://www.glassdoor.com/Reviews/Almabase-Reviews-E1548033.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-08-04",
+          "text": "Expanded its offering to healthcare foundations. Older than the 90-day news window.",
+          "source": "Almabase",
+          "url": "https://www.almabase.com/blog-categories/announcement"
+        }
+      ]
+    },
+    "Portcast": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Shipment visibility, predictive arrival times and freight-cost workflows for logistics teams.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Portcast",
+              "url": "https://www.portcast.io/"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "No reliable public figure verified in this review.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "$6.5M Series A announced on 18 November 2024, led by Susquehanna Asia VC. Historical funding is not current cash runway.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Company announcement",
+              "url": "https://www.portcast.io/blog/portcast-secures-usd-6-5-million-series-a-funding-led-by-susquehanna-asia-vc-to-automate-actions-through-supply-chain-visibility"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "The company describes workflows connecting shipment data, contracts and invoices. No verified revenue-growth rate was found.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Portcast",
+              "url": "https://www.portcast.io/"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor public snapshot: 4.8/5 from 16 ratings. Positive aggregate, but a small sample; there is insufficient accessible detail to infer the marketing team experience.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor, 16 ratings",
+              "url": "https://www.glassdoor.co.in/Overview/Working-at-Portcast-EI_IE4709660.11%2C19.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-10-21",
+          "text": "Company blog features a Loadstar discussion with Metro about freight-forwarder margins and AI. This is product-market activity, not proof of revenue growth.",
+          "source": "Portcast blog",
+          "url": "https://www.portcast.io/de/blog"
+        }
+      ]
+    },
+    "Xsolla": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Payments, web shops, distribution and direct-to-consumer commerce for video-game developers.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Xsolla",
+              "url": "https://xsolla.com/en"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "No reliable public figure verified in this review.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "No recent operating-company funding round verified. Xsolla SPAC 1 financing is a separate entity and is excluded.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Business growth",
+          "text": "New commerce features and regional events indicate product and go-to-market activity. Their effect on company revenue is not established.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Official newsroom",
+              "url": "https://launcher-installer-cdn.xsolla.com/newsroom"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor public snapshot: 3.0/5 from 162 reviews; 37% recommend. Visible 2026 reviews praise colleagues and benefits but raise concerns about management consistency and job security.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor, 162 reviews",
+              "url": "https://www.glassdoor.com/Reviews/Xsolla-Reviews-E716523.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "Historical: approximately 150 staff in Perm were dismissed in August 2021. No independently verified new 2026 layoff event was found in this review.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "Game World Observer, 4 August 2021",
+              "url": "https://gameworldobserver.com/2021/08/04/xsolla-fires-150-employees-using-big-data-and-ai-analysis-ceos-letter-causes-controversy"
+            }
+          ]
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-11-17",
+          "text": "Announced Quest Builder and Backpack features for in-game rewards and collectible items.",
+          "source": "Xsolla newsroom",
+          "url": "https://launcher-installer-cdn.xsolla.com/newsroom"
+        }
+      ]
+    },
+    "JumpCloud": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Cloud identity, device and access management for IT teams.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "JumpCloud",
+              "url": "https://jumpcloud.com/press"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "No reliable public figure verified in this review.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "Historical: $225M Series F in 2021, reported by CRN. No recent funding round verified in this review.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "CRN",
+              "url": "https://www.crn.com/news/security/jumpcloud-cuts-100-jobs-cites-health-of-the-business"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "A March 2026 chief revenue officer appointment signals a commercial-growth push; it does not establish a revenue-growth rate.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "IT Pro, 25 March 2026",
+              "url": "https://www.itpro.com/business/careers-and-training/jumpcloud-hires-shianne-sampson-to-lead-global-growth-strategy"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Indeed public snapshot updated 3 June 2026: 2.6/5 from 17 ratings. Pay and benefits score better than job security; visible feedback raises leadership and stability concerns. Small sample.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Indeed, 17 ratings",
+              "url": "https://www.indeed.com/cmp/Jumpcloud/reviews"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "Historical: CRN reported 100 job cuts following slower-than-planned growth in the second half of 2022. No independently verified new 2026 event was found.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "CRN",
+              "url": "https://www.crn.com/news/security/jumpcloud-cuts-100-jobs-cites-health-of-the-business"
+            }
+          ]
+        }
+      ],
+      "news": []
+    },
+    "Sarvam": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Indian-language AI models, speech interfaces and enterprise AI infrastructure.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Sarvam",
+              "url": "https://www.sarvam.ai/announcing-series-b"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Times of India reported FY26 turnover of ₹45.1 crore, unaudited, on 16 June 2026. Treat it as a reported figure, not audited accounts.",
+          "status": "Reported, unaudited",
+          "sources": [
+            {
+              "label": "Times of India",
+              "url": "https://timesofindia.indiatimes.com/business/india-business/sarvam-joins-unicorn-club-raises-234-million/amp_articleshow/131756742.cms"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "15 June 2026: $234M first close of a planned $300M Series B, at a stated $1.5B valuation. The full $300M is not confirmed closed.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Sarvam announcement",
+              "url": "https://www.sarvam.ai/announcing-series-b"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "Recent reporting describes a commercial expansion push beyond India. Monetization and the cost of AI infrastructure remain questions to examine.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Le Monde, 16 November 2026",
+              "url": "https://www.lemonde.fr/economie/article/2026/11/16/sarvam-symbole-des-ambitions-indiennes-dans-la-course-mondiale-a-l-ia_6811900_3234.html"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor public snapshot: 3.5/5 from 10 ratings. Feedback values ownership and colleagues, while raising concerns about working hours and changing priorities. Very small sample.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor, 10 ratings",
+              "url": "https://www.glassdoor.co.in/Overview/Working-at-SarvamAI-EI_IE10739508.11%2C19.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-11-16",
+          "text": "Le Monde reports a commercial leadership and international expansion push, alongside monetization challenges.",
+          "source": "Le Monde",
+          "url": "https://www.lemonde.fr/economie/article/2026/11/16/sarvam-symbole-des-ambitions-indiennes-dans-la-course-mondiale-a-l-ia_6811900_3234.html"
+        }
+      ]
+    },
+    "ImagineArt": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Vyro.ai creative AI products for generating and editing images, video and other creative assets.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Employer vacancy",
+              "url": "https://jobs.ashbyhq.com/imagineart/2f630f8b-73aa-4e73-a1ee-c0c946189c60"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "The employer vacancy claims $35M+ ARR. ARR is an annualized recurring-revenue measure, not audited annual revenue.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "Employer vacancy",
+              "url": "https://jobs.ashbyhq.com/imagineart/2f630f8b-73aa-4e73-a1ee-c0c946189c60"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "The employer vacancy says the business has taken zero outside funding. This is a company claim, not independently audited.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "Employer vacancy",
+              "url": "https://jobs.ashbyhq.com/imagineart/2f630f8b-73aa-4e73-a1ee-c0c946189c60"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "The employer promotes a broader creative-tool portfolio. No independently verified current growth rate was established.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "ImagineArt",
+              "url": "https://www.imagine.art/apmdrive"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "No reliable current aggregate verified for Vyro.ai. Two accessible 2025 Glassdoor reviews mention technical learning and concerns about planning, pay terms and job security. These are older individual accounts, not a representative trend. The unrelated Australian Vyro profile is excluded.",
+          "status": "Sparse anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor, October 2025 individual review",
+              "url": "https://www.glassdoor.com/Reviews/Employee-Review-Vyro-ai-E4231960-RVW100719263.htm"
+            },
+            {
+              "label": "Glassdoor, September 2025 individual review",
+              "url": "https://www.glassdoor.com/Reviews/Employee-Review-Vyro-ai-E4231960-RVW99764635.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "Older individual reviews allege job-security problems; no independently verified recent layoff event or scale was established.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": []
+    },
+    "Plotline": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Customer engagement software for personalized in-app experiences and customer journeys.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Plotline",
+              "url": "https://www.plotline.so"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "No reliable public figure verified in this review.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "$2.6M seed round from Elevation Capital reported on 3 May 2024. Historical round; no recent round verified.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "Business Standard",
+              "url": "https://www.business-standard.com/companies/start-ups/saas-startup-plotline-raises-2-6-mn-in-seed-round-from-elevation-capital-124050300677_1.html"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "Current product positioning is visible, but no reliable revenue-growth rate or recent material corporate announcement was verified.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor public snapshot: 5.0/5 from 6 ratings. Positive but too small a sample to infer company-wide culture or management quality.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor, 6 ratings",
+              "url": "https://www.glassdoor.com/Overview/Working-at-Plotline-EI_IE7337923.11%2C19.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": []
+    },
+    "Spector.ai": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Industrial AI for asset reliability and process performance in manufacturing, chemicals and energy.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Spector.ai",
+              "url": "https://spector.ai/about/"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "No reliable public figure verified in this review.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "January 2026 round reported at $6.7M by Economic Times. CB Insights lists $6.44M and a different round classification; the exact amount and stage need primary confirmation.",
+          "status": "Conflicting reports",
+          "sources": [
+            {
+              "label": "Economic Times",
+              "url": "https://b2b.economictimes.indiatimes.com/news/entrepreneur/spectorai-secures-67-million-funding-from-ivycap-ventures-to-enhance-industrial-ai-solutions/126412047"
+            },
+            {
+              "label": "CB Insights",
+              "url": "https://www.cbinsights.com/company/spectorai/financials"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "Funding coverage describes plans to develop industrial AI and expand deployments. Plans are not evidence of realized revenue growth.",
+          "status": "Reported plans",
+          "sources": [
+            {
+              "label": "Economic Times",
+              "url": "https://b2b.economictimes.indiatimes.com/news/entrepreneur/spectorai-secures-67-million-funding-from-ivycap-ventures-to-enhance-industrial-ai-solutions/126412047"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "No reliable matched employee-review rating and sample verified. An employer jobs page is not employee sentiment.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": []
+    },
+    "Sprinto": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Compliance automation, audit evidence and risk workflows for security frameworks such as SOC 2 and ISO 27001.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Sprinto",
+              "url": "https://sprinto.com/about-us/"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "No reliable public figure verified in this review.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "$20M Series B announced on 9 April 2024, backed by Accel, Elevation and Blume. Historical round, not a current cash balance.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Sprinto announcement",
+              "url": "https://sprinto.com/blog/sprinto-series-b/"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "No reliable current revenue-growth figure verified. Open roles and provider headcount estimates are not a revenue-growth measure.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor public snapshot: 3.7/5 from 219 reviews; 69% recommend. Visible October 2026 feedback praises remote flexibility and resources, with concerns about pressure, autonomy and management processes.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor, 219 reviews",
+              "url": "https://www.glassdoor.com/Reviews/Sprinto-Reviews-E6218573.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "An August 2026 individual review alleges departures and layoffs. No independently verified event date, scope or company confirmation was established.",
+          "status": "Uncorroborated review",
+          "sources": [
+            {
+              "label": "Glassdoor, 18 August 2026 individual review",
+              "url": "https://www.glassdoor.co.uk/Reviews/Employee-Review-Sprinto-E6218573-RVW105236547.htm"
+            }
+          ]
+        }
+      ],
+      "news": []
+    },
+    "Konovo": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Healthcare market research combining provider and patient insights, research services and AI-assisted workflows.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Konovo",
+              "url": "https://konovo.com/newsroom/"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "No reliable public figure verified in this review.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "Reported as a Frazier Healthcare Partners portfolio business formed through a 2025 combination. No current funding amount or acquisition price verified.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "MrWeb, 3 March 2026",
+              "url": "https://www.mrweb.com/drno/printable/pn39503.htm"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "Acquired Rare Patient Voice in February 2026 and announced a Litmys partnership in April. These broaden research capabilities; revenue impact is undisclosed.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Acquisition announcement",
+              "url": "https://konovo.com/news/konovo-achieves-significant-milestone-in-connecting-patient-and-healthcare-provider-insights-with-rare-patient-voice-acquisition/"
+            },
+            {
+              "label": "Newsroom",
+              "url": "https://konovo.com/newsroom/"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor public snapshot: 3.7/5 from 10 reviews; 65% recommend. Feedback values colleagues and ownership, with concerns about workload, cross-region hours and integration processes. Small sample.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor, 10 reviews",
+              "url": "https://www.glassdoor.com/Reviews/Konovo-Reviews-E10666895.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": []
+    },
+    "Glomopay": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Glomo provides cross-border payments, multi-currency accounts, treasury and compliance infrastructure. Identity matched through glomo.one and the employer board.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Glomo",
+              "url": "https://glomo.one/newsroom"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "No reliable public figure verified in this review.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "PitchBook lists early-stage backing, but no amount or recent primary funding announcement was verified.",
+          "status": "Provider report",
+          "sources": [
+            {
+              "label": "PitchBook, Glomo payments software",
+              "url": "https://pitchbook.com/profiles/company/627079-24"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "Its newsroom links July 2026 coverage of Visa Principal Member acquiring status. This signals a distribution capability, not a revenue-growth rate.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Glomo newsroom",
+              "url": "https://glomo.one/newsroom"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "No reliable employee-review profile matched to this Glomo payments business. Similarly named companies are excluded.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-07",
+          "text": "July 2026 newsroom coverage describes Visa acquiring membership. Day is not specified; older than the 90-day window.",
+          "source": "Glomo newsroom",
+          "url": "https://glomo.one/newsroom"
+        }
+      ]
+    },
+    "Future Media": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "The employer board describes a portfolio of consumer subscription products spanning career, self-discovery, productivity and digital essentials.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Employer Head of Growth vacancy",
+              "url": "https://jobs.ashbyhq.com/futuremedia/1c556e9a-8082-4748-9e94-7c6bc1815c7c"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Not verified for the exact employer behind this board. Financials of similarly named media businesses are excluded.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "The exact legal entity and funding history need confirmation; no funding total is assigned.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Business growth",
+          "text": "The employer describes portfolio growth ambitions. No independently matched corporate news or growth figure was verified.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "No review profile reliably matched to this employer. There are multiple unrelated businesses named Future Media.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Layoffs",
+          "text": "Employer identity needs further confirmation before external layoff reports can be attributed. No company-wide conclusion is possible.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": []
+    },
+    "Rwazi": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Consumer-data and decision intelligence software for businesses; the company markets its Sena AI product using real-world consumer data.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Rwazi",
+              "url": "https://rwazi.com/"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "No reliable public figure verified in this review.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "$12M Series A led by Bonfire Ventures, confirmed by the investor in July 2025. Historical funding is not a current runway estimate.",
+          "status": "Investor announcement",
+          "sources": [
+            {
+              "label": "Bonfire Ventures, 22 July 2025",
+              "url": "https://www.bonfirevc.com/news/an-inspiring-founder-and-unprecedented-growth-why-we-invested-and-then-doubled-down-on-rwazi"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "The company describes a global consumer network and enterprise AI product. Network coverage is not verified revenue or customer growth.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "Rwazi",
+              "url": "https://rwazi.com/"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Sparse, conflicting snapshots: Glassdoor overview shows 4.6/5 from 7 ratings, while later indexed 2026 reviews raise communication and job-security concerns. Do not treat the older aggregate as a current consensus.",
+          "status": "Sparse anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor overview, 7 ratings",
+              "url": "https://www.glassdoor.sg/Overview/Working-at-Rwazi-EI_IE5509150.11%2C16.htm"
+            },
+            {
+              "label": "Indexed October 2026 reviews",
+              "url": "https://heyrole.ai/company/rwazi.com"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "An anonymous review dated 25 August 2026 alleges poor layoff communication. No independently verified scale or company confirmation was established.",
+          "status": "Uncorroborated review",
+          "sources": [
+            {
+              "label": "Glassdoor individual review",
+              "url": "https://www.glassdoor.co.in/Reviews/Employee-Review-Rwazi-E5509150-RVW105320152.htm"
+            }
+          ]
+        }
+      ],
+      "news": []
+    }
+  }
+}

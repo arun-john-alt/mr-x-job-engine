@@ -9,7 +9,8 @@ export function sourceEndpoint(value) {
     'boards-api.greenhouse.io': /^\/v1\/boards\/[\w-]+\/jobs\/\d+$/,
     'api.smartrecruiters.com': /^\/v1\/companies\/[\w-]+\/postings\/[\w-]+$/,
   };
-  if (url.protocol !== 'https:' || !apiHosts.has(url.hostname) || url.username || url.password || url.port || url.search || !paths[url.hostname].test(url.pathname)) throw new Error('Unapproved employer endpoint');
+  const allowedQuery = !url.search || (url.hostname === 'api.ashbyhq.com' && url.search === '?includeCompensation=true');
+  if (url.protocol !== 'https:' || !apiHosts.has(url.hostname) || url.username || url.password || url.port || !allowedQuery || !paths[url.hostname].test(url.pathname)) throw new Error('Unapproved employer endpoint');
   return url.href;
 }
 

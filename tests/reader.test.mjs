@@ -5,6 +5,8 @@ const job={url:'https://jobs.ashbyhq.com/example/role-one',sourceUrl:'https://ap
 const blob={jobs:[{jobUrl:job.url,isListed:true,title:'Marketing Manager',descriptionHtml:'<h2>Responsibilities</h2><ul><li>Own campaign measurement.</li></ul>',employmentType:'FullTime',location:'Worldwide',workplaceType:'Remote'}]};
 test('reader permits only exact public employer API routes',()=>{
   assert.equal(sourceEndpoint(job.sourceUrl),job.sourceUrl);
+  assert.equal(sourceEndpoint(job.sourceUrl+'?includeCompensation=true'),job.sourceUrl+'?includeCompensation=true');
+  assert.throws(()=>sourceEndpoint(job.sourceUrl+'?includeCompensation=true&token=private'));
   for(const url of ['https://api.ashbyhq.com.evil.example/posting-api/job-board/example','http://api.ashbyhq.com/posting-api/job-board/example','https://user:secret@api.ashbyhq.com/posting-api/job-board/example','https://api.ashbyhq.com/private','https://api.ashbyhq.com/posting-api/job-board/example?token=private']) assert.throws(()=>sourceEndpoint(url));
 });
 test('complete description and published terms remain intact',()=>{
