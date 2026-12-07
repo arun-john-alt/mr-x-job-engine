@@ -1,4 +1,5 @@
 """Build an allowlisted static site without candidate contact or resume files."""
+import hashlib
 import json
 import re
 import shutil
@@ -52,6 +53,12 @@ def build():
     if target.exists():
         shutil.rmtree(target)
     shutil.copytree(source, target)
+    # Changed assets receive new URLs so browser caches cannot retain old copy.
+    index = (target / 'index.html').read_text()
+    for filename, attribute in [('app.js', 'src'), ('styles.css', 'href')]:
+        version = hashlib.sha256((target / filename).read_bytes()).hexdigest()[:12]
+        index = index.replace(f'{attribute}="{filename}"', f'{attribute}="{filename}?v={version}"')
+    (target / 'index.html').write_text(index)
     (target / '.nojekyll').write_text('')
     print('Public allowlist, alias and private-field checks passed. Built dist/.')
 
