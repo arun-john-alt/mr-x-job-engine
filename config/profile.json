@@ -6,8 +6,13 @@
     "Digital Marketing Manager",
     "Growth Marketing Manager",
     "Demand Generation Manager",
-    "Performance Marketing Lead",
-    "Head of Digital Marketing"
+    "Performance Marketing Manager",
+    "Senior Marketing Manager",
+    "Head of Marketing",
+    "Head of Growth",
+    "Marketing Director",
+    "VP Marketing",
+    "Chief Marketing Officer"
   ],
   "locations": [
     "Chennai",
@@ -128,5 +133,6 @@
     "genai saas"
   ],
   "disclosure": "CV-supported skills, with a user-confirmed manager-equivalent promotion in June 2026. Seven years are documented through June 2026; later experience and compensation remain unconfirmed. Match percentages are evidence heuristics, not hiring probabilities.",
-  "leadershipLevel": "Manager-level, confirmed by the user"
+  "leadershipLevel": "Manager-level, confirmed by the user",
+  "minimumRoleLevel": "Manager"
 }

@@ -15,7 +15,8 @@ except ModuleNotFoundError:
 
 ROOT = Path(__file__).resolve().parents[1]
 IST = ZoneInfo('Asia/Kolkata')
-ROLE = re.compile(r'(?:digital|growth|performance|product|field|lifecycle|revenue|demand|paid|seo|search|acquisition).*market|market.*(?:manager|lead|head|director)|demand generation|paid media|head of growth', re.I)
+ROLE = re.compile(r'(?:head|director|vp|vice president|chief).*market|(?:digital|growth|performance|product|field|lifecycle|revenue|demand|paid|seo|search|acquisition).*market|market.*(?:manager|lead|head|director)|demand generation|paid media|(?:growth|demand generation|paid media|acquisition|seo|sem).*(?:manager|director)|(?:head|director|vp|vice president).*growth|chief marketing|\bcmo\b', re.I)
+SENIORITY = re.compile(r'\bmanager\b|\bdirector\b|\bhead\b|\bvp\b|vice president|chief marketing|\bcmo\b', re.I)
 JUNIOR = re.compile(r'\bintern(?:ship)?\b|\btrainee\b|\bjunior\b|\bentry.level\b', re.I)
 
 
@@ -37,7 +38,8 @@ def contains(text, phrase):
 
 
 def eligible(title, location, description, profile):
-    if not ROLE.search(title) or JUNIOR.search(title):
+    if (not ROLE.search(title) or not SENIORITY.search(title) or JUNIOR.search(title)
+            or re.search(r'\bassistant\b', title, re.I)):
         return False
     if re.search(r'\b(?:sales|engineering|developer|recruitment)\b', title, re.I) and not re.search(r'marketing|demand|paid media', title, re.I):
         return False
@@ -111,7 +113,7 @@ def reconcile(previous, confirmed, now):
 
 
 def collect(board, profile):
-    cfg = dict(allowedHosts=list(connectors.API_HOSTS | connectors.JOB_HOSTS), requestDelaySeconds=0.3, maxPageFetches=25)
+    cfg = dict(allowedHosts=list(connectors.API_HOSTS | connectors.JOB_HOSTS), requestDelaySeconds=0.3, maxPageFetches=25, maxResponseBytes=12_000_000 if board['slug']=='n8n' else 2_000_000)
     if board.get('host'):
         cfg['allowedHosts'].append(board['host'])
     return connectors.safe_collect(board, cfg, network)
@@ -126,7 +128,7 @@ def scan(root=ROOT):
     previous = json.loads(path.read_text()) if path.exists() else dict(jobs=[], observations=[])
     now = dt.datetime.now(dt.timezone.utc)
     stamp = now.isoformat(timespec='seconds')
-    configuration_hash = hashlib.sha256(json.dumps([profile, boards], sort_keys=True).encode()).hexdigest()
+    configuration_hash = hashlib.sha256(json.dumps([profile, boards, 'manager-plus-v2'], sort_keys=True).encode()).hexdigest()
     last = timestamp(previous.get('checkedAt'))
     if last and previous.get('configurationHash') == configuration_hash and 0 <= (now - last).total_seconds() < 25 * 60:
         print('Employer scan cooldown: existing evidence retained.')
@@ -141,7 +143,9 @@ def scan(root=ROOT):
             if fit is None:
                 continue
             confirmed.append(dict(id=hashlib.sha256(posting['url'].encode()).hexdigest()[:16], company=posting['company'], title=posting['title'], location=posting['location'], url=posting['url'], sourceUrl=posting['api'], descriptionHash=hashlib.sha256(posting['description'].encode()).hexdigest(), excerpt=' '.join(network.plain(posting['description']).split()[:80]), fit=fit, lastConfirmedOpenAt=stamp, refreshState='Exact employer application evidence checked', publishedAt=posting['posted']))
-    jobs = reconcile(previous.get('jobs', []), confirmed, now)
+    # Search-scope changes remove excluded roles from results, without declaring closure.
+    in_scope = [job for job in previous.get('jobs', []) if eligible(job['title'], job['location'], job.get('excerpt', ''), profile)]
+    jobs = reconcile(in_scope, confirmed, now)
     count = sum(job['availability'] == 'confirmed' for job in jobs)
     observations = [sample for sample in previous.get('observations', []) if timestamp(sample['checkedAt']) and 0 <= (now - timestamp(sample['checkedAt'])).total_seconds() < 7 * 86400]
     failures = sum(source['status'] not in ('Complete', 'Search complete') for source in sources)

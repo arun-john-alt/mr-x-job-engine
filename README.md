@@ -1,6 +1,6 @@
 # mr.x job engine
 
-An anonymous marketing-role search for Chennai, Bengaluru and fully remote India. The profile uses CV-supported digital marketing, paid acquisition, SEO, demand generation, commercial strategy, measurement and leadership evidence. The user confirmed manager-equivalent responsibility in June 2026. Salary target remains unset.
+An anonymous search for manager-level and higher marketing roles for Chennai, Bengaluru and fully remote India. The profile uses CV-supported digital marketing, paid acquisition, SEO, demand generation, commercial strategy, measurement and leadership evidence. The user confirmed manager-equivalent responsibility in June 2026. Salary target remains unset.
 
 ## Run locally
 
@@ -16,9 +16,9 @@ Open `http://127.0.0.1:8731/`. Python uses only the standard library; JavaScript
 
 ## Research rules
 
-Public employer APIs provide full descriptions and exact application evidence. Supported connectors are adapted from the existing workspace's employer discovery implementation. Known boards are in `config/sources.json`; ImagineArt's official careers page links to its Ashby board and is recorded as ownership evidence. A board's presence does not claim current eligible hiring.
+Public employer APIs provide full descriptions and exact application evidence. Supported connectors are adapted from the existing workspace's employer discovery implementation. The search covers 32 named employer boards in `config/sources.json`; ImagineArt's official careers page links to its Ashby board and is recorded as ownership evidence. A board's presence does not claim current eligible hiring.
 
-The 35/20/20/15/10 match compares responsibilities, tools, documented experience/scope, industry and location. It is a disclosed heuristic, not an ATS score or independent Career Ops rating. Required tools absent from the CV remain gaps. Salary and culture stay unknown when unsupported. The source CV and private identity are never loaded by cloud discovery or the browser.
+Titles must establish manager level or above, including senior managers, heads, directors and marketing executives. Analyst, associate, specialist, assistant-manager and unqualified lead titles are excluded by search scope, without marking the vacancy closed. The 35/20/20/15/10 match compares responsibilities, tools, documented experience/scope, industry and location. It is a disclosed heuristic, not an ATS score or independent Career Ops rating. Required tools absent from the CV remain gaps. Salary and culture stay unknown when unsupported. The source CV and private identity are never loaded by cloud discovery or the browser.
 
 Failed source reads and missing feed entries preserve previous timestamps. Confirmations expire after 48 hours and then disappear from active results; absence is never turned into a closed vacancy. Seven-day reliability uses real IST calendar dates. Initial low yield is reported as measured, not padded with weak or out-of-location roles.
 

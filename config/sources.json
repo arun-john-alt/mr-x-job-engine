@@ -80,6 +80,102 @@
       "slug": "imagineart",
       "company": "ImagineArt",
       "ownershipEvidence": "https://www.imagine.art/careers/jobs/performance-marketing-manager-india"
+    },
+    {
+      "kind": "ashby",
+      "slug": "weave",
+      "company": "Weave",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/weave/985f788d-aaab-41dd-9680-127a35967479"
+    },
+    {
+      "kind": "ashby",
+      "slug": "kantiv",
+      "company": "Kantiv",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/kantiv/4dc19ed0-bc80-4553-93d8-0fd206f7c281"
+    },
+    {
+      "kind": "ashby",
+      "slug": "spector-ai",
+      "company": "Spector.ai",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/spector-ai/6cd1d855-4814-4167-b96b-2defb880defd"
+    },
+    {
+      "kind": "ashby",
+      "slug": "uipath",
+      "company": "UiPath",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/uipath/f462be57-4da4-4a1e-95be-d1240862c2f5"
+    },
+    {
+      "kind": "lever",
+      "slug": "xsolla",
+      "company": "Xsolla",
+      "ownershipEvidence": "https://jobs.lever.co/xsolla/e19028e0-787b-4d98-8d05-d2d4293351d5"
+    },
+    {
+      "kind": "ashby",
+      "slug": "interview-kickstart",
+      "company": "Interview Kickstart",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/interview-kickstart/e6063a57-ce1d-46f9-97e6-cfb2e8a1c3eb"
+    },
+    {
+      "kind": "ashby",
+      "slug": "bolna",
+      "company": "Bolna AI",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/bolna/6e4bc8c9-c2c4-4458-bd40-4aa8433b4316"
+    },
+    {
+      "kind": "ashby",
+      "slug": "freehand",
+      "company": "Freehand",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/freehand/c980a4f7-02ba-4e39-8af4-227f32b8605b"
+    },
+    {
+      "kind": "ashby",
+      "slug": "glomo",
+      "company": "Glomopay",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/glomo/b32d70ac-5372-420b-ae19-05a9dee726bf"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "konovo",
+      "company": "Konovo",
+      "ownershipEvidence": "https://job-boards.greenhouse.io/konovo/jobs/5423571008"
+    },
+    {
+      "kind": "ashby",
+      "slug": "plotlineso",
+      "company": "Plotline",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/plotlineso/7dcb7ad3-9598-4054-ab11-94f1602bc8f1"
+    },
+    {
+      "kind": "lever",
+      "slug": "Sprinto",
+      "company": "Sprinto",
+      "ownershipEvidence": "https://jobs.lever.co/Sprinto/7759bc05-738b-4022-97c8-a91f9190d365"
+    },
+    {
+      "kind": "ashby",
+      "slug": "sarvam",
+      "company": "Sarvam",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/sarvam/ad1549b6-3022-46b6-a5b7-01d5b11198df"
+    },
+    {
+      "kind": "lever",
+      "slug": "portcast",
+      "company": "Portcast",
+      "ownershipEvidence": "https://jobs.lever.co/portcast/4b2b82af-90cd-41ae-b40e-fb95688201d0"
+    },
+    {
+      "kind": "ashby",
+      "slug": "Almabase",
+      "company": "Almabase",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/Almabase/9532659c-9f5d-456f-8254-d19dbcceedf5"
+    },
+    {
+      "kind": "lever",
+      "slug": "jumpcloud",
+      "company": "JumpCloud",
+      "ownershipEvidence": "https://jobs.lever.co/jumpcloud/c081ff01-afbc-41a0-a64c-22a42054d474"
     }
   ]
 }

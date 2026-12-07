@@ -87,6 +87,7 @@ class SafeRedirect(urllib.request.HTTPRedirectHandler):
 
 class Fetcher:
     def __init__(self,config):
+        self.max_response_bytes=min(12_000_000,max(1,config.get('maxResponseBytes',2_000_000)))
         self.hosts=set(config['allowedHosts']);self.delay=config.get('requestDelaySeconds',1.2);self.limit=config.get('maxPageFetches',18);self.count=0;self.robot_cache={};self.last=0
         self.opener=urllib.request.build_opener(SafeRedirect(self.hosts|{'api.search.brave.com','api.tavily.com'}))
     def request(self,url,headers=None,payload=None):
@@ -96,8 +97,9 @@ class Fetcher:
         try:
             req=urllib.request.Request(url,data=json.dumps(payload).encode() if payload is not None else None,headers={'User-Agent':AGENT,**(headers or {})})
             with self.opener.open(req,timeout=25) as res:
-                raw=res.read(2_000_001)
-                if len(raw)>2_000_000:return None,'Response too large'
+                limit=getattr(self,'max_response_bytes',2_000_000)
+                raw=res.read(limit+1)
+                if len(raw)>limit:return None,'Response too large'
                 return raw.decode('utf-8',errors='replace'),'HTTP '+str(res.status)
         except urllib.error.HTTPError as e:return None,'HTTP '+str(e.code)
         except (urllib.error.URLError,http.client.HTTPException,TimeoutError,ValueError,OSError) as e:return None,type(e).__name__

@@ -26,6 +26,12 @@ class MatchingTests(unittest.TestCase):
         self.assertFalse(eligible('Marketing Intern', 'Chennai', description(), PROFILE))
         self.assertFalse(eligible('Senior Software Engineer', 'Bengaluru', description(), PROFILE))
 
+    def test_manager_and_higher_scope(self):
+        for title in ['Digital Marketing Manager', 'Senior Marketing Manager', 'Head of Marketing', 'Head of Growth', 'Marketing Director', 'VP Marketing', 'Chief Marketing Officer', 'Organic Growth Manager']:
+            self.assertTrue(eligible(title, 'Bengaluru', description(), PROFILE), title)
+        for title in ['Performance Marketing Analyst', 'Marketing Associate', 'Lead - Product Marketing', 'Assistant Marketing Manager', 'SEO Specialist']:
+            self.assertFalse(eligible(title, 'Bengaluru', description(), PROFILE), title)
+
     def test_remote_office_requirement_not_hidden(self):
         self.assertFalse(eligible('Growth Marketing Manager', 'Remote India', 'Must relocate to our office.', PROFILE))
 

@@ -12,13 +12,13 @@ Inherits the existing job-engine architecture: static HTML/CSS/JavaScript, Pytho
 mr.x and the person helping review suitable marketing opportunities.
 
 ## Product Purpose
-Find and compare senior digital, growth, demand-generation and performance-marketing roles using employer evidence and an anonymous candidate profile.
+Find and compare manager, senior manager, head, director and executive roles in digital marketing, growth, demand generation and performance marketing using employer evidence and an anonymous candidate profile.
 
 ## Operating Context
 The supplied CV is dated June 2025. The user confirmed a manager-equivalent promotion in June 2026 and requested Chennai, Bengaluru and remote roles. Seven years are documented through that promotion; later experience is not inferred. Detailed source evidence is stored outside the repository.
 
 ## Capabilities and Constraints
-Employer-feed discovery, full-description matching, exact application evidence, 48-hour freshness, saved roles on the device and visible source failures. Salary target remains open. Remote means eligible from India. Unknown compensation is not rejection. This engine does not apply, send messages or upload resumes. Workflows are prepared; a public site is not yet authorized or claimed.
+Employer-feed discovery, full-description matching, exact application evidence, 48-hour freshness, saved roles on the device and visible source failures. Salary target remains open. Remote means eligible from India. Unknown compensation is not rejection. This engine does not apply, send messages or upload resumes. Public publication was approved; GitHub Actions publishes the anonymous site.
 
 ## Brand Commitments
 The candidate is named only `mr.x`. No real name, contacts, original CV, identifying employer history or internal promotion title belongs in the public build, repository or commits.
