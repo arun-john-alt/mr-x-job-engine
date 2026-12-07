@@ -66,7 +66,7 @@ def normalize(board,row,scan):
         req=row.get('refNumber','');posted=row.get('releasedDate','')
         company=row.get('company',{}).get('name') or board['company']
     elif kind=='ashby':
-        loc=row.get('location','');remote=row.get('isRemote') is True and row.get('workplaceType')!='Hybrid'
+        loc='; '.join(dict.fromkeys([row.get('location','')] + [item.get('location','') for item in row.get('secondaryLocations',[]) if isinstance(item,dict)]));remote=row.get('isRemote') is True and row.get('workplaceType')!='Hybrid'
         desc=row.get('descriptionPlain') or scan.plain(row.get('descriptionHtml',''))
         url=row.get('jobUrl','');req=ident;posted=row.get('publishedAt','');company=board['company']
         if row.get('isListed') is False:return None
@@ -79,6 +79,7 @@ def normalize(board,row,scan):
         desc=scan.plain(row.get('content',''));url=row.get('absolute_url','');req=ident;posted=row.get('updated_at','');company=board['company']
     loc=re.sub(r'\bin\b','India',loc,flags=re.I)
     if remote and re.search(r'india',loc,re.I):loc+=' (fully remote India)'
+    elif remote and not re.search(r'remote',loc,re.I):loc+=' (remote)'
     if not ident or not title or not scan.valid_url(url,JOB_HOSTS):return None
     return dict(id=ident,title=title.strip(),company=company,location=loc,remote=remote,description=desc,url=url,requisition=str(req),posted=posted[:10],api=api_url(kind,slug,ident),kind=kind,slug=slug)
 

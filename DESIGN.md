@@ -143,6 +143,10 @@ Empty states provide a recovery action. Load failures provide a refresh instruct
 
 Color transitions (140ms ease-out) and the clipped detail reveal (180ms ease-out) run only when `prefers-reduced-motion: no-preference` matches. Reduced-motion users receive immediate state changes.
 
+The listing reader expands in the role row. Employer terms use a two-column definition list on desktop and one column on mobile; published description headings and lists follow in a readable measure. Match evidence remains below the employer text. Loading, retry and refresh preserve keyboard focus and show a specific status.
+
+Global remote is a separate navigation item and result collection. The mobile navigation uses two rows. Its filters and count stay independent of Discover; Saved can include either collection with a scope label.
+
 ## Do's and Don'ts
 
 - Do keep the anonymous identity mr.x in all interface examples.

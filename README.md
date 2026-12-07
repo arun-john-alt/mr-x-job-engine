@@ -16,7 +16,7 @@ Open `http://127.0.0.1:8731/`. Python uses only the standard library; JavaScript
 
 ## Research rules
 
-Public employer APIs provide full descriptions and exact application evidence. Supported connectors are adapted from the existing workspace's employer discovery implementation. The search covers 32 named employer boards in `config/sources.json`; ImagineArt's official careers page links to its Ashby board and is recorded as ownership evidence. A board's presence does not claim current eligible hiring.
+Public employer APIs provide full descriptions and exact application evidence. Supported connectors are adapted from the existing workspace's employer discovery implementation. The search covers 36 named employer boards in `config/sources.json`; ImagineArt's official careers page links to its Ashby board and is recorded as ownership evidence. A board's presence does not claim current eligible hiring.
 
 Titles must establish manager level or above, including senior managers, heads, directors and marketing executives. Analyst, associate, specialist, assistant-manager and unqualified lead titles are excluded by search scope, without marking the vacancy closed. The 35/20/20/15/10 match compares responsibilities, tools, documented experience/scope, industry and location. It is a disclosed heuristic, not an ATS score or independent Career Ops rating. Required tools absent from the CV remain gaps. Salary and culture stay unknown when unsupported. The source CV and private identity are never loaded by cloud discovery or the browser.
 
@@ -29,3 +29,9 @@ The user approved public publication under the existing GitHub account. The site
 The recovery workflow checks research and publication separately, refuses to dispatch while an engine run is active, sets `recovery=true`, caps recovery at three attempts in a rolling 24 hours and enforces a 25-minute recovery cooldown. Operator dispatches do not consume that recovery budget. `scan=false` republishes committed research. GitHub schedules are best effort, not an uptime guarantee.
 
 The public repository uses GitHub Pages with GitHub Actions. No new hosting login is needed. The GitHub account owner remains visible; the candidate profile and site use only the alias `mr.x`. Verify the deployment and live dataset after publishing changes.
+
+## Read listings here
+
+Read role details loads the exact employer posting from its public recruiting API. The browser displays the complete description, headings, lists, published compensation and employment metadata. It sends no candidate profile, credentials, saved roles or CV. Content loads on demand and remains in memory; failure shows a retry action and preserves the last verified match. Employer HTML is restricted to safe reading elements with scripts, forms, media, styles and event handlers removed. Employer text and scan confirmations have separate timestamps.
+
+Discover retains the Chennai, Bengaluru and India-specific remote search. Global remote is a separate collection for manager-and-above openings with explicit worldwide or APAC remote scope, excluding country-restricted roles. Global company descriptions alone do not establish eligibility. India engagement, work hours and location-specific pay remain questions to confirm. Counts and filters are independent; Saved can contain roles from either collection.

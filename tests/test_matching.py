@@ -3,7 +3,7 @@ import datetime as dt
 import json
 import unittest
 from pathlib import Path
-from scripts.engine import eligible, assess, reconcile, is_fresh
+from scripts.engine import eligible, assess, reconcile, is_fresh, international_eligible, search_lane
 from scripts.build import validate
 from scripts.watchdog import decide
 
@@ -34,6 +34,24 @@ class MatchingTests(unittest.TestCase):
 
     def test_remote_office_requirement_not_hidden(self):
         self.assertFalse(eligible('Growth Marketing Manager', 'Remote India', 'Must relocate to our office.', PROFILE))
+
+    def test_international_remote_is_separate_and_not_us_only(self):
+        for location in ['Worldwide (remote)', 'Global (Remote)', 'APAC (remote)']:
+            self.assertTrue(international_eligible('Head of Marketing',location,description(),True,PROFILE))
+        for location in ['United States - Remote','Europe (remote)','Singapore (remote)','Worldwide Hybrid']:
+            self.assertFalse(international_eligible('Head of Marketing',location,description(),True,PROFILE))
+        self.assertFalse(international_eligible('Head of Marketing','Global (remote)','Must reside in the United States.',True,PROFILE))
+        self.assertFalse(international_eligible('Head of Marketing','Global (remote)','Role is not open to India.',True,PROFILE))
+        self.assertFalse(international_eligible('Marketing Analyst','Global (remote)',description(),True,PROFILE))
+        self.assertFalse(international_eligible('Head of Marketing','Global',description(),False,PROFILE))
+
+    def test_primary_location_wins_without_duplicating_remote(self):
+        posting=dict(title='Marketing Manager',location='Bangalore, India (remote)',description=description(),remote=True)
+        self.assertEqual(search_lane(posting,PROFILE),'primary')
+        posting['location']='Worldwide (remote)'
+        self.assertEqual(search_lane(posting,PROFILE),'international')
+        fit=assess(dict(posting,lane='international'),PROFILE)
+        self.assertTrue(any('India engagement' in gap for gap in fit['gaps']))
 
     def test_full_evidence_required(self):
         self.assertIsNone(assess({'description':'Marketing manager wanted','title':'Marketing Manager','location':'Chennai'}, PROFILE))

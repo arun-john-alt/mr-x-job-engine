@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "candidate": "mr.x",
-  "checkedAt": "2026-12-07T13:10:24+00:00",
-  "configurationHash": "2e9a244c28dc78472c41fd3e52d495a2684a2f0004aa761cf96b119a43e937ad",
+  "checkedAt": "2026-12-07T13:46:35+00:00",
+  "configurationHash": "ad6b85fce1c2976a6468c91bebf7f25acfaffe648a11028def8637dce07e3010",
   "profile": {
     "name": "mr.x",
     "profileAsOf": "2026-06",
@@ -145,6 +145,8 @@
     {
       "id": "d8a11febe99a0682",
       "company": "Almabase",
+      "lane": "primary",
+      "remote": false,
       "title": "Growth Marketing Manager",
       "location": "Bangalore, India",
       "url": "https://jobs.ashbyhq.com/Almabase/9532659c-9f5d-456f-8254-d19dbcceedf5",
@@ -198,7 +200,7 @@
         "gaps": [],
         "salary": "Not verified; target not set"
       },
-      "lastConfirmedOpenAt": "2026-12-07T13:10:24+00:00",
+      "lastConfirmedOpenAt": "2026-12-07T13:46:35+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-17",
       "availability": "confirmed"
@@ -206,8 +208,10 @@
     {
       "id": "f32a166c7e764d0f",
       "company": "Portcast",
+      "lane": "primary",
+      "remote": true,
       "title": "Marketing Director",
-      "location": "Bangalore",
+      "location": "Bangalore (remote)",
       "url": "https://jobs.lever.co/portcast/4b2b82af-90cd-41ae-b40e-fb95688201d0",
       "sourceUrl": "https://api.lever.co/v0/postings/portcast/4b2b82af-90cd-41ae-b40e-fb95688201d0",
       "descriptionHash": "d4482fa0c5b27d49b0a0ca840872d725222d56dbf3882ad30e753a52fd3ac9a0",
@@ -243,7 +247,7 @@
             "name": "Location",
             "weight": 10,
             "points": 10,
-            "evidence": "Bangalore"
+            "evidence": "Bangalore (remote)"
           }
         ],
         "supported": [
@@ -256,7 +260,7 @@
         "gaps": [],
         "salary": "Not verified; target not set"
       },
-      "lastConfirmedOpenAt": "2026-12-07T13:10:24+00:00",
+      "lastConfirmedOpenAt": "2026-12-07T13:46:35+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "",
       "availability": "confirmed"
@@ -264,6 +268,8 @@
     {
       "id": "0742409214a30b11",
       "company": "Xsolla",
+      "lane": "primary",
+      "remote": true,
       "title": "Senior Regional Marketing Manager, India",
       "location": "Remote or Bengaluru",
       "url": "https://jobs.lever.co/xsolla/e19028e0-787b-4d98-8d05-d2d4293351d5",
@@ -316,7 +322,7 @@
         ],
         "salary": "Not verified; target not set"
       },
-      "lastConfirmedOpenAt": "2026-12-07T13:10:24+00:00",
+      "lastConfirmedOpenAt": "2026-12-07T13:46:35+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "",
       "availability": "confirmed"
@@ -324,6 +330,8 @@
     {
       "id": "d8b9cc1885922de8",
       "company": "JumpCloud",
+      "lane": "primary",
+      "remote": true,
       "title": "Product Marketing Manager - India",
       "location": "Bangalore, India - Remote (fully remote India)",
       "url": "https://jobs.lever.co/jumpcloud/c081ff01-afbc-41a0-a64c-22a42054d474",
@@ -375,7 +383,7 @@
         ],
         "salary": "Not verified; target not set"
       },
-      "lastConfirmedOpenAt": "2026-12-07T13:10:24+00:00",
+      "lastConfirmedOpenAt": "2026-12-07T13:46:35+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "",
       "availability": "confirmed"
@@ -383,6 +391,8 @@
     {
       "id": "2b152abcfcc0955d",
       "company": "Sarvam",
+      "lane": "primary",
+      "remote": false,
       "title": "Senior Manager - Growth Marketing",
       "location": "Bengaluru",
       "url": "https://jobs.ashbyhq.com/sarvam/17d13aaa-2faf-40de-82e5-da894ead0856",
@@ -433,7 +443,7 @@
         "gaps": [],
         "salary": "Not verified; target not set"
       },
-      "lastConfirmedOpenAt": "2026-12-07T13:10:24+00:00",
+      "lastConfirmedOpenAt": "2026-12-07T13:46:35+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-08-19",
       "availability": "confirmed"
@@ -441,6 +451,8 @@
     {
       "id": "5876603798e56c5a",
       "company": "ImagineArt",
+      "lane": "primary",
+      "remote": true,
       "title": "Performance Marketing Manager",
       "location": "India (fully remote India)",
       "url": "https://jobs.ashbyhq.com/imagineart/2f630f8b-73aa-4e73-a1ee-c0c946189c60",
@@ -501,7 +513,7 @@
         ],
         "salary": "Not verified; target not set"
       },
-      "lastConfirmedOpenAt": "2026-12-07T13:10:24+00:00",
+      "lastConfirmedOpenAt": "2026-12-07T13:46:35+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-19",
       "availability": "confirmed"
@@ -509,6 +521,8 @@
     {
       "id": "49941320e080deab",
       "company": "Plotline",
+      "lane": "primary",
+      "remote": false,
       "title": "Head of Marketing - India",
       "location": "Bengaluru Office",
       "url": "https://jobs.ashbyhq.com/plotlineso/7dcb7ad3-9598-4054-ab11-94f1602bc8f1",
@@ -558,7 +572,7 @@
         "gaps": [],
         "salary": "Not verified; target not set"
       },
-      "lastConfirmedOpenAt": "2026-12-07T13:10:24+00:00",
+      "lastConfirmedOpenAt": "2026-12-07T13:46:35+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-16",
       "availability": "confirmed"
@@ -566,8 +580,10 @@
     {
       "id": "b92e2c26e94e3a4d",
       "company": "Spector.ai",
+      "lane": "primary",
+      "remote": false,
       "title": "Marketing Manager",
-      "location": "Bengaluru",
+      "location": "Bengaluru; India",
       "url": "https://jobs.ashbyhq.com/spector-ai/6cd1d855-4814-4167-b96b-2defb880defd",
       "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/spector-ai",
       "descriptionHash": "289fe105440a81c3765a487f9d4c6c969dc8a6aeacdeab3ae1aed3bf4d7bf107",
@@ -603,7 +619,7 @@
             "name": "Location",
             "weight": 10,
             "points": 10,
-            "evidence": "Bengaluru"
+            "evidence": "Bengaluru; India"
           }
         ],
         "supported": [
@@ -615,14 +631,73 @@
         "gaps": [],
         "salary": "Not verified; target not set"
       },
-      "lastConfirmedOpenAt": "2026-12-07T13:10:24+00:00",
+      "lastConfirmedOpenAt": "2026-12-07T13:46:35+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-09",
       "availability": "confirmed"
     },
     {
+      "id": "fa453e67f50b6b93",
+      "company": "Sprinto",
+      "lane": "primary",
+      "remote": true,
+      "title": "Associate Director - Field Marketing",
+      "location": "Bengaluru (remote)",
+      "url": "https://jobs.lever.co/Sprinto/f2cf494e-cb33-4afe-99e4-c9a9bdb01b37",
+      "sourceUrl": "https://api.lever.co/v0/postings/Sprinto/f2cf494e-cb33-4afe-99e4-c9a9bdb01b37",
+      "descriptionHash": "e4668334a6d38549d4d42fd37d9c517a24bee3d78d54f06e9bcaadaa8c1e710e",
+      "excerpt": "Sprinto is an Autonomous Trust Platform that centralizes trust requirements across security frameworks, vendors, and customers. Sprinto autonomously executes tasks needed to maintain trust across compliance, audits, risk management, vendor risk, privacy, and AI governance, enabling organizations to maintain a strong, reliable trust posture without draining operational bandwidth and resources on repetitive tasks. Backed by top-tier investors such as Accel, Elevation, and Blume Ventures, we’ve raised $31.8M in funding to fuel our mission. Trusted by over 4,000 organizations across 75",
+      "fit": {
+        "total": 55,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 35,
+            "points": 12,
+            "evidence": "Demand and lifecycle, Measurement"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 20,
+            "points": 0,
+            "evidence": "No named tool overlap established"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 18,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
+          },
+          {
+            "name": "Industry",
+            "weight": 15,
+            "points": 15,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bengaluru (remote)"
+          }
+        ],
+        "supported": [
+          "Demand and lifecycle",
+          "Measurement"
+        ],
+        "gaps": [],
+        "salary": "Not verified; target not set"
+      },
+      "lastConfirmedOpenAt": "2026-12-07T13:46:35+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "",
+      "availability": "confirmed"
+    },
+    {
       "id": "98b875fb72e095a7",
       "company": "Konovo",
+      "lane": "primary",
+      "remote": false,
       "title": "Growth Marketing Manager",
       "location": "Bengaluru, Karnataka, India",
       "url": "https://job-boards.greenhouse.io/konovo/jobs/5423571008",
@@ -675,7 +750,7 @@
         ],
         "salary": "Not verified; target not set"
       },
-      "lastConfirmedOpenAt": "2026-12-07T13:10:24+00:00",
+      "lastConfirmedOpenAt": "2026-12-07T13:46:35+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-18",
       "availability": "confirmed"
@@ -683,6 +758,8 @@
     {
       "id": "f434a26884d87851",
       "company": "Sarvam",
+      "lane": "primary",
+      "remote": false,
       "title": "Field Marketing Manager",
       "location": "Bengaluru",
       "url": "https://jobs.ashbyhq.com/sarvam/dcd78674-dec4-4cd6-b0ba-fba2b835d06a",
@@ -732,7 +809,7 @@
         ],
         "salary": "Not verified; target not set"
       },
-      "lastConfirmedOpenAt": "2026-12-07T13:10:24+00:00",
+      "lastConfirmedOpenAt": "2026-12-07T13:46:35+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-03",
       "availability": "confirmed"
@@ -740,6 +817,8 @@
     {
       "id": "9bbcadd88c6e687c",
       "company": "Sarvam",
+      "lane": "primary",
+      "remote": false,
       "title": "Marketing Operations Manager",
       "location": "Bengaluru",
       "url": "https://jobs.ashbyhq.com/sarvam/12d53c76-3b0a-4ced-8320-aa746e962648",
@@ -792,7 +871,7 @@
         ],
         "salary": "Not verified; target not set"
       },
-      "lastConfirmedOpenAt": "2026-12-07T13:10:24+00:00",
+      "lastConfirmedOpenAt": "2026-12-07T13:46:35+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-07-05",
       "availability": "confirmed"
@@ -800,6 +879,8 @@
     {
       "id": "7e1e25939b8d3f8c",
       "company": "Sarvam",
+      "lane": "primary",
+      "remote": false,
       "title": "Product Marketing Manager",
       "location": "Bengaluru",
       "url": "https://jobs.ashbyhq.com/sarvam/ae56bf44-44fd-4966-afe0-eeaceb3bfb20",
@@ -849,7 +930,7 @@
         ],
         "salary": "Not verified; target not set"
       },
-      "lastConfirmedOpenAt": "2026-12-07T13:10:24+00:00",
+      "lastConfirmedOpenAt": "2026-12-07T13:46:35+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-06-03",
       "availability": "confirmed"
@@ -857,8 +938,10 @@
     {
       "id": "8fe8d779608d97ab",
       "company": "Sprinto",
+      "lane": "primary",
+      "remote": true,
       "title": "Organic Growth Manager",
-      "location": "Bengaluru",
+      "location": "Bengaluru (remote)",
       "url": "https://jobs.lever.co/Sprinto/7759bc05-738b-4022-97c8-a91f9190d365",
       "sourceUrl": "https://api.lever.co/v0/postings/Sprinto/7759bc05-738b-4022-97c8-a91f9190d365",
       "descriptionHash": "912d2466f9f4c02497086a44e0d88bef1f48e1be9d45b0d04973507dcb1f1275",
@@ -894,7 +977,7 @@
             "name": "Location",
             "weight": 10,
             "points": 10,
-            "evidence": "Bengaluru"
+            "evidence": "Bengaluru (remote)"
           }
         ],
         "supported": [
@@ -906,28 +989,30 @@
         ],
         "salary": "Not verified; target not set"
       },
-      "lastConfirmedOpenAt": "2026-12-07T13:10:24+00:00",
+      "lastConfirmedOpenAt": "2026-12-07T13:46:35+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "",
       "availability": "confirmed"
     },
     {
-      "id": "fa453e67f50b6b93",
-      "company": "Sprinto",
-      "title": "Associate Director - Field Marketing",
-      "location": "Bengaluru",
-      "url": "https://jobs.lever.co/Sprinto/f2cf494e-cb33-4afe-99e4-c9a9bdb01b37",
-      "sourceUrl": "https://api.lever.co/v0/postings/Sprinto/f2cf494e-cb33-4afe-99e4-c9a9bdb01b37",
-      "descriptionHash": "e4668334a6d38549d4d42fd37d9c517a24bee3d78d54f06e9bcaadaa8c1e710e",
-      "excerpt": "Sprinto is an Autonomous Trust Platform that centralizes trust requirements across security frameworks, vendors, and customers. Sprinto autonomously executes tasks needed to maintain trust across compliance, audits, risk management, vendor risk, privacy, and AI governance, enabling organizations to maintain a strong, reliable trust posture without draining operational bandwidth and resources on repetitive tasks. Backed by top-tier investors such as Accel, Elevation, and Blume Ventures, we’ve raised $31.8M in funding to fuel our mission. Trusted by over 4,000 organizations across 75",
+      "id": "be2e447755f47a46",
+      "company": "Future Media",
+      "lane": "international",
+      "remote": true,
+      "title": "E-mail Marketing Manager",
+      "location": "Global (remote)",
+      "url": "https://jobs.ashbyhq.com/futuremedia/9cea23f8-bb06-4af4-b2d5-77f531a9121c",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/futuremedia",
+      "descriptionHash": "48896a06087079e5d8cd92d720ee65294a83a8f5c2dba6cd2734b2265729bceb",
+      "excerpt": "About FutureMedia FutureMedia is a global product portfolio company building practical digital products used by millions of people worldwide. Our products span career, self-discovery, productivity, and digital essentials. We build them by bringing product, engineering, design, data, and growth together around real user needs and shared business goals. We take responsibility for outcomes, learn through experimentation, and believe good ideas can come from any teammate. Right now, FutureMedia is looking for an Email Marketing Manager to turn email and lifecycle",
       "fit": {
-        "total": 50,
+        "total": 51,
         "categories": [
           {
             "name": "Responsibilities",
             "weight": 35,
-            "points": 12,
-            "evidence": "Demand and lifecycle, Measurement"
+            "points": 23,
+            "evidence": "Paid acquisition, Demand and lifecycle, Commercial strategy, Measurement"
           },
           {
             "name": "Tools and analysis",
@@ -938,39 +1023,105 @@
           {
             "name": "Experience and scope",
             "weight": 20,
-            "points": 13,
+            "points": 15,
             "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
           },
           {
             "name": "Industry",
             "weight": 15,
-            "points": 15,
-            "evidence": "SaaS/software context in the description"
+            "points": 5,
+            "evidence": "Product/SaaS context needs confirmation"
           },
           {
             "name": "Location",
             "weight": 10,
-            "points": 10,
-            "evidence": "Bengaluru"
+            "points": 8,
+            "evidence": "Global (remote)"
           }
         ],
         "supported": [
+          "Paid acquisition",
           "Demand and lifecycle",
+          "Commercial strategy",
           "Measurement"
         ],
         "gaps": [
-          "Analyst/associate title may be below the confirmed manager-level scope"
+          "braze experience is not established by the CV",
+          "People-management responsibility is not established in this description",
+          "Worldwide/APAC remote scope is stated; confirm India engagement, working hours and location-specific pay before pursuing"
         ],
         "salary": "Not verified; target not set"
       },
-      "lastConfirmedOpenAt": "2026-12-07T13:10:24+00:00",
+      "lastConfirmedOpenAt": "2026-12-07T13:46:35+00:00",
       "refreshState": "Exact employer application evidence checked",
-      "publishedAt": "",
+      "publishedAt": "2026-12-03",
+      "availability": "confirmed"
+    },
+    {
+      "id": "a25502eca1b55ccb",
+      "company": "Future Media",
+      "lane": "international",
+      "remote": true,
+      "title": "Head of Growth",
+      "location": "Global (remote)",
+      "url": "https://jobs.ashbyhq.com/futuremedia/1c556e9a-8082-4748-9e94-7c6bc1815c7c",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/futuremedia",
+      "descriptionHash": "b7c212c78f98d5e456798c1e57cc9d5f4ab8ffc618d58bed9f8f4396d5bfdaeb",
+      "excerpt": "ABOUT FUTUREMEDIA FutureMedia is a global product portfolio company building practical digital products used by millions of people worldwide. Our products span career, self-discovery, productivity, and digital essentials. We build them by bringing product, engineering, design, data, and growth together around real user needs and shared business goals. We take responsibility for outcomes, learn through experimentation, and believe good ideas can come from any teammate. Right now, FutureMedia is looking for a Head of Growth to own the company’s growth",
+      "fit": {
+        "total": 49,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 35,
+            "points": 18,
+            "evidence": "Paid acquisition, Commercial strategy, Measurement"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 20,
+            "points": 0,
+            "evidence": "No named tool overlap established"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 18,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
+          },
+          {
+            "name": "Industry",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Product/SaaS context needs confirmation"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 8,
+            "evidence": "Global (remote)"
+          }
+        ],
+        "supported": [
+          "Paid acquisition",
+          "Commercial strategy",
+          "Measurement"
+        ],
+        "gaps": [
+          "Worldwide/APAC remote scope is stated; confirm India engagement, working hours and location-specific pay before pursuing"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "lastConfirmedOpenAt": "2026-12-07T13:46:35+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-11-07",
       "availability": "confirmed"
     },
     {
       "id": "1fdd3ddbb4b05bb9",
       "company": "Glomopay",
+      "lane": "primary",
+      "remote": false,
       "title": "Product Marketing Manager",
       "location": "Bengaluru HQ",
       "url": "https://jobs.ashbyhq.com/glomo/b32d70ac-5372-420b-ae19-05a9dee726bf",
@@ -1021,14 +1172,75 @@
         ],
         "salary": "Not verified; target not set"
       },
-      "lastConfirmedOpenAt": "2026-12-07T13:10:24+00:00",
+      "lastConfirmedOpenAt": "2026-12-07T13:46:35+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-17",
       "availability": "confirmed"
     },
     {
+      "id": "88d58cde6d54b34b",
+      "company": "Rwazi",
+      "lane": "international",
+      "remote": true,
+      "title": "Community Growth Manager",
+      "location": "Global (Remote)",
+      "url": "https://jobs.ashbyhq.com/rwazi/4d5d5047-de4a-48c5-9f29-1fcba7b6a3d3",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/rwazi",
+      "descriptionHash": "5865309eed85dbaa7844e85d3a19f280b6c545df3b0c8274dd620ea25a531eed",
+      "excerpt": "COMMUNITY GROWTH MANAGER Team: Community Location: Flexible / Remote Reporting to: VP of Community ROLE OVERVIEW Rwazi’s Community function represents the human layer of the company — contributors, mappers, and platform participants across global markets. The Community Growth Manager owns measurable network expansion. This role scales user acquisition, accelerates activation, and increases network density across priority geographies. Community growth is treated as infrastructure — not marketing. The Community Growth Manager builds a predictable, compounding human network. CORE MANDATE The Community",
+      "fit": {
+        "total": 44,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 35,
+            "points": 6,
+            "evidence": "Measurement"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 20,
+            "points": 0,
+            "evidence": "No named tool overlap established"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
+          },
+          {
+            "name": "Industry",
+            "weight": 15,
+            "points": 15,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 8,
+            "evidence": "Global (Remote)"
+          }
+        ],
+        "supported": [
+          "Measurement"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description",
+          "Worldwide/APAC remote scope is stated; confirm India engagement, working hours and location-specific pay before pursuing"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "lastConfirmedOpenAt": "2026-12-07T13:46:35+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-02-28",
+      "availability": "confirmed"
+    },
+    {
       "id": "70c7c54f073d2eed",
       "company": "Sarvam",
+      "lane": "primary",
+      "remote": false,
       "title": "Product Marketing Manager - Health & Education",
       "location": "Bengaluru",
       "url": "https://jobs.ashbyhq.com/sarvam/1226ba7f-50ec-4eb9-914e-dc034af52070",
@@ -1075,7 +1287,7 @@
         "gaps": [],
         "salary": "Not verified; target not set"
       },
-      "lastConfirmedOpenAt": "2026-12-07T13:10:24+00:00",
+      "lastConfirmedOpenAt": "2026-12-07T13:46:35+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-30",
       "availability": "confirmed"
@@ -1089,16 +1301,16 @@
       "status": "Complete",
       "examined": 23,
       "relevant": 0,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "MicroStrategy",
       "kind": "smart",
       "slug": "MicroStrategy1",
       "status": "Complete",
-      "examined": 10,
+      "examined": 13,
       "relevant": 0,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "OpenObserve",
@@ -1107,7 +1319,7 @@
       "status": "Complete",
       "examined": 8,
       "relevant": 0,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "YipitData",
@@ -1116,7 +1328,7 @@
       "status": "Complete",
       "examined": 42,
       "relevant": 0,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "Plane",
@@ -1125,7 +1337,7 @@
       "status": "Complete",
       "examined": 35,
       "relevant": 0,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "PostHog",
@@ -1134,16 +1346,16 @@
       "status": "Complete",
       "examined": 10,
       "relevant": 0,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "Supabase",
       "kind": "ashby",
       "slug": "supabase",
       "status": "Complete",
-      "examined": 83,
+      "examined": 82,
       "relevant": 0,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "n8n",
@@ -1152,7 +1364,7 @@
       "status": "Complete",
       "examined": 87,
       "relevant": 0,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "Zapier",
@@ -1161,16 +1373,16 @@
       "status": "Complete",
       "examined": 6,
       "relevant": 0,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "Zuora",
       "kind": "greenhouse",
       "slug": "zuora",
       "status": "Complete",
-      "examined": 42,
+      "examined": 41,
       "relevant": 0,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "Zscaler",
@@ -1179,7 +1391,7 @@
       "status": "Complete",
       "examined": 366,
       "relevant": 0,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "Rubrik",
@@ -1188,7 +1400,7 @@
       "status": "Complete",
       "examined": 229,
       "relevant": 0,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "Netskope",
@@ -1197,7 +1409,7 @@
       "status": "Complete",
       "examined": 130,
       "relevant": 0,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "Canonical",
@@ -1206,16 +1418,16 @@
       "status": "Complete",
       "examined": 319,
       "relevant": 0,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "Samsara",
       "kind": "greenhouse",
       "slug": "samsara",
       "status": "Complete",
-      "examined": 301,
+      "examined": 302,
       "relevant": 0,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "ImagineArt",
@@ -1224,7 +1436,7 @@
       "status": "Complete",
       "examined": 27,
       "relevant": 1,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "Weave",
@@ -1233,7 +1445,7 @@
       "status": "Complete",
       "examined": 23,
       "relevant": 0,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "Kantiv",
@@ -1242,7 +1454,7 @@
       "status": "Complete",
       "examined": 9,
       "relevant": 0,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "Spector.ai",
@@ -1251,7 +1463,7 @@
       "status": "Complete",
       "examined": 7,
       "relevant": 1,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "UiPath",
@@ -1260,7 +1472,7 @@
       "status": "Complete",
       "examined": 108,
       "relevant": 0,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "Xsolla",
@@ -1269,7 +1481,7 @@
       "status": "Complete",
       "examined": 182,
       "relevant": 1,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "Interview Kickstart",
@@ -1278,7 +1490,7 @@
       "status": "Complete",
       "examined": 11,
       "relevant": 0,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "Bolna AI",
@@ -1287,7 +1499,7 @@
       "status": "Complete",
       "examined": 9,
       "relevant": 0,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "Freehand",
@@ -1296,7 +1508,7 @@
       "status": "Complete",
       "examined": 13,
       "relevant": 0,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "Glomopay",
@@ -1305,7 +1517,7 @@
       "status": "Complete",
       "examined": 9,
       "relevant": 1,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "Konovo",
@@ -1314,7 +1526,7 @@
       "status": "Complete",
       "examined": 27,
       "relevant": 1,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "Plotline",
@@ -1323,7 +1535,7 @@
       "status": "Complete",
       "examined": 17,
       "relevant": 1,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "Sprinto",
@@ -1332,7 +1544,7 @@
       "status": "Complete",
       "examined": 25,
       "relevant": 2,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "Sarvam",
@@ -1341,7 +1553,7 @@
       "status": "Complete",
       "examined": 47,
       "relevant": 5,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "Portcast",
@@ -1350,7 +1562,7 @@
       "status": "Complete",
       "examined": 5,
       "relevant": 1,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "Almabase",
@@ -1359,7 +1571,7 @@
       "status": "Complete",
       "examined": 2,
       "relevant": 1,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     },
     {
       "company": "JumpCloud",
@@ -1368,7 +1580,43 @@
       "status": "Complete",
       "examined": 38,
       "relevant": 1,
-      "checkedAt": "2026-12-07T13:10:24+00:00"
+      "checkedAt": "2026-12-07T13:46:35+00:00"
+    },
+    {
+      "company": "Whippy",
+      "kind": "ashby",
+      "slug": "whippy",
+      "status": "Complete",
+      "examined": 25,
+      "relevant": 0,
+      "checkedAt": "2026-12-07T13:46:35+00:00"
+    },
+    {
+      "company": "Rwazi",
+      "kind": "ashby",
+      "slug": "rwazi",
+      "status": "Complete",
+      "examined": 25,
+      "relevant": 1,
+      "checkedAt": "2026-12-07T13:46:35+00:00"
+    },
+    {
+      "company": "RevenueCat",
+      "kind": "ashby",
+      "slug": "revenuecat",
+      "status": "Complete",
+      "examined": 10,
+      "relevant": 0,
+      "checkedAt": "2026-12-07T13:46:35+00:00"
+    },
+    {
+      "company": "Future Media",
+      "kind": "ashby",
+      "slug": "futuremedia",
+      "status": "Complete",
+      "examined": 5,
+      "relevant": 2,
+      "checkedAt": "2026-12-07T13:46:35+00:00"
     }
   ],
   "observations": [
@@ -1401,9 +1649,16 @@
       "checkedAt": "2026-12-07T13:10:24+00:00",
       "confirmed": 16,
       "sourceFailures": 0
+    },
+    {
+      "checkedAt": "2026-12-07T13:46:35+00:00",
+      "confirmed": 16,
+      "internationalConfirmed": 3,
+      "sourceFailures": 0
     }
   ],
   "confirmedCount": 16,
+  "internationalConfirmedCount": 3,
   "paidSearchCalls": 0,
   "scanDateIst": "2026-12-07"
 }

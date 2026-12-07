@@ -28,3 +28,11 @@ test('multiple observations in one IST day cannot fake seven-day reliability',()
   const observations=Array.from({length:10},()=>({checkedAt:now.toISOString()}));
   assert.deepEqual(reliability(observations,now),{days:1,required:7});
 });
+
+
+test('primary and international results stay separate, including saved roles',()=>{
+  const foreign={...role,id:'b',lane:'international',location:'Global (remote)'};
+  assert.deepEqual(visibleJobs([role,foreign],{...filters,lane:'primary'},{},now).map(job=>job.id),['a']);
+  assert.deepEqual(visibleJobs([role,foreign],{...filters,lane:'international'},{},now).map(job=>job.id),['b']);
+  assert.equal(visibleJobs([role,foreign],{...filters,savedOnly:true},{a:true,b:true},now).length,2);
+});

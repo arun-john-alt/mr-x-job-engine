@@ -55,8 +55,36 @@ def eligible(title, location, description, profile):
     return not re.search(r'(?:must|only|required to|need to).{0,45}(?:reside|relocat|office)|(?:hybrid|onsite)\s+(?:role|position)', description, re.I)
 
 
+
+def international_eligible(title, location, description, remote, profile):
+    # Manager level and role family stay identical; only geography expands.
+    if not eligible(title, 'Chennai', description, profile) or not remote:
+        return False
+    if re.search(r'\bhybrid\b|\bon.?site\b', location, re.I):
+        return False
+    scope = bool(re.search(r'worldwide|\bglobal\b|anywhere|\bAPAC\b|Asia.Pacific', location, re.I))
+    if not scope:
+        return False
+    # A global company or a regional remit does not override a residency restriction.
+    restriction = r'(?:must|only|restricted to|required to|need to|position (?:is )?based|role (?:is )?based).{0,70}(?:reside|resident|located|based|authoriz|citizen|United States|\bUSA?\b|Canada|United Kingdom|Europe|Singapore|Australia)'
+    if re.search(restriction, description, re.I):
+        return False
+    if re.search(r'(?:not (?:available|open)|cannot (?:hire|employ)|excluding).{0,30}India', description, re.I):
+        return False
+    return True
+
+
+def search_lane(posting, profile):
+    if eligible(posting['title'], posting['location'], posting['description'], profile):
+        return 'primary'
+    if international_eligible(posting['title'], posting['location'], posting['description'], posting.get('remote',False), profile):
+        return 'international'
+    return None
+
+
 def assess(posting, profile):
     description = posting['description']
+    international = posting.get('lane') == 'international'
     if len(description.split()) < 100:
         return None
     matched = {label: [term for term in terms if contains(description, term)] for label, terms in profile['responsibilities'].items()}
@@ -85,18 +113,20 @@ def assess(posting, profile):
     has_leadership = bool(re.search(r'lead.{0,20}team|manage.{0,20}team|people management|direct reports|mentor', description, re.I))
     if not has_leadership:
         requirements.append('People-management responsibility is not established in this description')
-    is_adjacent_level = bool(re.search(r'\banalyst\b|\bassociate\b', posting['title'], re.I) and not re.search(r'\bmanager\b|\blead\b|\bhead\b', posting['title'], re.I))
+    is_adjacent_level = not bool(SENIORITY.search(posting['title']))
     if is_adjacent_level:
         requirements.append('Analyst/associate title may be below the confirmed manager-level scope')
     if re.search(r'independent contractor|contractor engagement', description, re.I):
         requirements.append('Independent-contractor engagement is stated; employment terms and benefits need confirmation')
+    if international:
+        requirements.append('Worldwide/APAC remote scope is stated; confirm India engagement, working hours and location-specific pay before pursuing')
     industry = bool(re.search(r'\bsaas\b|software.{0,25}platform|b2b.{0,25}(?:software|technology)|cloud.{0,15}(?:platform|software)', description, re.I))
     categories = [
         dict(name='Responsibilities', weight=35, points=round(35 * len(matched) / len(profile['responsibilities'])), evidence=', '.join(matched)),
         dict(name='Tools and analysis', weight=20, points=max(0, min(20, len(tools) * 4) - min(8, len(requirements) * 2)), evidence=', '.join(tools) or 'No named tool overlap established'),
         dict(name='Experience and scope', weight=20, points=max(3, 18 - max(0, minimum - profile['experienceYears']) * 3 - (0 if has_leadership else 3) - (5 if is_adjacent_level else 0)), evidence=f'{profile["experienceYears"]} documented years through {profile["profileAsOf"]}; manager-equivalent scope confirmed; employer minimum: {minimum or "not stated"}'),
         dict(name='Industry', weight=15, points=15 if industry else 5, evidence='SaaS/software context in the description' if industry else 'Product/SaaS context needs confirmation'),
-        dict(name='Location', weight=10, points=10, evidence=posting['location']),
+        dict(name='Location', weight=10, points=8 if international else 10, evidence=posting['location']),
     ]
     return dict(total=sum(category['points'] for category in categories), categories=categories, supported=list(matched) + tools, gaps=list(dict.fromkeys(requirements)), salary='Not verified; target not set' if profile['minimumTotalCtcLpa'] is None else 'Annual total CTC not verified')
 
@@ -122,13 +152,13 @@ def collect(board, profile):
 def scan(root=ROOT):
     profile = json.loads((root / 'config/profile.json').read_text())
     boards = json.loads((root / 'config/sources.json').read_text())['boards']
-    network.is_relevant = lambda title, location, description: eligible(title, location, description, profile)
-    connectors.relevant = lambda posting, _: eligible(posting['title'], posting['location'], posting['description'], profile)
+    network.is_relevant = lambda title, location, description: eligible(title, location, description, profile) or international_eligible(title, location, description, bool(re.search(r'remote',location,re.I)), profile)
+    connectors.relevant = lambda posting, _: search_lane(posting, profile) is not None
     path = root / 'site/data/jobs.json'
     previous = json.loads(path.read_text()) if path.exists() else dict(jobs=[], observations=[])
     now = dt.datetime.now(dt.timezone.utc)
     stamp = now.isoformat(timespec='seconds')
-    configuration_hash = hashlib.sha256(json.dumps([profile, boards, 'manager-plus-v2'], sort_keys=True).encode()).hexdigest()
+    configuration_hash = hashlib.sha256(json.dumps([profile, boards, 'manager-global-reader-v1'], sort_keys=True).encode()).hexdigest()
     last = timestamp(previous.get('checkedAt'))
     if last and previous.get('configurationHash') == configuration_hash and 0 <= (now - last).total_seconds() < 25 * 60:
         print('Employer scan cooldown: existing evidence retained.')
@@ -139,21 +169,23 @@ def scan(root=ROOT):
     for board, raw, selected, status in batches:
         sources.append(dict(company=board['company'], kind=board['kind'], slug=board['slug'], status=status, examined=len(raw), relevant=len(selected), checkedAt=stamp))
         for posting in selected:
+            posting['lane'] = search_lane(posting, profile)
             fit = assess(posting, profile)
             if fit is None:
                 continue
-            confirmed.append(dict(id=hashlib.sha256(posting['url'].encode()).hexdigest()[:16], company=posting['company'], title=posting['title'], location=posting['location'], url=posting['url'], sourceUrl=posting['api'], descriptionHash=hashlib.sha256(posting['description'].encode()).hexdigest(), excerpt=' '.join(network.plain(posting['description']).split()[:80]), fit=fit, lastConfirmedOpenAt=stamp, refreshState='Exact employer application evidence checked', publishedAt=posting['posted']))
+            confirmed.append(dict(id=hashlib.sha256(posting['url'].encode()).hexdigest()[:16], company=posting['company'], lane=posting['lane'], remote=posting['remote'], title=posting['title'], location=posting['location'], url=posting['url'], sourceUrl=posting['api'], descriptionHash=hashlib.sha256(posting['description'].encode()).hexdigest(), excerpt=' '.join(network.plain(posting['description']).split()[:80]), fit=fit, lastConfirmedOpenAt=stamp, refreshState='Exact employer application evidence checked', publishedAt=posting['posted']))
     # Search-scope changes remove excluded roles from results, without declaring closure.
-    in_scope = [job for job in previous.get('jobs', []) if eligible(job['title'], job['location'], job.get('excerpt', ''), profile)]
+    in_scope = [job for job in previous.get('jobs', []) if search_lane(dict(job, description=job.get('excerpt','')), profile) == job.get('lane','primary')]
     jobs = reconcile(in_scope, confirmed, now)
-    count = sum(job['availability'] == 'confirmed' for job in jobs)
+    count = sum(job['availability'] == 'confirmed' and job.get('lane','primary') == 'primary' for job in jobs)
+    international_count = sum(job['availability'] == 'confirmed' and job.get('lane') == 'international' for job in jobs)
     observations = [sample for sample in previous.get('observations', []) if timestamp(sample['checkedAt']) and 0 <= (now - timestamp(sample['checkedAt'])).total_seconds() < 7 * 86400]
     failures = sum(source['status'] not in ('Complete', 'Search complete') for source in sources)
-    observations.append(dict(checkedAt=stamp, confirmed=count, sourceFailures=failures))
-    report = dict(schemaVersion=1, candidate='mr.x', checkedAt=stamp, configurationHash=configuration_hash, profile=profile, jobs=jobs, sources=sources, observations=observations, confirmedCount=count, paidSearchCalls=0, scanDateIst=now.astimezone(IST).date().isoformat())
+    observations.append(dict(checkedAt=stamp, confirmed=count, internationalConfirmed=international_count, sourceFailures=failures))
+    report = dict(schemaVersion=1, candidate='mr.x', checkedAt=stamp, configurationHash=configuration_hash, profile=profile, jobs=jobs, sources=sources, observations=observations, confirmedCount=count, internationalConfirmedCount=international_count, paidSearchCalls=0, scanDateIst=now.astimezone(IST).date().isoformat())
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
-    print(f'{count} fresh employer-confirmed roles; {failures} incomplete sources. No paid search used.')
+    print(f'{count} primary and {international_count} global remote employer-confirmed roles; {failures} incomplete sources. No paid search used.')
     return report
 
 

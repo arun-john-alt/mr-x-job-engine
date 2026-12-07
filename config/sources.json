@@ -176,6 +176,34 @@
       "slug": "jumpcloud",
       "company": "JumpCloud",
       "ownershipEvidence": "https://jobs.lever.co/jumpcloud/c081ff01-afbc-41a0-a64c-22a42054d474"
+    },
+    {
+      "kind": "ashby",
+      "slug": "whippy",
+      "company": "Whippy",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/whippy/32f11a25-0dc3-4572-877d-6c6938289234",
+      "searchScope": "Global remote"
+    },
+    {
+      "kind": "ashby",
+      "slug": "rwazi",
+      "company": "Rwazi",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/rwazi/73f14658-567a-4083-9f53-de81df239975",
+      "searchScope": "Global remote"
+    },
+    {
+      "kind": "ashby",
+      "slug": "revenuecat",
+      "company": "RevenueCat",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/revenuecat/a528c0d2-ea6a-4254-84b3-6da0ffc0dd00",
+      "searchScope": "Global remote"
+    },
+    {
+      "kind": "ashby",
+      "slug": "futuremedia",
+      "company": "Future Media",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/futuremedia/1c556e9a-8082-4748-9e94-7c6bc1815c7c",
+      "searchScope": "Global remote"
     }
   ]
 }

@@ -6,6 +6,7 @@ export function isFresh(job, now = new Date()) {
 export function visibleJobs(jobs, filters, saved, now = new Date()) {
   return jobs.filter(job => {
     if (!isFresh(job, now)) return false;
+    if (filters.lane && (job.lane || 'primary') !== filters.lane) return false;
     if (filters.savedOnly && !saved[job.id]) return false;
     if (filters.location === 'chennai' && !/chennai/i.test(job.location)) return false;
     if (filters.location === 'bengaluru' && !/bengaluru|bangalore/i.test(job.location)) return false;
