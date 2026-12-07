@@ -117,4 +117,3 @@ class Fetcher:
         if not self.allowed(url):return None,'Skipped: robots disallow or robots could not be checked'
         self.count+=1
         return self.request(url)
-
