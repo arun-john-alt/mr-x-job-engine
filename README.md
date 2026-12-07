@@ -22,10 +22,10 @@ The 35/20/20/15/10 match compares responsibilities, tools, documented experience
 
 Failed source reads and missing feed entries preserve previous timestamps. Confirmations expire after 48 hours and then disappear from active results; absence is never turned into a closed vacancy. Seven-day reliability uses real IST calendar dates. Initial low yield is reported as measured, not padded with weak or out-of-location roles.
 
-## Prepared cloud operation
+## Cloud operation
 
-The new repository and public hosting have not been created. Publishing requires approval after local review. The prepared GitHub workflows run broad employer discovery at 09:00 IST and hourly, using free public endpoints. There is no paid search integration, so the paid-search spend is zero.
+The user approved public publication under the existing GitHub account. The site is configured at https://arun-john-alt.github.io/mr-x-job-engine/. GitHub workflows run broad employer discovery at 09:00 IST and hourly, using free public endpoints. There is no paid search integration, so the paid-search spend is zero.
 
 The recovery workflow checks research and publication separately, refuses to dispatch while an engine run is active, sets `recovery=true`, caps recovery at three attempts in a rolling 24 hours and enforces a 25-minute recovery cooldown. Operator dispatches do not consume that recovery budget. `scan=false` republishes committed research. GitHub schedules are best effort, not an uptime guarantee.
 
-After approval, create the `mr-x-job-engine` repository using the existing GitHub account, enable Pages with GitHub Actions, push the reviewed public files and verify the resulting deployment and live datasets. No new hosting login is needed. A GitHub account's owner is visible on public repositories even when the app uses an alias; approve that separately from the local anonymous workspace.
+The public repository uses GitHub Pages with GitHub Actions. No new hosting login is needed. The GitHub account owner remains visible; the candidate profile and site use only the alias `mr.x`. Verify the deployment and live dataset after publishing changes.
