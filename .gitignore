@@ -1,0 +1,10 @@
+dist/
+__pycache__/
+*.pyc
+.env*
+*.pdf
+*.docx
+.DS_Store
+node_modules/
+.impeccable/review/
+private/

@@ -1,0 +1,76 @@
+name: mr.x job engine
+run-name: ${{ inputs.recovery == 'true' && 'Recovery · mr.x engine' || 'mr.x engine' }}
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      scan:
+        description: Discover employer roles before publishing
+        type: choice
+        options: ['true', 'false']
+        default: 'true'
+      recovery:
+        description: Supplemental recovery attempt
+        type: choice
+        options: ['true', 'false']
+        default: 'false'
+  schedule:
+    - cron: '30 3 * * *'
+    - cron: '17 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: mr-x-engine-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify matching, recovery and privacy
+        run: |
+          python -m unittest discover -s tests
+          node --test tests/*.test.mjs
+      - name: Discover public employer roles
+        if: github.event_name == 'schedule' || inputs.scan == 'true'
+        run: python scripts/engine.py
+      - name: Public-only build
+        run: python scripts/build.py
+      - name: Commit public research
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add site/data/jobs.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh public employer research'
+            git push origin HEAD:main
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

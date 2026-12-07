@@ -1,0 +1,60 @@
+"""Build an allowlisted static site without candidate contact or resume files."""
+import json
+import re
+import shutil
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+ALLOWED = {'index.html', 'styles.css', 'app.js', 'model.js', 'favicon.svg', 'data/jobs.json'}
+BLOCKED = {'email', 'phone', 'resume', 'master', 'contact', 'currentCtcLpa', 'employmentHistory', 'education', 'privateNotes'}
+
+
+def validate(payload):
+    if payload.get('candidate') != 'mr.x' or payload.get('profile', {}).get('name') != 'mr.x':
+        raise ValueError('Only the candidate alias may be published')
+    if payload.get('schemaVersion') != 1:
+        raise ValueError('Unexpected dataset schema')
+
+    def check(node):
+        if isinstance(node, dict):
+            if BLOCKED.intersection(node):
+                raise ValueError('Private fields cannot enter the public build')
+            for child in node.values():
+                check(child)
+        elif isinstance(node, list):
+            for child in node:
+                check(child)
+
+    check(payload)
+    for job in payload['jobs']:
+        url = urlsplit(job['url'])
+        hosts = {'jobs.ashbyhq.com', 'jobs.lever.co', 'jobs.smartrecruiters.com', 'job-boards.greenhouse.io', 'boards.greenhouse.io'}
+        if url.scheme != 'https' or url.username or url.password or url.port not in (None, 443) or not (url.hostname in hosts or re.fullmatch(r'[a-z0-9-]+\.wd\d+\.myworkdayjobs\.com', url.hostname or '')):
+            raise ValueError('Unapproved application URL')
+        if sum(category['points'] for category in job['fit']['categories']) != job['fit']['total']:
+            raise ValueError('Match components do not add up')
+        for category in job['fit']['categories']:
+            if not 0 <= category['points'] <= category['weight']:
+                raise ValueError('Invalid match component')
+
+
+def build():
+    source = ROOT / 'site'
+    actual = {path.relative_to(source).as_posix() for path in source.rglob('*') if path.is_file()}
+    if actual != ALLOWED or any(path.is_symlink() for path in source.rglob('*')):
+        raise ValueError('Unexpected or missing public files')
+    validate(json.loads((source / 'data/jobs.json').read_text()))
+    for path in source.rglob('*'):
+        if path.is_file() and re.search(r'gh[pousr]_[A-Za-z0-9]{20,}|-----BEGIN .*PRIVATE KEY', path.read_text()):
+            raise ValueError('Credential-like text in public output')
+    target = ROOT / 'dist'
+    if target.exists():
+        shutil.rmtree(target)
+    shutil.copytree(source, target)
+    (target / '.nojekyll').write_text('')
+    print('Public allowlist, alias and private-field checks passed. Built dist/.')
+
+
+if __name__ == '__main__':
+    build()

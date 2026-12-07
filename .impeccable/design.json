@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T11:31:54.288110+00:00",
+  "title": "Design System: mr.x job search",
+  "extensions": {
+    "colorMeta": {
+      "green": {
+        "role": "primary",
+        "displayName": "Deep green"
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Pale green"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm canvas"
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "White surface"
+      },
+      "warning": {
+        "role": "tertiary",
+        "displayName": "Warning brown"
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Page heading",
+        "purpose": "Workspace view headings; 29px on mobile."
+      },
+      "title": {
+        "displayName": "Role title",
+        "purpose": "Role names; 17px on mobile."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "General workspace copy."
+      },
+      "label": {
+        "displayName": "Compact label",
+        "purpose": "Metadata and row actions."
+      }
+    },
+    "shadows": [
+      {
+        "name": "toast",
+        "value": "0 5px 18px #17251e25",
+        "purpose": "Transient feedback only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-colors",
+        "value": "background-color 140ms ease-out, color 140ms ease-out",
+        "purpose": "Buttons and links; only with no motion-reduction preference."
+      },
+      {
+        "name": "detail-reveal",
+        "value": "open-detail 180ms ease-out",
+        "purpose": "Clip-path inset(0 0 100%) to inset(0); only with no motion-reduction preference."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile-max",
+        "value": "760px"
+      },
+      {
+        "name": "compact-desktop-max",
+        "value": "1100px"
+      },
+      {
+        "name": "wide-min",
+        "value": "1500px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Save role",
+      "kind": "button",
+      "refersTo": "button-save",
+      "description": "Local shortlist action with a pressed state.",
+      "html": "<button class=\"save\" aria-pressed=\"false\">Save role</button>",
+      "css": ".save{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-size:12px;line-height:1.5;border:1px solid var(--line);border-radius:6px;padding:6px 12px;background:var(--surface);color:var(--ink);min-width:80px;cursor:pointer}.save:hover,.save[aria-pressed=\"true\"]{background:var(--accent);border-color:#bdce95}.save:focus-visible{outline:3px solid var(--focus);outline-offset:4px}@media(prefers-reduced-motion:no-preference){.save{transition:background-color 140ms ease-out,color 140ms ease-out}}"
+    },
+    {
+      "name": "Quiet action",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Refresh or recover from an empty state.",
+      "html": "<button class=\"quiet-button\">Refresh listings</button>",
+      "css": ".quiet-button{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;line-height:1.5;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--ink);padding:8px 12px;font-size:13px;display:inline-flex;gap:12px;align-items:center;cursor:pointer}.quiet-button:hover{background:var(--surface)}.quiet-button:focus-visible{outline:3px solid var(--focus);outline-offset:4px}.quiet-button:disabled{opacity:.6;cursor:wait}@media(prefers-reduced-motion:no-preference){.quiet-button{transition:background-color 140ms ease-out,color 140ms ease-out}}"
+    },
+    {
+      "name": "Skill tag",
+      "kind": "chip",
+      "refersTo": "skill-tag",
+      "description": "Static supported-skill label.",
+      "html": "<span class=\"tag\">Demand generation</span>",
+      "css": ".tag{display:inline-block;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;line-height:1.5;background:#f1f4ed;color:#435741;border-radius:4px;padding:3px 7px;font-size:11px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Restrained workspace",
+    "overview": "Deep-green navigation anchors a warm off-white canvas. Flat white role rows keep titles, evidence and actions readable. The candidate identity is always mr.x.",
+    "keyCharacteristics": [
+      "Quiet borders and tonal surface separation.",
+      "Compact controls with explicit text labels.",
+      "Inline evidence and visible saved states."
+    ],
+    "rules": [],
+    "dos": [
+      "Do keep the anonymous identity mr.x in interface examples.",
+      "Do preserve keyboard focus and explicit state feedback.",
+      "Do respect the motion preference query."
+    ],
+    "donts": [
+      "Don't add shadows to resting role rows.",
+      "Don't present evidence-match scores as hiring probabilities."
+    ]
+  }
+}

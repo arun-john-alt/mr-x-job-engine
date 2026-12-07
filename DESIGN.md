@@ -1,0 +1,153 @@
+---
+name: mr.x job search
+description: A restrained workspace for reviewing marketing roles and employer evidence.
+colors:
+  paper: "#f5f5ef"
+  surface: "#fff"
+  ink: "#23342c"
+  muted: "#58675f"
+  line: "#dce2d8"
+  green: "#22372d"
+  accent: "#e0edb7"
+  warning: "#755329"
+  focus: "#55752c"
+  nav-active: "#3b5042"
+  nav-hover: "#344b3c"
+  tag-bg: "#f1f4ed"
+  tag-text: "#435741"
+typography:
+  headline:
+    fontFamily: 'Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    fontSize: "34px"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "-0.03em"
+  title:
+    fontFamily: 'Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    fontSize: "19px"
+    fontWeight: 600
+    lineHeight: 1.35
+    letterSpacing: "-0.015em"
+  body:
+    fontFamily: 'Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: 1.5
+  label:
+    fontFamily: 'Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    fontSize: "12px"
+    fontWeight: 400
+    lineHeight: 1.5
+rounded:
+  tag: "4px"
+  save: "6px"
+  quiet-button: "7px"
+  control: "8px"
+  container: "12px"
+spacing:
+  compact: "8px"
+  control: "12px"
+  inset: "24px"
+  document: "32px"
+  workspace: "48px"
+components:
+  button-quiet:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.quiet-button}"
+    padding: "8px 12px"
+  button-save:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.save}"
+    padding: "6px 12px"
+  button-save-selected:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.save}"
+    padding: "6px 12px"
+  role-list:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.container}"
+  skill-tag:
+    backgroundColor: "{colors.tag-bg}"
+    textColor: "{colors.tag-text}"
+    rounded: "{rounded.tag}"
+    padding: "3px 7px"
+---
+
+# Design System: mr.x job search
+
+## Overview
+
+The established direction is a restrained workspace. Deep-green navigation anchors a warm off-white canvas; flat white rows keep role titles, evidence and actions readable. Compact metadata supports comparison without competing with the role title.
+
+The candidate identity is always mr.x. Keep identifying candidate information out of interface examples and design assets.
+
+Key characteristics:
+
+- Quiet borders and tonal surface separation.
+- Compact controls with explicit text labels.
+- Inline evidence and visible saved states.
+
+## Colors
+
+Primary colors are deep green for navigation and pale green for saved feedback and text selection. The green focus color marks keyboard position. Neutral paper, white surfaces, ink and muted text establish the reading hierarchy; fine lines divide content.
+
+Navigation has separate active and hover greens. Skill tags use their own soft green background and darker text. Warning brown accompanies confirmation gaps and source problems. Notices and loading errors use muted green and warm tan treatments respectively; each also states its meaning in text.
+
+## Typography
+
+The same Inter/system sans-serif stack handles headings, body and labels. Inter is named in CSS but is not bundled or fetched, so the available system font may render instead.
+
+Page headings use the headline role; role titles use the title role. Supporting text ranges from compact labels (11–13px) to body text. Scores use tabular numerals (27px, weight 550); source counts and evidence dates also use tabular numerals. Headings use sentence case and slightly tightened spacing.
+
+At mobile widths, page headings shrink to 29px, role titles to 17px and scores to 23px. Supporting paragraphs have observed reading limits of 65–75ch, depending on context.
+
+## Layout
+
+Desktop navigation is fixed at 232px wide. The main workspace has matching left offset, 48px side padding and a 1650px maximum width. Its top bar is 85px tall. Role rows use a two-column grid: flexible role content and a right-aligned score/save column; actions and expanded evidence span both columns. Rows have 24px padding.
+
+At widths up to 1100px, navigation narrows to 200px, main padding becomes 28px, headings stack and search occupies a full filter row. At widths up to 760px, navigation becomes a horizontal row above the workspace, main padding becomes 20px, the top bar becomes 65px tall, and row padding becomes 20px by 17px. Profile facts stack; source tables scroll horizontally. On mobile, each match-table row puts component and points first, then stacks its full evidence below; column headers remain available to assistive technology. Above 1500px, main padding grows to 64px.
+
+## Elevation & Depth
+
+Surfaces are flat. White containers, borders and green navigation establish depth without card shadows. The only shadow is the transient toast (`0 5px 18px #17251e25`), which floats above the workspace.
+
+## Shapes
+
+Containers have softly rounded corners; controls use smaller radii and skill tags use the smallest radius. Role rows share one enclosing list border and internal dividers. Icons are unfilled strokes (1.6px) with rounded caps and joins. The brand dot and privacy indicator are circles.
+
+## Components
+
+### Buttons and links
+
+Refresh and recovery actions use outlined, transparent quiet buttons. Save buttons are white at rest and pale green on hover or when `aria-pressed` is true. Selected save buttons also change their text to Saved. Detail actions are underlined text buttons; employer links retain explicit text and an external-link arrow. Disabled refresh controls reduce opacity and use the wait cursor.
+
+### Navigation
+
+Desktop navigation uses icon-and-text buttons with a distinct active fill. The active view has `aria-current="page"`. Mobile buttons remain text-labelled; numeric counts and the profile icon are hidden to conserve width.
+
+### Fields
+
+Search and native selects use white backgrounds, fine borders and control-radius corners. Search has an inline stroke icon and a programmatic label. Select labels are visually hidden but remain available to assistive technology.
+
+### Role rows and evidence
+
+Company metadata precedes the role title. Location, unverified pay and supported-skill tags follow it. A numeric score is labelled evidence match. Inline evidence is controlled by a button with `aria-expanded` and `aria-controls`; expanding or saving restores focus to the initiating control after rendering.
+
+### Feedback and accessibility
+
+Empty states provide a recovery action. Load failures provide a refresh instruction. Status updates and save feedback use polite live regions. The keyboard skip link becomes visible on focus. Buttons, links and fields share a visible focus outline (3px, 4px offset).
+
+Color transitions (140ms ease-out) and the clipped detail reveal (180ms ease-out) run only when `prefers-reduced-motion: no-preference` matches. Reduced-motion users receive immediate state changes.
+
+## Do's and Don'ts
+
+- Do keep the anonymous identity mr.x in all interface examples.
+- Do use typography, spacing, borders and explicit labels to organize evidence.
+- Do preserve keyboard focus, accessible control names and text feedback for state changes.
+- Do keep animation inside the existing motion-preference query.
+- Don't add shadows to resting role rows or use color alone to communicate a saved state or problem.
+- Don't present evidence-match scores as hiring probabilities.

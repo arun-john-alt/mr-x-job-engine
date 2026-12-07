@@ -1,0 +1,85 @@
+{
+  "boards": [
+    {
+      "kind": "smart",
+      "slug": "Freshworks",
+      "company": "Freshworks"
+    },
+    {
+      "kind": "smart",
+      "slug": "MicroStrategy1",
+      "company": "MicroStrategy"
+    },
+    {
+      "kind": "ashby",
+      "slug": "openobserve-careers",
+      "company": "OpenObserve"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "yipitdata",
+      "company": "YipitData"
+    },
+    {
+      "kind": "ashby",
+      "slug": "plane",
+      "company": "Plane"
+    },
+    {
+      "kind": "ashby",
+      "slug": "posthog",
+      "company": "PostHog"
+    },
+    {
+      "kind": "ashby",
+      "slug": "supabase",
+      "company": "Supabase"
+    },
+    {
+      "kind": "ashby",
+      "slug": "n8n",
+      "company": "n8n"
+    },
+    {
+      "kind": "ashby",
+      "slug": "zapier",
+      "company": "Zapier"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "zuora",
+      "company": "Zuora"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "zscaler",
+      "company": "Zscaler"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "rubrik",
+      "company": "Rubrik"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "netskope",
+      "company": "Netskope"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "canonical",
+      "company": "Canonical"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "samsara",
+      "company": "Samsara"
+    },
+    {
+      "kind": "ashby",
+      "slug": "imagineart",
+      "company": "ImagineArt",
+      "ownershipEvidence": "https://www.imagine.art/careers/jobs/performance-marketing-manager-india"
+    }
+  ]
+}

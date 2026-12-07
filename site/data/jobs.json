@@ -1,0 +1,502 @@
+{
+  "schemaVersion": 1,
+  "candidate": "mr.x",
+  "checkedAt": "2026-12-07T11:27:32+00:00",
+  "configurationHash": "95061bc73e69c545420ad85e9b9b217933cec0d6ead51509ba71c2b48c6ce345",
+  "profile": {
+    "name": "mr.x",
+    "profileAsOf": "2026-06",
+    "experienceYears": 7,
+    "roleFocus": [
+      "Digital Marketing Manager",
+      "Growth Marketing Manager",
+      "Demand Generation Manager",
+      "Performance Marketing Lead",
+      "Head of Digital Marketing"
+    ],
+    "locations": [
+      "Chennai",
+      "Bengaluru",
+      "Fully remote India"
+    ],
+    "locationPreferenceConfirmed": true,
+    "minimumTotalCtcLpa": null,
+    "employerPreference": "SaaS and technology product companies",
+    "responsibilities": {
+      "Paid acquisition": [
+        "paid media",
+        "paid search",
+        "paid acquisition",
+        "performance marketing",
+        "sem",
+        "ppc"
+      ],
+      "Organic acquisition": [
+        "seo",
+        "search engine optimization",
+        "organic traffic",
+        "organic search"
+      ],
+      "Demand and lifecycle": [
+        "demand generation",
+        "lead generation",
+        "lead nurturing",
+        "lifecycle",
+        "email marketing",
+        "abm",
+        "account-based"
+      ],
+      "Commercial strategy": [
+        "go-to-market",
+        "gtm",
+        "pricing",
+        "positioning",
+        "cross-sell",
+        "upsell"
+      ],
+      "Measurement": [
+        "roi",
+        "roas",
+        "pipeline",
+        "attribution",
+        "conversion",
+        "analytics",
+        "budget"
+      ],
+      "Leadership": [
+        "lead a team",
+        "manage a team",
+        "team management",
+        "mentor",
+        "cross-functional",
+        "sales alignment"
+      ]
+    },
+    "tools": {
+      "Google Ads": [
+        "google ads",
+        "google adwords"
+      ],
+      "Microsoft Ads": [
+        "microsoft ads",
+        "bing ads"
+      ],
+      "DV360": [
+        "dv360",
+        "display & video 360"
+      ],
+      "LinkedIn Ads": [
+        "linkedin ads",
+        "linkedin advertising",
+        "linkedin campaigns"
+      ],
+      "Meta Ads": [
+        "meta ads",
+        "facebook ads"
+      ],
+      "SEO research": [
+        "semrush",
+        "ahrefs",
+        "spyfu",
+        "screaming frog"
+      ],
+      "Zoho marketing tools": [
+        "zoho crm",
+        "zoho campaigns",
+        "zoho marketing automation",
+        "pagesense",
+        "salesiq"
+      ],
+      "Reporting": [
+        "zoho analytics",
+        "looker studio",
+        "google data studio"
+      ]
+    },
+    "unconfirmedTools": [
+      "hubspot",
+      "marketo",
+      "salesforce",
+      "ga4",
+      "google analytics 4",
+      "google tag manager",
+      "sql",
+      "python",
+      "amplitude",
+      "mixpanel",
+      "braze",
+      "meta pixel",
+      "conversions api",
+      "capi",
+      "creative testing",
+      "consumer saas",
+      "genai saas"
+    ],
+    "disclosure": "CV-supported skills, with a user-confirmed manager-equivalent promotion in June 2026. Seven years are documented through June 2026; later experience and compensation remain unconfirmed. Match percentages are evidence heuristics, not hiring probabilities.",
+    "leadershipLevel": "Manager-level, confirmed by the user"
+  },
+  "jobs": [
+    {
+      "id": "0669844073809f80",
+      "company": "Zuora",
+      "title": "Performance Marketing Analyst",
+      "location": "Bengaluru, Karnataka, India",
+      "url": "https://boards.greenhouse.io/zuora/jobs/8312134?gh_jid=8312134",
+      "sourceUrl": "https://boards-api.greenhouse.io/v1/boards/zuora/jobs/8312134",
+      "descriptionHash": "a70e9627f4cf3e92a5becf6a394f75e8b4a72ff96e6e240467b5c531e113a845",
+      "excerpt": "About Zuora At Zuora, we help businesses grow smarter and adapt faster. Our platform powers modern business models \u2014 from subscriptions and usage-based pricing to AI-driven and outcome-based offerings \u2014 helping companies launch new products, automate complex billing, and unlock predictable, recurring revenue. We\u2019ve led the Subscription Economy for more than a decade. Now we\u2019re evolving again by building the definitive platform for quote to cash and helping companies monetize their products and services with an adaptable, AI-ready foundation.",
+      "fit": {
+        "total": 64,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 35,
+            "points": 29,
+            "evidence": "Paid acquisition, Demand and lifecycle, Commercial strategy, Measurement, Leadership"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 20,
+            "points": 0,
+            "evidence": "Google Ads, LinkedIn Ads"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 10,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: 3"
+          },
+          {
+            "name": "Industry",
+            "weight": 15,
+            "points": 15,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bengaluru, Karnataka, India"
+          }
+        ],
+        "supported": [
+          "Paid acquisition",
+          "Demand and lifecycle",
+          "Commercial strategy",
+          "Measurement",
+          "Leadership",
+          "Google Ads",
+          "LinkedIn Ads"
+        ],
+        "gaps": [
+          "marketo experience is not established by the CV",
+          "salesforce experience is not established by the CV",
+          "People-management responsibility is not established in this description",
+          "Analyst/associate title may be below the confirmed manager-level scope"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "lastConfirmedOpenAt": "2026-12-07T11:27:32+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-11-02",
+      "availability": "confirmed"
+    },
+    {
+      "id": "df7f285f03da2985",
+      "company": "Freshworks",
+      "title": "Lead - Product Marketing",
+      "location": "Chennai, , India",
+      "url": "https://jobs.smartrecruiters.com/Freshworks/744000147910359",
+      "sourceUrl": "https://api.smartrecruiters.com/v1/companies/Freshworks/postings/744000147910359",
+      "descriptionHash": "93b05333cc81890ee604b390b646642120653e0a11241aae997ae4d8871d838a",
+      "excerpt": "Organizations everywhere struggle under the crushing costs and complexities of \u201csolutions\u201d that promise to simplify their lives. To create a better experience for their customers and employees. To help them grow. Software is a choice that can make or break a business. Create better or worse experiences. Propel or throttle growth. Business software has become a blocker instead of ways to get work done. There\u2019s another option. Freshworks. With a fresh vision for how the world works. At Freshworks, we",
+      "fit": {
+        "total": 58,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 35,
+            "points": 18,
+            "evidence": "Demand and lifecycle, Commercial strategy, Leadership"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 20,
+            "points": 0,
+            "evidence": "No named tool overlap established"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
+          },
+          {
+            "name": "Industry",
+            "weight": 15,
+            "points": 15,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Chennai, , India"
+          }
+        ],
+        "supported": [
+          "Demand and lifecycle",
+          "Commercial strategy",
+          "Leadership"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "lastConfirmedOpenAt": "2026-12-07T11:27:32+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-09-07",
+      "availability": "confirmed"
+    },
+    {
+      "id": "5876603798e56c5a",
+      "company": "ImagineArt",
+      "title": "Performance Marketing Manager",
+      "location": "India (fully remote India)",
+      "url": "https://jobs.ashbyhq.com/imagineart/2f630f8b-73aa-4e73-a1ee-c0c946189c60",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/imagineart",
+      "descriptionHash": "a2f44f7c9d39e623056bf6a4fcf0efb249e43a16c3a99a69375829ad03ec57a7",
+      "excerpt": "PERFORMANCE MARKETING MANAGER Department: Growth / Marketing Location: Remote Employment Type: Independent Contractor ABOUT IMAGINEART We\u2019re redefining how the world creates and designs. ImagineArt is one of the fastest-growing GenAI companies in the world. We\u2019ve scaled faster than most funded startups, with zero outside funding. - $35M+ ARR crossed this year - 100M+ social impressions - Built and shipped our own image generation model, now ranked #3 globally for photo realism No funding. No shortcuts. Just a sharp, driven team",
+      "fit": {
+        "total": 58,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 35,
+            "points": 18,
+            "evidence": "Paid acquisition, Commercial strategy, Measurement"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 20,
+            "points": 0,
+            "evidence": "Google Ads, Meta Ads"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
+          },
+          {
+            "name": "Industry",
+            "weight": 15,
+            "points": 15,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "India (fully remote India)"
+          }
+        ],
+        "supported": [
+          "Paid acquisition",
+          "Commercial strategy",
+          "Measurement",
+          "Google Ads",
+          "Meta Ads"
+        ],
+        "gaps": [
+          "ga4 experience is not established by the CV",
+          "amplitude experience is not established by the CV",
+          "mixpanel experience is not established by the CV",
+          "meta pixel experience is not established by the CV",
+          "capi experience is not established by the CV",
+          "consumer saas experience is not established by the CV",
+          "genai saas experience is not established by the CV",
+          "People-management responsibility is not established in this description",
+          "Independent-contractor engagement is stated; employment terms and benefits need confirmation"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "lastConfirmedOpenAt": "2026-12-07T11:27:32+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-11-19",
+      "availability": "confirmed"
+    }
+  ],
+  "sources": [
+    {
+      "company": "Freshworks",
+      "kind": "smart",
+      "slug": "Freshworks",
+      "status": "Complete",
+      "examined": 23,
+      "relevant": 1,
+      "checkedAt": "2026-12-07T11:27:32+00:00"
+    },
+    {
+      "company": "MicroStrategy",
+      "kind": "smart",
+      "slug": "MicroStrategy1",
+      "status": "Complete",
+      "examined": 10,
+      "relevant": 0,
+      "checkedAt": "2026-12-07T11:27:32+00:00"
+    },
+    {
+      "company": "OpenObserve",
+      "kind": "ashby",
+      "slug": "openobserve-careers",
+      "status": "Complete",
+      "examined": 8,
+      "relevant": 0,
+      "checkedAt": "2026-12-07T11:27:32+00:00"
+    },
+    {
+      "company": "YipitData",
+      "kind": "greenhouse",
+      "slug": "yipitdata",
+      "status": "Complete",
+      "examined": 42,
+      "relevant": 0,
+      "checkedAt": "2026-12-07T11:27:32+00:00"
+    },
+    {
+      "company": "Plane",
+      "kind": "ashby",
+      "slug": "plane",
+      "status": "Complete",
+      "examined": 35,
+      "relevant": 0,
+      "checkedAt": "2026-12-07T11:27:32+00:00"
+    },
+    {
+      "company": "PostHog",
+      "kind": "ashby",
+      "slug": "posthog",
+      "status": "Complete",
+      "examined": 10,
+      "relevant": 0,
+      "checkedAt": "2026-12-07T11:27:32+00:00"
+    },
+    {
+      "company": "Supabase",
+      "kind": "ashby",
+      "slug": "supabase",
+      "status": "Complete",
+      "examined": 83,
+      "relevant": 0,
+      "checkedAt": "2026-12-07T11:27:32+00:00"
+    },
+    {
+      "company": "n8n",
+      "kind": "ashby",
+      "slug": "n8n",
+      "status": "Response too large",
+      "examined": 0,
+      "relevant": 0,
+      "checkedAt": "2026-12-07T11:27:32+00:00"
+    },
+    {
+      "company": "Zapier",
+      "kind": "ashby",
+      "slug": "zapier",
+      "status": "Complete",
+      "examined": 6,
+      "relevant": 0,
+      "checkedAt": "2026-12-07T11:27:32+00:00"
+    },
+    {
+      "company": "Zuora",
+      "kind": "greenhouse",
+      "slug": "zuora",
+      "status": "Complete",
+      "examined": 41,
+      "relevant": 1,
+      "checkedAt": "2026-12-07T11:27:32+00:00"
+    },
+    {
+      "company": "Zscaler",
+      "kind": "greenhouse",
+      "slug": "zscaler",
+      "status": "Complete",
+      "examined": 366,
+      "relevant": 0,
+      "checkedAt": "2026-12-07T11:27:32+00:00"
+    },
+    {
+      "company": "Rubrik",
+      "kind": "greenhouse",
+      "slug": "rubrik",
+      "status": "Complete",
+      "examined": 230,
+      "relevant": 0,
+      "checkedAt": "2026-12-07T11:27:32+00:00"
+    },
+    {
+      "company": "Netskope",
+      "kind": "greenhouse",
+      "slug": "netskope",
+      "status": "Complete",
+      "examined": 130,
+      "relevant": 0,
+      "checkedAt": "2026-12-07T11:27:32+00:00"
+    },
+    {
+      "company": "Canonical",
+      "kind": "greenhouse",
+      "slug": "canonical",
+      "status": "Complete",
+      "examined": 319,
+      "relevant": 0,
+      "checkedAt": "2026-12-07T11:27:32+00:00"
+    },
+    {
+      "company": "Samsara",
+      "kind": "greenhouse",
+      "slug": "samsara",
+      "status": "Complete",
+      "examined": 299,
+      "relevant": 0,
+      "checkedAt": "2026-12-07T11:27:32+00:00"
+    },
+    {
+      "company": "ImagineArt",
+      "kind": "ashby",
+      "slug": "imagineart",
+      "status": "Complete",
+      "examined": 27,
+      "relevant": 1,
+      "checkedAt": "2026-12-07T11:27:32+00:00"
+    }
+  ],
+  "observations": [
+    {
+      "checkedAt": "2026-12-07T11:17:26+00:00",
+      "confirmed": 1,
+      "sourceFailures": 1
+    },
+    {
+      "checkedAt": "2026-12-07T11:22:03+00:00",
+      "confirmed": 2,
+      "sourceFailures": 1
+    },
+    {
+      "checkedAt": "2026-12-07T11:24:02+00:00",
+      "confirmed": 3,
+      "sourceFailures": 1
+    },
+    {
+      "checkedAt": "2026-12-07T11:27:32+00:00",
+      "confirmed": 3,
+      "sourceFailures": 1
+    }
+  ],
+  "confirmedCount": 3,
+  "paidSearchCalls": 0,
+  "scanDateIst": "2026-12-07"
+}

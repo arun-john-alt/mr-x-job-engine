@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {isFresh,visibleJobs,loadSaved,reliability} from '../site/model.js';
+const now = new Date('2026-12-07T10:00:00Z');
+const role = {id:'a',company:'Employer',title:'Growth Marketing Manager',location:'Bangalore, India',lastConfirmedOpenAt:'2026-12-07T09:00:00Z',fit:{total:75,supported:['Paid acquisition']}};
+const filters = {query:'',location:'all',minimum:0,savedOnly:false};
+
+test('48-hour boundary hides stale and future confirmations',()=>{
+  assert.equal(isFresh({...role,lastConfirmedOpenAt:'2026-12-05T10:00:00Z'},now),false);
+  assert.equal(isFresh({...role,lastConfirmedOpenAt:'2026-12-05T10:00:01Z'},now),true);
+  assert.equal(isFresh({...role,lastConfirmedOpenAt:'2026-12-07T10:00:01Z'},now),false);
+});
+test('Bengaluru includes Bangalore without widening to other cities',()=>{
+  assert.equal(visibleJobs([role],{...filters,location:'bengaluru'},{},now).length,1);
+  assert.equal(visibleJobs([{...role,location:'Mumbai'}],{...filters,location:'bengaluru'},{},now).length,0);
+});
+test('saved filter and search combine without surfacing expired roles',()=>{
+  assert.equal(visibleJobs([role],{...filters,savedOnly:true,query:'paid'},{a:true},now).length,1);
+  assert.equal(visibleJobs([role],{...filters,savedOnly:true},{},now).length,0);
+  assert.equal(visibleJobs([role],{...filters,minimum:80},{},now).length,0);
+});
+test('malformed and disabled storage do not prevent browsing',()=>{
+  assert.deepEqual(loadSaved({getItem(){return '{broken';}}),{});
+  assert.deepEqual(loadSaved({getItem(){throw new Error('blocked');}}),{});
+  assert.deepEqual(loadSaved({getItem(){return '[]';}}),{});
+});
+test('multiple observations in one IST day cannot fake seven-day reliability',()=>{
+  const observations=Array.from({length:10},()=>({checkedAt:now.toISOString()}));
+  assert.deepEqual(reliability(observations,now),{days:1,required:7});
+});

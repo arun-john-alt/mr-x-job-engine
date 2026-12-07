@@ -1,0 +1,33 @@
+export function isFresh(job, now = new Date()) {
+  const age = now.getTime() - Date.parse(job.lastConfirmedOpenAt);
+  return Number.isFinite(age) && age >= 0 && age < 48 * 3600 * 1000;
+}
+
+export function visibleJobs(jobs, filters, saved, now = new Date()) {
+  return jobs.filter(job => {
+    if (!isFresh(job, now)) return false;
+    if (filters.savedOnly && !saved[job.id]) return false;
+    if (filters.location === 'chennai' && !/chennai/i.test(job.location)) return false;
+    if (filters.location === 'bengaluru' && !/bengaluru|bangalore/i.test(job.location)) return false;
+    if (filters.location === 'remote' && !/remote/i.test(job.location)) return false;
+    if (job.fit.total < filters.minimum) return false;
+    return `${job.company} ${job.title} ${job.location} ${job.fit.supported.join(' ')}`.toLowerCase().includes(filters.query.toLowerCase());
+  }).sort((a, b) => b.fit.total - a.fit.total || a.company.localeCompare(b.company));
+}
+
+export function loadSaved(storage) {
+  try {
+    const saved = JSON.parse(storage.getItem('mr.x.saved') || '{}');
+    return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+  } catch {
+    return {};
+  }
+}
+
+export function reliability(observations, now = new Date()) {
+  const days = new Set(observations.filter(sample => {
+    const age = now - new Date(sample.checkedAt);
+    return age >= 0 && age < 7 * 86400 * 1000;
+  }).map(sample => new Date(sample.checkedAt).toLocaleDateString('en-CA', {timeZone: 'Asia/Kolkata'})));
+  return {days: days.size, required: 7};
+}

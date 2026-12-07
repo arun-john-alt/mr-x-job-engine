@@ -1,0 +1,132 @@
+{
+  "name": "mr.x",
+  "profileAsOf": "2026-06",
+  "experienceYears": 7,
+  "roleFocus": [
+    "Digital Marketing Manager",
+    "Growth Marketing Manager",
+    "Demand Generation Manager",
+    "Performance Marketing Lead",
+    "Head of Digital Marketing"
+  ],
+  "locations": [
+    "Chennai",
+    "Bengaluru",
+    "Fully remote India"
+  ],
+  "locationPreferenceConfirmed": true,
+  "minimumTotalCtcLpa": null,
+  "employerPreference": "SaaS and technology product companies",
+  "responsibilities": {
+    "Paid acquisition": [
+      "paid media",
+      "paid search",
+      "paid acquisition",
+      "performance marketing",
+      "sem",
+      "ppc"
+    ],
+    "Organic acquisition": [
+      "seo",
+      "search engine optimization",
+      "organic traffic",
+      "organic search"
+    ],
+    "Demand and lifecycle": [
+      "demand generation",
+      "lead generation",
+      "lead nurturing",
+      "lifecycle",
+      "email marketing",
+      "abm",
+      "account-based"
+    ],
+    "Commercial strategy": [
+      "go-to-market",
+      "gtm",
+      "pricing",
+      "positioning",
+      "cross-sell",
+      "upsell"
+    ],
+    "Measurement": [
+      "roi",
+      "roas",
+      "pipeline",
+      "attribution",
+      "conversion",
+      "analytics",
+      "budget"
+    ],
+    "Leadership": [
+      "lead a team",
+      "manage a team",
+      "team management",
+      "mentor",
+      "cross-functional",
+      "sales alignment"
+    ]
+  },
+  "tools": {
+    "Google Ads": [
+      "google ads",
+      "google adwords"
+    ],
+    "Microsoft Ads": [
+      "microsoft ads",
+      "bing ads"
+    ],
+    "DV360": [
+      "dv360",
+      "display & video 360"
+    ],
+    "LinkedIn Ads": [
+      "linkedin ads",
+      "linkedin advertising",
+      "linkedin campaigns"
+    ],
+    "Meta Ads": [
+      "meta ads",
+      "facebook ads"
+    ],
+    "SEO research": [
+      "semrush",
+      "ahrefs",
+      "spyfu",
+      "screaming frog"
+    ],
+    "Zoho marketing tools": [
+      "zoho crm",
+      "zoho campaigns",
+      "zoho marketing automation",
+      "pagesense",
+      "salesiq"
+    ],
+    "Reporting": [
+      "zoho analytics",
+      "looker studio",
+      "google data studio"
+    ]
+  },
+  "unconfirmedTools": [
+    "hubspot",
+    "marketo",
+    "salesforce",
+    "ga4",
+    "google analytics 4",
+    "google tag manager",
+    "sql",
+    "python",
+    "amplitude",
+    "mixpanel",
+    "braze",
+    "meta pixel",
+    "conversions api",
+    "capi",
+    "creative testing",
+    "consumer saas",
+    "genai saas"
+  ],
+  "disclosure": "CV-supported skills, with a user-confirmed manager-equivalent promotion in June 2026. Seven years are documented through June 2026; later experience and compensation remain unconfirmed. Match percentages are evidence heuristics, not hiring probabilities.",
+  "leadershipLevel": "Manager-level, confirmed by the user"
+}

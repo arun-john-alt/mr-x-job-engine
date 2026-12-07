@@ -1,0 +1,33 @@
+# mr.x job search
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+web
+
+## Stack
+Inherits the existing job-engine architecture: static HTML/CSS/JavaScript, Python public-employer connectors and GitHub Actions prepared for deployment. No server account, new login or model API is required.
+
+## Users
+mr.x and the person helping review suitable marketing opportunities.
+
+## Product Purpose
+Find and compare senior digital, growth, demand-generation and performance-marketing roles using employer evidence and an anonymous candidate profile.
+
+## Operating Context
+The supplied CV is dated June 2025. The user confirmed a manager-equivalent promotion in June 2026 and requested Chennai, Bengaluru and remote roles. Seven years are documented through that promotion; later experience is not inferred. Detailed source evidence is stored outside the repository.
+
+## Capabilities and Constraints
+Employer-feed discovery, full-description matching, exact application evidence, 48-hour freshness, saved roles on the device and visible source failures. Salary target remains open. Remote means eligible from India. Unknown compensation is not rejection. This engine does not apply, send messages or upload resumes. Workflows are prepared; a public site is not yet authorized or claimed.
+
+## Brand Commitments
+The candidate is named only `mr.x`. No real name, contacts, original CV, identifying employer history or internal promotion title belongs in the public build, repository or commits.
+
+## Product Principles
+- A role must have current employer evidence before it counts.
+- Scores explain overlap and gaps; they do not predict hiring outcomes.
+- Missing sources never imply closure.
+- Keep the candidate anonymous while making the research inspectable.
+
+## Accessibility & Inclusion
+Keyboard-operable controls, text labels, visible focus, reduced-motion support and usable layouts at mobile widths. Storage failure must not prevent browsing.
