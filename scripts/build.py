@@ -30,7 +30,7 @@ def validate(payload):
     check(payload)
     for job in payload['jobs']:
         url = urlsplit(job['url'])
-        hosts = {'jobs.ashbyhq.com', 'jobs.lever.co', 'jobs.smartrecruiters.com', 'job-boards.greenhouse.io', 'boards.greenhouse.io'}
+        hosts = {'jobs.ashbyhq.com', 'jobs.lever.co', 'jobs.smartrecruiters.com', 'job-boards.greenhouse.io', 'boards.greenhouse.io', 'careers.kula.ai'}
         if url.scheme != 'https' or url.username or url.password or url.port not in (None, 443) or not (url.hostname in hosts or re.fullmatch(r'[a-z0-9-]+\.wd\d+\.myworkdayjobs\.com', url.hostname or '')):
             raise ValueError('Unapproved application URL')
         if sum(category['points'] for category in job['fit']['categories']) != job['fit']['total']:

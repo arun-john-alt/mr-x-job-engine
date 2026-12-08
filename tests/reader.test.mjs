@@ -42,3 +42,11 @@ test('custom employer career links retain exact Greenhouse vacancy identity',()=
   assert.throws(()=>listingFromBlob(green,{absolute_url:'https://databricks.com/company/careers/open-positions/job?gh_jid=124',content:'Wrong role'}));
   assert.throws(()=>listingFromBlob(green,{absolute_url:'https://databricks.com.evil.example/job?gh_jid=123',content:'Wrong host'}));
 });
+
+test('scheduled employer descriptions require matching source and fresh evidence',async()=>{
+  const url='https://careers.kula.ai/example/123-marketing-manager';
+  const listing={url,sourceUrl:url,lastConfirmedOpenAt:new Date().toISOString(),employerDescription:{html:'<p>Full employer description</p>',plain:'Full employer description',facts:[['Location','Chennai']]}};
+  assert.equal((await loadListing(listing,()=>{throw new Error('Should use scanned employer evidence');})).facts[0][1],'Chennai');
+  await assert.rejects(loadListing({...listing,lastConfirmedOpenAt:'2020-01-01T00:00:00Z'}),/fresh check/);
+  await assert.rejects(loadListing({...listing,sourceUrl:'https://evil.example/123'}),/Unapproved/);
+});

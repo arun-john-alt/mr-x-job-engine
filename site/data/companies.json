@@ -860,6 +860,27 @@
       "url": "https://jobs.apple.com/en-in/search?location=india-INDC&team=marketing-communications-MKTG-MKTCM",
       "status": "No eligible role confirmed",
       "note": "The India Marketing Communications search returned two Mumbai roles, outside the agreed cities. This was a manual check of that department, not a complete scan of all Apple roles. It is not scanned hourly."
+    },
+    {
+      "company": "Chargebee",
+      "url": "https://www.chargebee.com/company/careers/",
+      "status": "Manual check incomplete",
+      "note": "The employer links to LinkedIn opportunities. Search results suggest Chennai marketing roles, but current exact application evidence was not verified; these are not counted. Not included in the hourly feed scan.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "company": "Kissflow",
+      "url": "https://careers.kissflow.com/",
+      "status": "No eligible role confirmed",
+      "note": "The current careers page lists Solution Advisor and Client Director. The older digital-marketing page was not listed among current openings. No marketing role was confirmed. Manual check; not hourly.",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "company": "Zoho",
+      "url": "https://www.zoho.com/careers/",
+      "status": "Manual check incomplete",
+      "note": "The public careers page did not expose the current role list in this check. No vacancy was inferred from the Chennai office address. Manual check; not hourly.",
+      "checkedAt": "2026-12-08"
     }
   ]
 }

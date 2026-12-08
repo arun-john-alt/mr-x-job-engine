@@ -94,6 +94,11 @@ export function safeDescription(html, plain = '') {
 export function clearReaderCache() {requests.clear();}
 
 export async function loadListing(job, fetcher = fetch) {
+  if (job.employerDescription && /^https:\/\/careers\.kula\.ai\/[\w-]+\/\d+-[\w-]+$/.test(job.url) && job.sourceUrl === job.url) {
+    const age = Date.now() - Date.parse(job.lastConfirmedOpenAt);
+    if (!(age >= 0 && age < 48 * 3600 * 1000)) throw new Error('Employer description needs a fresh check');
+    return job.employerDescription;
+  }
   const url = sourceEndpoint(job.sourceUrl);
   if (!requests.has(url)) {
     const request = (async () => {

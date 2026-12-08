@@ -159,3 +159,5 @@ Global remote is a separate navigation item and result collection. The mobile na
 Expanded descriptions use document scrolling, with a sticky title and Close details action. Company research is shown once per company, preserves its disclosure state and has its own close control. Sources distinguish automated employer feeds from dated manual checks of separate career systems.
 
 At widths below 380px, location and score selects occupy separate full-width rows. Unreturned or missing employer evidence is visible on collapsed summaries and in reader errors, with no closure inferred. Initial research failures disable dependent controls while keeping Refresh available; failures after a successful load retain usable research. Removing a saved role restores visible focus to an adjacent remaining role across company groups.
+
+Mobile navigation reserves the same 20px icon row and 28px label row for every destination. Labels align to the top of their shared row, including two-line names; count badges attach beside the icon without moving the label. Company-research disclosures use a separate marker column, with the title and explanatory line sharing one text edge.

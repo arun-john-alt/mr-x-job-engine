@@ -19,7 +19,7 @@ from pathlib import Path
 
 API_HOSTS={'api.smartrecruiters.com','api.ashbyhq.com','api.lever.co','boards-api.greenhouse.io'}
 CUSTOM_GREENHOUSE={'databricks.com':'databricks','www.mongodb.com':'mongodb','jobs.elastic.co':'elastic'}
-JOB_HOSTS={'jobs.smartrecruiters.com','jobs.ashbyhq.com','jobs.lever.co','job-boards.greenhouse.io','boards.greenhouse.io'}
+JOB_HOSTS={'jobs.smartrecruiters.com','jobs.ashbyhq.com','jobs.lever.co','job-boards.greenhouse.io','boards.greenhouse.io','careers.kula.ai'}
 
 def norm(value):
     return re.sub(r'[^a-z0-9]+',' ',str(value).casefold()).strip()
@@ -33,6 +33,9 @@ def exact_key(url):
         values=urllib.parse.parse_qs(u.query).get('gh_jid',[])
         if values and len(set(values))==1 and re.fullmatch(r'\d+',values[0]):return ('greenhouse',CUSTOM_GREENHOUSE[u.hostname],values[0])
         return None
+    if u.hostname=='careers.kula.ai' and len(parts)==2:
+        ident=re.match(r'(\d+)-',parts[1])
+        return ('kula',parts[0].lower(),ident[1]) if ident else None
     if u.hostname=='jobs.smartrecruiters.com' and len(parts)==2:
         ident=re.match(r'\d+',parts[1])
         return ('smart',parts[0].lower(),ident[0]) if ident else None
@@ -124,8 +127,53 @@ def application_evidence(board,row,item):
     if kind=='lever':return exact_key(row.get('applyUrl',''))==exact_key(item['url'])
     return str(row.get('id'))==item['id'] and exact_key(row.get('absolute_url',''))==exact_key(item['url'])
 
+def collect_kula(board, fetcher, scan):
+    base = f"https://careers.kula.ai/{board['slug']}"
+    html, status = fetcher.page(base)
+    if html is None:
+        return board, [], [], status
+    page = scan.Page(); page.feed(html)
+    links = sorted({urllib.parse.urljoin(base, href) for href in page.links
+                    if exact_key(urllib.parse.urljoin(base, href)) and
+                    exact_key(urllib.parse.urljoin(base, href))[:2] == ('kula', board['slug'].lower())})
+    if not links:
+        return board, [], [], 'Unconfirmed: no job links returned'
+    selected = []
+    failures = []
+    for url in links:
+        # Kula's published route contains the full job title; only fetch role-family leads.
+        if not re.search(r'marketing|growth|demand|paid|seo|ppc|cmo', urllib.parse.urlsplit(url).path, re.I):
+            continue
+        html, detail_status = fetcher.page(url)
+        if html is None:
+            failures.append(detail_status); continue
+        detail = scan.Page(); detail.feed(html)
+        rows = [node for node in detail.jsonld if isinstance(node, dict) and node.get('@type') == 'JobPosting']
+        if len(rows) != 1:
+            failures.append('Missing exact JobPosting'); continue
+        row = rows[0]
+        ident = str(row.get('identifier', {}).get('value', ''))
+        if ident != exact_key(url)[2] or row.get('directApply') is not True or not re.search(r'apply', ' '.join(detail.text), re.I):
+            failures.append('Application evidence unavailable'); continue
+        locations = row.get('jobLocation', [])
+        if isinstance(locations, dict): locations = [locations]
+        location = '; '.join(', '.join(str(place.get('address', {}).get(key, '')) for key in ('addressLocality','addressRegion','addressCountry')) for place in locations)
+        description = scan.plain(row.get('description', ''))
+        posting = dict(id=ident, title=row.get('title','').strip(), company=board['company'],
+                       location=location, remote=row.get('jobLocationType')=='TELECOMMUTE',
+                       description=description, url=url, api=url, posted=row.get('datePosted','')[:10],
+                       kind='kula', slug=board['slug'], department='',
+                       compensation=compensation_terms(row,description),
+                       employerDescription=dict(html=row.get('description',''), plain=description,
+                           facts=[['Location',location],['Employment',row.get('employmentType','')],
+                                  ['Description checked',dt.datetime.now(dt.timezone.utc).date().isoformat()]]))
+        if relevant(posting,scan): selected.append(posting)
+    return board, links, selected, ('Partial: '+ '; '.join(sorted(set(failures))) if failures else 'Complete')
+
+
 def collect_board(board,cfg,scan):
     fetcher=scan.Fetcher({**cfg,'allowedHosts':list(set(cfg['allowedHosts'])|API_HOSTS|JOB_HOSTS)})
+    if board['kind']=='kula':return collect_kula(board,fetcher,scan)
     raw,complete,status=read_board(board,fetcher,scan)
     selected=[]
     for row in raw:

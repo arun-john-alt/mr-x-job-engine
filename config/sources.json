@@ -301,6 +301,12 @@
       "slug": "elastic",
       "company": "Elastic",
       "ownershipEvidence": "https://jobs.elastic.co/"
+    },
+    {
+      "kind": "kula",
+      "slug": "rocketlane",
+      "company": "Rocketlane",
+      "ownershipEvidence": "https://careers.kula.ai/rocketlane"
     }
   ]
 }

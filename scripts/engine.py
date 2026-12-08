@@ -113,7 +113,7 @@ def assess(posting, profile):
                 requirements.append(tool + ' experience is not established by the CV')
                 break
     years = [int(match) for match in re.findall(r'(\d{1,2})\s*(?:\+|(?:[-–]|to)\s*\d+)?\s*years?\s*(?:of\s+)?(?:relevant\s+|professional\s+|digital marketing\s+|marketing\s+)?experience', description, re.I)]
-    years += [int(match) for match in re.findall(r'(\d{1,2})\s*(?:\+|(?:[-–]|to)\s*\d+)?\s*years?\s+(?:in|of)\s+(?:inbound|marketing|demand generation|growth marketing|paid media)',description,re.I)]
+    years += [int(match) for match in re.findall(r'(\d{1,2})\s*(?:\+|(?:[-–]|to)\s*\d+)?\s*years?\s+(?:in|of)\s+(?:inbound|marketing|demand generation|growth marketing|paid media|B2B SaaS)',description,re.I)]
     minimum = max(years, default=0)
     if minimum > profile['experienceYears']:
         requirements.append(f'Advertised {minimum}+ years exceeds the {profile["experienceYears"]} years documented through {profile["profileAsOf"]}; later experience needs confirmation')
@@ -180,7 +180,7 @@ def scan(root=ROOT):
             fit = assess(posting, profile)
             if fit is None:
                 continue
-            confirmed.append(dict(id=hashlib.sha256(posting['url'].encode()).hexdigest()[:16], company=posting['company'], lane=posting['lane'], remote=posting['remote'], title=posting['title'], location=posting['location'], url=posting['url'], sourceUrl=posting['api'], descriptionHash=hashlib.sha256(posting['description'].encode()).hexdigest(), excerpt=' '.join(network.plain(posting['description']).split()[:80]), fit=fit, compensation=dict(posting.get('compensation',dict(pay=[],equity=[])),checkedAt=stamp), lastConfirmedOpenAt=stamp, refreshState='Exact employer application evidence checked', publishedAt=posting['posted']))
+            confirmed.append(dict(id=hashlib.sha256(posting['url'].encode()).hexdigest()[:16], company=posting['company'], lane=posting['lane'], remote=posting['remote'], title=posting['title'], location=posting['location'], url=posting['url'], sourceUrl=posting['api'], descriptionHash=hashlib.sha256(posting['description'].encode()).hexdigest(), excerpt=' '.join(network.plain(posting['description']).split()[:80]), fit=fit, compensation=dict(posting.get('compensation',dict(pay=[],equity=[])),checkedAt=stamp), lastConfirmedOpenAt=stamp, refreshState='Exact employer application evidence checked', publishedAt=posting['posted'], **({'employerDescription': posting['employerDescription']} if posting.get('employerDescription') else {})))
     # Search-scope changes remove excluded roles from results, without declaring closure.
     in_scope = [job for job in previous.get('jobs', []) if search_lane(dict(job, description=job.get('excerpt','')), profile) == job.get('lane','primary')]
     jobs = reconcile(in_scope, confirmed, now)

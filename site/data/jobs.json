@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "candidate": "mr.x",
-  "checkedAt": "2026-12-08T09:08:12+00:00",
-  "configurationHash": "71df1ef23a33f18764678a6c7a92f2c205ad8a1cecc8e4cd6b28e20c1171e867",
+  "checkedAt": "2026-12-08T10:16:09+00:00",
+  "configurationHash": "8010f8c3d7a178c63adf992427960447c85b124bd5432dbfbf98d54087fc6711",
   "profile": {
     "name": "mr.x",
     "profileAsOf": "2026-06",
@@ -203,9 +203,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-17",
       "availability": "confirmed"
@@ -268,11 +268,94 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "",
+      "availability": "confirmed"
+    },
+    {
+      "id": "808e3696eb446bf0",
+      "company": "Rocketlane",
+      "lane": "primary",
+      "remote": false,
+      "title": "Director, Demand Generation",
+      "location": "Chennai, Tamil Nadu, IN; San Francisco, California, US",
+      "url": "https://careers.kula.ai/rocketlane/11813-director-demand-generation",
+      "sourceUrl": "https://careers.kula.ai/rocketlane/11813-director-demand-generation",
+      "descriptionHash": "a501b4eddf5c6bba962a2a5f8f07c93b1dc29df9dad662192e672b1d0997143a",
+      "excerpt": "About Rocketlane Rocketlane is redefining how professional services teams operate. With the launch of Nitro , our AI platform for Professional Services and Delivery teams, we've introduced agents (like the Migration Agent, Documentation Agent, Workforce Agent, and Signals) that fundamentally change what PS teams can accomplish. Nitro doesn't just automate work; it shows what's possible when AI is built into the fabric of how services are delivered. We're not chasing the crowded install base. We're creating a new category, and",
+      "fit": {
+        "total": 70,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 35,
+            "points": 23,
+            "evidence": "Paid acquisition, Demand and lifecycle, Commercial strategy, Measurement"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 20,
+            "points": 4,
+            "evidence": "Google Ads"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 18,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: 7"
+          },
+          {
+            "name": "Industry",
+            "weight": 15,
+            "points": 15,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Chennai, Tamil Nadu, IN; San Francisco, California, US"
+          }
+        ],
+        "supported": [
+          "Paid acquisition",
+          "Demand and lifecycle",
+          "Commercial strategy",
+          "Measurement",
+          "Google Ads"
+        ],
+        "gaps": [],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-08T10:16:09+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2025-08-04",
+      "employerDescription": {
+        "html": "<h2><span style=\"font-size: 17pt; font-family: Arial, sans-serif;\"><strong>About Rocketlane</strong></span></h2><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">Rocketlane is redefining how professional services teams operate. With the launch of <strong>Nitro</strong>, our AI platform for Professional Services and Delivery teams, we've introduced agents (like the Migration Agent, Documentation Agent, Workforce Agent, and Signals) that fundamentally change what PS teams can accomplish. Nitro doesn't just automate work; it shows what's possible when AI is built into the fabric of how services are delivered.</span></p><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">We're not chasing the crowded install base. We're creating a new category, and we need someone who knows how to make a market believe in something before it's obvious.</span></p><p></p><h2><span style=\"font-size: 17pt; font-family: Arial, sans-serif;\"><strong>The Role</strong></span></h2><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">This is not a playbook-execution job.</span></p><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">The traditional demand gen toolkit (Google Ads, webinars, event sponsorships) won't build the market we need. Our buyers (VPs of Professional Services) don't convert from a gated white paper. They convert when they <em>see</em> something that makes them think: \"I had no idea that was possible.\"</span></p><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">Your job is to make them see it.</span></p><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">You'll own the full demand strategy for Nitro: discovering new channels before they're saturated, producing content that earns attention in an age where attention is the scarcest resource, and building a repeatable engine for channel exploration, not channel management.</span></p><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">You run experiments, not campaigns. You find channels, you don't inherit them.</span></p><p></p><h2><span style=\"font-size: 17pt; font-family: Arial, sans-serif;\"><strong>What You'll Own</strong></span></h2><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\"><strong>Market Education &amp; Category Creation</strong></span></p><ul><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">Build the narrative around what AI-native professional services <em>looks like</em>, using Nitro's Migration Agent and other agents as proof points</span></p></li><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">Create content (especially visual/video) that shows possibilities, not just features</span></p></li><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">Make VP PS the audience that forwards your stuff to their peers</span></p></li></ul><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\"><strong>Channel Experimentation</strong></span></p><ul><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">Design a structured test-and-learn system to identify emerging, non-obvious demand channels: dark social, niche communities, LinkedIn creator plays, short-form video, practitioner-led content</span></p></li><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">Kill failing experiments fast; scale winners before they become crowded</span></p></li><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">Maintain an active \"channel hypothesis backlog\" and always be running the next test</span></p></li></ul><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\"><strong>Pipeline Creation</strong></span></p><ul><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">Drive qualified pipeline into sales through a mix of inbound pull and targeted ABX for high-value PS leader accounts</span></p></li><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">Partner closely with Sales to calibrate ICP, signal quality, and follow-up sequencing</span></p></li><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">Own the funnel metrics that matter: awareness velocity, ICP engagement, pipeline influenced, sales cycle acceleration</span></p></li></ul><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\"><strong>Brand in Market</strong></span></p><ul><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">Position Rocketlane as the definitive voice in AI-for-PS, not just a tool vendor</span></p></li><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">Build an external presence for Rocketlane's founders and subject-matter experts as trusted voices in the PS community</span></p></li></ul><p></p><h2><span style=\"font-size: 17pt; font-family: Arial, sans-serif;\"><strong>The Profile We're Looking For</strong></span></h2><h3><span style=\"font-size: 13pt; font-family: Arial, sans-serif;\"><strong>The 2026 Demand Leader Is Different</strong></span></h3><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">The old model (hire someone who managed $5M in Google Ads and ran quarterly webinars) is broken. The attention economy has made buyers immune to that playbook. We're looking for someone who has shown a consistent pattern of finding channels <em>before</em> they peak, extracting outsized value, and moving on before they become noise.</span></p><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\"><strong>You've got at least 2 big wins under your belt.</strong> Not \"contributed to growth.\" You <em>drove</em> something: a new channel that wasn't in the plan, a campaign that became the company's signature move, a GTM motion that others later tried to copy. You can tell the story in 60 seconds and back it up with numbers.</span></p><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\"><strong>You have a framework for finding and killing ideas fast.</strong> A hypothesis backlog, a bias for cheap tests, and a ruthless ability to read signal from noise early. You've killed your own ideas before leadership told you to.</span></p><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\"><strong>You live in the attention economy.</strong> You understand why a 90-second LinkedIn video from a practitioner can outperform $50k in paid ads. You've used dark social, community seeding, and creator distribution, not because you read about them, but because you've run them.</span></p><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\"><strong>You've marketed something people didn't know they needed.</strong> Category creation, new product category, or a feature set that required explaining the problem before selling the solution. You know what it feels like to market upstream of demand.</span></p><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\"><strong>You're a builder, not just a manager.</strong> At our stage, the Head of Demand Gen writes copy, tests ads themselves, gets on calls with practitioners to understand the persona, and ships things without a full team behind them.<br><br><strong>You execute with a high quality bar.</strong> You have taste and judgment for what great looks like. When you back an idea or hypothesis, you do it justice ensuring there's real confidence that it's been explored to its fullest potential, not just checked off the list.</span></p><p></p><h2><span style=\"font-size: 17pt; font-family: Arial, sans-serif;\"><strong>Must-Have Experience</strong></span></h2><ul><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">7-12 years in demand generation (B2B SaaS preferred, but strong B2C candidates with a track record of channel experimentation and audience building are equally welcome), with at least 2 stints where you were a key driver of measurable growth inflection</span></p></li><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">Demonstrated ability to discover and exploit new/underused channels, with specific examples from at least 2 different companies (the same channel trick twice doesn't count)</span></p></li><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">Experience marketing to senior buyers (VP / C-suite) in enterprise or mid-market B2B</span></p></li><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">Proven track record with content-led or video-led demand motions, not just paid search</span></p></li><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">Hands-on experience with modern GTM tooling: Clay, HubSpot or equivalent, LinkedIn paid, intent data, influencer marketing, attribution approaches for dark social</span></p></li><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">Strong creative judgment: you can brief a video, write a hook, and know when something will land</span></p></li></ul><h2><span style=\"font-size: 17pt; font-family: Arial, sans-serif;\"><strong>Nice to Have</strong></span></h2><ul><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">Marketed an AI product, especially one that required educating the market on new possibilities rather than competing on features</span></p></li><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">Experience at a company that grew through a \"show don't tell\" motion (demo-led, video-first, or practitioner-community-led)</span></p></li><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">Background in or exposure to the PS / consulting / implementation world</span></p></li><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">Built UGC or customer-voice content programs</span></p></li><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">Managed a small team or agency pod while also being personally hands-on</span></p></li></ul><p></p><h3><span style=\"font-size: 17pt; font-family: Arial, sans-serif;\"><strong>What We Won't Hire</strong></span></h3><ul><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">Someone who optimizes existing channels exceptionally well but hasn't <em>created</em> demand from new ones</span></p></li><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">A \"demand gen operator\" whose primary skill is campaign setup and reporting</span></p></li><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">Anyone whose answer to \"how do you find new channels\" is \"I read industry reports and benchmark against competitors\"</span></p></li><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">Someone who needs 6 months to develop a strategy before testing anything</span></p></li></ul><p></p><h3><span style=\"font-size: 17pt; font-family: Arial, sans-serif;\"><strong>What Success Looks Like</strong></span></h3><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\"><strong>90 days:</strong> You've run 3-5 channel experiments, identified 1-2 high-signal channels to double down on, and have a clear point of view on how Rocketlane Nitro should show up in market.</span></p><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\"><strong>6 months:</strong> A repeatable demand motion is live. VP PS leaders in ICP accounts know Rocketlane and associate us with what AI-native PS looks like. Pipeline from non-traditional channels is measurable and growing.</span></p><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\"><strong>12 months:</strong> Rocketlane is the brand that VP PS professionals cite when talking about AI transforming their function. You've built a channel playbook others would try to replicate.</span></p><p></p><h3><span style=\"font-size: 17pt; font-family: Arial, sans-serif;\"><strong>Why This Role Is Special</strong></span></h3><ul><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">You'll be working directly with the founders, with no 3-layer approval chains</span></p></li><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">You have a real product story to tell. Nitro's Migration Agent is genuinely new. The possibilities aren't marketing spin; they're real</span></p></li><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">You'll have budget and latitude to experiment, not just optimize</span></p></li><li><p><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\">This is a category-creation moment. The person who builds this playbook writes the case study that others reference for years</span></p><p></p></li></ul><p><br><strong>Why join us?</strong></p><p>At Rocketlane, we’re all about building a great product and a great place to work. Here’s why you’ll actually look forward to Mondays:</p><ul><li><p>Impact and ownership: You won’t just be another cog in the machine; here, you’re more like a turbocharged engine part. Bring your ideas, make them happen.</p></li><li><p>Work with the best: We’re a team of passionate, quirky, and ridiculously talented people. Come for the work, stay for the memes.</p></li><li><p>Celebrate wins: Whether we’re hitting major milestones or celebrating new funding, we like to mix it up. From <a target=\"_blank\" rel=\"noopener\" class=\"text-primary-600 underline underline-offset-2\" href=\"https://youtube.com/playlist?list=PL3HwMWgm5da8shDvr6DN7v_fm6PwiODu3&amp;si=e7M8q8PyKN4Q0Jvj\">rap videos</a> to team outings, we believe in celebrating big.</p></li><li><p>Learn and grow: We’re all about learning—and we’re not just talking about the latest SaaS trends. You’ll grow your career, pick up new skills, and maybe even learn to love Excel (or at least tolerate it).</p></li><li><p>Flexibility and balance: While we love collaborating in the office five days a week, we know everyone has their own rhythm. That’s why we offer flexibility around hours—so you can bring your best energy, whether you’re an early bird or a night owl. Pajamas optional (at least outside the office).<br><br><span style=\"font-size: 11pt; font-family: Arial, sans-serif;\"><em>Rocketlane is an equal opportunity employer. We celebrate diverse perspectives and are committed to building a team where everyone can do their best work.</em></span></p><p></p></li></ul>",
+        "plain": "About Rocketlane Rocketlane is redefining how professional services teams operate. With the launch of Nitro , our AI platform for Professional Services and Delivery teams, we've introduced agents (like the Migration Agent, Documentation Agent, Workforce Agent, and Signals) that fundamentally change what PS teams can accomplish. Nitro doesn't just automate work; it shows what's possible when AI is built into the fabric of how services are delivered. We're not chasing the crowded install base. We're creating a new category, and we need someone who knows how to make a market believe in something before it's obvious. The Role This is not a playbook-execution job. The traditional demand gen toolkit (Google Ads, webinars, event sponsorships) won't build the market we need. Our buyers (VPs of Professional Services) don't convert from a gated white paper. They convert when they see something that makes them think: \"I had no idea that was possible.\" Your job is to make them see it. You'll own the full demand strategy for Nitro: discovering new channels before they're saturated, producing content that earns attention in an age where attention is the scarcest resource, and building a repeatable engine for channel exploration, not channel management. You run experiments, not campaigns. You find channels, you don't inherit them. What You'll Own Market Education & Category Creation Build the narrative around what AI-native professional services looks like , using Nitro's Migration Agent and other agents as proof points Create content (especially visual/video) that shows possibilities, not just features Make VP PS the audience that forwards your stuff to their peers Channel Experimentation Design a structured test-and-learn system to identify emerging, non-obvious demand channels: dark social, niche communities, LinkedIn creator plays, short-form video, practitioner-led content Kill failing experiments fast; scale winners before they become crowded Maintain an active \"channel hypothesis backlog\" and always be running the next test Pipeline Creation Drive qualified pipeline into sales through a mix of inbound pull and targeted ABX for high-value PS leader accounts Partner closely with Sales to calibrate ICP, signal quality, and follow-up sequencing Own the funnel metrics that matter: awareness velocity, ICP engagement, pipeline influenced, sales cycle acceleration Brand in Market Position Rocketlane as the definitive voice in AI-for-PS, not just a tool vendor Build an external presence for Rocketlane's founders and subject-matter experts as trusted voices in the PS community The Profile We're Looking For The 2026 Demand Leader Is Different The old model (hire someone who managed $5M in Google Ads and ran quarterly webinars) is broken. The attention economy has made buyers immune to that playbook. We're looking for someone who has shown a consistent pattern of finding channels before they peak, extracting outsized value, and moving on before they become noise. You've got at least 2 big wins under your belt. Not \"contributed to growth.\" You drove something: a new channel that wasn't in the plan, a campaign that became the company's signature move, a GTM motion that others later tried to copy. You can tell the story in 60 seconds and back it up with numbers. You have a framework for finding and killing ideas fast. A hypothesis backlog, a bias for cheap tests, and a ruthless ability to read signal from noise early. You've killed your own ideas before leadership told you to. You live in the attention economy. You understand why a 90-second LinkedIn video from a practitioner can outperform $50k in paid ads. You've used dark social, community seeding, and creator distribution, not because you read about them, but because you've run them. You've marketed something people didn't know they needed. Category creation, new product category, or a feature set that required explaining the problem before selling the solution. You know what it feels like to market upstream of demand. You're a builder, not just a manager. At our stage, the Head of Demand Gen writes copy, tests ads themselves, gets on calls with practitioners to understand the persona, and ships things without a full team behind them. You execute with a high quality bar. You have taste and judgment for what great looks like. When you back an idea or hypothesis, you do it justice ensuring there's real confidence that it's been explored to its fullest potential, not just checked off the list. Must-Have Experience 7-12 years in demand generation (B2B SaaS preferred, but strong B2C candidates with a track record of channel experimentation and audience building are equally welcome), with at least 2 stints where you were a key driver of measurable growth inflection Demonstrated ability to discover and exploit new/underused channels, with specific examples from at least 2 different companies (the same channel trick twice doesn't count) Experience marketing to senior buyers (VP / C-suite) in enterprise or mid-market B2B Proven track record with content-led or video-led demand motions, not just paid search Hands-on experience with modern GTM tooling: Clay, HubSpot or equivalent, LinkedIn paid, intent data, influencer marketing, attribution approaches for dark social Strong creative judgment: you can brief a video, write a hook, and know when something will land Nice to Have Marketed an AI product, especially one that required educating the market on new possibilities rather than competing on features Experience at a company that grew through a \"show don't tell\" motion (demo-led, video-first, or practitioner-community-led) Background in or exposure to the PS / consulting / implementation world Built UGC or customer-voice content programs Managed a small team or agency pod while also being personally hands-on What We Won't Hire Someone who optimizes existing channels exceptionally well but hasn't created demand from new ones A \"demand gen operator\" whose primary skill is campaign setup and reporting Anyone whose answer to \"how do you find new channels\" is \"I read industry reports and benchmark against competitors\" Someone who needs 6 months to develop a strategy before testing anything What Success Looks Like 90 days: You've run 3-5 channel experiments, identified 1-2 high-signal channels to double down on, and have a clear point of view on how Rocketlane Nitro should show up in market. 6 months: A repeatable demand motion is live. VP PS leaders in ICP accounts know Rocketlane and associate us with what AI-native PS looks like. Pipeline from non-traditional channels is measurable and growing. 12 months: Rocketlane is the brand that VP PS professionals cite when talking about AI transforming their function. You've built a channel playbook others would try to replicate. Why This Role Is Special You'll be working directly with the founders, with no 3-layer approval chains You have a real product story to tell. Nitro's Migration Agent is genuinely new. The possibilities aren't marketing spin; they're real You'll have budget and latitude to experiment, not just optimize This is a category-creation moment. The person who builds this playbook writes the case study that others reference for years Why join us? At Rocketlane, we’re all about building a great product and a great place to work. Here’s why you’ll actually look forward to Mondays: Impact and ownership: You won’t just be another cog in the machine; here, you’re more like a turbocharged engine part. Bring your ideas, make them happen. Work with the best: We’re a team of passionate, quirky, and ridiculously talented people. Come for the work, stay for the memes. Celebrate wins: Whether we’re hitting major milestones or celebrating new funding, we like to mix it up. From rap videos to team outings, we believe in celebrating big. Learn and grow: We’re all about learning—and we’re not just talking about the latest SaaS trends. You’ll grow your career, pick up new skills, and maybe even learn to love Excel (or at least tolerate it). Flexibility and balance: While we love collaborating in the office five days a week, we know everyone has their own rhythm. That’s why we offer flexibility around hours—so you can bring your best energy, whether you’re an early bird or a night owl. Pajamas optional (at least outside the office). Rocketlane is an equal opportunity employer. We celebrate diverse perspectives and are committed to building a team where everyone can do their best work.",
+        "facts": [
+          [
+            "Location",
+            "Chennai, Tamil Nadu, IN; San Francisco, California, US"
+          ],
+          [
+            "Employment",
+            "FULL_TIME"
+          ],
+          [
+            "Description checked",
+            "2026-12-08"
+          ]
+        ]
+      },
       "availability": "confirmed"
     },
     {
@@ -335,9 +418,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "",
       "availability": "confirmed"
@@ -401,9 +484,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-07",
       "availability": "confirmed"
@@ -467,9 +550,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "",
       "availability": "confirmed"
@@ -532,9 +615,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-08-19",
       "availability": "confirmed"
@@ -569,7 +652,7 @@
             "name": "Experience and scope",
             "weight": 20,
             "points": 18,
-            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: 5"
           },
           {
             "name": "Industry",
@@ -595,9 +678,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "",
       "availability": "confirmed"
@@ -670,9 +753,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-19",
       "availability": "confirmed"
@@ -734,9 +817,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-16",
       "availability": "confirmed"
@@ -798,9 +881,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-09",
       "availability": "confirmed"
@@ -860,9 +943,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "",
       "availability": "confirmed"
@@ -927,9 +1010,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-18",
       "availability": "confirmed"
@@ -991,9 +1074,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-03",
       "availability": "confirmed"
@@ -1058,9 +1141,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-07-05",
       "availability": "confirmed"
@@ -1122,9 +1205,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-06-03",
       "availability": "confirmed"
@@ -1186,9 +1269,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "",
       "availability": "confirmed"
@@ -1254,9 +1337,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-03",
       "availability": "confirmed"
@@ -1323,9 +1406,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-07",
       "availability": "confirmed"
@@ -1388,9 +1471,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-07",
       "availability": "confirmed"
@@ -1458,9 +1541,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-13",
       "availability": "confirmed"
@@ -1523,9 +1606,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-17",
       "availability": "confirmed"
@@ -1589,9 +1672,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-26",
       "availability": "confirmed"
@@ -1658,9 +1741,9 @@
             "evidence": "opportunity to participate in our equity incentive plan."
           }
         ],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-03",
       "availability": "confirmed"
@@ -1730,6 +1813,88 @@
       "availability": "confirmed"
     },
     {
+      "id": "9d7f9d7e089629ff",
+      "company": "Rocketlane",
+      "lane": "primary",
+      "remote": false,
+      "title": "Staff - Product Marketing Manager",
+      "location": "Chennai, Tamil Nadu, IN",
+      "url": "https://careers.kula.ai/rocketlane/70183-staff-product-marketing-manager",
+      "sourceUrl": "https://careers.kula.ai/rocketlane/70183-staff-product-marketing-manager",
+      "descriptionHash": "5e7b5e1e8319d14d78b7d1076487b28d1c1a95c88161c521999a6b3685aa2ec9",
+      "excerpt": "About Rocketlane Rocketlane is a fast-growing, innovative SaaS company making waves in customer onboarding and professional services automation. Our mission? To empower B2B companies with a smooth, consistent, and efficient way to onboard customers and manage client projects—reducing chaos and boosting customer satisfaction across industries. We’re a close-knit team of over 200 passionate professionals, all focused on building a product that teams love to use. Our journey has been fueled by $105M in funding from top investors, including 8VC, Matrix",
+      "fit": {
+        "total": 43,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 35,
+            "points": 6,
+            "evidence": "Commercial strategy"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 20,
+            "points": 0,
+            "evidence": "No named tool overlap established"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 12,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: 8"
+          },
+          {
+            "name": "Industry",
+            "weight": 15,
+            "points": 15,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Chennai, Tamil Nadu, IN"
+          }
+        ],
+        "supported": [
+          "Commercial strategy"
+        ],
+        "gaps": [
+          "Advertised 8+ years exceeds the 7 years documented through 2026-06; later experience needs confirmation",
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-08T10:16:09+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-12-07",
+      "employerDescription": {
+        "html": "<p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"><strong>About Rocketlane</strong></span></p><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\">Rocketlane is a fast-growing, innovative SaaS company making waves in customer onboarding and professional services automation.</span></p><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\">Our mission? To empower B2B companies with a smooth, consistent, and efficient way to onboard customers and manage client projects—reducing chaos and boosting customer satisfaction across industries.</span></p><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\">We’re a close-knit team of over 200 passionate professionals, all focused on building a product that teams love to use. Our journey has been fueled by $105M in funding from top investors, including 8VC, Matrix Partners, and Nexus Venture Partners.<br><br>Every software company is now a services company, and the implementation leads, PS heads and delivery teams who deliver that service are about to work very differently.</span></p><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\">Rocketlane is where those teams run their projects, people and money. Nitro is the AI layer that turns it from a system that tracks work into one that helps do it.</span></p><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\">We ship across both every week. We're looking for the person who tells those stories, in words and on video, so well that a VP of Professional Services thinks: <em>that's exactly my Monday morning, how did they know?</em></span></p><h2><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"><strong>What will you do?</strong></span></h2><ul><li><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"><strong>Go deep on the product, and make it everyone's story. </strong>Understand Nitro and our PSA platform deeply, what it does, why it was built that way and where it's going, and be a true thought partner to our PMs in shaping and evangelising the story.</span></p></li><li><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"><strong>Explain how Nitro actually works.</strong> Learn how our agents reason and act, how Nitro Mind grounds them in context and how they connect to a customer's stack, then turn that into explainers, diagrams and demo narratives a buyer can trust.</span></p></li><li><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"><strong>Turn every release into a story people nod along to.</strong> Own the narrative for Nitro and PSA releases, from <em>why would a delivery leader care?</em> to the launch blog, the web page and the one line a seller says on a call.</span></p></li><li><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"><strong>Make the video, not just the brief.</strong> Script, storyboard, record and cut walkthroughs, use-case films and short explainers, using AI to move fast.</span></p></li><li><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"><strong>Know our personas as well as they know themselves.</strong> PS heads, delivery managers, PMO and resource leads, the COO watching margin. Sit in on calls, read the tickets, and come back with the sentence that makes them feel seen.</span></p></li><li><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"><strong>Take features to market with product and GTM.</strong> Get product, design, sales and CS behind one story early on every launch.</span></p></li><li><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"><strong>Arm the people who sell and deliver.</strong> Modular slides, demo narratives and talk tracks with few words and lots of proof.</span></p></li><li><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"><strong>Make your own work AI-native.</strong> Build the skills and workflows that turn a release note into a first draft of every asset.</span></p></li><li><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"><strong>Close the loop.</strong> Track what landed, from adoption to what sales actually uses, and let it shape the next story.</span></p></li></ul><h2><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"><strong>You should apply if</strong></span></h2><ul><li><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"><strong>You take joy in building perspectives.</strong> You have a point of view on the market, our competitors and our product, you'll argue for it, and you'll change your mind when someone shows you better.</span></p></li><li><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"><strong>You drive AI; it doesn't drive you.</strong> AI runs through everything you make, but the thinking is yours, and you can tell when a model has handed you something generic.</span></p></li><li><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"><strong>Product and storytelling light you up in equal measure.</strong> You get as excited about how something works as about how to make someone feel it.</span></p></li><li><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"><strong>You go under the hood and come back with plain words.</strong> You're curious about how LLMs, agents and integrations fit together, and you won't put a claim on a page until you know it's true. A technical background is welcome, not required.</span></p></li><li><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"><strong>You know what it takes to rally the troops.</strong> You've gotten product, design, sales and CS pulling toward one mission, and people want to do the next launch with you.</span></p></li><li><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"><strong>You'd rather ship and learn than polish and wait.</strong></span></p></li><li><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"><strong>You've done this for a while.</strong> Roughly 8–10 years in B2B SaaS, in product marketing, solutions engineering or technical pre-sales. If you've spent years demoing a product and handling a buyer's hardest questions, you already have the foundation we care most about.</span></p></li></ul><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"><strong>Bonus points</strong> if you've worked in or sold to professional services, implementation or customer success teams</span></p><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"><strong>Why join us?</strong></span></p><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\">At Rocketlane, we’re all about building a great product and a great place to work. Here’s why you’ll actually look forward to Mondays:</span></p><ul><li><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"><strong>Impact and ownership</strong>: You won’t just be another cog in the machine; here, you’re more like a turbocharged engine part. Bring your ideas, make them happen.</span></p></li><li><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"><strong>Work with the best</strong>: We’re a team of passionate, quirky, and ridiculously talented people. Come for the work, stay for the memes.</span></p></li><li><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"><strong>Celebrate wins</strong>: Whether we’re hitting major milestones or celebrating new funding, we like to mix it up. From </span><a target=\"_blank\" rel=\"noopener\" class=\"text-primary-600 underline underline-offset-2\" href=\"https://youtube.com/playlist?list=PL3HwMWgm5da8shDvr6DN7v_fm6PwiODu3&amp;si=e7M8q8PyKN4Q0Jvj\"><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"><u>rap videos</u></span></a><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"> to team outings, we believe in celebrating big.</span></p></li><li><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"><strong>Learn and grow</strong>: We’re all about learning—and we’re not just talking about the latest SaaS trends. You’ll grow your career, pick up new skills, and maybe even learn to love Excel (or at least tolerate it).</span></p></li><li><p><span style=\"font-size: 11pt; font-family: &quot;Times New Roman&quot;, serif;\"><strong>Flexibility and balance</strong>: While we love collaborating in the office five days a week, we know everyone has their own rhythm. That’s why we offer flexibility around hours—so you can bring your best energy, whether you’re an early bird or a night owl. Pajamas optional (at least outside the office).</span></p></li></ul>",
+        "plain": "About Rocketlane Rocketlane is a fast-growing, innovative SaaS company making waves in customer onboarding and professional services automation. Our mission? To empower B2B companies with a smooth, consistent, and efficient way to onboard customers and manage client projects—reducing chaos and boosting customer satisfaction across industries. We’re a close-knit team of over 200 passionate professionals, all focused on building a product that teams love to use. Our journey has been fueled by $105M in funding from top investors, including 8VC, Matrix Partners, and Nexus Venture Partners. Every software company is now a services company, and the implementation leads, PS heads and delivery teams who deliver that service are about to work very differently. Rocketlane is where those teams run their projects, people and money. Nitro is the AI layer that turns it from a system that tracks work into one that helps do it. We ship across both every week. We're looking for the person who tells those stories, in words and on video, so well that a VP of Professional Services thinks: that's exactly my Monday morning, how did they know? What will you do? Go deep on the product, and make it everyone's story. Understand Nitro and our PSA platform deeply, what it does, why it was built that way and where it's going, and be a true thought partner to our PMs in shaping and evangelising the story. Explain how Nitro actually works. Learn how our agents reason and act, how Nitro Mind grounds them in context and how they connect to a customer's stack, then turn that into explainers, diagrams and demo narratives a buyer can trust. Turn every release into a story people nod along to. Own the narrative for Nitro and PSA releases, from why would a delivery leader care? to the launch blog, the web page and the one line a seller says on a call. Make the video, not just the brief. Script, storyboard, record and cut walkthroughs, use-case films and short explainers, using AI to move fast. Know our personas as well as they know themselves. PS heads, delivery managers, PMO and resource leads, the COO watching margin. Sit in on calls, read the tickets, and come back with the sentence that makes them feel seen. Take features to market with product and GTM. Get product, design, sales and CS behind one story early on every launch. Arm the people who sell and deliver. Modular slides, demo narratives and talk tracks with few words and lots of proof. Make your own work AI-native. Build the skills and workflows that turn a release note into a first draft of every asset. Close the loop. Track what landed, from adoption to what sales actually uses, and let it shape the next story. You should apply if You take joy in building perspectives. You have a point of view on the market, our competitors and our product, you'll argue for it, and you'll change your mind when someone shows you better. You drive AI; it doesn't drive you. AI runs through everything you make, but the thinking is yours, and you can tell when a model has handed you something generic. Product and storytelling light you up in equal measure. You get as excited about how something works as about how to make someone feel it. You go under the hood and come back with plain words. You're curious about how LLMs, agents and integrations fit together, and you won't put a claim on a page until you know it's true. A technical background is welcome, not required. You know what it takes to rally the troops. You've gotten product, design, sales and CS pulling toward one mission, and people want to do the next launch with you. You'd rather ship and learn than polish and wait. You've done this for a while. Roughly 8–10 years in B2B SaaS, in product marketing, solutions engineering or technical pre-sales. If you've spent years demoing a product and handling a buyer's hardest questions, you already have the foundation we care most about. Bonus points if you've worked in or sold to professional services, implementation or customer success teams Why join us? At Rocketlane, we’re all about building a great product and a great place to work. Here’s why you’ll actually look forward to Mondays: Impact and ownership : You won’t just be another cog in the machine; here, you’re more like a turbocharged engine part. Bring your ideas, make them happen. Work with the best : We’re a team of passionate, quirky, and ridiculously talented people. Come for the work, stay for the memes. Celebrate wins : Whether we’re hitting major milestones or celebrating new funding, we like to mix it up. From rap videos to team outings, we believe in celebrating big. Learn and grow : We’re all about learning—and we’re not just talking about the latest SaaS trends. You’ll grow your career, pick up new skills, and maybe even learn to love Excel (or at least tolerate it). Flexibility and balance : While we love collaborating in the office five days a week, we know everyone has their own rhythm. That’s why we offer flexibility around hours—so you can bring your best energy, whether you’re an early bird or a night owl. Pajamas optional (at least outside the office).",
+        "facts": [
+          [
+            "Location",
+            "Chennai, Tamil Nadu, IN"
+          ],
+          [
+            "Employment",
+            "FULL_TIME"
+          ],
+          [
+            "Description checked",
+            "2026-12-08"
+          ]
+        ]
+      },
+      "availability": "confirmed"
+    },
+    {
       "id": "c685caf96f78f89a",
       "company": "Sprinto",
       "lane": "primary",
@@ -1786,9 +1951,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "",
       "availability": "confirmed"
@@ -1847,9 +2012,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-30",
       "availability": "confirmed"
@@ -1910,9 +2075,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-03",
       "availability": "confirmed"
@@ -1973,9 +2138,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-11",
       "availability": "confirmed"
@@ -2042,9 +2207,9 @@
             "evidence": "opportunity to participate in our equity incentive plan."
           }
         ],
-        "checkedAt": "2026-12-08T09:08:12+00:00"
+        "checkedAt": "2026-12-08T10:16:09+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T10:16:09+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-03",
       "availability": "confirmed"
@@ -2058,7 +2223,7 @@
       "status": "Complete",
       "examined": 24,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "MicroStrategy",
@@ -2067,7 +2232,7 @@
       "status": "Complete",
       "examined": 12,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "OpenObserve",
@@ -2076,7 +2241,7 @@
       "status": "Complete",
       "examined": 8,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "YipitData",
@@ -2085,7 +2250,7 @@
       "status": "Complete",
       "examined": 41,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Plane",
@@ -2094,7 +2259,7 @@
       "status": "Complete",
       "examined": 35,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "PostHog",
@@ -2103,7 +2268,7 @@
       "status": "Complete",
       "examined": 11,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Supabase",
@@ -2112,7 +2277,7 @@
       "status": "Complete",
       "examined": 81,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "n8n",
@@ -2121,7 +2286,7 @@
       "status": "Complete",
       "examined": 85,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Zapier",
@@ -2130,7 +2295,7 @@
       "status": "Complete",
       "examined": 6,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Zuora",
@@ -2139,7 +2304,7 @@
       "status": "Complete",
       "examined": 42,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Zscaler",
@@ -2148,7 +2313,7 @@
       "status": "Complete",
       "examined": 363,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Rubrik",
@@ -2157,7 +2322,7 @@
       "status": "Complete",
       "examined": 229,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Netskope",
@@ -2166,7 +2331,7 @@
       "status": "Complete",
       "examined": 131,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Canonical",
@@ -2175,16 +2340,16 @@
       "status": "Complete",
       "examined": 319,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Samsara",
       "kind": "greenhouse",
       "slug": "samsara",
       "status": "Complete",
-      "examined": 310,
+      "examined": 305,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "ImagineArt",
@@ -2193,7 +2358,7 @@
       "status": "Complete",
       "examined": 27,
       "relevant": 1,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Weave",
@@ -2202,7 +2367,7 @@
       "status": "Complete",
       "examined": 21,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Kantiv",
@@ -2211,7 +2376,7 @@
       "status": "Complete",
       "examined": 9,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Spector.ai",
@@ -2220,7 +2385,7 @@
       "status": "Complete",
       "examined": 7,
       "relevant": 1,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "UiPath",
@@ -2229,7 +2394,7 @@
       "status": "Complete",
       "examined": 115,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Xsolla",
@@ -2238,7 +2403,7 @@
       "status": "Complete",
       "examined": 182,
       "relevant": 1,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Interview Kickstart",
@@ -2247,7 +2412,7 @@
       "status": "Complete",
       "examined": 11,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Bolna AI",
@@ -2256,7 +2421,7 @@
       "status": "Complete",
       "examined": 9,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Freehand",
@@ -2265,7 +2430,7 @@
       "status": "Complete",
       "examined": 13,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Glomopay",
@@ -2274,7 +2439,7 @@
       "status": "Complete",
       "examined": 10,
       "relevant": 1,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Konovo",
@@ -2283,7 +2448,7 @@
       "status": "Complete",
       "examined": 25,
       "relevant": 1,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Plotline",
@@ -2292,7 +2457,7 @@
       "status": "Complete",
       "examined": 17,
       "relevant": 1,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Sprinto",
@@ -2301,16 +2466,16 @@
       "status": "Complete",
       "examined": 25,
       "relevant": 3,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Sarvam",
       "kind": "ashby",
       "slug": "sarvam",
       "status": "Complete",
-      "examined": 47,
+      "examined": 48,
       "relevant": 5,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Portcast",
@@ -2319,7 +2484,7 @@
       "status": "Complete",
       "examined": 5,
       "relevant": 1,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Almabase",
@@ -2328,16 +2493,16 @@
       "status": "Complete",
       "examined": 2,
       "relevant": 1,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "JumpCloud",
       "kind": "lever",
       "slug": "jumpcloud",
       "status": "Complete",
-      "examined": 33,
+      "examined": 32,
       "relevant": 1,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Whippy",
@@ -2346,7 +2511,7 @@
       "status": "Complete",
       "examined": 25,
       "relevant": 1,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Rwazi",
@@ -2355,7 +2520,7 @@
       "status": "Complete",
       "examined": 22,
       "relevant": 1,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "RevenueCat",
@@ -2364,7 +2529,7 @@
       "status": "Complete",
       "examined": 9,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Future Media",
@@ -2373,7 +2538,7 @@
       "status": "Complete",
       "examined": 5,
       "relevant": 4,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Percona",
@@ -2382,7 +2547,7 @@
       "status": "Complete",
       "examined": 13,
       "relevant": 2,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Drivetrain",
@@ -2391,16 +2556,16 @@
       "status": "Complete",
       "examined": 37,
       "relevant": 1,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "HighLevel",
       "kind": "lever",
       "slug": "gohighlevel",
       "status": "Complete",
-      "examined": 89,
+      "examined": 88,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Chapters",
@@ -2409,7 +2574,7 @@
       "status": "Complete",
       "examined": 6,
       "relevant": 2,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Moxie",
@@ -2418,7 +2583,7 @@
       "status": "Complete",
       "examined": 6,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "OpenAI",
@@ -2427,16 +2592,16 @@
       "status": "Complete",
       "examined": 885,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Anthropic",
       "kind": "greenhouse",
       "slug": "anthropic",
       "status": "Complete",
-      "examined": 681,
+      "examined": 680,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Cloudflare",
@@ -2445,7 +2610,7 @@
       "status": "Complete",
       "examined": 541,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Notion",
@@ -2454,7 +2619,7 @@
       "status": "Complete",
       "examined": 173,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Vercel",
@@ -2463,7 +2628,7 @@
       "status": "Complete",
       "examined": 84,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Figma",
@@ -2472,7 +2637,7 @@
       "status": "Complete",
       "examined": 137,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Databricks",
@@ -2481,7 +2646,7 @@
       "status": "Complete",
       "examined": 837,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "MongoDB",
@@ -2490,7 +2655,7 @@
       "status": "Complete",
       "examined": 434,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "GitLab",
@@ -2499,25 +2664,34 @@
       "status": "Complete",
       "examined": 229,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Grafana Labs",
       "kind": "greenhouse",
       "slug": "grafanalabs",
       "status": "Complete",
-      "examined": 133,
+      "examined": 128,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     },
     {
       "company": "Elastic",
       "kind": "greenhouse",
       "slug": "elastic",
       "status": "Complete",
-      "examined": 366,
+      "examined": 367,
       "relevant": 0,
-      "checkedAt": "2026-12-08T09:08:12+00:00"
+      "checkedAt": "2026-12-08T10:16:09+00:00"
+    },
+    {
+      "company": "Rocketlane",
+      "kind": "kula",
+      "slug": "rocketlane",
+      "status": "Complete",
+      "examined": 40,
+      "relevant": 2,
+      "checkedAt": "2026-12-08T10:16:09+00:00"
     }
   ],
   "observations": [
@@ -2616,9 +2790,15 @@
       "confirmed": 18,
       "internationalConfirmed": 11,
       "sourceFailures": 0
+    },
+    {
+      "checkedAt": "2026-12-08T10:16:09+00:00",
+      "confirmed": 20,
+      "internationalConfirmed": 11,
+      "sourceFailures": 0
     }
   ],
-  "confirmedCount": 18,
+  "confirmedCount": 20,
   "internationalConfirmedCount": 11,
   "paidSearchCalls": 0,
   "scanDateIst": "2026-12-08"
