@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.ashbyhq.com https://api.lever.co https://boards-api.greenhouse.io https://api.smartrecruiters.com; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>mr.x · Opportunities</title>
@@ -30,8 +30,8 @@
       <label><span class="sr-only">Location</span><select id="location"><option value="all">All locations</option><option value="chennai">Chennai</option><option value="bengaluru">Bengaluru</option><option value="remote">Remote India</option></select></label>
       <label><span class="sr-only">Minimum match</span><select id="minimum"><option value="0">All matches</option><option value="65">65% match and above</option><option value="80">80% match and above</option></select></label>
     </section>
-    <div id="content" aria-live="polite"><p class="loading">Reading employer research…</p></div>
-    <footer><span>Only current employer evidence counts.</span><span>Match scores are research aids, not hiring probabilities.</span></footer>
+    <div id="content"><p class="loading">Reading employer research…</p></div>
+    <footer><a class="back-top" href="#main">Back to filters</a><span>Only current employer evidence counts.</span><span>Match scores are research aids, not hiring probabilities.</span></footer>
   </main>
   <div id="toast" role="status" aria-live="polite"></div>
   <noscript>Enable JavaScript to filter roles. The public research is available in data/jobs.json.</noscript>

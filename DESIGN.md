@@ -103,13 +103,13 @@ The same Inter/system sans-serif stack handles headings, body and labels. Inter 
 
 Page headings use the headline role; role titles use the title role. Supporting text ranges from compact labels (11–13px) to body text. Scores use tabular numerals (27px, weight 550); source counts and evidence dates also use tabular numerals. Headings use sentence case and slightly tightened spacing.
 
-At mobile widths, page headings shrink to 29px, role titles to 17px and scores to 23px. Supporting paragraphs have observed reading limits of 65–75ch, depending on context.
+At mobile widths, page headings use 27px, role titles 19px and evidence-match scores 14px. Supporting paragraphs have observed reading limits of 65–75ch, depending on context.
 
 ## Layout
 
-Desktop navigation is fixed at 232px wide. The main workspace has matching left offset, 48px side padding and a 1650px maximum width. Its top bar is 85px tall. Role rows use a two-column grid: flexible role content and a right-aligned score/save column; actions and expanded evidence span both columns. Rows have 24px padding.
+Desktop navigation is fixed at 232px wide. The main workspace has matching left offset, 48px side padding and a 1650px maximum width. Its top bar is 85px tall. Company headings group related roles. Each role summary places its title beside a compact evidence-match score on desktop, followed by bullets for location, supported experience, published pay and a gap to check. Read details and Save sit in the action row. Summaries have 24px padding.
 
-At widths up to 1100px, navigation narrows to 200px, main padding becomes 28px, headings stack and search occupies a full filter row. At widths up to 760px, navigation becomes a horizontal row above the workspace, main padding becomes 20px, the top bar becomes 65px tall, and row padding becomes 20px by 17px. Profile facts stack; source tables scroll horizontally. On mobile, each match-table row puts component and points first, then stacks its full evidence below; column headers remain available to assistive technology. Above 1500px, main padding grows to 64px.
+At widths up to 1100px, navigation narrows to 200px, main padding becomes 28px, headings stack and search occupies a full filter row. At widths up to 760px, navigation is fixed at the bottom with safe-area padding, visible counts and labelled icons. The brand and refresh action share the top strip; main padding is 16px and role-summary padding is 20px by 18px. Titles occupy the full width and the score moves below them. Profile facts stack; source tables scroll horizontally. On mobile, each match-table row puts component and points first, then stacks its full evidence below; column headers remain available to assistive technology. Above 1500px, main padding grows to 64px.
 
 ## Elevation & Depth
 
@@ -127,7 +127,7 @@ Refresh and recovery actions use outlined, transparent quiet buttons. Save butto
 
 ### Navigation
 
-Desktop navigation uses icon-and-text buttons with a distinct active fill. The active view has `aria-current="page"`. Mobile buttons remain text-labelled; numeric counts and the profile icon are hidden to conserve width.
+Desktop navigation uses icon-and-text buttons with a distinct active fill. The active view has `aria-current="page"`. Mobile buttons retain text labels, icons and numeric counts in a fixed five-item bottom navigation.
 
 ### Fields
 
@@ -135,7 +135,7 @@ Search and native selects use white backgrounds, fine borders and control-radius
 
 ### Role rows and evidence
 
-Company metadata precedes the role title. Location, unverified pay and supported-skill tags follow it. A numeric score is labelled evidence match. Inline evidence is controlled by a button with `aria-expanded` and `aria-controls`; expanding or saving restores focus to the initiating control after rendering.
+A shared company heading and research disclosure precede its role rows. Location, published-pay wording, supported experience and a gap appear as bullets below each title. A numeric score is labelled evidence match. A stretched native button opens details from the summary; the separate Save action retains its own click and focus. Closing details returns to the role and restores focus to its open button.
 
 ### Feedback and accessibility
 
@@ -145,7 +145,7 @@ Color transitions (140ms ease-out) and the clipped detail reveal (180ms ease-out
 
 The listing reader expands in the role row. Employer terms use a two-column definition list on desktop and one column on mobile; published description headings and lists follow in a readable measure. Match evidence remains below the employer text. Loading, retry and refresh preserve keyboard focus and show a specific status.
 
-Global remote is a separate navigation item and result collection. The mobile navigation uses two rows. Its filters and count stay independent of Discover; Saved can include either collection with a scope label.
+Global remote is a separate navigation item and result collection. The mobile navigation stays within thumb reach at the bottom. Its filters and count stay independent of Discover; Saved can include either collection with a scope label.
 
 ## Do's and Don'ts
 
@@ -155,3 +155,5 @@ Global remote is a separate navigation item and result collection. The mobile na
 - Do keep animation inside the existing motion-preference query.
 - Don't add shadows to resting role rows or use color alone to communicate a saved state or problem.
 - Don't present evidence-match scores as hiring probabilities.
+
+Expanded descriptions use document scrolling, with a sticky title and Close details action. Company research is shown once per company, preserves its disclosure state and has its own close control. Sources distinguish automated employer feeds from dated manual checks of separate career systems.

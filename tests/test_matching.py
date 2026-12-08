@@ -32,6 +32,12 @@ class MatchingTests(unittest.TestCase):
         for title in ['Performance Marketing Analyst', 'Marketing Associate', 'Lead - Product Marketing', 'Assistant Marketing Manager', 'SEO Specialist']:
             self.assertFalse(eligible(title, 'Bengaluru', description(), PROFILE), title)
 
+    def test_marketing_titles_do_not_admit_product_management(self):
+        for title in ['Sr.Product Manager – Marketing OS, LeadGen','Senior Product Manager, User Acquisition','Graduate Marketing Manager','Talent Acquisition Manager']:
+            self.assertFalse(eligible(title,'Bengaluru',description(),PROFILE),title)
+        for title in ['Manager - Content Marketing','Head of PPC','Senior Product Marketing Manager']:
+            self.assertTrue(eligible(title,'Bengaluru',description(),PROFILE),title)
+
     def test_remote_office_requirement_not_hidden(self):
         self.assertFalse(eligible('Growth Marketing Manager', 'Remote India', 'Must relocate to our office.', PROFILE))
 
@@ -42,8 +48,16 @@ class MatchingTests(unittest.TestCase):
             self.assertFalse(international_eligible('Head of Marketing',location,description(),True,PROFILE))
         self.assertFalse(international_eligible('Head of Marketing','Global (remote)','Must reside in the United States.',True,PROFILE))
         self.assertFalse(international_eligible('Head of Marketing','Global (remote)','Role is not open to India.',True,PROFILE))
+        self.assertFalse(international_eligible('Head of Marketing','Worldwide (remote)','This role will be located remotely within the U.S.',True,PROFILE))
         self.assertFalse(international_eligible('Marketing Analyst','Global (remote)',description(),True,PROFILE))
         self.assertFalse(international_eligible('Head of Marketing','Global',description(),False,PROFILE))
+
+    def test_sales_growth_titles_are_not_marketing(self):
+        for title,department in [('Regional Director, Enterprise, Growth','Sales'),('Head of Growth','Sales')]:
+            posting=dict(title=title,department=department,description=description(),location='Bengaluru',remote=False)
+            self.assertIsNone(search_lane(posting,PROFILE))
+        posting.update(title='Head of Growth',department='Marketing')
+        self.assertEqual(search_lane(posting,PROFILE),'primary')
 
     def test_primary_location_wins_without_duplicating_remote(self):
         posting=dict(title='Marketing Manager',location='Bangalore, India (remote)',description=description(),remote=True)
@@ -61,6 +75,11 @@ class MatchingTests(unittest.TestCase):
         self.assertEqual(sum(category['points'] for category in fit['categories']), fit['total'])
         self.assertEqual(fit['salary'], 'Not verified; target not set')
         self.assertEqual(fit['total'], 90)
+
+    def test_experience_range_written_with_to_is_recognized(self):
+        fit=assess(dict(description=description('4 to 7 years in inbound, demand generation, or growth marketing.'),title='Growth Marketing Manager',location='Bengaluru'),PROFILE)
+        scope=next(category for category in fit['categories'] if category['name']=='Experience and scope')
+        self.assertIn('employer minimum: 4',scope['evidence'])
 
     def test_mandatory_unconfirmed_tool_remains_a_gap(self):
         fit = assess({'description':description('Hands-on experience with Marketo is required.'),'title':'Marketing Manager','location':'Chennai'}, PROFILE)

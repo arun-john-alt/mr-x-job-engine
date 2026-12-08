@@ -16,6 +16,11 @@ export function sourceEndpoint(value) {
 
 function identity(value) {
   const url = new URL(value);
+  const customBoards={'databricks.com':'databricks','www.mongodb.com':'mongodb','jobs.elastic.co':'elastic'};
+  const ids=url.searchParams.getAll('gh_jid');
+  if (customBoards[url.hostname] && ids.length && new Set(ids).size===1 && /^\d+$/.test(ids[0]) && !url.username && !url.password && url.protocol==='https:') return `greenhouse:${customBoards[url.hostname]}:${ids[0]}`;
+  const greenhouse=url.pathname.match(/^\/([\w-]+)\/jobs\/(\d+)\/?$/);
+  if (['job-boards.greenhouse.io','boards.greenhouse.io'].includes(url.hostname) && greenhouse) return `greenhouse:${greenhouse[1]}:${greenhouse[2]}`;
   return `${url.hostname}${url.pathname.replace(/\/application\/?$/, '').replace(/\/$/, '')}`.toLowerCase();
 }
 
@@ -94,7 +99,7 @@ export async function loadListing(job, fetcher = fetch) {
         const response = await fetcher(url,{signal:controller.signal,mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
         if (!response.ok) throw new Error('Employer request failed');
         const text = await response.text();
-        if (text.length > 12_000_000) throw new Error('Employer response exceeds the reader limit');
+        if (text.length > (new URL(url).pathname.endsWith('/openai') ? 24_000_000 : 12_000_000)) throw new Error('Employer response exceeds the reader limit');
         return JSON.parse(text);
       } finally {clearTimeout(timeout);}
     })();

@@ -15,9 +15,9 @@ except ModuleNotFoundError:
 
 ROOT = Path(__file__).resolve().parents[1]
 IST = ZoneInfo('Asia/Kolkata')
-ROLE = re.compile(r'(?:head|director|vp|vice president|chief).*market|(?:digital|growth|performance|product|field|lifecycle|revenue|demand|paid|seo|search|acquisition).*market|market.*(?:manager|lead|head|director)|demand generation|paid media|(?:growth|demand generation|paid media|acquisition|seo|sem).*(?:manager|director)|(?:head|director|vp|vice president).*growth|chief marketing|\bcmo\b', re.I)
+ROLE = re.compile(r'\bmarketing\b|\bgrowth\b|\bdemand generation\b|\bpaid (?:media|social|acquisition)\b|\bacquisition\b|\bseo\b|\bsem\b|\bppc\b|\blifecycle\b|\bcmo\b', re.I)
 SENIORITY = re.compile(r'\bmanager\b|\bdirector\b|\bhead\b|\bvp\b|vice president|chief marketing|\bcmo\b', re.I)
-JUNIOR = re.compile(r'\bintern(?:ship)?\b|\btrainee\b|\bjunior\b|\bentry.level\b', re.I)
+JUNIOR = re.compile(r'\bintern(?:ship)?\b|\btrainee\b|\bjunior\b|\bentry.level|\bgraduate\b', re.I)
 
 
 def timestamp(stamp):
@@ -39,9 +39,9 @@ def contains(text, phrase):
 
 def eligible(title, location, description, profile):
     if (not ROLE.search(title) or not SENIORITY.search(title) or JUNIOR.search(title)
-            or re.search(r'\bassistant\b', title, re.I)):
+            or re.search(r'\bassistant\b|\bproduct\s+(?:manager|management)\b', title, re.I)):
         return False
-    if re.search(r'\b(?:sales|engineering|developer|recruitment)\b', title, re.I) and not re.search(r'marketing|demand|paid media', title, re.I):
+    if re.search(r'\b(?:sales|engineering|developer|recruitment|recruiting|talent)\b', title, re.I) and not re.search(r'marketing|demand|paid media', title, re.I):
         return False
     local_cities = [city for city in profile['locations'] if city != 'Fully remote India']
     if any(contains(location, city) or city == 'Bengaluru' and contains(location, 'Bangalore') for city in local_cities):
@@ -69,12 +69,18 @@ def international_eligible(title, location, description, remote, profile):
     restriction = r'(?:must|only|restricted to|required to|need to|position (?:is )?based|role (?:is )?based).{0,70}(?:reside|resident|located|based|authoriz|citizen|United States|\bUSA?\b|Canada|United Kingdom|Europe|Singapore|Australia)'
     if re.search(restriction, description, re.I):
         return False
+    if re.search(r'(?:this (?:role|position)|(?:applicants?|candidates?) (?:must|are required to|need to)).{0,55}(?:located|based|reside|authorized).{0,45}(?:United States|U\.S\.|United Kingdom|Canada|Australia|Singapore|Europe)', description, re.I):
+        return False
     if re.search(r'(?:not (?:available|open)|cannot (?:hire|employ)|excluding).{0,30}India', description, re.I):
         return False
     return True
 
 
 def search_lane(posting, profile):
+    if re.search(r'\b(?:sales|engineering|recruiting|talent|human resources)\b',posting.get('department',''),re.I) and not re.search(r'marketing|demand generation|paid media|ppc|seo',posting['title'],re.I):
+        return None
+    if re.search(r'\b(?:regional|enterprise|account|commercial)\b',posting['title'],re.I) and not re.search(r'marketing|demand generation|paid media|ppc|seo',posting['title'],re.I):
+        return None
     if eligible(posting['title'], posting['location'], posting['description'], profile):
         return 'primary'
     if international_eligible(posting['title'], posting['location'], posting['description'], posting.get('remote',False), profile):
@@ -106,7 +112,8 @@ def assess(posting, profile):
             if not accepted_alternative:
                 requirements.append(tool + ' experience is not established by the CV')
                 break
-    years = [int(match) for match in re.findall(r'(\d{1,2})\s*(?:\+|[-–]\s*\d+)?\s*years?\s*(?:of\s+)?(?:relevant\s+|professional\s+|digital marketing\s+|marketing\s+)?experience', description, re.I)]
+    years = [int(match) for match in re.findall(r'(\d{1,2})\s*(?:\+|(?:[-–]|to)\s*\d+)?\s*years?\s*(?:of\s+)?(?:relevant\s+|professional\s+|digital marketing\s+|marketing\s+)?experience', description, re.I)]
+    years += [int(match) for match in re.findall(r'(\d{1,2})\s*(?:\+|(?:[-–]|to)\s*\d+)?\s*years?\s+(?:in|of)\s+(?:inbound|marketing|demand generation|growth marketing|paid media)',description,re.I)]
     minimum = max(years, default=0)
     if minimum > profile['experienceYears']:
         requirements.append(f'Advertised {minimum}+ years exceeds the {profile["experienceYears"]} years documented through {profile["profileAsOf"]}; later experience needs confirmation')
@@ -143,7 +150,7 @@ def reconcile(previous, confirmed, now):
 
 
 def collect(board, profile):
-    cfg = dict(allowedHosts=list(connectors.API_HOSTS | connectors.JOB_HOSTS), requestDelaySeconds=0.3, maxPageFetches=25, maxResponseBytes=12_000_000 if board['slug']=='n8n' else 2_000_000)
+    cfg = dict(allowedHosts=list(connectors.API_HOSTS | connectors.JOB_HOSTS), requestDelaySeconds=0.3, maxPageFetches=25, maxResponseBytes=24_000_000 if board['slug']=='openai' else 12_000_000)
     if board.get('host'):
         cfg['allowedHosts'].append(board['host'])
     return connectors.safe_collect(board, cfg, network)
@@ -158,7 +165,7 @@ def scan(root=ROOT):
     previous = json.loads(path.read_text()) if path.exists() else dict(jobs=[], observations=[])
     now = dt.datetime.now(dt.timezone.utc)
     stamp = now.isoformat(timespec='seconds')
-    configuration_hash = hashlib.sha256(json.dumps([profile, boards, 'manager-global-compensation-v3'], sort_keys=True).encode()).hexdigest()
+    configuration_hash = hashlib.sha256(json.dumps([profile, boards, 'company-groups-remote-v10'], sort_keys=True).encode()).hexdigest()
     last = timestamp(previous.get('checkedAt'))
     if last and previous.get('configurationHash') == configuration_hash and 0 <= (now - last).total_seconds() < 25 * 60:
         print('Employer scan cooldown: existing evidence retained.')

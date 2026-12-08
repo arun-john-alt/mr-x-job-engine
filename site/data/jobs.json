@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "candidate": "mr.x",
-  "checkedAt": "2026-12-08T03:02:18+00:00",
-  "configurationHash": "a908211ddf818e1bbc6e85c078acbba434d593cdf6a0db4e85a850180122eac1",
+  "checkedAt": "2026-12-08T09:08:12+00:00",
+  "configurationHash": "71df1ef23a33f18764678a6c7a92f2c205ad8a1cecc8e4cd6b28e20c1171e867",
   "profile": {
     "name": "mr.x",
     "profileAsOf": "2026-06",
@@ -172,7 +172,7 @@
             "name": "Experience and scope",
             "weight": 20,
             "points": 18,
-            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: 4"
           },
           {
             "name": "Industry",
@@ -203,9 +203,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T03:02:18+00:00"
+        "checkedAt": "2026-12-08T09:08:12+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T03:02:18+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-17",
       "availability": "confirmed"
@@ -268,9 +268,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T03:02:18+00:00"
+        "checkedAt": "2026-12-08T09:08:12+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T03:02:18+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "",
       "availability": "confirmed"
@@ -335,9 +335,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T03:02:18+00:00"
+        "checkedAt": "2026-12-08T09:08:12+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T03:02:18+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "",
       "availability": "confirmed"
@@ -401,9 +401,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T03:02:18+00:00"
+        "checkedAt": "2026-12-08T09:08:12+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T03:02:18+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-07",
       "availability": "confirmed"
@@ -467,9 +467,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T03:02:18+00:00"
+        "checkedAt": "2026-12-08T09:08:12+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T03:02:18+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "",
       "availability": "confirmed"
@@ -479,7 +479,7 @@
       "company": "Sarvam",
       "lane": "primary",
       "remote": false,
-      "title": "Senior Manager - Growth Marketing",
+      "title": "Senior Manager, Growth Marketing",
       "location": "Bengaluru",
       "url": "https://jobs.ashbyhq.com/sarvam/17d13aaa-2faf-40de-82e5-da894ead0856",
       "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/sarvam?includeCompensation=true",
@@ -532,11 +532,74 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T03:02:18+00:00"
+        "checkedAt": "2026-12-08T09:08:12+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T03:02:18+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-08-19",
+      "availability": "confirmed"
+    },
+    {
+      "id": "7d1c59e5975275c0",
+      "company": "Drivetrain",
+      "lane": "primary",
+      "remote": true,
+      "title": "Product Marketing Manager",
+      "location": "India (fully remote India)",
+      "url": "https://jobs.lever.co/drivetrain/ba7f3003-5832-41c8-accd-3f5a174d68d6",
+      "sourceUrl": "https://api.lever.co/v0/postings/drivetrain/ba7f3003-5832-41c8-accd-3f5a174d68d6",
+      "descriptionHash": "1a807031fdbca0d2aa121611acdc05b4c67068f38f9746b992dd44a5ff2d7094",
+      "excerpt": "Drivetrain is on a mission to empower businesses to make better decisions. Our financial planning & decision-making platform helps companies scale and achieve their targets predictably. Drivetrain is a remote-first company headquartered in the San Francisco Bay Area. Founded in 2021 by a couple of ex-Googlers, Drivetrain is a fast-growing company on a trajectory for success with backing from leading venture capital firms. Drivetrain provides a great culture for its employees to thrive in and be happy. 💜 Remote-friendly: Drivetrain",
+      "fit": {
+        "total": 61,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 35,
+            "points": 18,
+            "evidence": "Demand and lifecycle, Commercial strategy, Measurement"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 20,
+            "points": 0,
+            "evidence": "No named tool overlap established"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 18,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
+          },
+          {
+            "name": "Industry",
+            "weight": 15,
+            "points": 15,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "India (fully remote India)"
+          }
+        ],
+        "supported": [
+          "Demand and lifecycle",
+          "Commercial strategy",
+          "Measurement"
+        ],
+        "gaps": [],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-08T09:08:12+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "",
       "availability": "confirmed"
     },
     {
@@ -607,9 +670,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T03:02:18+00:00"
+        "checkedAt": "2026-12-08T09:08:12+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T03:02:18+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-19",
       "availability": "confirmed"
@@ -671,9 +734,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T03:02:18+00:00"
+        "checkedAt": "2026-12-08T09:08:12+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T03:02:18+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-16",
       "availability": "confirmed"
@@ -735,9 +798,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T03:02:18+00:00"
+        "checkedAt": "2026-12-08T09:08:12+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T03:02:18+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-09",
       "availability": "confirmed"
@@ -797,9 +860,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T03:02:18+00:00"
+        "checkedAt": "2026-12-08T09:08:12+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T03:02:18+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "",
       "availability": "confirmed"
@@ -864,9 +927,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T03:02:18+00:00"
+        "checkedAt": "2026-12-08T09:08:12+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T03:02:18+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-18",
       "availability": "confirmed"
@@ -928,9 +991,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T03:02:18+00:00"
+        "checkedAt": "2026-12-08T09:08:12+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T03:02:18+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-03",
       "availability": "confirmed"
@@ -965,7 +1028,7 @@
             "name": "Experience and scope",
             "weight": 20,
             "points": 15,
-            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: 4"
           },
           {
             "name": "Industry",
@@ -995,9 +1058,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T03:02:18+00:00"
+        "checkedAt": "2026-12-08T09:08:12+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T03:02:18+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-07-05",
       "availability": "confirmed"
@@ -1007,7 +1070,7 @@
       "company": "Sarvam",
       "lane": "primary",
       "remote": false,
-      "title": "Product Marketing Manager",
+      "title": "Product Marketing Manager, Enterprise Products",
       "location": "Bengaluru",
       "url": "https://jobs.ashbyhq.com/sarvam/ae56bf44-44fd-4966-afe0-eeaceb3bfb20",
       "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/sarvam?includeCompensation=true",
@@ -1032,7 +1095,7 @@
             "name": "Experience and scope",
             "weight": 20,
             "points": 15,
-            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: 6"
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: 4"
           },
           {
             "name": "Industry",
@@ -1059,9 +1122,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T03:02:18+00:00"
+        "checkedAt": "2026-12-08T09:08:12+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T03:02:18+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-06-03",
       "availability": "confirmed"
@@ -1123,9 +1186,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T03:02:18+00:00"
+        "checkedAt": "2026-12-08T09:08:12+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T03:02:18+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "",
       "availability": "confirmed"
@@ -1191,11 +1254,80 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T03:02:18+00:00"
+        "checkedAt": "2026-12-08T09:08:12+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T03:02:18+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-03",
+      "availability": "confirmed"
+    },
+    {
+      "id": "d0fb13bf3b9e98b5",
+      "company": "Future Media",
+      "lane": "international",
+      "remote": true,
+      "title": "Senior PPC Manager",
+      "location": "Global (remote)",
+      "url": "https://jobs.ashbyhq.com/futuremedia/e7b84ba1-6b5c-4b95-8577-61f717fa673f",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/futuremedia?includeCompensation=true",
+      "descriptionHash": "bcf2ba341bf3b676830c64e9ac79dcdbee0d8bd032d158cfd3f243191584494c",
+      "excerpt": "ABOUT FUTUREMEDIA FutureMedia is a global product portfolio company building practical digital products used by millions of people worldwide. Our products span career, self-discovery, productivity, and digital essentials. We build them by bringing product, engineering, design, data, and growth together around real user needs and shared business goals. We take responsibility for outcomes, learn through experimentation, and believe good ideas can come from any teammate. Right now, FutureMedia is looking for a Senior of PPC to own and scale our",
+      "fit": {
+        "total": 51,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 35,
+            "points": 23,
+            "evidence": "Paid acquisition, Commercial strategy, Measurement, Leadership"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 20,
+            "points": 0,
+            "evidence": "Google Ads"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: 5"
+          },
+          {
+            "name": "Industry",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Product/SaaS context needs confirmation"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 8,
+            "evidence": "Global (remote)"
+          }
+        ],
+        "supported": [
+          "Paid acquisition",
+          "Commercial strategy",
+          "Measurement",
+          "Leadership",
+          "Google Ads"
+        ],
+        "gaps": [
+          "sql experience is not established by the CV",
+          "People-management responsibility is not established in this description",
+          "Worldwide/APAC remote scope is stated; confirm India engagement, working hours and location-specific pay before pursuing"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-08T09:08:12+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-11-07",
       "availability": "confirmed"
     },
     {
@@ -1256,11 +1388,81 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T03:02:18+00:00"
+        "checkedAt": "2026-12-08T09:08:12+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T03:02:18+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-07",
+      "availability": "confirmed"
+    },
+    {
+      "id": "8c09e77f69445260",
+      "company": "Future Media",
+      "lane": "international",
+      "remote": true,
+      "title": "Head of PPC",
+      "location": "Global (remote)",
+      "url": "https://jobs.ashbyhq.com/futuremedia/ce782baf-ee09-48d4-b80e-68939e198160",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/futuremedia?includeCompensation=true",
+      "descriptionHash": "1a51b051c32593dd88fd2e82ae2780c7a3048df554d3c59da3d6e5ea455fff42",
+      "excerpt": "About FutureMedia FutureMedia is a global product portfolio company building practical digital products used by millions of people worldwide. Our products span career, self-discovery, productivity, and digital essentials. We build them by bringing product, engineering, design, data, and growth together around real user needs and shared business goals. We take responsibility for outcomes, learn through experimentation, and believe good ideas can come from any teammate. Right now, FutureMedia is looking for a Head of PPC to own and scale our",
+      "fit": {
+        "total": 48,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 35,
+            "points": 23,
+            "evidence": "Paid acquisition, Commercial strategy, Measurement, Leadership"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 20,
+            "points": 0,
+            "evidence": "Google Ads"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 12,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: 8"
+          },
+          {
+            "name": "Industry",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Product/SaaS context needs confirmation"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 8,
+            "evidence": "Global (remote)"
+          }
+        ],
+        "supported": [
+          "Paid acquisition",
+          "Commercial strategy",
+          "Measurement",
+          "Leadership",
+          "Google Ads"
+        ],
+        "gaps": [
+          "sql experience is not established by the CV",
+          "Advertised 8+ years exceeds the 7 years documented through 2026-06; later experience needs confirmation",
+          "People-management responsibility is not established in this description",
+          "Worldwide/APAC remote scope is stated; confirm India engagement, working hours and location-specific pay before pursuing"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-08T09:08:12+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-11-13",
       "availability": "confirmed"
     },
     {
@@ -1321,11 +1523,146 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T03:02:18+00:00"
+        "checkedAt": "2026-12-08T09:08:12+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T03:02:18+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-17",
+      "availability": "confirmed"
+    },
+    {
+      "id": "3fd78415c8be2019",
+      "company": "Whippy",
+      "lane": "international",
+      "remote": true,
+      "title": "Quantitative Marketing Manager",
+      "location": "Remote - Worldwide",
+      "url": "https://jobs.ashbyhq.com/whippy/32f11a25-0dc3-4572-877d-6c6938289234",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/whippy?includeCompensation=true",
+      "descriptionHash": "aa45b476c3c6959b8ae8e4e8d68783ba19222b43382d10bbabfb5714f707be3a",
+      "excerpt": "Hi, I'm David, CEO and co-founder of Whippy. I'm hiring a Quantitative Marketing Manager to own the story of what Whippy is worth to a staffing company, prove it with numbers, and turn it into deals, retention, and upsells. WHY I'M HIRING Whippy is bootstrapped, profitable, and the category leader in AI communication for staffing, with over 1,000 customers and new industries opening behind it. Today, a lot of our marketing still comes from me. I wrote our case studies",
+      "fit": {
+        "total": 46,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 35,
+            "points": 18,
+            "evidence": "Demand and lifecycle, Commercial strategy, Measurement"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 20,
+            "points": 0,
+            "evidence": "No named tool overlap established"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
+          },
+          {
+            "name": "Industry",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Product/SaaS context needs confirmation"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 8,
+            "evidence": "Remote - Worldwide"
+          }
+        ],
+        "supported": [
+          "Demand and lifecycle",
+          "Commercial strategy",
+          "Measurement"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description",
+          "Worldwide/APAC remote scope is stated; confirm India engagement, working hours and location-specific pay before pursuing"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-08T09:08:12+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-11-26",
+      "availability": "confirmed"
+    },
+    {
+      "id": "dda163ef9df7a213",
+      "company": "Percona",
+      "lane": "international",
+      "remote": true,
+      "title": "Product Marketing Manager - MongoDB (Remote)",
+      "location": "Worldwide (remote)",
+      "url": "https://jobs.ashbyhq.com/percona/01fe8a03-ba07-4419-b8d5-42c3c74c0b4b",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/percona?includeCompensation=true",
+      "descriptionHash": "8cf660effffaf66863e8b52461c265896ddfda8bb029932fef1be9c7c44a4b39",
+      "excerpt": "MongoDB is the leading document database, and organizations running it are asking hard questions about licensing, lock-in, and the cost of MongoDB Atlas and Enterprise Advanced. The Percona for MongoDB Product Marketing Manager owns how Percona answers those questions with Percona Server for MongoDB. You will be the voice of the Percona for MongoDB customer inside the product team and the voice of Percona for MongoDB to analysts, the community, prospects, and our sales team. You sit with Percona's MongoDB",
+      "fit": {
+        "total": 44,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 35,
+            "points": 6,
+            "evidence": "Commercial strategy"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 20,
+            "points": 0,
+            "evidence": "No named tool overlap established"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
+          },
+          {
+            "name": "Industry",
+            "weight": 15,
+            "points": 15,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 8,
+            "evidence": "Worldwide (remote)"
+          }
+        ],
+        "supported": [
+          "Commercial strategy"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description",
+          "Worldwide/APAC remote scope is stated; confirm India engagement, working hours and location-specific pay before pursuing"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [
+          {
+            "label": "Equity mentioned",
+            "evidence": "opportunity to participate in our equity incentive plan."
+          }
+        ],
+        "checkedAt": "2026-12-08T09:08:12+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-12-03",
       "availability": "confirmed"
     },
     {
@@ -1393,11 +1730,75 @@
       "availability": "confirmed"
     },
     {
+      "id": "c685caf96f78f89a",
+      "company": "Sprinto",
+      "lane": "primary",
+      "remote": true,
+      "title": "Manager - Content Marketing",
+      "location": "Bengaluru (remote)",
+      "url": "https://jobs.lever.co/Sprinto/438e57f0-5d7b-4984-92db-ff3f9e04b2e6",
+      "sourceUrl": "https://api.lever.co/v0/postings/Sprinto/438e57f0-5d7b-4984-92db-ff3f9e04b2e6",
+      "descriptionHash": "748d79fe217980de1e3e1ccc27cf8eaa49f789fed2c07eb4090f70d329639de5",
+      "excerpt": "Sprinto is an Autonomous Trust Platform that centralizes trust requirements across security frameworks, vendors, and customers. Sprinto autonomously executes tasks needed to maintain trust across compliance, audits, risk management, vendor risk, privacy, and AI governance, enabling organizations to maintain a strong, reliable trust posture without draining operational bandwidth and resources on repetitive tasks. Backed by top-tier investors such as Accel, Elevation, and Blume Ventures, we’ve raised $31.8M in funding to fuel our mission. Trusted by over 4,000 organizations across 75",
+      "fit": {
+        "total": 42,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 35,
+            "points": 12,
+            "evidence": "Demand and lifecycle, Measurement"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 20,
+            "points": 0,
+            "evidence": "No named tool overlap established"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
+          },
+          {
+            "name": "Industry",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Product/SaaS context needs confirmation"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bengaluru (remote)"
+          }
+        ],
+        "supported": [
+          "Demand and lifecycle",
+          "Measurement"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-08T09:08:12+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "",
+      "availability": "confirmed"
+    },
+    {
       "id": "70c7c54f073d2eed",
       "company": "Sarvam",
       "lane": "primary",
       "remote": false,
-      "title": "Product Marketing Manager - Health & Education",
+      "title": "Product Marketing Manager, Health & Education",
       "location": "Bengaluru",
       "url": "https://jobs.ashbyhq.com/sarvam/1226ba7f-50ec-4eb9-914e-dc034af52070",
       "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/sarvam?includeCompensation=true",
@@ -1446,11 +1847,206 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T03:02:18+00:00"
+        "checkedAt": "2026-12-08T09:08:12+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T03:02:18+00:00",
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-30",
+      "availability": "confirmed"
+    },
+    {
+      "id": "d945d77f0d9e3197",
+      "company": "Chapters",
+      "lane": "international",
+      "remote": true,
+      "title": "Creative Marketing Manager",
+      "location": "Global, Remote; Any of our Offices (Kyiv / Lviv / Warsaw)",
+      "url": "https://jobs.ashbyhq.com/Chapters/9710c7ff-7c3d-4c8c-92ae-0f52e8f60837",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/Chapters?includeCompensation=true",
+      "descriptionHash": "e1da453f5f321bc589c9a06f6a649bea535a59211962c3c3efee67299172d880",
+      "excerpt": "[https://app.ashbyhq.com/api/images/user-content/586ac3cb-f234-40cf-96fd-3daae8c41309/bfc51a5c-d15b-494b-a168-851f4185c928/%D0%B1%D0%B0%D0%BD%D0%B5%D1%80_%D0%B2%D0%B5%D1%80%D1%85.gif] HI! WE ARE CHAPTERS. Chapters is a multi-product tech company that spots big consumer problems and builds products that become part of everyday life for millions. Our goal is to build one of the world’s leading consumer tech companies, and the next generation of leaders who’ll build global businesses. We are looking for a Creative Marketing Manager to join our team and help build the next generation of creative production. Performance marketing is changing faster than ever. A few",
+      "fit": {
+        "total": 37,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 35,
+            "points": 6,
+            "evidence": "Paid acquisition"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 20,
+            "points": 0,
+            "evidence": "No named tool overlap established"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 18,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
+          },
+          {
+            "name": "Industry",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Product/SaaS context needs confirmation"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 8,
+            "evidence": "Global, Remote; Any of our Offices (Kyiv / Lviv / Warsaw)"
+          }
+        ],
+        "supported": [
+          "Paid acquisition"
+        ],
+        "gaps": [
+          "Worldwide/APAC remote scope is stated; confirm India engagement, working hours and location-specific pay before pursuing"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-08T09:08:12+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-11-03",
+      "availability": "confirmed"
+    },
+    {
+      "id": "698a6cb0b4734f39",
+      "company": "Chapters",
+      "lane": "international",
+      "remote": true,
+      "title": "Organic Growth Manager (Social Media)",
+      "location": "Global, Remote",
+      "url": "https://jobs.ashbyhq.com/Chapters/6a87b2f3-1bc3-47ab-b95a-d600de0c4329",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/Chapters?includeCompensation=true",
+      "descriptionHash": "b63b82e5bb3b53d774e99cc482b65d2066ef5bee4660e56e03755597abb0bb59",
+      "excerpt": "[https://app.ashbyhq.com/api/images/user-content/586ac3cb-f234-40cf-96fd-3daae8c41309/bfc51a5c-d15b-494b-a168-851f4185c928/%D0%B1%D0%B0%D0%BD%D0%B5%D1%80_%D0%B2%D0%B5%D1%80%D1%85.gif] Hi! We are Chapters. Chapters is a multi-product tech company that spots big consumer problems and builds products that become part of everyday life for millions. Our goal is to build one of the world’s leading consumer tech companies, and the next generation of leaders who’ll build global businesses. We are looking for an Organic Growth Manager (Social Media) to join our team and help turn organic social into one of the key acquisition channels for Chapters products. Challenge",
+      "fit": {
+        "total": 37,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 35,
+            "points": 6,
+            "evidence": "Measurement"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 20,
+            "points": 0,
+            "evidence": "No named tool overlap established"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 18,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
+          },
+          {
+            "name": "Industry",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Product/SaaS context needs confirmation"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 8,
+            "evidence": "Global, Remote"
+          }
+        ],
+        "supported": [
+          "Measurement"
+        ],
+        "gaps": [
+          "Worldwide/APAC remote scope is stated; confirm India engagement, working hours and location-specific pay before pursuing"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-08T09:08:12+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-11-11",
+      "availability": "confirmed"
+    },
+    {
+      "id": "c38181a86f01a1f2",
+      "company": "Percona",
+      "lane": "international",
+      "remote": true,
+      "title": "Product Marketing Manager, MySQL",
+      "location": "Worldwide (remote)",
+      "url": "https://jobs.ashbyhq.com/percona/bd4ba8c4-0c13-4ac3-86c6-c4b502bf0a79",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/percona?includeCompensation=true",
+      "descriptionHash": "5aa28c0a8ee5409c5725080e34ddc08c79e296580a7361946b7ba896b236b2dc",
+      "excerpt": "Reports to: Head of MySQL Product & Engineering · Dotted line: Marketing · Location: Remote ABOUT THE ROLE MySQL is where Percona began, and it remains one of the most widely deployed databases in the world. This role owns how Percona grows and defends that position: with the large installed base of Percona Server for MySQL, Percona XtraDB Cluster and Percona XtraBackup users, and with organizations deciding what to do about end-of-life versions, Oracle's licensing and the cost of managed",
+      "fit": {
+        "total": 34,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 35,
+            "points": 6,
+            "evidence": "Commercial strategy"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 20,
+            "points": 0,
+            "evidence": "No named tool overlap established"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
+          },
+          {
+            "name": "Industry",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Product/SaaS context needs confirmation"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 8,
+            "evidence": "Worldwide (remote)"
+          }
+        ],
+        "supported": [
+          "Commercial strategy"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description",
+          "Worldwide/APAC remote scope is stated; confirm India engagement, working hours and location-specific pay before pursuing"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [
+          {
+            "label": "Equity mentioned",
+            "evidence": "opportunity to participate in our equity incentive plan."
+          }
+        ],
+        "checkedAt": "2026-12-08T09:08:12+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-08T09:08:12+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-12-03",
       "availability": "confirmed"
     }
   ],
@@ -1460,18 +2056,18 @@
       "kind": "smart",
       "slug": "Freshworks",
       "status": "Complete",
-      "examined": 23,
+      "examined": 24,
       "relevant": 0,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "MicroStrategy",
       "kind": "smart",
       "slug": "MicroStrategy1",
       "status": "Complete",
-      "examined": 11,
+      "examined": 12,
       "relevant": 0,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "OpenObserve",
@@ -1480,7 +2076,7 @@
       "status": "Complete",
       "examined": 8,
       "relevant": 0,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "YipitData",
@@ -1489,7 +2085,7 @@
       "status": "Complete",
       "examined": 41,
       "relevant": 0,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "Plane",
@@ -1498,7 +2094,7 @@
       "status": "Complete",
       "examined": 35,
       "relevant": 0,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "PostHog",
@@ -1507,7 +2103,7 @@
       "status": "Complete",
       "examined": 11,
       "relevant": 0,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "Supabase",
@@ -1516,7 +2112,7 @@
       "status": "Complete",
       "examined": 81,
       "relevant": 0,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "n8n",
@@ -1525,7 +2121,7 @@
       "status": "Complete",
       "examined": 85,
       "relevant": 0,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "Zapier",
@@ -1534,7 +2130,7 @@
       "status": "Complete",
       "examined": 6,
       "relevant": 0,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "Zuora",
@@ -1543,16 +2139,16 @@
       "status": "Complete",
       "examined": 42,
       "relevant": 0,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "Zscaler",
       "kind": "greenhouse",
       "slug": "zscaler",
       "status": "Complete",
-      "examined": 364,
+      "examined": 363,
       "relevant": 0,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "Rubrik",
@@ -1561,16 +2157,16 @@
       "status": "Complete",
       "examined": 229,
       "relevant": 0,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "Netskope",
       "kind": "greenhouse",
       "slug": "netskope",
       "status": "Complete",
-      "examined": 132,
+      "examined": 131,
       "relevant": 0,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "Canonical",
@@ -1579,16 +2175,16 @@
       "status": "Complete",
       "examined": 319,
       "relevant": 0,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "Samsara",
       "kind": "greenhouse",
       "slug": "samsara",
       "status": "Complete",
-      "examined": 311,
+      "examined": 310,
       "relevant": 0,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "ImagineArt",
@@ -1597,16 +2193,16 @@
       "status": "Complete",
       "examined": 27,
       "relevant": 1,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "Weave",
       "kind": "ashby",
       "slug": "weave",
       "status": "Complete",
-      "examined": 22,
+      "examined": 21,
       "relevant": 0,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "Kantiv",
@@ -1615,7 +2211,7 @@
       "status": "Complete",
       "examined": 9,
       "relevant": 0,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "Spector.ai",
@@ -1624,16 +2220,16 @@
       "status": "Complete",
       "examined": 7,
       "relevant": 1,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "UiPath",
       "kind": "ashby",
       "slug": "uipath",
       "status": "Complete",
-      "examined": 112,
+      "examined": 115,
       "relevant": 0,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "Xsolla",
@@ -1642,7 +2238,7 @@
       "status": "Complete",
       "examined": 182,
       "relevant": 1,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "Interview Kickstart",
@@ -1651,7 +2247,7 @@
       "status": "Complete",
       "examined": 11,
       "relevant": 0,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "Bolna AI",
@@ -1660,7 +2256,7 @@
       "status": "Complete",
       "examined": 9,
       "relevant": 0,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "Freehand",
@@ -1669,16 +2265,16 @@
       "status": "Complete",
       "examined": 13,
       "relevant": 0,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "Glomopay",
       "kind": "ashby",
       "slug": "glomo",
       "status": "Complete",
-      "examined": 9,
+      "examined": 10,
       "relevant": 1,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "Konovo",
@@ -1687,7 +2283,7 @@
       "status": "Complete",
       "examined": 25,
       "relevant": 1,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "Plotline",
@@ -1696,7 +2292,7 @@
       "status": "Complete",
       "examined": 17,
       "relevant": 1,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "Sprinto",
@@ -1704,8 +2300,8 @@
       "slug": "Sprinto",
       "status": "Complete",
       "examined": 25,
-      "relevant": 2,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "relevant": 3,
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "Sarvam",
@@ -1714,7 +2310,7 @@
       "status": "Complete",
       "examined": 47,
       "relevant": 5,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "Portcast",
@@ -1723,7 +2319,7 @@
       "status": "Complete",
       "examined": 5,
       "relevant": 1,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "Almabase",
@@ -1732,7 +2328,7 @@
       "status": "Complete",
       "examined": 2,
       "relevant": 1,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "JumpCloud",
@@ -1741,7 +2337,7 @@
       "status": "Complete",
       "examined": 33,
       "relevant": 1,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "Whippy",
@@ -1749,8 +2345,8 @@
       "slug": "whippy",
       "status": "Complete",
       "examined": 25,
-      "relevant": 0,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "relevant": 1,
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "Rwazi",
@@ -1759,7 +2355,7 @@
       "status": "Complete",
       "examined": 22,
       "relevant": 1,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "RevenueCat",
@@ -1768,7 +2364,7 @@
       "status": "Complete",
       "examined": 9,
       "relevant": 0,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     },
     {
       "company": "Future Media",
@@ -1776,8 +2372,152 @@
       "slug": "futuremedia",
       "status": "Complete",
       "examined": 5,
+      "relevant": 4,
+      "checkedAt": "2026-12-08T09:08:12+00:00"
+    },
+    {
+      "company": "Percona",
+      "kind": "ashby",
+      "slug": "percona",
+      "status": "Complete",
+      "examined": 13,
       "relevant": 2,
-      "checkedAt": "2026-12-08T03:02:18+00:00"
+      "checkedAt": "2026-12-08T09:08:12+00:00"
+    },
+    {
+      "company": "Drivetrain",
+      "kind": "lever",
+      "slug": "drivetrain",
+      "status": "Complete",
+      "examined": 37,
+      "relevant": 1,
+      "checkedAt": "2026-12-08T09:08:12+00:00"
+    },
+    {
+      "company": "HighLevel",
+      "kind": "lever",
+      "slug": "gohighlevel",
+      "status": "Complete",
+      "examined": 89,
+      "relevant": 0,
+      "checkedAt": "2026-12-08T09:08:12+00:00"
+    },
+    {
+      "company": "Chapters",
+      "kind": "ashby",
+      "slug": "Chapters",
+      "status": "Complete",
+      "examined": 6,
+      "relevant": 2,
+      "checkedAt": "2026-12-08T09:08:12+00:00"
+    },
+    {
+      "company": "Moxie",
+      "kind": "ashby",
+      "slug": "Moxie",
+      "status": "Complete",
+      "examined": 6,
+      "relevant": 0,
+      "checkedAt": "2026-12-08T09:08:12+00:00"
+    },
+    {
+      "company": "OpenAI",
+      "kind": "ashby",
+      "slug": "openai",
+      "status": "Complete",
+      "examined": 885,
+      "relevant": 0,
+      "checkedAt": "2026-12-08T09:08:12+00:00"
+    },
+    {
+      "company": "Anthropic",
+      "kind": "greenhouse",
+      "slug": "anthropic",
+      "status": "Complete",
+      "examined": 681,
+      "relevant": 0,
+      "checkedAt": "2026-12-08T09:08:12+00:00"
+    },
+    {
+      "company": "Cloudflare",
+      "kind": "greenhouse",
+      "slug": "cloudflare",
+      "status": "Complete",
+      "examined": 541,
+      "relevant": 0,
+      "checkedAt": "2026-12-08T09:08:12+00:00"
+    },
+    {
+      "company": "Notion",
+      "kind": "ashby",
+      "slug": "notion",
+      "status": "Complete",
+      "examined": 173,
+      "relevant": 0,
+      "checkedAt": "2026-12-08T09:08:12+00:00"
+    },
+    {
+      "company": "Vercel",
+      "kind": "greenhouse",
+      "slug": "vercel",
+      "status": "Complete",
+      "examined": 84,
+      "relevant": 0,
+      "checkedAt": "2026-12-08T09:08:12+00:00"
+    },
+    {
+      "company": "Figma",
+      "kind": "greenhouse",
+      "slug": "figma",
+      "status": "Complete",
+      "examined": 137,
+      "relevant": 0,
+      "checkedAt": "2026-12-08T09:08:12+00:00"
+    },
+    {
+      "company": "Databricks",
+      "kind": "greenhouse",
+      "slug": "databricks",
+      "status": "Complete",
+      "examined": 837,
+      "relevant": 0,
+      "checkedAt": "2026-12-08T09:08:12+00:00"
+    },
+    {
+      "company": "MongoDB",
+      "kind": "greenhouse",
+      "slug": "mongodb",
+      "status": "Complete",
+      "examined": 434,
+      "relevant": 0,
+      "checkedAt": "2026-12-08T09:08:12+00:00"
+    },
+    {
+      "company": "GitLab",
+      "kind": "greenhouse",
+      "slug": "gitlab",
+      "status": "Complete",
+      "examined": 229,
+      "relevant": 0,
+      "checkedAt": "2026-12-08T09:08:12+00:00"
+    },
+    {
+      "company": "Grafana Labs",
+      "kind": "greenhouse",
+      "slug": "grafanalabs",
+      "status": "Complete",
+      "examined": 133,
+      "relevant": 0,
+      "checkedAt": "2026-12-08T09:08:12+00:00"
+    },
+    {
+      "company": "Elastic",
+      "kind": "greenhouse",
+      "slug": "elastic",
+      "status": "Complete",
+      "examined": 366,
+      "relevant": 0,
+      "checkedAt": "2026-12-08T09:08:12+00:00"
     }
   ],
   "observations": [
@@ -1834,10 +2574,52 @@
       "confirmed": 16,
       "internationalConfirmed": 4,
       "sourceFailures": 0
+    },
+    {
+      "checkedAt": "2026-12-08T08:43:59+00:00",
+      "confirmed": 19,
+      "internationalConfirmed": 8,
+      "sourceFailures": 0
+    },
+    {
+      "checkedAt": "2026-12-08T08:54:52+00:00",
+      "confirmed": 18,
+      "internationalConfirmed": 11,
+      "sourceFailures": 1
+    },
+    {
+      "checkedAt": "2026-12-08T08:57:08+00:00",
+      "confirmed": 18,
+      "internationalConfirmed": 11,
+      "sourceFailures": 0
+    },
+    {
+      "checkedAt": "2026-12-08T09:00:17+00:00",
+      "confirmed": 18,
+      "internationalConfirmed": 11,
+      "sourceFailures": 0
+    },
+    {
+      "checkedAt": "2026-12-08T09:03:35+00:00",
+      "confirmed": 18,
+      "internationalConfirmed": 11,
+      "sourceFailures": 0
+    },
+    {
+      "checkedAt": "2026-12-08T09:05:47+00:00",
+      "confirmed": 19,
+      "internationalConfirmed": 11,
+      "sourceFailures": 1
+    },
+    {
+      "checkedAt": "2026-12-08T09:08:12+00:00",
+      "confirmed": 18,
+      "internationalConfirmed": 11,
+      "sourceFailures": 0
     }
   ],
-  "confirmedCount": 16,
-  "internationalConfirmedCount": 4,
+  "confirmedCount": 18,
+  "internationalConfirmedCount": 11,
   "paidSearchCalls": 0,
   "scanDateIst": "2026-12-08"
 }

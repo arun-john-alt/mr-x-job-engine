@@ -2,6 +2,7 @@ import copy
 import json
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 from scripts.compensation import extract
 from scripts.build import validate_companies
 from scripts import connectors,network
@@ -22,10 +23,46 @@ class CompensationTests(unittest.TestCase):
         self.assertEqual(extract({},'Base salary: INR 25 - 35 lakh per year.')['pay'],['Base salary: INR 25 - 35 lakh per year'])
         self.assertEqual(extract({'pay_input_ranges':[dict(currency_type='USD',min_cents=10000000,max_cents=15000000,title='US annual base')]},'')['pay'],['USD 100,000 - 150,000 US annual base'])
 
+    def test_explicit_equity_incentive_plan_benefit(self):
+        terms=extract({},'Our staff receives benefits and the opportunity to participate in our equity incentive plan.')
+        self.assertEqual(terms['equity'][0]['label'],'Equity mentioned')
+
     def test_ashby_structured_equity_is_not_cash_pay(self):
         terms=extract({'compensation':{'compensationTierSummary':'0.5% - 1.75%','summaryComponents':[dict(compensationType='EquityPercentage',minValue=0.5,maxValue=1.75)]}},'')
         self.assertEqual(terms['pay'],[])
         self.assertEqual(terms['equity'][0]['label'],'Equity mentioned')
+
+    def test_custom_career_page_uses_exact_greenhouse_identity(self):
+        board=dict(kind='greenhouse',slug='databricks',company='Databricks')
+        row=dict(id=123,title='Marketing Manager',location=dict(name='Bengaluru'),absolute_url='https://databricks.com/company/careers/open-positions/job?gh_jid=123',content='Employer description')
+        item=connectors.normalize(board,row,network)
+        self.assertEqual(item['url'],'https://job-boards.greenhouse.io/databricks/jobs/123')
+        self.assertTrue(connectors.application_evidence(board,row,item))
+        self.assertIsNone(connectors.exact_key(row['absolute_url']+'&gh_jid=124'))
+        self.assertIsNone(connectors.exact_key('https://databricks.com.evil.example/job?gh_jid=123'))
+
+    def test_socket_timeout_is_retried_without_duplicate_success_requests(self):
+        board=dict(kind='ashby',slug='example',company='Example')
+        successful=(board,[],[],'Complete')
+        with patch.object(connectors,'collect_board',side_effect=[(board,[],[],'timeout'),successful]) as collect:
+            self.assertEqual(connectors.safe_collect(board,{},network),successful)
+            self.assertEqual(collect.call_count,2)
+        with patch.object(connectors,'collect_board',return_value=successful) as collect:
+            connectors.safe_collect(board,{},network)
+            self.assertEqual(collect.call_count,1)
+
+    def test_remote_location_title_and_documented_policy(self):
+        board=dict(kind='ashby',slug='example',company='Example')
+        row=dict(id='123',title='Marketing Manager',location='Remote - Worldwide',jobUrl='https://jobs.ashbyhq.com/example/123')
+        self.assertTrue(connectors.normalize(board,row,network)['remote'])
+        row.update(location='Worldwide',title='Marketing Manager (Remote)')
+        self.assertTrue(connectors.normalize(board,row,network)['remote'])
+        row['title']='Marketing Manager'
+        self.assertFalse(connectors.normalize(board,row,network)['remote'])
+        board['remoteOnlyEvidence']='https://example.com/careers'
+        self.assertTrue(connectors.normalize(board,row,network)['remote'])
+        row['workplaceType']='Hybrid'
+        self.assertFalse(connectors.normalize(board,row,network)['remote'])
 
     def test_lever_benefits_in_additional_are_included(self):
         row=dict(id='123',text='Marketing Manager',categories={'location':'India'},hostedUrl='https://jobs.lever.co/example/123',description='<p>Marketing responsibilities.</p>',additional='<p>We offer stock options.</p>')
@@ -39,9 +76,8 @@ class CompanyResearchTests(unittest.TestCase):
         self.payload=json.loads((root/'site/data/companies.json').read_text())
         self.jobs=json.loads((root/'site/data/jobs.json').read_text())
 
-    def test_every_current_employer_has_separate_sourced_context(self):
+    def test_research_is_separate_sourced_and_not_assumed_for_new_employers(self):
         validate_companies(self.payload)
-        self.assertTrue({job['company'] for job in self.jobs['jobs']} <= self.payload['companies'].keys())
         self.assertIn('Hourly vacancy scans do not refresh',self.payload['methodology'])
         self.assertIn('self-selected',self.payload['methodology'])
 

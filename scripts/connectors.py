@@ -18,6 +18,7 @@ import urllib.parse
 from pathlib import Path
 
 API_HOSTS={'api.smartrecruiters.com','api.ashbyhq.com','api.lever.co','boards-api.greenhouse.io'}
+CUSTOM_GREENHOUSE={'databricks.com':'databricks','www.mongodb.com':'mongodb','jobs.elastic.co':'elastic'}
 JOB_HOSTS={'jobs.smartrecruiters.com','jobs.ashbyhq.com','jobs.lever.co','job-boards.greenhouse.io','boards.greenhouse.io'}
 
 def norm(value):
@@ -27,6 +28,11 @@ def exact_key(url):
     p=workday.parts(url)
     if p:return ('workday',p[0],p[1]+p[2])
     u=urllib.parse.urlsplit(url); parts=u.path.strip('/').split('/')
+    if u.scheme!='https' or u.username or u.password:return None
+    if u.hostname in CUSTOM_GREENHOUSE:
+        values=urllib.parse.parse_qs(u.query).get('gh_jid',[])
+        if values and len(set(values))==1 and re.fullmatch(r'\d+',values[0]):return ('greenhouse',CUSTOM_GREENHOUSE[u.hostname],values[0])
+        return None
     if u.hostname=='jobs.smartrecruiters.com' and len(parts)==2:
         ident=re.match(r'\d+',parts[1])
         return ('smart',parts[0].lower(),ident[0]) if ident else None
@@ -68,7 +74,7 @@ def normalize(board,row,scan):
         req=row.get('refNumber','');posted=row.get('releasedDate','')
         company=row.get('company',{}).get('name') or board['company']
     elif kind=='ashby':
-        loc='; '.join(dict.fromkeys([row.get('location','')] + [item.get('location','') for item in row.get('secondaryLocations',[]) if isinstance(item,dict)]));remote=row.get('isRemote') is True and row.get('workplaceType')!='Hybrid'
+        loc='; '.join(dict.fromkeys([row.get('location','')] + [item.get('location','') for item in row.get('secondaryLocations',[]) if isinstance(item,dict)]));remote=row.get('workplaceType')=='Remote' or row.get('workplaceType') not in ('Hybrid','OnSite') and (row.get('isRemote') is True or bool(re.search(r'\bremote\b|home.based',loc+' '+str(title),re.I)) or bool(board.get('remoteOnlyEvidence')))
         desc=row.get('descriptionPlain') or scan.plain(row.get('descriptionHtml',''))
         url=row.get('jobUrl','');req=ident;posted=row.get('publishedAt','');company=board['company']
         if row.get('isListed') is False:return None
@@ -77,13 +83,15 @@ def normalize(board,row,scan):
         desc=scan.plain(row.get('description',''))+' '+' '.join(scan.plain(x.get('content','')) for x in row.get('lists',[]))+' '+scan.plain(row.get('additional',''))
         url=row.get('hostedUrl','');req=ident;posted='';company=board['company']
     else:
-        loc=row.get('location',{}).get('name','');remote=bool(re.search(r'remote',loc,re.I))
+        loc=row.get('location',{}).get('name','');remote=bool(re.search(r'\bremote\b|home.based',loc+' '+str(title),re.I)) or bool(board.get('remoteOnlyEvidence'))
         desc=scan.plain(row.get('content',''));url=row.get('absolute_url','');req=ident;posted=row.get('updated_at','');company=board['company']
+        if urllib.parse.urlsplit(url).hostname in CUSTOM_GREENHOUSE and exact_key(url)==('greenhouse',slug.lower(),ident):
+            url=f'https://job-boards.greenhouse.io/{slug}/jobs/{ident}'
     loc=re.sub(r'\bin\b','India',loc,flags=re.I)
     if remote and re.search(r'india',loc,re.I):loc+=' (fully remote India)'
     elif remote and not re.search(r'remote',loc,re.I):loc+=' (remote)'
     if not ident or not title or not scan.valid_url(url,JOB_HOSTS):return None
-    return dict(id=ident,title=title.strip(),company=company,location=loc,remote=remote,description=desc,url=url,requisition=str(req),posted=posted[:10],api=api_url(kind,slug,ident),kind=kind,slug=slug,compensation=compensation_terms(row,desc))
+    return dict(id=ident,title=title.strip(),company=company,location=loc,remote=remote,description=desc,url=url,requisition=str(req),posted=posted[:10],api=api_url(kind,slug,ident),kind=kind,slug=slug,department=('; '.join(x.get('name','') for x in (row.get('departments') or []) if isinstance(x,dict)) if kind=='greenhouse' else row.get('department') if kind=='ashby' else row.get('categories',{}).get('department')) or '',compensation=compensation_terms(row,desc))
 
 def relevant(row,scan):
     if not scan.ROLE.search(row['title']):return False
@@ -138,7 +146,7 @@ def safe_collect(board,cfg,scan):
     for attempt in range(2):
         try:
             result=collect_board(board,cfg,scan)
-            if result[3].startswith(('HTTP 5','Timeout','URLError')) and attempt==0:continue
+            if result[3].lower().startswith(('http 5','timeout','urlerror','connectionreseterror','remotedisconnected')) and attempt==0:continue
             return result
         except Exception as exc:
             if attempt:return board,[],[],'Connector error: '+type(exc).__name__

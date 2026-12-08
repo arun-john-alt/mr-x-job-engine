@@ -37,11 +37,11 @@ def extract(row, text):
     for sentence in sentences:
         if re.search(r'\b(?:no|without|not offered|not eligible|ineligible)\b.{0,45}(?:ESOP|equity|stock options?|RSUs?)|(?:ESOPs?|equity|stock options?|RSUs?).{0,30}\b(?:not offered|unavailable|not included|not available|not provided)\b', sentence, re.I):
             continue
-        for label, pattern in [('ESOP',r'\bESOPs?\b|employee stock ownership plan'),('Stock options',r'\bstock options?\b'),('RSUs',r'\bRSUs?\b|restricted stock units?'),('Equity mentioned',r'\b(?:equity (?:grant|package|compensation|stake|ownership)|(?:competitive|meaningful|generous) equity|(?:salary|compensation)\s*(?:and|plus|\+)\s*equity)\b')]:
+        for label, pattern in [('ESOP',r'\bESOPs?\b|employee stock ownership plan'),('Stock options',r'\bstock options?\b'),('RSUs',r'\bRSUs?\b|restricted stock units?'),('Equity mentioned',r'\b(?:equity (?:grant|package|compensation|stake|ownership|incentive plan)|(?:competitive|meaningful|generous) equity|(?:salary|compensation)\s*(?:and|plus|\+)\s*equity)\b')]:
             match = re.search(pattern, sentence, re.I)
             if re.search(r'\b(?:trading|brokerage|investments?|markets?)\b',sentence,re.I) and not re.search(r'\b(?:offer|benefits?|receive|grants?|package)\b',sentence,re.I):
                 continue
-            benefit = re.search(r'\b(?:benefits?|offers?|eligible|receive|compensation|package|grants?|ownership|salary|rewards?|vesting|competitive|generous|meaningful)\b|we provide|you get',sentence,re.I)
+            benefit = re.search(r'\b(?:benefits?|offers?|eligible|receive[sd]?|compensation|package|grants?|ownership|salary|rewards?|vesting|competitive|generous|meaningful)\b|we provide|you get',sentence,re.I)
             standalone = match and not sentence[:match.start()].strip(' :•-') and not sentence[match.end():].strip(' :•-')
             if match and (benefit or standalone) and label not in [item['label'] for item in equity]:
                 # Keep only a short excerpt supporting the benefit, not the whole description.

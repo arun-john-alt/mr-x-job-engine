@@ -1,4 +1,4 @@
-import {isFresh, visibleJobs, loadSaved, reliability} from './model.js';
+import {isFresh, visibleJobs, loadSaved, reliability, groupJobs} from './model.js';
 import {loadListing, safeDescription, clearReaderCache} from './reader.js';
 
 const $ = selector => document.querySelector(selector);
@@ -15,6 +15,7 @@ const companyExpanded = new Set();
 const readerStates = new Map();
 const viewFilters = new Map();
 let toastTimer;
+let readerGeneration = 0;
 
 function toast(message) {
   $('#toast').textContent = message;
@@ -40,12 +41,15 @@ function readerContent(job) {
 
 async function ensureReader(job, restoreFocus = false) {
   if (readerStates.has(job.id)) return;
+  const generation = readerGeneration;
   readerStates.set(job.id,{status:'loading'});
   document.getElementById(`reader-${job.id}`)?.setAttribute('aria-busy','true');
   try {
     const content = await loadListing(job);
+    if (generation !== readerGeneration) return;
     readerStates.set(job.id,{status:'ready',content,loadedAt:new Date().toISOString()});
   } catch {
+    if (generation !== readerGeneration) return;
     readerStates.set(job.id,{status:'error'});
   }
   const target = document.getElementById(`reader-${job.id}`);
@@ -69,10 +73,10 @@ function sourceLinks(sources) {
 
 function companyContext(job) {
   const company = companyResearch?.companies?.[job.company];
-  if (!company) return `<details class="company-research"><summary>Company research · ${escape(companyResearch ? 'not reviewed' : 'unavailable')}</summary><p>Company research ${companyResearch ? 'has not been prepared for this employer yet.' : 'could not be loaded. Choose Refresh listings to retry.'} Vacancy evidence remains available.</p></details>`;
+  if (!company) return `<details class="company-research" data-company-context="${escape(job.company)}"${companyExpanded.has(job.company) ? ' open' : ''}><summary>Company research · ${escape(companyResearch ? 'not reviewed' : 'unavailable')}</summary><p>Company research ${companyResearch ? 'has not been prepared for this employer yet.' : 'could not be loaded. Choose Refresh listings to retry.'} Vacancy evidence remains available.</p></details>`;
   const age = Date.now() - new Date(companyResearch.reviewedAt).getTime();
   const stale = !Number.isFinite(age) || age < 0 || age >= 7 * 86400000;
-  return `<details class="company-research" data-company-context="${escape(job.id)}"${companyExpanded.has(job.id) ? ' open' : ''}><summary>Company research <span>Revenue, funding, reviews and news</span></summary><div class="company-context"><h3>${escape(job.company)}: company context</h3><p class="research-date">Reviewed ${escape(date(companyResearch.reviewedAt))} IST${stale ? ' · Review is over 7 days old or has an invalid date; recheck before relying on it.' : ' · Public-source snapshot'}</p><p class="research-method">Company claims, financial estimates and anonymous reviews are labelled. Sources were checked separately from vacancy scans.</p><dl class="company-facts">${company.facts.map(fact => `<div><dt>${escape(fact.label)} <span>${escape(fact.status)}</span></dt><dd><p>${escape(fact.text)}</p>${fact.sources.length ? `<div class="research-sources">${sourceLinks(fact.sources)}</div>` : ''}</dd></div>`).join('')}</dl><h4>Recent news and dated context</h4>${company.news.length ? `<ul class="company-news">${company.news.map(item => `<li><time datetime="${escape(item.date)}">${escape(item.date)}</time><p>${escape(item.text)}</p>${sourceLinks([{label:item.source,url:item.url}])}</li>`).join('')}</ul>` : '<p>No independently matched material announcement from the 90-day news window was verified in this review. Older developments and review concerns appear above.</p>'}<details class="research-methodology"><summary>How this research was prepared</summary><p>${escape(companyResearch.methodology)}</p></details><h4>Questions for the recruiter</h4><p>Confirm the hiring entity, funded headcount, reporting line, team turnover and working hours. For equity, ask about the instrument, grant size, vesting, exercise cost and liquidity. A funding round does not establish an employee equity offer.</p></div></details>`;
+  return `<details class="company-research" data-company-context="${escape(job.company)}"${companyExpanded.has(job.company) ? ' open' : ''}><summary>Company research <span>Revenue, funding, reviews and news</span></summary><div class="company-context"><h3>About ${escape(job.company)}</h3><p class="research-date">Reviewed ${escape(date(companyResearch.reviewedAt))} IST${stale ? ' · Review is over 7 days old or has an invalid date; recheck before relying on it.' : ' · Public-source snapshot'}</p><p class="research-method">Company claims, financial estimates and anonymous reviews are labelled. Sources were checked separately from vacancy scans.</p><dl class="company-facts">${company.facts.map(fact => `<div><dt>${escape(fact.label)} <span>${escape(fact.status)}</span></dt><dd><p>${escape(fact.text)}</p>${fact.sources.length ? `<div class="research-sources">${sourceLinks(fact.sources)}</div>` : ''}</dd></div>`).join('')}</dl><h4>Recent news and dated context</h4>${company.news.length ? `<ul class="company-news">${company.news.map(item => `<li><time datetime="${escape(item.date)}">${escape(item.date)}</time><p>${escape(item.text)}</p>${sourceLinks([{label:item.source,url:item.url}])}</li>`).join('')}</ul>` : '<p>No independently matched material announcement from the 90-day news window was verified in this review. Older developments and review concerns appear above.</p>'}<details class="research-methodology"><summary>How this research was prepared</summary><p>${escape(companyResearch.methodology)}</p></details><h4>Questions for the recruiter</h4><p>Confirm the hiring entity, funded headcount, reporting line, team turnover and working hours. For equity, ask about the instrument, grant size, vesting, exercise cost and liquidity. A funding round does not establish an employee equity offer.</p><button class="quiet-button" data-close-research>Close company research</button></div></details>`;
 }
 
 function compensationContent(job) {
@@ -80,23 +84,51 @@ function compensationContent(job) {
   return `<section class="compensation-details"><h3>Compensation and equity</h3><p>${terms?.pay?.length ? `Published pay: ${escape(terms.pay.join(' · '))}. Country, period, base versus total pay and applicability to this role must be confirmed.` : 'No numeric pay range was extracted from the employer listing. Total compensation is unconfirmed; unknown pay does not exclude this role.'}</p><p>${terms?.equity?.length ? terms.equity.map(item => `<strong>${escape(item.label)}</strong>: ${escape(item.evidence)}`).join('<br>') + '. Grant size, eligibility and terms need confirmation.' : 'No explicit ESOP, stock-option or RSU offer was identified in this vacancy. This means not stated, not that equity is unavailable.'}</p><p class="evidence-date">${terms?.checkedAt ? `Vacancy terms checked ${escape(date(terms.checkedAt))} IST. ` : ''}<a href="${escape(job.url)}" target="_blank" rel="noopener noreferrer">Employer source</a>. Tags describe published wording, not a verified offer.</p></section>`;
 }
 
+function roleDetails(job) {
+  return `<div class="details-toolbar"><strong>${escape(job.title)}</strong><button class="quiet-button" data-close-role="${escape(job.id)}">Close details</button></div><div class="details-body">${compensationContent(job)}<div class="reader-heading"><h3>Employer listing</h3><a href="#match-${escape(job.id)}">Skip to match evidence</a></div><div id="reader-${escape(job.id)}" class="listing-reader">${readerContent(job)}</div><h3 id="match-${escape(job.id)}">Why this role surfaced</h3><ul><li>${escape(job.fit.supported.join(', '))} overlap with CV-supported experience.</li><li>Automated comparison of the full description; review the requirements and actual role scope.</li></ul><table class="breakdown"><thead><tr><th scope="col">Match component</th><th scope="col">Points</th><th scope="col">Evidence</th></tr></thead><tbody>${job.fit.categories.map(category => `<tr><th scope="row">${escape(category.name)}</th><td>${escape(category.points)}/${escape(category.weight)}</td><td>${escape(category.evidence)}</td></tr>`).join('')}</tbody></table><h3>Confirm before pursuing</h3><ul>${(job.fit.gaps.length ? job.fit.gaps : ['No additional named gaps were detected by these rules; independently review the full requirements.']).map(gap => `<li>${escape(gap)}</li>`).join('')}<li>Annual total compensation, working hours and team culture are not verified.</li></ul><div class="reader-end"><button class="quiet-button" data-close-role="${escape(job.id)}">Close role details</button><a href="${escape(job.url)}" target="_blank" rel="noopener noreferrer">Open employer page</a></div><p class="evidence-date">Exact application evidence checked ${escape(date(job.lastConfirmedOpenAt))} IST. ${escape(job.refreshState)}. Confirmations expire after 48 hours.</p></div>`;
+}
+
 function jobRow(job) {
   const isExpanded = expanded.has(job.id);
   const isSaved = Boolean(saved[job.id]);
-  return `<article class="job">
-    <div><p class="company">${escape(job.company)}</p><h2>${escape(job.title)}</h2><div class="job-meta"><span>${escape(job.location)}</span><span>${escape(job.compensation?.pay?.join(' · ') || 'Pay range not found')}</span></div><div class="tags">${(job.compensation?.equity || []).map(item => `<span class="tag equity-tag">${escape(item.label)} · listing</span>`).join('')}${job.fit.supported.slice(0,4).map(skill => `<span class="tag">${escape(skill)}</span>`).join('')}</div>${job.lane === 'international' ? '<p class="lane-label">Global remote · separate search</p>' : ''}${job.fit.gaps.length ? `<p class="gap-note">${job.fit.gaps.length} point${job.fit.gaps.length === 1 ? '' : 's'} to confirm</p>` : ''}</div>
-    <div class="fit"><strong>${escape(job.fit.total)}%</strong><span>evidence match</span><button class="save" data-save="${escape(job.id)}" aria-pressed="${isSaved}" aria-label="${isSaved ? 'Unsave' : 'Save'} ${escape(job.title)} at ${escape(job.company)}">${isSaved ? 'Saved' : 'Save role'}</button></div>
-    <div class="row-actions"><button class="details-toggle" data-details="${escape(job.id)}" aria-expanded="${isExpanded}" aria-controls="detail-${escape(job.id)}">${isExpanded ? 'Hide role details' : 'Read role details'}</button></div>
-    ${companyContext(job)}
-    ${isExpanded ? `<section class="details" id="detail-${escape(job.id)}">${compensationContent(job)}<div class="reader-heading"><h3>Employer listing</h3><a href="#match-${escape(job.id)}">Skip to match evidence</a></div><div id="reader-${escape(job.id)}" class="listing-reader">${readerContent(job)}</div><h3 id="match-${escape(job.id)}">Why this role surfaced</h3><p>${escape(job.fit.supported.join(', '))} overlap with CV-supported experience. This is an automated comparison of the full employer description; requirements and role scope still need review.</p><table class="breakdown"><thead><tr><th scope="col">Match component</th><th scope="col">Points</th><th scope="col">Evidence</th></tr></thead><tbody>${job.fit.categories.map(category => `<tr><th scope="row">${escape(category.name)}</th><td>${escape(category.points)}/${escape(category.weight)}</td><td>${escape(category.evidence)}</td></tr>`).join('')}</tbody></table><h3>Confirm before pursuing</h3><ul>${(job.fit.gaps.length ? job.fit.gaps : ['No additional named gaps were detected by these rules; independently review the full requirements.']).map(gap => `<li>${escape(gap)}</li>`).join('')}<li>Annual total compensation, working hours and team culture are not verified.</li></ul><div class="reader-end"><button class="details-toggle" data-details="${escape(job.id)}">Close role details</button><a href="${escape(job.url)}" target="_blank" rel="noopener noreferrer">Open employer page</a></div><p class="evidence-date">Exact application evidence checked ${escape(date(job.lastConfirmedOpenAt))} IST. ${escape(job.refreshState)}. Confirmations expire after 48 hours.</p></section>` : ''}
-  </article>`;
+  const highlights = [job.location,
+    `Experience overlap: ${job.fit.supported.slice(0,3).join(', ') || 'Review the match evidence'}`,
+    `Pay: ${job.compensation?.pay?.join(' · ') || 'range not stated'}`,
+    `Check: ${job.fit.gaps[0] || 'team scope, working hours and compensation'}`];
+  return `<article class="job${isExpanded ? ' is-open' : ''}" id="role-${escape(job.id)}" data-job-id="${escape(job.id)}"><div class="job-summary"><h3><button class="role-open" data-details="${escape(job.id)}" aria-label="Read ${escape(job.title)} at ${escape(job.company)}" aria-expanded="${isExpanded}" aria-controls="detail-${escape(job.id)}">${escape(job.title)}</button></h3><span class="role-score">${escape(job.fit.total)}% <span>evidence match</span></span><ul class="role-highlights">${highlights.map(item => `<li>${escape(item)}</li>`).join('')}${job.lane === 'international' ? '<li>Global remote; confirm India engagement and working hours</li>' : ''}</ul>${job.compensation?.equity?.length ? `<div class="tags">${job.compensation.equity.map(item => `<span class="tag equity-tag">${escape(item.label)} · listing</span>`).join('')}</div>` : ''}<div class="row-actions"><span class="read-label" aria-hidden="true">${isExpanded ? 'Hide role details' : 'Read role details'} <svg viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></svg></span><button class="save" data-save="${escape(job.id)}" aria-pressed="${isSaved}" aria-label="${isSaved ? 'Unsave' : 'Save'} ${escape(job.title)} at ${escape(job.company)}">${isSaved ? 'Saved' : 'Save role'}</button></div></div><section class="details" id="detail-${escape(job.id)}"${isExpanded ? '' : ' hidden'}>${isExpanded ? roleDetails(job) : ''}</section></article>`;
+}
+
+function companyGroup(group) {
+  const example = group.jobs[0];
+  return `<section class="company-group" aria-label="${escape(group.company)} roles"><header class="company-header"><h2>${escape(group.company)}</h2><span>${group.jobs.length} role${group.jobs.length===1 ? '' : 's'}</span></header>${companyContext(example)}<div class="company-roles">${group.jobs.map(jobRow).join('')}</div></section>`;
+}
+
+function toggleRole(id, close = false) {
+  const job = research.jobs.find(item => item.id === id);
+  const card = document.getElementById(`role-${id}`);
+  if (!job || !card) return;
+  const section = document.getElementById(`detail-${id}`);
+  const open = !close && !expanded.has(id);
+  if (open) expanded.add(id); else expanded.delete(id);
+  card.classList.toggle('is-open',open);
+  section.hidden = !open;
+  const control = card.querySelector('[data-details]');
+  control.setAttribute('aria-expanded',String(open));
+  card.querySelector('.read-label').innerHTML = `${open ? 'Hide role details' : 'Read role details'} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg>`;
+  if (open) {
+    if (!section.innerHTML) section.innerHTML = roleDetails(job);
+    ensureReader(job);
+  } else if (close) {
+    card.scrollIntoView({block:'start',behavior:'instant'});
+    control.focus({preventScroll:true});
+  }
 }
 
 function renderJobs() {
   const filters = {query:$('#search').value, location:view === 'international' ? 'all' : $('#location').value, minimum:Number($('#minimum').value), savedOnly:view === 'saved', lane:view === 'international' ? 'international' : view === 'saved' ? null : 'primary'};
   const jobs = visibleJobs(research.jobs, filters, saved);
   const fresh = research.jobs.filter(job => isFresh(job) && (!filters.lane || (job.lane || 'primary') === filters.lane)).length;
-  $('#content').innerHTML = (view === 'international' ? '<p class="notice">A separate search for worldwide and APAC remote roles open to India. Manager level and above. India engagement, time-zone requirements and country-specific pay still need confirmation. Chennai, Bengaluru and India-specific results stay in Discover.</p>' : '') + `<div class="summary"><span><strong>${jobs.length} ${view === 'saved' ? 'saved' : 'matching'} role${jobs.length === 1 ? '' : 's'}</strong> · ${fresh} employer-confirmed</span><span>Best evidence match first</span></div>` + (jobs.length ? `<div class="list">${jobs.map(jobRow).join('')}</div>` : `<div class="empty"><h2>${view === 'saved' ? 'Your shortlist starts here.' : 'No roles match these filters.'}</h2><p>${view === 'saved' ? 'Save a role from Discover to return to its evidence and employer listing.' : 'Try a broader title or remove the match filter. Only roles confirmed within the last 48 hours appear here.'}</p><button class="quiet-button" data-reset>${view === 'saved' ? 'Browse current roles' : 'Clear filters'}</button></div>`);
+  $('#content').innerHTML = (view === 'international' ? '<p class="notice">A separate search for worldwide and APAC remote roles open to India. Manager level and above. India engagement, time-zone requirements and country-specific pay still need confirmation. Chennai, Bengaluru and India-specific results stay in Discover.</p>' : '') + `<div class="summary" role="status"><span><strong>${jobs.length} ${view === 'saved' ? 'saved' : 'matching'} role${jobs.length === 1 ? '' : 's'}</strong> · ${fresh} employer-confirmed</span><span>Companies ordered by best evidence match · <button class="text-button" data-view="sources">${research.sources.length} employer feeds</button></span></div>` + (jobs.length ? `<div class="company-list">${groupJobs(jobs).map(companyGroup).join('')}</div>` : `<div class="empty"><h2>${view === 'saved' ? 'Your shortlist starts here.' : 'No roles match these filters.'}</h2><p>${view === 'saved' ? 'Save a role from Discover to return to its evidence and employer listing.' : 'Try a broader title or remove the match filter. Only roles confirmed within the last 48 hours appear here.'}</p><button class="quiet-button" data-reset>${view === 'saved' ? 'Browse current roles' : 'Clear filters'}</button></div>`);
   for (const job of jobs) if (expanded.has(job.id)) ensureReader(job);
 }
 
@@ -108,7 +140,8 @@ function renderProfile() {
 function renderSources() {
   const observed = reliability(research.observations);
   const failures = research.sources.filter(source => !['Complete','Search complete'].includes(source.status)).length;
-  $('#content').innerHTML = `<p class="notice">${observed.days}/${observed.required} real IST days observed. ${failures} incomplete source${failures === 1 ? '' : 's'} in the latest scan. An unavailable source never establishes that a role is closed. Paid search calls: ${research.paidSearchCalls}.</p><div class="table-wrap"><table class="sources-table"><thead><tr><th scope="col">Employer</th><th scope="col">Latest check</th><th scope="col">Postings read</th><th scope="col">Eligible roles</th></tr></thead><tbody>${research.sources.map(source => `<tr><th scope="row">${escape(source.company)}</th><td class="${['Complete','Search complete'].includes(source.status) ? '' : 'source-problem'}">${escape(source.status)}</td><td>${source.examined}</td><td>${source.relevant}</td></tr>`).join('')}</tbody></table></div><p class="notice">Research checked ${escape(date(research.checkedAt))} IST. Seven calendar days cannot be certified on day one. Discovery status does not prove that a hosting deployment succeeded.</p>`;
+  const careerChecks = (companyResearch?.careerChecks || []).map(check => `<li><h3>${escape(check.company)} <span>${escape(check.status)}</span></h3><p>${escape(check.note)}</p><p class="research-date">Manual review: ${escape(check.checkedAt)} · ${sourceLinks([{label:'Official career source',url:check.url}])}</p></li>`).join('');
+  $('#content').innerHTML = `<p class="notice">${observed.days}/${observed.required} real IST days observed. ${failures} incomplete source${failures === 1 ? '' : 's'} in the latest scan. An unavailable source never establishes that a role is closed. Paid search calls: ${research.paidSearchCalls}.</p><h2>Hourly employer feeds</h2><p class="notice">Includes OpenAI, Anthropic, Cloudflare, Databricks, MongoDB, GitLab, Figma and Notion. A completed check can return zero eligible roles. Company reputation does not establish pay; only vacancy-specific published terms appear on roles.</p><div class="table-wrap"><table class="sources-table"><thead><tr><th scope="col">Employer</th><th scope="col">Latest check</th><th scope="col">Postings read</th><th scope="col">Eligible roles</th></tr></thead><tbody>${research.sources.map(source => `<tr><th scope="row">${escape(source.company)}</th><td class="${['Complete','Search complete'].includes(source.status) ? '' : 'source-problem'}">${escape(source.status)}</td><td>${source.examined}</td><td>${source.relevant}</td></tr>`).join('')}</tbody></table></div><p class="notice">Research checked ${escape(date(research.checkedAt))} IST. Seven calendar days cannot be certified on day one. Discovery status does not prove that a hosting deployment succeeded.</p><h2>Other major employers</h2><p>These career systems need separate checks. The notes below are dated manual observations, not hourly coverage or confirmed matches.</p><ul class="career-checks">${careerChecks}</ul>`;
 }
 
 function switchView(next) {
@@ -117,6 +150,8 @@ function switchView(next) {
   const filters=viewFilters.get(view) || {query:'',location:'all',minimum:'0'};
   $('#search').value=filters.query;$('#location').value=filters.location;$('#minimum').value=filters.minimum;
   render();
+  window.scrollTo({top:0,behavior:'instant'});
+  $('#heading').tabIndex=-1;$('#heading').focus({preventScroll:true});
 }
 
 function render() {
@@ -156,7 +191,7 @@ async function load() {
       companyResearch = incomingContext;
     } catch {companyResearch = null;}
     if (incoming.candidate !== 'mr.x' || !Array.isArray(incoming.jobs)) throw new Error('Unexpected research dataset');
-    if (research && research.checkedAt !== incoming.checkedAt) {readerStates.clear();clearReaderCache();}
+    if (research && research.checkedAt !== incoming.checkedAt) {readerGeneration++;readerStates.clear();clearReaderCache();}
     research = incoming;
     $('#status').innerHTML = '';
     render();
@@ -183,7 +218,15 @@ document.addEventListener('click', event => {
     const id = button.dataset.save;
     const next = {...saved};
     if (next[id]) delete next[id]; else next[id] = true;
-    try {if (!storage) throw new Error('Storage unavailable');storage.setItem('mr.x.saved',JSON.stringify(next)); saved=next; render();document.querySelector(`[data-save="${CSS.escape(id)}"]`)?.focus();toast(next[id] ? 'Role saved on this device.' : 'Role removed from saved.');}
+    try {if (!storage) throw new Error('Storage unavailable');storage.setItem('mr.x.saved',JSON.stringify(next)); saved=next; updateCounts();
+      if (view === 'saved' && !next[id]) {
+        const card=document.getElementById(`role-${id}`);const top=card.getBoundingClientRect().top;
+        const following=card.nextElementSibling?.id || card.previousElementSibling?.id;
+        renderJobs();const target=following && document.getElementById(following);
+        if (target) {window.scrollBy({top:target.getBoundingClientRect().top-top,behavior:'instant'});target.querySelector('.role-open').focus({preventScroll:true});}
+        else $('#heading').focus({preventScroll:true});
+      } else {button.textContent=next[id] ? 'Saved' : 'Save role';button.setAttribute('aria-pressed',String(Boolean(next[id])));button.setAttribute('aria-label',`${next[id] ? 'Unsave' : 'Save'} ${research.jobs.find(job=>job.id===id).title} at ${research.jobs.find(job=>job.id===id).company}`);}
+      toast(next[id] ? 'Role saved on this device.' : 'Role removed from saved.');}
     catch {toast('This browser could not save the role. Check storage permissions.');}
   }
   if (button.dataset.readerRetry) {
@@ -195,11 +238,11 @@ document.addEventListener('click', event => {
       ensureReader(job,true);
     }
   }
-  if (button.dataset.details) {
-    const id=button.dataset.details;
-    if (expanded.has(id)) expanded.delete(id); else expanded.add(id);
-    renderJobs();
-    document.querySelector(`[data-details="${CSS.escape(id)}"]`)?.focus();
+  if (button.dataset.details) toggleRole(button.dataset.details);
+  if (button.dataset.closeRole) toggleRole(button.dataset.closeRole,true);
+  if (button.hasAttribute('data-close-research')) {
+    const disclosure=button.closest('.company-research');disclosure.open=false;
+    disclosure.scrollIntoView({block:'start',behavior:'instant'});disclosure.querySelector('summary').focus({preventScroll:true});
   }
 });
 $('#reload').addEventListener('click',load);

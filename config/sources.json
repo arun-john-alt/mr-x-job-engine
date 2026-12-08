@@ -204,6 +204,103 @@
       "company": "Future Media",
       "ownershipEvidence": "https://jobs.ashbyhq.com/futuremedia/1c556e9a-8082-4748-9e94-7c6bc1815c7c",
       "searchScope": "Global remote"
+    },
+    {
+      "kind": "ashby",
+      "slug": "percona",
+      "company": "Percona",
+      "ownershipEvidence": "https://www.percona.com/careers/",
+      "remoteOnlyEvidence": "https://www.percona.com/careers/"
+    },
+    {
+      "kind": "lever",
+      "slug": "drivetrain",
+      "company": "Drivetrain",
+      "ownershipEvidence": "https://jobs.lever.co/drivetrain/ba7f3003-5832-41c8-accd-3f5a174d68d6"
+    },
+    {
+      "kind": "lever",
+      "slug": "gohighlevel",
+      "company": "HighLevel",
+      "ownershipEvidence": "https://jobs.lever.co/gohighlevel/87f1e5cd-5d60-4a39-99c4-406ef9ded313"
+    },
+    {
+      "kind": "ashby",
+      "slug": "Chapters",
+      "company": "Chapters",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/Chapters/9710c7ff-7c3d-4c8c-92ae-0f52e8f60837"
+    },
+    {
+      "kind": "ashby",
+      "slug": "Moxie",
+      "company": "Moxie",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/Moxie/e5f2a2ea-0000-4af7-9258-409dddc309c5"
+    },
+    {
+      "kind": "ashby",
+      "slug": "openai",
+      "company": "OpenAI",
+      "ownershipEvidence": "https://openai.com/careers/search/"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "anthropic",
+      "company": "Anthropic",
+      "ownershipEvidence": "https://www.anthropic.com/careers/jobs"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "cloudflare",
+      "company": "Cloudflare",
+      "ownershipEvidence": "https://job-boards.greenhouse.io/cloudflare/jobs/8304438"
+    },
+    {
+      "kind": "ashby",
+      "slug": "notion",
+      "company": "Notion",
+      "ownershipEvidence": "https://www.notion.com/careers"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "vercel",
+      "company": "Vercel",
+      "ownershipEvidence": "https://vercel.com/careers"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "figma",
+      "company": "Figma",
+      "ownershipEvidence": "https://www.figma.com/careers/"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "databricks",
+      "company": "Databricks",
+      "ownershipEvidence": "https://www.databricks.com/company/careers/open-positions"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "mongodb",
+      "company": "MongoDB",
+      "ownershipEvidence": "https://www.mongodb.com/company/careers/teams"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "gitlab",
+      "company": "GitLab",
+      "ownershipEvidence": "https://job-boards.greenhouse.io/gitlab"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "grafanalabs",
+      "company": "Grafana Labs",
+      "ownershipEvidence": "https://job-boards.greenhouse.io/grafanalabs"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "elastic",
+      "company": "Elastic",
+      "ownershipEvidence": "https://jobs.elastic.co/"
     }
   ]
 }

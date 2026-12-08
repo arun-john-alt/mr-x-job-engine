@@ -35,3 +35,10 @@ test('failed requests can retry without discarding verified research',async()=>{
   const content=await loadListing(job,async()=>({ok:true,text:async()=>JSON.stringify(blob)}));
   assert.ok(content.html);
 });
+
+test('custom employer career links retain exact Greenhouse vacancy identity',()=>{
+  const green={url:'https://job-boards.greenhouse.io/databricks/jobs/123',sourceUrl:'https://boards-api.greenhouse.io/v1/boards/databricks/jobs/123'};
+  assert.equal(listingFromBlob(green,{absolute_url:'https://databricks.com/company/careers/open-positions/job?gh_jid=123',content:'Full employer description'}).html,'Full employer description');
+  assert.throws(()=>listingFromBlob(green,{absolute_url:'https://databricks.com/company/careers/open-positions/job?gh_jid=124',content:'Wrong role'}));
+  assert.throws(()=>listingFromBlob(green,{absolute_url:'https://databricks.com.evil.example/job?gh_jid=123',content:'Wrong host'}));
+});

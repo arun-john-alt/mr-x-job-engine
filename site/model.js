@@ -32,3 +32,13 @@ export function reliability(observations, now = new Date()) {
   }).map(sample => new Date(sample.checkedAt).toLocaleDateString('en-CA', {timeZone: 'Asia/Kolkata'})));
   return {days: days.size, required: 7};
 }
+
+export function groupJobs(jobs) {
+  const groups = new Map();
+  for (const job of jobs) {
+    if (!groups.has(job.company)) groups.set(job.company, {company:job.company,jobs:[]});
+    groups.get(job.company).jobs.push(job);
+  }
+  return [...groups.values()].map(group => ({...group,jobs:group.jobs.sort((a,b)=>b.fit.total-a.fit.total || a.title.localeCompare(b.title))}))
+    .sort((a,b)=>b.jobs[0].fit.total-a.jobs[0].fit.total || a.company.localeCompare(b.company));
+}

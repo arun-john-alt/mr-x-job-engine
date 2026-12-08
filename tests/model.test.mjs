@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {isFresh,visibleJobs,loadSaved,reliability} from '../site/model.js';
+import {isFresh,visibleJobs,loadSaved,reliability,groupJobs} from '../site/model.js';
 const now = new Date('2026-12-07T10:00:00Z');
 const role = {id:'a',company:'Employer',title:'Growth Marketing Manager',location:'Bangalore, India',lastConfirmedOpenAt:'2026-12-07T09:00:00Z',fit:{total:75,supported:['Paid acquisition']}};
 const filters = {query:'',location:'all',minimum:0,savedOnly:false};
@@ -35,4 +35,15 @@ test('primary and international results stay separate, including saved roles',()
   assert.deepEqual(visibleJobs([role,foreign],{...filters,lane:'primary'},{},now).map(job=>job.id),['a']);
   assert.deepEqual(visibleJobs([role,foreign],{...filters,lane:'international'},{},now).map(job=>job.id),['b']);
   assert.equal(visibleJobs([role,foreign],{...filters,savedOnly:true},{a:true,b:true},now).length,2);
+});
+
+test('company groups preserve every filtered role and rank by the best match',()=>{
+  const jobs=[{...role,id:'b',company:'Sarvam',fit:{...role.fit,total:52}},{...role,id:'c',company:'Sarvam',fit:{...role.fit,total:82}},role];
+  const groups=groupJobs(jobs);
+  assert.deepEqual(groups.map(group=>group.company),['Sarvam','Employer']);
+  assert.deepEqual(groups[0].jobs.map(job=>job.id),['c','b']);
+  assert.equal(new Set(groups.flatMap(group=>group.jobs.map(job=>job.id))).size,3);
+  assert.equal(jobs[0].id,'b');
+  const filtered=visibleJobs(jobs,{...filters,minimum:80},{},now);
+  assert.deepEqual(groupJobs(filtered).map(group=>group.jobs.length),[1]);
 });

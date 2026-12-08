@@ -87,7 +87,7 @@ class SafeRedirect(urllib.request.HTTPRedirectHandler):
 
 class Fetcher:
     def __init__(self,config):
-        self.max_response_bytes=min(12_000_000,max(1,config.get('maxResponseBytes',2_000_000)))
+        self.max_response_bytes=min(24_000_000,max(1,config.get('maxResponseBytes',2_000_000)))
         self.hosts=set(config['allowedHosts']);self.delay=config.get('requestDelaySeconds',1.2);self.limit=config.get('maxPageFetches',18);self.count=0;self.robot_cache={};self.last=0
         self.opener=urllib.request.build_opener(SafeRedirect(self.hosts|{'api.search.brave.com','api.tavily.com'}))
     def request(self,url,headers=None,payload=None):

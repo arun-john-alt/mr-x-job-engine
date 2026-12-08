@@ -838,5 +838,28 @@
       ],
       "news": []
     }
-  }
+  },
+  "careerChecks": [
+    {
+      "company": "Google",
+      "checkedAt": "2026-12-08",
+      "url": "https://www.google.com/about/careers/applications/jobs/results/?q=marketing&location=India",
+      "status": "Manual check incomplete",
+      "note": "The official search could not be read reliably in this check. No new role was confirmed. This career system is not part of the hourly employer-feed scan."
+    },
+    {
+      "company": "Microsoft",
+      "checkedAt": "2026-12-08",
+      "url": "https://apply.careers.microsoft.com/careers/job/1970393557071341?hl=en",
+      "status": "Role needs scope review",
+      "note": "The exact Field Product Marketing vacancy is open in Bangalore: 3 days per week in office, 25–50% travel and a 5+ year baseline. The description calls it an India GTM manager remit, but the published role type is Individual Contributor. Manager-level equivalence needs review; it is not counted as a confirmed match or scanned hourly."
+    },
+    {
+      "company": "Apple",
+      "checkedAt": "2026-12-08",
+      "url": "https://jobs.apple.com/en-in/search?location=india-INDC&team=marketing-communications-MKTG-MKTCM",
+      "status": "No eligible role confirmed",
+      "note": "The India Marketing Communications search returned two Mumbai roles, outside the agreed cities. This was a manual check of that department, not a complete scan of all Apple roles. It is not scanned hourly."
+    }
+  ]
 }
