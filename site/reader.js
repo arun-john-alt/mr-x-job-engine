@@ -1,6 +1,10 @@
 const apiHosts = new Set(['api.ashbyhq.com','api.lever.co','boards-api.greenhouse.io','api.smartrecruiters.com']);
 const requests = new Map();
 
+export class ListingUnavailableError extends Error {
+  constructor(message) {super(message);this.name='ListingUnavailableError';}
+}
+
 export function sourceEndpoint(value) {
   const url = new URL(value);
   const paths = {
@@ -29,7 +33,7 @@ export function listingFromBlob(job, blob) {
   let row, html, plain = '', facts = [];
   if (host === 'api.ashbyhq.com') {
     row = blob.jobs?.find(item => item.jobUrl && identity(item.jobUrl) === identity(job.url) && item.isListed !== false);
-    if (!row) throw new Error('The employer no longer returns this exact listing');
+    if (!row) throw new ListingUnavailableError('The employer no longer returns this exact listing');
     html = row.descriptionHtml;
     plain = row.descriptionPlain || '';
     const locations = [row.location, ...(row.secondaryLocations || []).map(item => item.location)].filter(Boolean);
@@ -48,7 +52,7 @@ export function listingFromBlob(job, blob) {
     facts = [['Location', row.location?.name], ['Department', row.departments?.map(item => item.name).join(' · ')], ['Updated', row.updated_at?.slice(0,10)], ['Published pay', row.pay_input_ranges?.map(pay => [pay.currency_type,pay.min_cents / 100,'–',pay.max_cents / 100,pay.title].filter(Boolean).join(' ')).join(' · ')]];
   } else {
     row = blob;
-    if (String(row.id) !== new URL(job.url).pathname.split('/').pop().split('-')[0] || row.active !== true) throw new Error('The employer no longer returns this exact listing');
+    if (String(row.id) !== new URL(job.url).pathname.split('/').pop().split('-')[0] || row.active !== true) throw new ListingUnavailableError('The employer no longer returns this exact listing');
     html = Object.values(row.jobAd?.sections || {}).map(section => section.text || '').join('');
     facts = [['Location', row.location?.fullLocation || row.location?.city], ['Employment', row.typeOfEmployment?.label], ['Department', row.department?.label], ['Published', row.releasedDate?.slice(0,10)]];
   }

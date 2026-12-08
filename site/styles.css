@@ -34,3 +34,6 @@ main{margin-left:232px;padding:0 48px;max-width:1650px}.topbar{height:85px;borde
 
 .text-button{background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:4px;padding:6px 0;min-height:44px;font-size:inherit}
 .career-checks{list-style:none;padding:0;margin:24px 0}.career-checks>li{border-top:1px solid var(--line);padding:24px 0;max-width:75ch}.career-checks h3{font-size:19px;margin:0 0 10px}.career-checks h3 span{font-size:13px;font-weight:400;display:block;color:var(--muted);margin-top:6px}.career-checks p{line-height:1.7}.career-checks .research-date{font-size:13px;color:var(--muted)}
+
+.availability-note{grid-column:1/-1;margin:0;color:var(--warning);font-size:14px;line-height:1.65;max-width:75ch}
+@media(max-width:380px){.filters>label:not(.search-label){flex-basis:100%}}

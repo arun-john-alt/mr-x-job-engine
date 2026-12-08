@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {isFresh,visibleJobs,loadSaved,reliability,groupJobs} from '../site/model.js';
+import {isFresh,visibleJobs,loadSaved,reliability,groupJobs,availabilityNotice} from '../site/model.js';
 const now = new Date('2026-12-07T10:00:00Z');
 const role = {id:'a',company:'Employer',title:'Growth Marketing Manager',location:'Bangalore, India',lastConfirmedOpenAt:'2026-12-07T09:00:00Z',fit:{total:75,supported:['Paid acquisition']}};
 const filters = {query:'',location:'all',minimum:0,savedOnly:false};
@@ -15,7 +15,7 @@ test('Bengaluru includes Bangalore without widening to other cities',()=>{
   assert.equal(visibleJobs([{...role,location:'Mumbai'}],{...filters,location:'bengaluru'},{},now).length,0);
 });
 test('saved filter and search combine without surfacing expired roles',()=>{
-  assert.equal(visibleJobs([role],{...filters,savedOnly:true,query:'paid'},{a:true},now).length,1);
+  assert.equal(visibleJobs([role],{...filters,savedOnly:true,query:'  PAID  '},{a:true},now).length,1);
   assert.equal(visibleJobs([role],{...filters,savedOnly:true},{},now).length,0);
   assert.equal(visibleJobs([role],{...filters,minimum:80},{},now).length,0);
 });
@@ -46,4 +46,10 @@ test('company groups preserve every filtered role and rank by the best match',()
   assert.equal(jobs[0].id,'b');
   const filtered=visibleJobs(jobs,{...filters,minimum:80},{},now);
   assert.deepEqual(groupJobs(filtered).map(group=>group.jobs.length),[1]);
+});
+
+test('retained and currently missing evidence stays visibly uncertain without declaring closure',()=>{
+  assert.equal(availabilityNotice({...role,refreshState:'Exact employer application evidence checked'}),'');
+  assert.match(availabilityNotice({...role,refreshState:'Not returned in this scan; closure unconfirmed'}),/Availability needs confirmation/);
+  assert.match(availabilityNotice(role,true),/Missing from the current employer feed/);
 });

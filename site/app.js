@@ -1,5 +1,5 @@
-import {isFresh, visibleJobs, loadSaved, reliability, groupJobs} from './model.js';
-import {loadListing, safeDescription, clearReaderCache} from './reader.js';
+import {isFresh, visibleJobs, loadSaved, reliability, groupJobs, availabilityNotice} from './model.js';
+import {loadListing, safeDescription, clearReaderCache, ListingUnavailableError} from './reader.js';
 
 const $ = selector => document.querySelector(selector);
 const escape = text => String(text ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
@@ -34,7 +34,7 @@ function updateCounts() {
 function readerContent(job) {
   const state = readerStates.get(job.id);
   if (!state || state.status === 'loading') return '<p class="reader-status" role="status">Loading the complete employer listing…</p>';
-  if (state.status === 'error') return `<p class="notice error">The employer listing could not be loaded here. Your last verified match remains below.</p><button class="quiet-button" data-reader-retry="${escape(job.id)}">Retry employer listing</button>`;
+  if (state.status === 'error') return `<p class="notice error">${state.unavailable ? 'This exact listing is missing from the current employer feed. Availability is unconfirmed; the vacancy is not marked closed.' : 'The employer listing could not be loaded here. Retry the request or check the employer page. A failed request does not establish closure.'} Your last verified match remains below.</p><button class="quiet-button" data-reader-retry="${escape(job.id)}">Retry employer listing</button>`;
   const details = state.content;
   return `<dl class="listing-facts">${details.facts.map(([label,value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl><p class="reader-provenance">Loaded directly from the employer. Published pay, benefits, working hours and hiring steps appear below when the employer states them; missing terms remain unconfirmed.</p><div class="employer-description">${safeDescription(details.html,details.plain)}</div><button class="quiet-button" data-reader-retry="${escape(job.id)}">Refresh employer text</button><p class="evidence-date">Employer text loaded ${escape(date(state.loadedAt))} IST. This does not update the scan's confirmation time.</p>`;
 }
@@ -48,10 +48,12 @@ async function ensureReader(job, restoreFocus = false) {
     const content = await loadListing(job);
     if (generation !== readerGeneration) return;
     readerStates.set(job.id,{status:'ready',content,loadedAt:new Date().toISOString()});
-  } catch {
+  } catch (error) {
     if (generation !== readerGeneration) return;
-    readerStates.set(job.id,{status:'error'});
+    readerStates.set(job.id,{status:'error',unavailable:error instanceof ListingUnavailableError});
   }
+  const notice=document.querySelector(`#role-${CSS.escape(job.id)} .availability-note`);
+  if (notice) {notice.textContent=availabilityNotice(job,readerStates.get(job.id)?.unavailable);notice.hidden=!notice.textContent;}
   const target = document.getElementById(`reader-${job.id}`);
   if (target) {
     const shouldRestore = restoreFocus && document.activeElement === target;
@@ -91,11 +93,12 @@ function roleDetails(job) {
 function jobRow(job) {
   const isExpanded = expanded.has(job.id);
   const isSaved = Boolean(saved[job.id]);
+  const notice=availabilityNotice(job,readerStates.get(job.id)?.unavailable);
   const highlights = [job.location,
     `Experience overlap: ${job.fit.supported.slice(0,3).join(', ') || 'Review the match evidence'}`,
     `Pay: ${job.compensation?.pay?.join(' · ') || 'range not stated'}`,
     `Check: ${job.fit.gaps[0] || 'team scope, working hours and compensation'}`];
-  return `<article class="job${isExpanded ? ' is-open' : ''}" id="role-${escape(job.id)}" data-job-id="${escape(job.id)}"><div class="job-summary"><h3><button class="role-open" data-details="${escape(job.id)}" aria-label="Read ${escape(job.title)} at ${escape(job.company)}" aria-expanded="${isExpanded}" aria-controls="detail-${escape(job.id)}">${escape(job.title)}</button></h3><span class="role-score">${escape(job.fit.total)}% <span>evidence match</span></span><ul class="role-highlights">${highlights.map(item => `<li>${escape(item)}</li>`).join('')}${job.lane === 'international' ? '<li>Global remote; confirm India engagement and working hours</li>' : ''}</ul>${job.compensation?.equity?.length ? `<div class="tags">${job.compensation.equity.map(item => `<span class="tag equity-tag">${escape(item.label)} · listing</span>`).join('')}</div>` : ''}<div class="row-actions"><span class="read-label" aria-hidden="true">${isExpanded ? 'Hide role details' : 'Read role details'} <svg viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></svg></span><button class="save" data-save="${escape(job.id)}" aria-pressed="${isSaved}" aria-label="${isSaved ? 'Unsave' : 'Save'} ${escape(job.title)} at ${escape(job.company)}">${isSaved ? 'Saved' : 'Save role'}</button></div></div><section class="details" id="detail-${escape(job.id)}"${isExpanded ? '' : ' hidden'}>${isExpanded ? roleDetails(job) : ''}</section></article>`;
+  return `<article class="job${isExpanded ? ' is-open' : ''}" id="role-${escape(job.id)}" data-job-id="${escape(job.id)}"><div class="job-summary"><p class="availability-note" role="status"${notice ? '' : ' hidden'}>${escape(notice)}</p><h3><button class="role-open" data-details="${escape(job.id)}" aria-label="Read ${escape(job.title)} at ${escape(job.company)}" aria-expanded="${isExpanded}" aria-controls="detail-${escape(job.id)}">${escape(job.title)}</button></h3><span class="role-score">${escape(job.fit.total)}% <span>evidence match</span></span><ul class="role-highlights">${highlights.map(item => `<li>${escape(item)}</li>`).join('')}${job.lane === 'international' ? '<li>Global remote; confirm India engagement and working hours</li>' : ''}</ul>${job.compensation?.equity?.length ? `<div class="tags">${job.compensation.equity.map(item => `<span class="tag equity-tag">${escape(item.label)} · listing</span>`).join('')}</div>` : ''}<div class="row-actions"><span class="read-label" aria-hidden="true">${isExpanded ? 'Hide role details' : 'Read role details'} <svg viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></svg></span><button class="save" data-save="${escape(job.id)}" aria-pressed="${isSaved}" aria-label="${isSaved ? 'Unsave' : 'Save'} ${escape(job.title)} at ${escape(job.company)}">${isSaved ? 'Saved' : 'Save role'}</button></div></div><section class="details" id="detail-${escape(job.id)}"${isExpanded ? '' : ' hidden'}>${isExpanded ? roleDetails(job) : ''}</section></article>`;
 }
 
 function companyGroup(group) {
@@ -128,7 +131,7 @@ function renderJobs() {
   const filters = {query:$('#search').value, location:view === 'international' ? 'all' : $('#location').value, minimum:Number($('#minimum').value), savedOnly:view === 'saved', lane:view === 'international' ? 'international' : view === 'saved' ? null : 'primary'};
   const jobs = visibleJobs(research.jobs, filters, saved);
   const fresh = research.jobs.filter(job => isFresh(job) && (!filters.lane || (job.lane || 'primary') === filters.lane)).length;
-  $('#content').innerHTML = (view === 'international' ? '<p class="notice">A separate search for worldwide and APAC remote roles open to India. Manager level and above. India engagement, time-zone requirements and country-specific pay still need confirmation. Chennai, Bengaluru and India-specific results stay in Discover.</p>' : '') + `<div class="summary" role="status"><span><strong>${jobs.length} ${view === 'saved' ? 'saved' : 'matching'} role${jobs.length === 1 ? '' : 's'}</strong> · ${fresh} employer-confirmed</span><span>Companies ordered by best evidence match · <button class="text-button" data-view="sources">${research.sources.length} employer feeds</button></span></div>` + (jobs.length ? `<div class="company-list">${groupJobs(jobs).map(companyGroup).join('')}</div>` : `<div class="empty"><h2>${view === 'saved' ? 'Your shortlist starts here.' : 'No roles match these filters.'}</h2><p>${view === 'saved' ? 'Save a role from Discover to return to its evidence and employer listing.' : 'Try a broader title or remove the match filter. Only roles confirmed within the last 48 hours appear here.'}</p><button class="quiet-button" data-reset>${view === 'saved' ? 'Browse current roles' : 'Clear filters'}</button></div>`);
+  $('#content').innerHTML = (view === 'international' ? '<p class="notice">A separate search for worldwide and APAC remote roles open to India. Manager level and above. India engagement, time-zone requirements and country-specific pay still need confirmation. Chennai, Bengaluru and India-specific results stay in Discover.</p>' : '') + `<div class="summary" role="status"><span><strong>${jobs.length} ${view === 'saved' ? 'saved' : 'matching'} role${jobs.length === 1 ? '' : 's'}</strong> · ${fresh} confirmed within 48h</span><span>Companies ordered by best evidence match · <button class="text-button" data-view="sources">${research.sources.length} employer feeds</button></span></div>` + (jobs.length ? `<div class="company-list">${groupJobs(jobs).map(companyGroup).join('')}</div>` : `<div class="empty"><h2>${view === 'saved' ? 'Your shortlist starts here.' : 'No roles match these filters.'}</h2><p>${view === 'saved' ? 'Save a role from Discover to return to its evidence and employer listing.' : 'Try a broader title or remove the match filter. Only roles confirmed within the last 48 hours appear here.'}</p><button class="quiet-button" data-reset>${view === 'saved' ? 'Browse current roles' : 'Clear filters'}</button></div>`);
   for (const job of jobs) if (expanded.has(job.id)) ensureReader(job);
 }
 
@@ -141,7 +144,7 @@ function renderSources() {
   const observed = reliability(research.observations);
   const failures = research.sources.filter(source => !['Complete','Search complete'].includes(source.status)).length;
   const careerChecks = (companyResearch?.careerChecks || []).map(check => `<li><h3>${escape(check.company)} <span>${escape(check.status)}</span></h3><p>${escape(check.note)}</p><p class="research-date">Manual review: ${escape(check.checkedAt)} · ${sourceLinks([{label:'Official career source',url:check.url}])}</p></li>`).join('');
-  $('#content').innerHTML = `<p class="notice">${observed.days}/${observed.required} real IST days observed. ${failures} incomplete source${failures === 1 ? '' : 's'} in the latest scan. An unavailable source never establishes that a role is closed. Paid search calls: ${research.paidSearchCalls}.</p><h2>Hourly employer feeds</h2><p class="notice">Includes OpenAI, Anthropic, Cloudflare, Databricks, MongoDB, GitLab, Figma and Notion. A completed check can return zero eligible roles. Company reputation does not establish pay; only vacancy-specific published terms appear on roles.</p><div class="table-wrap"><table class="sources-table"><thead><tr><th scope="col">Employer</th><th scope="col">Latest check</th><th scope="col">Postings read</th><th scope="col">Eligible roles</th></tr></thead><tbody>${research.sources.map(source => `<tr><th scope="row">${escape(source.company)}</th><td class="${['Complete','Search complete'].includes(source.status) ? '' : 'source-problem'}">${escape(source.status)}</td><td>${source.examined}</td><td>${source.relevant}</td></tr>`).join('')}</tbody></table></div><p class="notice">Research checked ${escape(date(research.checkedAt))} IST. Seven calendar days cannot be certified on day one. Discovery status does not prove that a hosting deployment succeeded.</p><h2>Other major employers</h2><p>These career systems need separate checks. The notes below are dated manual observations, not hourly coverage or confirmed matches.</p><ul class="career-checks">${careerChecks}</ul>`;
+  $('#content').innerHTML = `<p class="notice">${observed.days}/${observed.required} real IST days observed. ${failures} incomplete source${failures === 1 ? '' : 's'} in the latest scan. An unavailable source never establishes that a role is closed. Paid search calls: ${research.paidSearchCalls}.</p><h2>Hourly employer feeds</h2><p class="notice">Includes OpenAI, Anthropic, Cloudflare, Databricks, MongoDB, GitLab, Figma and Notion. A completed check can return zero eligible roles. Company reputation does not establish pay; only vacancy-specific published terms appear on roles.</p><div class="table-wrap"><table class="sources-table"><thead><tr><th scope="col">Employer</th><th scope="col">Latest check</th><th scope="col">Postings read</th><th scope="col">Eligible roles</th></tr></thead><tbody>${research.sources.map(source => `<tr><th scope="row">${escape(source.company)}</th><td class="${['Complete','Search complete'].includes(source.status) ? '' : 'source-problem'}">${escape(source.status)}</td><td>${source.examined}</td><td>${source.relevant}</td></tr>`).join('')}</tbody></table></div><p class="notice">Research checked ${escape(date(research.checkedAt))} IST. Seven calendar days cannot be certified on day one. Discovery status does not prove that a hosting deployment succeeded.</p><h2>Other major employers</h2><p>These career systems need separate checks. The notes below are dated manual observations, not hourly coverage or confirmed matches.</p><ul class="career-checks">${careerChecks || '<li>Manual career checks are unavailable. Choose Refresh listings to retry.</li>'}</ul>`;
 }
 
 function switchView(next) {
@@ -177,6 +180,7 @@ function render() {
 
 async function load() {
   $('#reload').disabled = true;
+  for (const control of document.querySelectorAll('.nav, #filters input, #filters select')) control.disabled=!research;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 20000);
   try {
@@ -197,10 +201,11 @@ async function load() {
     render();
   } catch {
     $('#status').innerHTML = '<p class="notice error">The published research could not be loaded. Check your connection and choose Refresh listings to retry.</p>';
-    if (!research) $('#content').innerHTML = '';
+    if (!research) {$('#content').innerHTML = '';$('#freshness').textContent='Research unavailable';}
   } finally {
     clearTimeout(timeout);
     $('#reload').disabled = false;
+    for (const control of document.querySelectorAll('.nav, #filters input, #filters select')) control.disabled=!research;
   }
 }
 
@@ -221,10 +226,11 @@ document.addEventListener('click', event => {
     try {if (!storage) throw new Error('Storage unavailable');storage.setItem('mr.x.saved',JSON.stringify(next)); saved=next; updateCounts();
       if (view === 'saved' && !next[id]) {
         const card=document.getElementById(`role-${id}`);const top=card.getBoundingClientRect().top;
-        const following=card.nextElementSibling?.id || card.previousElementSibling?.id;
+        const cards=[...document.querySelectorAll('.job')];const index=cards.indexOf(card);
+        const following=cards[index+1]?.id || cards[index-1]?.id;
         renderJobs();const target=following && document.getElementById(following);
         if (target) {window.scrollBy({top:target.getBoundingClientRect().top-top,behavior:'instant'});target.querySelector('.role-open').focus({preventScroll:true});}
-        else $('#heading').focus({preventScroll:true});
+        else {window.scrollTo({top:0,behavior:'instant'});$('#heading').focus({preventScroll:true});}
       } else {button.textContent=next[id] ? 'Saved' : 'Save role';button.setAttribute('aria-pressed',String(Boolean(next[id])));button.setAttribute('aria-label',`${next[id] ? 'Unsave' : 'Save'} ${research.jobs.find(job=>job.id===id).title} at ${research.jobs.find(job=>job.id===id).company}`);}
       toast(next[id] ? 'Role saved on this device.' : 'Role removed from saved.');}
     catch {toast('This browser could not save the role. Check storage permissions.');}
@@ -245,6 +251,7 @@ document.addEventListener('click', event => {
     disclosure.scrollIntoView({block:'start',behavior:'instant'});disclosure.querySelector('summary').focus({preventScroll:true});
   }
 });
+$('.brand').addEventListener('click',event=>{if(research){event.preventDefault();switchView('jobs');}});
 $('#reload').addEventListener('click',load);
 $('#search').addEventListener('input',renderJobs);
 $('#location').addEventListener('change',renderJobs);

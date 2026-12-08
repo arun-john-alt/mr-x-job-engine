@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {sourceEndpoint,listingFromBlob,loadListing,clearReaderCache} from '../site/reader.js';
+import {sourceEndpoint,listingFromBlob,loadListing,clearReaderCache,ListingUnavailableError} from '../site/reader.js';
 const job={url:'https://jobs.ashbyhq.com/example/role-one',sourceUrl:'https://api.ashbyhq.com/posting-api/job-board/example'};
 const blob={jobs:[{jobUrl:job.url,isListed:true,title:'Marketing Manager',descriptionHtml:'<h2>Responsibilities</h2><ul><li>Own campaign measurement.</li></ul>',employmentType:'FullTime',location:'Worldwide',workplaceType:'Remote'}]};
 test('reader permits only exact public employer API routes',()=>{
@@ -13,7 +13,7 @@ test('complete description and published terms remain intact',()=>{
   const content=listingFromBlob(job,blob);
   assert.match(content.html,/Responsibilities/);
   assert.ok(content.facts.some(([name,value])=>name==='Employment'&&value==='Full time'));
-  assert.throws(()=>listingFromBlob(job,{jobs:[]}));
+  assert.throws(()=>listingFromBlob(job,{jobs:[]}),ListingUnavailableError);
   assert.throws(()=>listingFromBlob(job,{jobs:[{...blob.jobs[0],isListed:false}]}));
 });
 test('reader verifies exact Greenhouse and Lever posting identity',()=>{

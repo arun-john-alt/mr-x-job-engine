@@ -12,7 +12,7 @@ export function visibleJobs(jobs, filters, saved, now = new Date()) {
     if (filters.location === 'bengaluru' && !/bengaluru|bangalore/i.test(job.location)) return false;
     if (filters.location === 'remote' && !/remote/i.test(job.location)) return false;
     if (job.fit.total < filters.minimum) return false;
-    return `${job.company} ${job.title} ${job.location} ${job.fit.supported.join(' ')}`.toLowerCase().includes(filters.query.toLowerCase());
+    return `${job.company} ${job.title} ${job.location} ${job.fit.supported.join(' ')}`.toLowerCase().includes(filters.query.trim().toLowerCase());
   }).sort((a, b) => b.fit.total - a.fit.total || a.company.localeCompare(b.company));
 }
 
@@ -41,4 +41,10 @@ export function groupJobs(jobs) {
   }
   return [...groups.values()].map(group => ({...group,jobs:group.jobs.sort((a,b)=>b.fit.total-a.fit.total || a.title.localeCompare(b.title))}))
     .sort((a,b)=>b.jobs[0].fit.total-a.jobs[0].fit.total || a.company.localeCompare(b.company));
+}
+
+export function availabilityNotice(job, unavailable = false) {
+  if (unavailable) return 'Missing from the current employer feed. Availability needs confirmation; this does not establish closure.';
+  if (job.refreshState?.startsWith('Not returned')) return 'Not returned in the latest scan. Availability needs confirmation; the last successful check is retained for up to 48 hours.';
+  return '';
 }
