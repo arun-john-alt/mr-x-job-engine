@@ -15,8 +15,10 @@ except ModuleNotFoundError:
 
 ROOT = Path(__file__).resolve().parents[1]
 IST = ZoneInfo('Asia/Kolkata')
-ROLE = re.compile(r'\bmarketing\b|\bgrowth\b|\bdemand generation\b|\bpaid (?:media|social|acquisition)\b|\bacquisition\b|\bseo\b|\bsem\b|\bppc\b|\blifecycle\b|\bcmo\b', re.I)
+ROLE = re.compile(r'\bmarketing\b|\bgrowth\b|\bdemand generation\b|\bpaid (?:media|social|acquisition)\b|\bacquisition\b|\bseo\b|\bsem\b|\bppc\b|\blifecycle\b|\bcmo\b|\bbrand(?:ing)?\b', re.I)
 SENIORITY = re.compile(r'\bmanager\b|\bdirector\b|\bhead\b|\bvp\b|vice president|chief marketing|\bcmo\b', re.I)
+NOT_MARKETING = re.compile(r'\b(?:sales|engineering|engineer|developer|recruitment|recruiting|talent|customer success|client|account (?:manager|management|executive|director)|business development|partnerships?|community|employer brand(?:ing)?|designer|program manager)\b', re.I)
+MARKETING_TITLE = re.compile(r'marketing|demand|paid media|\bppc\b|\bseo\b|\bsem\b', re.I)
 JUNIOR = re.compile(r'\bintern(?:ship)?\b|\btrainee\b|\bjunior\b|\bentry.level|\bgraduate\b', re.I)
 
 
@@ -38,10 +40,12 @@ def contains(text, phrase):
 
 
 def eligible(title, location, description, profile):
-    if (not ROLE.search(title) or not SENIORITY.search(title) or JUNIOR.search(title)
-            or re.search(r'\bassistant\b|\bproduct\s+(?:manager|management)\b', title, re.I)):
+    # 'Assistant Manager / Manager' advertises both levels; a lone assistant-manager title stays out.
+    level = re.sub(r'\bassistant\s+manager\b', ' ', title, flags=re.I)
+    if (not ROLE.search(title) or not SENIORITY.search(level) or JUNIOR.search(title)
+            or re.search(r'\bassistant\b', level, re.I) or re.search(r'\bproduct\s+(?:manager|management)\b', title, re.I)):
         return False
-    if re.search(r'\b(?:sales|engineering|developer|recruitment|recruiting|talent|customer success|client|account (?:manager|executive)|business development|partnerships?)\b', title, re.I) and not re.search(r'marketing|demand|paid media', title, re.I):
+    if NOT_MARKETING.search(title) and not (MARKETING_TITLE.search(title) and not re.search(r'employer brand|talent|recruit', title, re.I)):
         return False
     local_cities = [city for city in profile['locations'] if city != 'Fully remote India']
     if any(contains(location, city) or city == 'Bengaluru' and contains(location, 'Bangalore') for city in local_cities):
@@ -73,11 +77,17 @@ def international_eligible(title, location, description, remote, profile):
         return False
     if re.search(r'(?:not (?:available|open)|cannot (?:hire|employ)|excluding).{0,30}India', description, re.I):
         return False
+    # "Open to candidates in the United States or Latin America" names the eligible places; India must be among them.
+    for named in re.findall(r'(?:open to|accepting|considering|hiring|looking for) (?:candidates|applicants|people|talent) (?:based |located |residing |living )?(?:in|from|across|within) ([^.;\n]{3,120})', description, re.I):
+        if not re.search(r'india|asia|apac|worldwide|global|anywhere|any (?:country|location)|all (?:countries|locations)', named, re.I):
+            return False
+    if re.search(r'(?:able|required|expected|need) to work (?:in |on |during )?(?:US|U\.S\.|Eastern|Pacific|EST|PST|ET|PT)\b[^.]{0,20}(?:hours|time)', description, re.I):
+        return False
     return True
 
 
 def search_lane(posting, profile):
-    if re.search(r'\b(?:sales|engineering|recruiting|talent|human resources)\b',posting.get('department',''),re.I) and not re.search(r'marketing|demand generation|paid media|ppc|seo',posting['title'],re.I):
+    if re.search(r'\b(?:sales|engineering|recruiting|talent|human resources|people|product|business|design)\b',posting.get('department',''),re.I) and not re.search(r'marketing|demand generation|paid media|ppc|seo',posting['title'],re.I):
         return None
     if re.search(r'\b(?:regional|enterprise|account|commercial)\b',posting['title'],re.I) and not re.search(r'marketing|demand generation|paid media|ppc|seo',posting['title'],re.I):
         return None
@@ -121,6 +131,27 @@ def role_alignment(title, profile):
     return 5, 'Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus'
 
 
+YEARS = re.compile(r'(\d{1,2})\s*\+?\s*(?:(?:[-–—]|to)\s*(\d{1,2})\s*\+?)?\s*(?:years?|yrs?)\b(?!\s*(?:ago|old|in business|of history))', re.I)
+
+
+def experience_range(description):
+    """The employer's main experience ask: the largest stated minimum, with that range's upper bound if given."""
+    best = (0, 0)
+    for low, high in YEARS.findall(description):
+        low, high = int(low), int(high or 0)
+        if 0 < low <= 25 and low > best[0]:
+            best = (low, high if high > low else 0)
+    return best
+
+
+def posting_age_days(posted, now=None):
+    try:
+        day = dt.date.fromisoformat((posted or '')[:10])
+    except ValueError:
+        return None
+    return ((now or dt.datetime.now(dt.timezone.utc)).date() - day).days
+
+
 def assess(posting, profile):
     description = posting['description']
     international = posting.get('lane') == 'international'
@@ -131,8 +162,8 @@ def assess(posting, profile):
     if not matched:
         return None
     tools = [label for label, terms in profile['tools'].items() if any(contains(description, term) for term in terms)]
-    sentences = re.split(r'(?<=[.!?])\s+|[\n;]', description)
-    requirements = []
+    sentences = re.split(r'(?<=[.!?])\s+|[\n;•]', description)
+    missing = []
     for tool in profile['unconfirmedTools']:
         for sentence in sentences:
             if not contains(sentence, tool):
@@ -143,14 +174,17 @@ def assess(posting, profile):
                 continue
             accepted_alternative = re.search(r'\bor\b', sentence, re.I) and any(contains(sentence, term) for terms in profile['tools'].values() for term in terms)
             if not accepted_alternative:
-                requirements.append(tool + ' experience is not established by the CV')
+                missing.append(tool)
                 break
-    years = [int(match) for match in re.findall(r'(\d{1,2})\s*(?:\+|(?:[-–]|to)\s*\d+)?\s*years?\s*(?:of\s+)?(?:relevant\s+|professional\s+|digital marketing\s+|marketing\s+)?experience', description, re.I)]
-    years += [int(match) for match in re.findall(r'(\d{1,2})\s*(?:\+|(?:[-–]|to)\s*\d+)?\s*years?\s+(?:in|of)\s+(?:inbound|marketing|demand generation|growth marketing|paid media|B2B SaaS)',description,re.I)]
-    minimum = max(years, default=0)
+    # One line for every named requirement the CV does not establish, instead of one gap per tool.
+    requirements = [f'Asks for {", ".join(missing)}; not established by the CV'] if missing else []
+    minimum, ceiling = experience_range(description)
     if minimum > profile['experienceYears']:
         requirements.append(f'Advertised {minimum}+ years exceeds the {profile["experienceYears"]} years documented through {profile["profileAsOf"]}; later experience needs confirmation')
-    has_leadership = bool(re.search(r'lead.{0,20}team|manage.{0,20}team|people management|direct reports|mentor', description, re.I))
+    below_level = bool(ceiling and ceiling <= profile['experienceYears'] - 2)
+    if below_level:
+        requirements.append(f'Advertised range tops out at {ceiling} years; the role may sit below the confirmed manager-level scope')
+    has_leadership = bool(re.search(r'lead.{0,20}team|manage.{0,20}team|managing (?:people|a team)|leading (?:a |the )?teams?|build (?:the|a|out|and lead).{0,14}team|people (?:management|leader)|direct reports|mentor|team of \w+ (?:marketers|people)', description, re.I))
     if not has_leadership:
         requirements.append('People-management responsibility is not established in this description')
     is_adjacent_level = not bool(SENIORITY.search(posting['title']))
@@ -158,15 +192,23 @@ def assess(posting, profile):
         requirements.append('Analyst/associate title may be below the confirmed manager-level scope')
     if re.search(r'independent contractor|contractor engagement', description, re.I):
         requirements.append('Independent-contractor engagement is stated; employment terms and benefits need confirmation')
+    market = re.search(r'(?i:experience (?:with|in|marketing to) (?:the )?|marketing to |demand generation for (?:the )?)(US|U\.S\.|United States|North America[n]?|European|EMEA|UK)\b[^.\n]{0,12}(?:market|buyers|audience|customers)?', description)
+    if market:
+        requirements.append(f'Asks for {market.group(1).replace("U.S.", "US")}-market experience; confirm it against your own record')
+    age = posting_age_days(posting.get('posted'))
+    if age is not None and age > 180:
+        requirements.append(f'Posted {round(age / 30)} months ago; confirm the role is still being filled')
     if international:
         requirements.append('Worldwide/APAC remote scope is stated; confirm India engagement, working hours and location-specific pay before pursuing')
-    industry = bool(re.search(r'\bsaas\b|software.{0,25}platform|b2b.{0,25}(?:software|technology)|cloud.{0,15}(?:platform|software)', description, re.I))
+    names_tools = bool(tools or missing or re.search(r'\b(?:hubspot|marketo|salesforce|ga4|google analytics|semrush|ahrefs|google ads|meta ads|linkedin ads|tableau|looker|sql)\b', description, re.I))
+    industry = bool(re.search(r'\bsaas\b|\bsoftware\b|\bplatform\b|\bapis?\b|\bcloud\b|\bfintech\b|\bAI.(?:powered|native|driven|platform|company)|technology company|tech company|product company', description, re.I))
     alignment, alignment_evidence = role_alignment(posting['title'], profile)
     categories = [
         dict(name='Responsibilities', weight=30, points=round(30 * len(matched) / len(profile['responsibilities'])), evidence=', '.join(matched)),
         dict(name='Role alignment', weight=15, points=alignment, evidence=alignment_evidence),
-        dict(name='Tools and analysis', weight=15, points=max(0, min(15, len(tools) * 4) - min(6, len(requirements) * 2)), evidence=', '.join(tools) or 'No named tool overlap established'),
-        dict(name='Experience and scope', weight=20, points=max(3, 18 - max(0, minimum - profile['experienceYears']) * 3 - (0 if has_leadership else 3) - (5 if is_adjacent_level else 0)), evidence=f'{profile["experienceYears"]} documented years through {profile["profileAsOf"]}; manager-equivalent scope confirmed; employer minimum: {minimum or "not stated"}'),
+        # A listing that names no tools at all is neutral, not a mismatch.
+        dict(name='Tools and analysis', weight=15, points=max(0, min(15, len(tools) * 4) - min(6, len(missing) * 2)) if names_tools else 6, evidence=(', '.join(tools) or 'Named tools are not established by the CV') if names_tools else 'The listing names no specific tools; neutral'),
+        dict(name='Experience and scope', weight=20, points=max(3, 18 - max(0, minimum - profile['experienceYears']) * 3 - (0 if has_leadership else 3) - (5 if is_adjacent_level else 0) - (3 if below_level else 0)), evidence=f'{profile["experienceYears"]} documented years through {profile["profileAsOf"]}; manager-equivalent scope confirmed; employer asks for: {(str(minimum) + (f" to {ceiling}" if ceiling else "+") + " years") if minimum else "not stated"}'),
         dict(name='Industry', weight=10, points=10 if industry else 3, evidence='SaaS/software context in the description' if industry else 'Product/SaaS context needs confirmation'),
         dict(name='Location', weight=10, points=8 if international else 10, evidence=posting['location']),
     ]
@@ -200,7 +242,7 @@ def scan(root=ROOT):
     previous = json.loads(path.read_text()) if path.exists() else dict(jobs=[], observations=[])
     now = dt.datetime.now(dt.timezone.utc)
     stamp = now.isoformat(timespec='seconds')
-    configuration_hash = hashlib.sha256(json.dumps([profile, boards, 'role-alignment-v11'], sort_keys=True).encode()).hexdigest()
+    configuration_hash = hashlib.sha256(json.dumps([profile, boards, 'listing-qa-v13'], sort_keys=True).encode()).hexdigest()
     last = timestamp(previous.get('checkedAt'))
     if last and previous.get('configurationHash') == configuration_hash and 0 <= (now - last).total_seconds() < 25 * 60:
         print('Employer scan cooldown: existing evidence retained.')
@@ -215,9 +257,14 @@ def scan(root=ROOT):
             fit = assess(posting, profile)
             if fit is None:
                 continue
-            confirmed.append(dict(id=hashlib.sha256(posting['url'].encode()).hexdigest()[:16], company=posting['company'], lane=posting['lane'], remote=posting['remote'], title=posting['title'], location=posting['location'], url=posting['url'], sourceUrl=posting['api'], descriptionHash=hashlib.sha256(posting['description'].encode()).hexdigest(), excerpt=' '.join(network.plain(posting['description']).split()[:80]), fit=fit, compensation=dict(posting.get('compensation',dict(pay=[],equity=[])),checkedAt=stamp), lastConfirmedOpenAt=stamp, refreshState='Exact employer application evidence checked', publishedAt=posting['posted'], **({'employerDescription': posting['employerDescription']} if posting.get('employerDescription') else {})))
+            confirmed.append(dict(id=hashlib.sha256(posting['url'].encode()).hexdigest()[:16], company=posting['company'], lane=posting['lane'], remote=posting['remote'], title=posting['title'], location=posting['location'], url=posting['url'], sourceUrl=posting['api'], descriptionHash=hashlib.sha256(posting['description'].encode()).hexdigest(), excerpt=' '.join(re.sub(r'\[https?://[^\]\s]+\]', ' ', network.plain(posting['description'])).split()[:80]), fit=fit, compensation=dict(posting.get('compensation',dict(pay=[],equity=[])),checkedAt=stamp), lastConfirmedOpenAt=stamp, refreshState='Exact employer application evidence checked', publishedAt=posting['posted'], **({'employerDescription': posting['employerDescription']} if posting.get('employerDescription') else {})))
     # Search-scope changes remove excluded roles from results, without declaring closure.
     in_scope = [job for job in previous.get('jobs', []) if search_lane(dict(job, description=job.get('excerpt','')), profile) == job.get('lane','primary')]
+    if previous.get('configurationHash') != configuration_hash:
+        # After a rule change, a role the new rules did not select from a completely read feed leaves the results.
+        complete = {source['company'] for source in sources if source['status'] in ('Complete', 'Search complete')}
+        selected = {job['url'] for job in confirmed}
+        in_scope = [job for job in in_scope if job['url'] in selected or job['company'] not in complete]
     jobs = reconcile(in_scope, confirmed, now)
     count = sum(job['availability'] == 'confirmed' and job.get('lane','primary') == 'primary' for job in jobs)
     international_count = sum(job['availability'] == 'confirmed' and job.get('lane') == 'international' for job in jobs)

@@ -3,7 +3,7 @@ import datetime as dt
 import json
 import unittest
 from pathlib import Path
-from scripts.engine import eligible, assess, reconcile, is_fresh, international_eligible, search_lane, role_alignment
+from scripts.engine import eligible, assess, reconcile, is_fresh, international_eligible, search_lane, role_alignment, experience_range
 from scripts.build import validate
 from scripts.watchdog import decide
 
@@ -88,6 +88,40 @@ class MatchingTests(unittest.TestCase):
         self.assertTrue(all(0 <= c['points'] <= c['weight'] for c in product['categories']))
         self.assertEqual(sum(c['weight'] for c in product['categories']), 100)
 
+    def test_experience_asks_are_read_in_the_ways_employers_write_them(self):
+        cases = {'8+ years in B2B marketing or growth, including 3+ years leading a function': (8, 0), 'Minimum 5 years in B2B marketing': (5, 0),
+                 '4–10 years of hands-on paid acquisition experience': (4, 10), 'You bring 8–12 years in B2B marketing, including 5+ in SaaS': (8, 12),
+                 '6+ yrs in performance marketing': (6, 0), 'Founded 12 years ago, we serve 2,500 customers': (0, 0)}
+        for text, expected in cases.items():
+            self.assertEqual(experience_range(text), expected, text)
+        fit = assess(dict(description=description('8+ years in B2B marketing or growth.'), title='Head of Marketing', location='Bengaluru'), PROFILE)
+        self.assertTrue(any('Advertised 8+ years' in gap for gap in fit['gaps']))
+        low = assess(dict(description=description('2–4 years of field marketing experience.'), title='Field Marketing Manager', location='Bengaluru'), PROFILE)
+        self.assertTrue(any('tops out at 4 years' in gap for gap in low['gaps']))
+
+    def test_named_eligibility_and_working_hours_exclude_global_roles(self):
+        common = dict(title='Marketing Manager', location='Remote - Worldwide', remote=True)
+        for text in ['Remote, open to candidates in the United States or Latin America.', 'You must be able to work US Eastern hours.']:
+            self.assertIsNone(search_lane(dict(common, description=description(text)), PROFILE), text)
+        self.assertEqual(search_lane(dict(common, description=description('Open to candidates in India, Europe and the Americas.')), PROFILE), 'international')
+
+    def test_listing_quality_checks(self):
+        base = dict(title='Growth Marketing Manager', location='Bengaluru')
+        fit = assess(dict(base, description=description('Experience with the US market is required. Hands-on experience with Marketo and HubSpot is required.'), posted='2025-08-04'), PROFILE)
+        self.assertTrue(any('US-market experience' in gap for gap in fit['gaps']))
+        self.assertTrue(any('months ago' in gap for gap in fit['gaps']))
+        self.assertEqual(sum('not established by the CV' in gap for gap in fit['gaps']), 1)
+        plain = 'Own demand generation and the pipeline for a software platform. ' * 30
+        tools = next(c for c in assess(dict(base, description=plain), PROFILE)['categories'] if c['name'] == 'Tools and analysis')
+        self.assertEqual((tools['points'], tools['evidence']), (6, 'The listing names no specific tools; neutral'))
+
+    def test_brand_and_dual_level_titles_are_found_and_lookalikes_stay_out(self):
+        for title in ['Manager - Branding', 'Assistant Manager/ Manager, Performance Marketing']:
+            self.assertTrue(eligible(title, 'Bengaluru', description(), PROFILE), title)
+        for title in ['Assistant Manager - Performance Marketing', 'Manager - Employer Branding & Communications', 'Community Growth Manager', 'Lead - Account Management - Paid Search', 'Assistant Program Manager - Growth']:
+            self.assertFalse(eligible(title, 'Bengaluru', description(), PROFILE), title)
+        self.assertIsNone(search_lane(dict(title='Growth Manager', department='product & growth', location='Bengaluru', description=description(), remote=False), PROFILE))
+
     def test_full_evidence_required(self):
         self.assertIsNone(assess({'description':'Marketing manager wanted','title':'Marketing Manager','location':'Chennai'}, PROFILE))
 
@@ -100,11 +134,11 @@ class MatchingTests(unittest.TestCase):
     def test_experience_range_written_with_to_is_recognized(self):
         fit=assess(dict(description=description('4 to 7 years in inbound, demand generation, or growth marketing.'),title='Growth Marketing Manager',location='Bengaluru'),PROFILE)
         scope=next(category for category in fit['categories'] if category['name']=='Experience and scope')
-        self.assertIn('employer minimum: 4',scope['evidence'])
+        self.assertIn('employer asks for: 4 to 7 years',scope['evidence'])
 
     def test_mandatory_unconfirmed_tool_remains_a_gap(self):
         fit = assess({'description':description('Hands-on experience with Marketo is required.'),'title':'Marketing Manager','location':'Chennai'}, PROFILE)
-        self.assertIn('marketo experience is not established by the CV', fit['gaps'])
+        self.assertIn('Asks for marketo; not established by the CV', fit['gaps'])
 
     def test_accepted_tool_alternative_does_not_invent_gap(self):
         fit = assess({'description':description('Experience with HubSpot or Zoho CRM is required.'),'title':'Marketing Manager','location':'Chennai'}, PROFILE)
@@ -167,3 +201,23 @@ class RecoveryTests(unittest.TestCase):
         fresh = {'checkedAt':NOW.isoformat()}
         self.assertEqual(decide(fresh,None,[],NOW)[0], 'publish')
         self.assertEqual(decide(fresh,copy.deepcopy(fresh),[],NOW)[0], 'healthy')
+
+
+class RuleChangeTests(unittest.TestCase):
+    def test_rule_change_drops_unselected_roles_only_from_completely_read_feeds(self):
+        import shutil, tempfile
+        from unittest.mock import patch
+        from scripts import engine
+        root = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, root)
+        (root / 'config').mkdir(); (root / 'site/data').mkdir(parents=True)
+        (root / 'config/profile.json').write_text(json.dumps(PROFILE))
+        (root / 'config/sources.json').write_text(json.dumps(dict(boards=[dict(kind='ashby', slug='a', company='Read'), dict(kind='ashby', slug='b', company='Failed')])))
+        stamp = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
+        old = lambda company: dict(id=company, url=f'https://jobs.ashbyhq.com/{company}/1', company=company, title='Growth Marketing Manager', location='Bengaluru', lane='primary', excerpt='', lastConfirmedOpenAt=stamp, fit=dict(total=50, categories=[], supported=[], gaps=[]))
+        (root / 'site/data/jobs.json').write_text(json.dumps(dict(jobs=[old('Read'), old('Failed')], observations=[], configurationHash='older-rules', checkedAt=stamp)))
+        results = {'Read': 'Complete', 'Failed': 'Partial: HTTP 503'}
+        with patch.object(engine, 'collect', lambda board, profile: (board, [], [], results[board['company']])):
+            report = engine.scan(root)
+        self.assertEqual([job['company'] for job in report['jobs']], ['Failed'])
+        self.assertTrue(report['jobs'][0]['refreshState'].startswith('Not returned'))

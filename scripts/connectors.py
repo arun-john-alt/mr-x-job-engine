@@ -62,6 +62,11 @@ def get_json(fetcher,url):
     try:return json.loads(text),status
     except ValueError:return None,'Invalid API JSON'
 
+def lever_date(created):
+    # Lever publishes creation time as epoch milliseconds.
+    try:return dt.datetime.fromtimestamp(int(created)/1000,dt.timezone.utc).date().isoformat()
+    except (TypeError,ValueError,OverflowError,OSError):return ''
+
 def normalize(board,row,scan):
     kind,slug=board['kind'],board['slug']
     if kind=='workday':return row if row.get('id') and row.get('url') else None
@@ -84,10 +89,10 @@ def normalize(board,row,scan):
     elif kind=='lever':
         loc=row.get('categories',{}).get('location','');remote=row.get('workplaceType')=='remote'
         desc=scan.plain(row.get('description',''))+' '+' '.join(scan.plain(x.get('content','')) for x in row.get('lists',[]))+' '+scan.plain(row.get('additional',''))
-        url=row.get('hostedUrl','');req=ident;posted='';company=board['company']
+        url=row.get('hostedUrl','');req=ident;posted=lever_date(row.get('createdAt'));company=board['company']
     else:
         loc=row.get('location',{}).get('name','');remote=bool(re.search(r'\bremote\b|home.based',loc+' '+str(title),re.I)) or bool(board.get('remoteOnlyEvidence'))
-        desc=scan.plain(row.get('content',''));url=row.get('absolute_url','');req=ident;posted=row.get('updated_at','');company=board['company']
+        desc=scan.plain(row.get('content',''));url=row.get('absolute_url','');req=ident;posted=row.get('first_published') or row.get('updated_at','');company=board['company']
         if urllib.parse.urlsplit(url).hostname in CUSTOM_GREENHOUSE and exact_key(url)==('greenhouse',slug.lower(),ident):
             url=f'https://job-boards.greenhouse.io/{slug}/jobs/{ident}'
     loc=re.sub(r'\bin\b','India',loc,flags=re.I)
