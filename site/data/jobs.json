@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "candidate": "mr.x",
-  "checkedAt": "2026-12-08T14:38:34+00:00",
+  "checkedAt": "2026-12-09T01:20:56+00:00",
   "configurationHash": "8010f8c3d7a178c63adf992427960447c85b124bd5432dbfbf98d54087fc6711",
   "profile": {
     "name": "mr.x",
@@ -203,9 +203,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-17",
       "availability": "confirmed"
@@ -268,9 +268,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "",
       "availability": "confirmed"
@@ -333,9 +333,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2025-08-04",
       "employerDescription": {
@@ -352,7 +352,7 @@
           ],
           [
             "Description checked",
-            "2026-12-08"
+            "2026-12-09"
           ]
         ]
       },
@@ -418,9 +418,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "",
       "availability": "confirmed"
@@ -484,9 +484,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-07",
       "availability": "confirmed"
@@ -550,9 +550,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "",
       "availability": "confirmed"
@@ -615,9 +615,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-08-19",
       "availability": "confirmed"
@@ -678,9 +678,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "",
       "availability": "confirmed"
@@ -753,9 +753,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-19",
       "availability": "confirmed"
@@ -817,9 +817,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-16",
       "availability": "confirmed"
@@ -881,9 +881,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-09",
       "availability": "confirmed"
@@ -943,9 +943,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "",
       "availability": "confirmed"
@@ -1010,9 +1010,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-18",
       "availability": "confirmed"
@@ -1074,9 +1074,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-03",
       "availability": "confirmed"
@@ -1141,9 +1141,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-07-05",
       "availability": "confirmed"
@@ -1205,9 +1205,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-06-03",
       "availability": "confirmed"
@@ -1269,9 +1269,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "",
       "availability": "confirmed"
@@ -1337,9 +1337,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-03",
       "availability": "confirmed"
@@ -1406,9 +1406,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-07",
       "availability": "confirmed"
@@ -1471,9 +1471,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-07",
       "availability": "confirmed"
@@ -1541,9 +1541,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-13",
       "availability": "confirmed"
@@ -1606,9 +1606,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-17",
       "availability": "confirmed"
@@ -1672,9 +1672,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-26",
       "availability": "confirmed"
@@ -1869,9 +1869,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-07",
       "employerDescription": {
@@ -1888,7 +1888,7 @@
           ],
           [
             "Description checked",
-            "2026-12-08"
+            "2026-12-09"
           ]
         ]
       },
@@ -1951,9 +1951,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "",
       "availability": "confirmed"
@@ -2012,9 +2012,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-30",
       "availability": "confirmed"
@@ -2138,9 +2138,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-11",
       "availability": "confirmed"
@@ -2207,9 +2207,9 @@
             "evidence": "opportunity to participate in our equity incentive plan."
           }
         ],
-        "checkedAt": "2026-12-08T14:38:34+00:00"
+        "checkedAt": "2026-12-09T01:20:56+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-08T14:38:34+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-03",
       "availability": "confirmed"
@@ -2223,16 +2223,16 @@
       "status": "Complete",
       "examined": 24,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "MicroStrategy",
       "kind": "smart",
       "slug": "MicroStrategy1",
       "status": "Complete",
-      "examined": 12,
+      "examined": 10,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "OpenObserve",
@@ -2241,7 +2241,7 @@
       "status": "Complete",
       "examined": 8,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "YipitData",
@@ -2250,7 +2250,7 @@
       "status": "Complete",
       "examined": 41,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Plane",
@@ -2259,7 +2259,7 @@
       "status": "Complete",
       "examined": 35,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "PostHog",
@@ -2268,16 +2268,16 @@
       "status": "Complete",
       "examined": 11,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Supabase",
       "kind": "ashby",
       "slug": "supabase",
       "status": "Complete",
-      "examined": 81,
+      "examined": 79,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "n8n",
@@ -2286,7 +2286,7 @@
       "status": "Complete",
       "examined": 83,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Zapier",
@@ -2295,43 +2295,43 @@
       "status": "Complete",
       "examined": 6,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Zuora",
       "kind": "greenhouse",
       "slug": "zuora",
       "status": "Complete",
-      "examined": 42,
+      "examined": 44,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Zscaler",
       "kind": "greenhouse",
       "slug": "zscaler",
       "status": "Complete",
-      "examined": 361,
+      "examined": 359,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Rubrik",
       "kind": "greenhouse",
       "slug": "rubrik",
       "status": "Complete",
-      "examined": 230,
+      "examined": 231,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Netskope",
       "kind": "greenhouse",
       "slug": "netskope",
       "status": "Complete",
-      "examined": 130,
+      "examined": 135,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Canonical",
@@ -2340,16 +2340,16 @@
       "status": "Complete",
       "examined": 319,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Samsara",
       "kind": "greenhouse",
       "slug": "samsara",
       "status": "Complete",
-      "examined": 305,
+      "examined": 307,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "ImagineArt",
@@ -2358,16 +2358,16 @@
       "status": "Complete",
       "examined": 27,
       "relevant": 1,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Weave",
       "kind": "ashby",
       "slug": "weave",
       "status": "Complete",
-      "examined": 21,
+      "examined": 22,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Kantiv",
@@ -2376,7 +2376,7 @@
       "status": "Complete",
       "examined": 9,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Spector.ai",
@@ -2385,16 +2385,16 @@
       "status": "Complete",
       "examined": 7,
       "relevant": 1,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "UiPath",
       "kind": "ashby",
       "slug": "uipath",
       "status": "Complete",
-      "examined": 116,
+      "examined": 115,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Xsolla",
@@ -2403,7 +2403,7 @@
       "status": "Complete",
       "examined": 182,
       "relevant": 1,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Interview Kickstart",
@@ -2412,7 +2412,7 @@
       "status": "Complete",
       "examined": 11,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Bolna AI",
@@ -2421,7 +2421,7 @@
       "status": "Complete",
       "examined": 9,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Freehand",
@@ -2430,7 +2430,7 @@
       "status": "Complete",
       "examined": 13,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Glomopay",
@@ -2439,7 +2439,7 @@
       "status": "Complete",
       "examined": 10,
       "relevant": 1,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Konovo",
@@ -2448,7 +2448,7 @@
       "status": "Complete",
       "examined": 25,
       "relevant": 1,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Plotline",
@@ -2457,7 +2457,7 @@
       "status": "Complete",
       "examined": 17,
       "relevant": 1,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Sprinto",
@@ -2466,7 +2466,7 @@
       "status": "Complete",
       "examined": 25,
       "relevant": 3,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Sarvam",
@@ -2475,7 +2475,7 @@
       "status": "Complete",
       "examined": 48,
       "relevant": 5,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Portcast",
@@ -2484,7 +2484,7 @@
       "status": "Complete",
       "examined": 5,
       "relevant": 1,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Almabase",
@@ -2493,7 +2493,7 @@
       "status": "Complete",
       "examined": 2,
       "relevant": 1,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "JumpCloud",
@@ -2502,7 +2502,7 @@
       "status": "Complete",
       "examined": 32,
       "relevant": 1,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Whippy",
@@ -2511,7 +2511,7 @@
       "status": "Complete",
       "examined": 25,
       "relevant": 1,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Rwazi",
@@ -2520,7 +2520,7 @@
       "status": "Complete",
       "examined": 23,
       "relevant": 1,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "RevenueCat",
@@ -2529,7 +2529,7 @@
       "status": "Complete",
       "examined": 9,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Future Media",
@@ -2538,7 +2538,7 @@
       "status": "Complete",
       "examined": 5,
       "relevant": 4,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Percona",
@@ -2547,7 +2547,7 @@
       "status": "Complete",
       "examined": 13,
       "relevant": 1,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Drivetrain",
@@ -2556,7 +2556,7 @@
       "status": "Complete",
       "examined": 37,
       "relevant": 1,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "HighLevel",
@@ -2565,7 +2565,7 @@
       "status": "Complete",
       "examined": 88,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Chapters",
@@ -2574,7 +2574,7 @@
       "status": "Complete",
       "examined": 6,
       "relevant": 1,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Moxie",
@@ -2583,16 +2583,16 @@
       "status": "Complete",
       "examined": 6,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "OpenAI",
       "kind": "ashby",
       "slug": "openai",
       "status": "Complete",
-      "examined": 885,
+      "examined": 880,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Anthropic",
@@ -2601,79 +2601,79 @@
       "status": "Complete",
       "examined": 679,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Cloudflare",
       "kind": "greenhouse",
       "slug": "cloudflare",
       "status": "Complete",
-      "examined": 538,
+      "examined": 540,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Notion",
       "kind": "ashby",
       "slug": "notion",
       "status": "Complete",
-      "examined": 173,
+      "examined": 172,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Vercel",
       "kind": "greenhouse",
       "slug": "vercel",
       "status": "Complete",
-      "examined": 84,
+      "examined": 81,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Figma",
       "kind": "greenhouse",
       "slug": "figma",
       "status": "Complete",
-      "examined": 136,
+      "examined": 142,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Databricks",
       "kind": "greenhouse",
       "slug": "databricks",
       "status": "Complete",
-      "examined": 827,
+      "examined": 818,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "MongoDB",
       "kind": "greenhouse",
       "slug": "mongodb",
       "status": "Complete",
-      "examined": 435,
+      "examined": 433,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "GitLab",
       "kind": "greenhouse",
       "slug": "gitlab",
       "status": "Complete",
-      "examined": 229,
+      "examined": 232,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Grafana Labs",
       "kind": "greenhouse",
       "slug": "grafanalabs",
       "status": "Complete",
-      "examined": 120,
+      "examined": 121,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Elastic",
@@ -2682,7 +2682,7 @@
       "status": "Complete",
       "examined": 364,
       "relevant": 0,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     },
     {
       "company": "Rocketlane",
@@ -2691,7 +2691,7 @@
       "status": "Complete",
       "examined": 39,
       "relevant": 2,
-      "checkedAt": "2026-12-08T14:38:34+00:00"
+      "checkedAt": "2026-12-09T01:20:56+00:00"
     }
   ],
   "observations": [
@@ -2802,10 +2802,16 @@
       "confirmed": 20,
       "internationalConfirmed": 11,
       "sourceFailures": 0
+    },
+    {
+      "checkedAt": "2026-12-09T01:20:56+00:00",
+      "confirmed": 20,
+      "internationalConfirmed": 11,
+      "sourceFailures": 0
     }
   ],
   "confirmedCount": 20,
   "internationalConfirmedCount": 11,
   "paidSearchCalls": 0,
-  "scanDateIst": "2026-12-08"
+  "scanDateIst": "2026-12-09"
 }
