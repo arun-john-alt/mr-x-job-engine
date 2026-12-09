@@ -3,7 +3,7 @@ import datetime as dt
 import json
 import unittest
 from pathlib import Path
-from scripts.engine import eligible, assess, reconcile, is_fresh, international_eligible, search_lane
+from scripts.engine import eligible, assess, reconcile, is_fresh, international_eligible, search_lane, role_alignment
 from scripts.build import validate
 from scripts.watchdog import decide
 
@@ -67,6 +67,27 @@ class MatchingTests(unittest.TestCase):
         fit=assess(dict(posting,lane='international'),PROFILE)
         self.assertTrue(any('India engagement' in gap for gap in fit['gaps']))
 
+    def test_customer_success_and_client_growth_titles_are_not_marketing(self):
+        for title in ['Customer Success Manager, SME & Growth (ANZ)', 'Lead Client Growth Manager - Tokyo, Japan', 'Growth Partnerships Manager', 'Business Development Manager, Growth']:
+            self.assertFalse(eligible(title, 'Bengaluru', description(), PROFILE), title)
+        self.assertTrue(eligible('Senior Partner Marketing Manager', 'Bengaluru', description(), PROFILE))
+
+    def test_role_alignment_downranks_off_focus_titles_without_excluding_them(self):
+        points = lambda title: role_alignment(title, PROFILE)[0]
+        for title in ['Growth Marketing Manager', 'Director, Demand Generation', 'Performance Marketing Manager', 'Senior PPC Manager', 'Head of SEO', 'Head of Growth']:
+            self.assertEqual(points(title), 15, title)
+        for title in ['Head of Marketing - India', 'Marketing Director', 'VP Marketing', 'Chief Marketing Officer', 'Senior Regional Marketing Manager, India']:
+            self.assertEqual(points(title), 12, title)
+        self.assertEqual(points('E-mail Marketing Manager'), 9)
+        self.assertEqual(points('Product Marketing Manager - India'), 5)
+        common = dict(description=description(), location='Bengaluru')
+        core = assess(dict(common, title='Performance Marketing Manager'), PROFILE)
+        product = assess(dict(common, title='Product Marketing Manager'), PROFILE)
+        self.assertIsNotNone(product)
+        self.assertGreater(core['total'], product['total'])
+        self.assertTrue(all(0 <= c['points'] <= c['weight'] for c in product['categories']))
+        self.assertEqual(sum(c['weight'] for c in product['categories']), 100)
+
     def test_full_evidence_required(self):
         self.assertIsNone(assess({'description':'Marketing manager wanted','title':'Marketing Manager','location':'Chennai'}, PROFILE))
 
@@ -74,7 +95,7 @@ class MatchingTests(unittest.TestCase):
         fit = assess({'description':description(),'title':'Growth Marketing Manager','location':'Bengaluru'}, PROFILE)
         self.assertEqual(sum(category['points'] for category in fit['categories']), fit['total'])
         self.assertEqual(fit['salary'], 'Not verified; target not set')
-        self.assertEqual(fit['total'], 90)
+        self.assertEqual(fit['total'], 95)
 
     def test_experience_range_written_with_to_is_recognized(self):
         fit=assess(dict(description=description('4 to 7 years in inbound, demand generation, or growth marketing.'),title='Growth Marketing Manager',location='Bengaluru'),PROFILE)

@@ -45,7 +45,7 @@ def read_board(board,fetcher,scan):
     host=board['host'];tenant=board['slug'];site=board['site']
     if not re.fullmatch(r'[a-z0-9-]+\.wd\d+\.myworkdayjobs\.com',host) or not all(re.fullmatch(r'[A-Za-z0-9_-]+',x) for x in (tenant,site)):return [],False,'Invalid career-site configuration'
     rows=[];seen=set();complete=True
-    for query in board.get('searchTerms',['Chennai','remote India']):
+    for query in board.get('searchTerms',['Chennai','Bengaluru','remote India']):
         for offset in range(0,400,20):
             blob,status=read(fetcher,f'https://{host}/wday/cxs/{tenant}/{site}/jobs',{'appliedFacets':{},'limit':20,'offset':offset,'searchText':query})
             if not isinstance(blob,dict) or not isinstance(blob.get('jobPostings'),list):complete=False;break
@@ -55,7 +55,7 @@ def read_board(board,fetcher,scan):
                 if path in seen or not path.startswith('/job/') or not scan.ROLE.search(title) or scan.EXCLUDE.search(title):continue
                 seen.add(path)
                 # Pre-filter location; full role eligibility is checked after detail retrieval.
-                if not re.search(r'chennai|sriperumbudur|oragadam|chengalpattu|thiruvallur|tiruvallur|pallavaram|remote|india|\d+ locations|multiple locations',loc,re.I):continue
+                if not re.search(r'chennai|bengaluru|bangalore|sriperumbudur|oragadam|chengalpattu|thiruvallur|tiruvallur|pallavaram|remote|india|\d+ locations|multiple locations',loc,re.I):continue
                 detail,ds=read(fetcher,f'https://{host}/wday/cxs/{tenant}/{site}{path}')
                 if not isinstance(detail,dict):continue
                 info=detail.get('jobPostingInfo',{})

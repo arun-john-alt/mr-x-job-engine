@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {isFresh,visibleJobs,loadSaved,reliability,groupJobs,availabilityNotice} from '../site/model.js';
+import {isFresh,visibleJobs,loadSaved,reliability,groupJobs,availabilityNotice,postedLabel,newSinceLastVisit} from '../site/model.js';
 const now = new Date('2026-12-07T10:00:00Z');
 const role = {id:'a',company:'Employer',title:'Growth Marketing Manager',location:'Bangalore, India',lastConfirmedOpenAt:'2026-12-07T09:00:00Z',fit:{total:75,supported:['Paid acquisition']}};
 const filters = {query:'',location:'all',minimum:0,savedOnly:false};
@@ -52,4 +52,31 @@ test('retained and currently missing evidence stays visibly uncertain without de
   assert.equal(availabilityNotice({...role,refreshState:'Exact employer application evidence checked'}),'');
   assert.match(availabilityNotice({...role,refreshState:'Not returned in this scan; closure unconfirmed'}),/Availability needs confirmation/);
   assert.match(availabilityNotice(role,true),/Missing from the current employer feed/);
+});
+
+test('newest sort orders by posting date, keeps undated roles last and groups follow it',()=>{
+  const jobs=[{...role,id:'old',company:'A',publishedAt:'2026-10-01',fit:{...role.fit,total:90}},{...role,id:'new',company:'B',publishedAt:'2026-12-06',fit:{...role.fit,total:40}},{...role,id:'undated',company:'C',publishedAt:'',fit:{...role.fit,total:99}}];
+  assert.deepEqual(visibleJobs(jobs,{...filters,sort:'newest'},{},now).map(job=>job.id),['new','old','undated']);
+  assert.deepEqual(visibleJobs(jobs,{...filters,sort:'match'},{},now).map(job=>job.id),['undated','old','new']);
+  assert.deepEqual(groupJobs(jobs,'newest').map(group=>group.company),['B','A','C']);
+});
+
+test('posting age is stated plainly and old postings are flagged',()=>{
+  const at=new Date('2026-12-07T10:00:00Z');
+  assert.equal(postedLabel({publishedAt:'2026-12-07'},at),'Posted today');
+  assert.equal(postedLabel({publishedAt:'2026-12-04'},at),'Posted 3 days ago');
+  assert.match(postedLabel({publishedAt:'2025-08-04'},at),/months ago; confirm/);
+  assert.equal(postedLabel({publishedAt:''},at),'Posting date not published');
+  assert.equal(postedLabel({},at),'Posting date not published');
+});
+
+test('new-since-last-visit marks nothing on a first visit and survives storage failure',()=>{
+  const memory=new Map();
+  const storage={getItem:key=>memory.get(key)??null,setItem:(key,value)=>memory.set(key,value)};
+  assert.equal(newSinceLastVisit(storage,['a','b']).size,0);
+  assert.deepEqual([...newSinceLastVisit(storage,['a','b','c'])],['c']);
+  assert.equal(newSinceLastVisit(storage,['a','b','c']).size,0);
+  const broken={getItem(){throw new Error('blocked');},setItem(){throw new Error('blocked');}};
+  assert.equal(newSinceLastVisit(broken,['a']).size,0);
+  assert.equal(newSinceLastVisit(null,['a']).size,0);
 });

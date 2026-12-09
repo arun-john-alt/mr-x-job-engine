@@ -307,6 +307,204 @@
       "slug": "rocketlane",
       "company": "Rocketlane",
       "ownershipEvidence": "https://careers.kula.ai/rocketlane"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "inmobi",
+      "company": "InMobi",
+      "ownershipEvidence": "https://boards-api.greenhouse.io/v1/boards/inmobi"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "datadog",
+      "company": "Datadog",
+      "ownershipEvidence": "https://boards-api.greenhouse.io/v1/boards/datadog"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "highradius",
+      "company": "HighRadius",
+      "ownershipEvidence": "https://boards-api.greenhouse.io/v1/boards/highradius"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "okta",
+      "company": "Okta",
+      "ownershipEvidence": "https://boards-api.greenhouse.io/v1/boards/okta"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "groww",
+      "company": "Groww",
+      "ownershipEvidence": "https://boards-api.greenhouse.io/v1/boards/groww"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "celonis",
+      "company": "Celonis",
+      "ownershipEvidence": "https://boards-api.greenhouse.io/v1/boards/celonis"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "6sense",
+      "company": "6sense",
+      "ownershipEvidence": "https://boards-api.greenhouse.io/v1/boards/6sense"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "zoominfo",
+      "company": "ZoomInfo",
+      "ownershipEvidence": "https://boards-api.greenhouse.io/v1/boards/zoominfo"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "twilio",
+      "company": "Twilio",
+      "ownershipEvidence": "https://boards-api.greenhouse.io/v1/boards/twilio"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "truecaller",
+      "company": "Truecaller",
+      "ownershipEvidence": "https://boards-api.greenhouse.io/v1/boards/truecaller"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "glance",
+      "company": "Glance",
+      "ownershipEvidence": "https://boards-api.greenhouse.io/v1/boards/glance"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "observeai",
+      "company": "Observe.AI",
+      "ownershipEvidence": "https://boards-api.greenhouse.io/v1/boards/observeai"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "toast",
+      "company": "Toast",
+      "ownershipEvidence": "https://boards-api.greenhouse.io/v1/boards/toast"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "stripe",
+      "company": "Stripe",
+      "ownershipEvidence": "https://boards-api.greenhouse.io/v1/boards/stripe"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "coinbase",
+      "company": "Coinbase",
+      "ownershipEvidence": "https://boards-api.greenhouse.io/v1/boards/coinbase"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "newrelic",
+      "company": "New Relic",
+      "ownershipEvidence": "https://boards-api.greenhouse.io/v1/boards/newrelic"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "razorpaysoftwareprivatelimited",
+      "company": "Razorpay",
+      "ownershipEvidence": "https://boards-api.greenhouse.io/v1/boards/razorpaysoftwareprivatelimited"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "harnessinc",
+      "company": "Harness",
+      "ownershipEvidence": "https://boards-api.greenhouse.io/v1/boards/harnessinc"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "druva",
+      "company": "Druva",
+      "ownershipEvidence": "https://boards-api.greenhouse.io/v1/boards/druva"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "sumologic",
+      "company": "Sumo Logic",
+      "ownershipEvidence": "https://boards-api.greenhouse.io/v1/boards/sumologic"
+    },
+    {
+      "kind": "lever",
+      "slug": "meesho",
+      "company": "Meesho",
+      "ownershipEvidence": "https://jobs.lever.co/meesho"
+    },
+    {
+      "kind": "lever",
+      "slug": "hevodata",
+      "company": "Hevo Data",
+      "ownershipEvidence": "https://jobs.lever.co/hevodata"
+    },
+    {
+      "kind": "lever",
+      "slug": "zeta",
+      "company": "Zeta",
+      "ownershipEvidence": "https://jobs.lever.co/zeta"
+    },
+    {
+      "kind": "lever",
+      "slug": "cred",
+      "company": "CRED",
+      "ownershipEvidence": "https://jobs.lever.co/cred"
+    },
+    {
+      "kind": "lever",
+      "slug": "mindtickle",
+      "company": "Mindtickle",
+      "ownershipEvidence": "https://jobs.lever.co/mindtickle"
+    },
+    {
+      "kind": "lever",
+      "slug": "paytm",
+      "company": "Paytm",
+      "ownershipEvidence": "https://jobs.lever.co/paytm"
+    },
+    {
+      "kind": "lever",
+      "slug": "fampay",
+      "company": "FamPay",
+      "ownershipEvidence": "https://jobs.lever.co/fampay"
+    },
+    {
+      "kind": "ashby",
+      "slug": "Tekion",
+      "company": "Tekion",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/Tekion"
+    },
+    {
+      "kind": "ashby",
+      "slug": "atlan",
+      "company": "Atlan",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/atlan"
+    },
+    {
+      "kind": "ashby",
+      "slug": "spotdraft",
+      "company": "SpotDraft",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/spotdraft"
+    },
+    {
+      "kind": "ashby",
+      "slug": "G2",
+      "company": "G2",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/G2"
+    },
+    {
+      "kind": "ashby",
+      "slug": "airwallex",
+      "company": "Airwallex",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/airwallex"
+    },
+    {
+      "kind": "ashby",
+      "slug": "bureau",
+      "company": "Bureau",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/bureau"
     }
   ]
 }

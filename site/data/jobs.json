@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "candidate": "mr.x",
-  "checkedAt": "2026-12-09T01:20:56+00:00",
-  "configurationHash": "8010f8c3d7a178c63adf992427960447c85b124bd5432dbfbf98d54087fc6711",
+  "checkedAt": "2026-12-09T09:01:43+00:00",
+  "configurationHash": "886ce25a2761bf0d9c2b6e9ec2f8257705c2f92d5c4bccd0c7b59e6e5f2b2edb",
   "profile": {
     "name": "mr.x",
     "profileAsOf": "2026-06",
@@ -154,17 +154,23 @@
       "descriptionHash": "610b1e84dddf2881ea4b70e1820841928f3134277d561857894fff0369e3d7d7",
       "excerpt": "About Almabase Almabase builds software that helps universities, schools, and other mission-driven organizations engage their communities and raise more from them. We are a B2B SaaS company serving higher education and K-12, and expanding into nonprofit and healthcare. About the role Almabase is hiring an inbound leader who will own a large pipeline goal: every lead that finds us through search, ads, content, or our website, and every step until it becomes pipeline. You are accountable for the result, and",
       "fit": {
-        "total": 84,
+        "total": 90,
         "categories": [
           {
             "name": "Responsibilities",
-            "weight": 35,
-            "points": 29,
+            "weight": 30,
+            "points": 25,
             "evidence": "Paid acquisition, Organic acquisition, Demand and lifecycle, Commercial strategy, Measurement"
           },
           {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (growth marketing)"
+          },
+          {
             "name": "Tools and analysis",
-            "weight": 20,
+            "weight": 15,
             "points": 12,
             "evidence": "Google Ads, LinkedIn Ads, SEO research"
           },
@@ -176,8 +182,8 @@
           },
           {
             "name": "Industry",
-            "weight": 15,
-            "points": 15,
+            "weight": 10,
+            "points": 10,
             "evidence": "SaaS/software context in the description"
           },
           {
@@ -203,76 +209,11 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
+        "checkedAt": "2026-12-09T09:01:43+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-17",
-      "availability": "confirmed"
-    },
-    {
-      "id": "f32a166c7e764d0f",
-      "company": "Portcast",
-      "lane": "primary",
-      "remote": true,
-      "title": "Marketing Director",
-      "location": "Bangalore (remote)",
-      "url": "https://jobs.lever.co/portcast/4b2b82af-90cd-41ae-b40e-fb95688201d0",
-      "sourceUrl": "https://api.lever.co/v0/postings/portcast/4b2b82af-90cd-41ae-b40e-fb95688201d0",
-      "descriptionHash": "88d3249f4be744c207bb2b5841661b21a14c404b812502d747e6a2380392f15d",
-      "excerpt": "Portcast is a venture-backed, Singapore-based logistics technology company building AI-powered intelligence for the freight forwarding industry. Freight forwarders manage thousands of shipments, rates, exceptions, and operational decisions every day. The challenge is not a lack of data. It is knowing what needs attention, what is going wrong, and what action to take next. Portcast uses AI and data to help freight forwarders surface shipment exceptions, identify cost and margin risks, and make better decisions across the shipment lifecycle. Our products",
-      "fit": {
-        "total": 72,
-        "categories": [
-          {
-            "name": "Responsibilities",
-            "weight": 35,
-            "points": 29,
-            "evidence": "Paid acquisition, Demand and lifecycle, Commercial strategy, Measurement, Leadership"
-          },
-          {
-            "name": "Tools and analysis",
-            "weight": 20,
-            "points": 0,
-            "evidence": "No named tool overlap established"
-          },
-          {
-            "name": "Experience and scope",
-            "weight": 20,
-            "points": 18,
-            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
-          },
-          {
-            "name": "Industry",
-            "weight": 15,
-            "points": 15,
-            "evidence": "SaaS/software context in the description"
-          },
-          {
-            "name": "Location",
-            "weight": 10,
-            "points": 10,
-            "evidence": "Bangalore (remote)"
-          }
-        ],
-        "supported": [
-          "Paid acquisition",
-          "Demand and lifecycle",
-          "Commercial strategy",
-          "Measurement",
-          "Leadership"
-        ],
-        "gaps": [],
-        "salary": "Not verified; target not set"
-      },
-      "compensation": {
-        "pay": [],
-        "equity": [],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
-      },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
-      "refreshState": "Exact employer application evidence checked",
-      "publishedAt": "",
       "availability": "confirmed"
     },
     {
@@ -287,17 +228,23 @@
       "descriptionHash": "a501b4eddf5c6bba962a2a5f8f07c93b1dc29df9dad662192e672b1d0997143a",
       "excerpt": "About Rocketlane Rocketlane is redefining how professional services teams operate. With the launch of Nitro , our AI platform for Professional Services and Delivery teams, we've introduced agents (like the Migration Agent, Documentation Agent, Workforce Agent, and Signals) that fundamentally change what PS teams can accomplish. Nitro doesn't just automate work; it shows what's possible when AI is built into the fabric of how services are delivered. We're not chasing the crowded install base. We're creating a new category, and",
       "fit": {
-        "total": 70,
+        "total": 77,
         "categories": [
           {
             "name": "Responsibilities",
-            "weight": 35,
-            "points": 23,
+            "weight": 30,
+            "points": 20,
             "evidence": "Paid acquisition, Demand and lifecycle, Commercial strategy, Measurement"
           },
           {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (demand generation)"
+          },
+          {
             "name": "Tools and analysis",
-            "weight": 20,
+            "weight": 15,
             "points": 4,
             "evidence": "Google Ads"
           },
@@ -309,8 +256,8 @@
           },
           {
             "name": "Industry",
-            "weight": 15,
-            "points": 15,
+            "weight": 10,
+            "points": 10,
             "evidence": "SaaS/software context in the description"
           },
           {
@@ -333,9 +280,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
+        "checkedAt": "2026-12-09T09:01:43+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2025-08-04",
       "employerDescription": {
@@ -359,6 +306,154 @@
       "availability": "confirmed"
     },
     {
+      "id": "f32a166c7e764d0f",
+      "company": "Portcast",
+      "lane": "primary",
+      "remote": true,
+      "title": "Marketing Director",
+      "location": "Bangalore (remote)",
+      "url": "https://jobs.lever.co/portcast/4b2b82af-90cd-41ae-b40e-fb95688201d0",
+      "sourceUrl": "https://api.lever.co/v0/postings/portcast/4b2b82af-90cd-41ae-b40e-fb95688201d0",
+      "descriptionHash": "88d3249f4be744c207bb2b5841661b21a14c404b812502d747e6a2380392f15d",
+      "excerpt": "Portcast is a venture-backed, Singapore-based logistics technology company building AI-powered intelligence for the freight forwarding industry. Freight forwarders manage thousands of shipments, rates, exceptions, and operational decisions every day. The challenge is not a lack of data. It is knowing what needs attention, what is going wrong, and what action to take next. Portcast uses AI and data to help freight forwarders surface shipment exceptions, identify cost and margin risks, and make better decisions across the shipment lifecycle. Our products",
+      "fit": {
+        "total": 75,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 25,
+            "evidence": "Paid acquisition, Demand and lifecycle, Commercial strategy, Measurement, Leadership"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 12,
+            "evidence": "General marketing leadership title; confirm the paid, growth or demand scope"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 0,
+            "evidence": "No named tool overlap established"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 18,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bangalore (remote)"
+          }
+        ],
+        "supported": [
+          "Paid acquisition",
+          "Demand and lifecycle",
+          "Commercial strategy",
+          "Measurement",
+          "Leadership"
+        ],
+        "gaps": [],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-09T09:01:43+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "",
+      "availability": "confirmed"
+    },
+    {
+      "id": "7f3e7b568f1d0fc1",
+      "company": "Hevo Data",
+      "lane": "primary",
+      "remote": false,
+      "title": "PLG Growth Manager",
+      "location": "Bangalore, India",
+      "url": "https://jobs.lever.co/hevodata/e5f3a222-9686-4c2d-959f-6238eab503b0",
+      "sourceUrl": "https://api.lever.co/v0/postings/hevodata/e5f3a222-9686-4c2d-959f-6238eab503b0",
+      "descriptionHash": "945b31f85f7cac1a49f648e3c4f36fb661bd3cf8a47ed94d7bd86707c1b9bbeb",
+      "excerpt": "About Hevo Hevo is a simple, no-code data pipeline platform that helps companies unify and prepare their data for analytics and AI. Hevo enables 2,500+ data-driven companies, including DoorDash, Shopify, Postman, and Groww, to get their data AI-ready by automating complex integration and transformation tasks across hundreds of sources. By removing engineering bottlenecks, Hevo allows teams to focus on what actually matters: generating insights, building intelligent products, and making faster decisions. What You Will Own You own how prospects find",
+      "fit": {
+        "total": 72,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 20,
+            "evidence": "Organic acquisition, Demand and lifecycle, Commercial strategy, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (growth)"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 2,
+            "evidence": "SEO research, Reporting"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bangalore, India"
+          }
+        ],
+        "supported": [
+          "Organic acquisition",
+          "Demand and lifecycle",
+          "Commercial strategy",
+          "Measurement",
+          "SEO research",
+          "Reporting"
+        ],
+        "gaps": [
+          "amplitude experience is not established by the CV",
+          "mixpanel experience is not established by the CV",
+          "braze experience is not established by the CV",
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-09T09:01:43+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "",
+      "availability": "confirmed"
+    },
+    {
       "id": "0742409214a30b11",
       "company": "Xsolla",
       "lane": "primary",
@@ -370,17 +465,23 @@
       "descriptionHash": "789ed85adcc3ef27f967e52e3a2872cb22ef3693a3df795b8099e74921c495ce",
       "excerpt": "As the local marketing lead for India, you will report to the APAC Regional Marketing Director and partner closely with our U.S. headquarters PR, events, and integrated marketing teams as well as our APAC regional team. You will identify the needs of our key accounts in India and build marketing strategies tailored to the market, then execute them across demand generation, field marketing, and communications. You will also act as a strategic partner to the India Business Development teams, ensuring",
       "fit": {
-        "total": 69,
+        "total": 72,
         "categories": [
           {
             "name": "Responsibilities",
-            "weight": 35,
-            "points": 29,
+            "weight": 30,
+            "points": 25,
             "evidence": "Paid acquisition, Demand and lifecycle, Commercial strategy, Measurement, Leadership"
           },
           {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 12,
+            "evidence": "General marketing leadership title; confirm the paid, growth or demand scope"
+          },
+          {
             "name": "Tools and analysis",
-            "weight": 20,
+            "weight": 15,
             "points": 0,
             "evidence": "No named tool overlap established"
           },
@@ -392,8 +493,8 @@
           },
           {
             "name": "Industry",
-            "weight": 15,
-            "points": 15,
+            "weight": 10,
+            "points": 10,
             "evidence": "SaaS/software context in the description"
           },
           {
@@ -418,11 +519,82 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
+        "checkedAt": "2026-12-09T09:01:43+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "",
+      "availability": "confirmed"
+    },
+    {
+      "id": "2b152abcfcc0955d",
+      "company": "Sarvam",
+      "lane": "primary",
+      "remote": false,
+      "title": "Senior Manager, Growth Marketing",
+      "location": "Bengaluru",
+      "url": "https://jobs.ashbyhq.com/sarvam/17d13aaa-2faf-40de-82e5-da894ead0856",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/sarvam?includeCompensation=true",
+      "descriptionHash": "92469dc6f20e56017d9e27f86ef191844a1f40ea9e7d8b38159060ece78ef6bd",
+      "excerpt": "ABOUT SARVAM Sarvam is building the bedrock of Sovereign AI for India. The company is developing India’s full-stack sovereign AI platform, building across research, models, infrastructure and applications with a singular focus on making AI genuinely work for India. Sarvam works with leading enterprises and public institutions and is backed by Lightspeed, Peak XV, and Khosla Ventures. Sarvam partners with India’s leading brands, including Tata Capital, SBI Life, CRED, IDFC, and LIC. ABOUT THE ROLE The Senior Manager, Growth Marketing",
+      "fit": {
+        "total": 71,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 25,
+            "evidence": "Paid acquisition, Organic acquisition, Demand and lifecycle, Commercial strategy, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (growth marketing)"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 0,
+            "evidence": "No named tool overlap established"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 18,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: 7"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 3,
+            "evidence": "Product/SaaS context needs confirmation"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bengaluru"
+          }
+        ],
+        "supported": [
+          "Paid acquisition",
+          "Organic acquisition",
+          "Demand and lifecycle",
+          "Commercial strategy",
+          "Measurement"
+        ],
+        "gaps": [],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-09T09:01:43+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-08-19",
       "availability": "confirmed"
     },
     {
@@ -437,17 +609,23 @@
       "descriptionHash": "8261aa986a0cf40f52f6b3966f8b0c8d16ff3b432f4fc3be6ac49f72baf104b1",
       "excerpt": "Full-time · Global (Remote) · Team: Marketing · Reports to: CEO WHERE THIS ROLE SITS Rwazi sells to three buyers: enterprises that need market and consumer intelligence, AI companies that need training data, and government agencies. Marketing makes the value of each product clear and creates demand that Sales and our self-serve products convert. You lead product marketing, demand generation, PR and communications with a lean, AI-native team. THE MANDATE Generate demand that becomes revenue, and prove the link. Every",
       "fit": {
-        "total": 64,
+        "total": 68,
         "categories": [
           {
             "name": "Responsibilities",
-            "weight": 35,
-            "points": 23,
+            "weight": 30,
+            "points": 20,
             "evidence": "Organic acquisition, Demand and lifecycle, Commercial strategy, Measurement"
           },
           {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 12,
+            "evidence": "General marketing leadership title; confirm the paid, growth or demand scope"
+          },
+          {
             "name": "Tools and analysis",
-            "weight": 20,
+            "weight": 15,
             "points": 0,
             "evidence": "No named tool overlap established"
           },
@@ -459,8 +637,8 @@
           },
           {
             "name": "Industry",
-            "weight": 15,
-            "points": 15,
+            "weight": 10,
+            "points": 10,
             "evidence": "SaaS/software context in the description"
           },
           {
@@ -484,205 +662,11 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
+        "checkedAt": "2026-12-09T09:01:43+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-07",
-      "availability": "confirmed"
-    },
-    {
-      "id": "d8b9cc1885922de8",
-      "company": "JumpCloud",
-      "lane": "primary",
-      "remote": true,
-      "title": "Product Marketing Manager - India",
-      "location": "Bangalore, India - Remote (fully remote India)",
-      "url": "https://jobs.lever.co/jumpcloud/c081ff01-afbc-41a0-a64c-22a42054d474",
-      "sourceUrl": "https://api.lever.co/v0/postings/jumpcloud/c081ff01-afbc-41a0-a64c-22a42054d474",
-      "descriptionHash": "2f75b3690e47e07e095332316fbcd73ff87d9deb749206fb0b818aa773401a33",
-      "excerpt": "All roles at JumpCloud® are Remote unless otherwise specified in the Job Description. About JumpCloud® JumpCloud® is the AI-powered unified IT management platform designed to secure the modern workforce. By consolidating identity, device, and access management, JumpCloud provides intelligent, secure IT that scales from human users to autonomous AI agents. We help organizations around the globe eliminate complexity and turn AI risk into an optimized advantage, ensuring the right people and agents have secure access to the right resources at",
-      "fit": {
-        "total": 63,
-        "categories": [
-          {
-            "name": "Responsibilities",
-            "weight": 35,
-            "points": 23,
-            "evidence": "Demand and lifecycle, Commercial strategy, Measurement, Leadership"
-          },
-          {
-            "name": "Tools and analysis",
-            "weight": 20,
-            "points": 0,
-            "evidence": "No named tool overlap established"
-          },
-          {
-            "name": "Experience and scope",
-            "weight": 20,
-            "points": 15,
-            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
-          },
-          {
-            "name": "Industry",
-            "weight": 15,
-            "points": 15,
-            "evidence": "SaaS/software context in the description"
-          },
-          {
-            "name": "Location",
-            "weight": 10,
-            "points": 10,
-            "evidence": "Bangalore, India - Remote (fully remote India)"
-          }
-        ],
-        "supported": [
-          "Demand and lifecycle",
-          "Commercial strategy",
-          "Measurement",
-          "Leadership"
-        ],
-        "gaps": [
-          "People-management responsibility is not established in this description"
-        ],
-        "salary": "Not verified; target not set"
-      },
-      "compensation": {
-        "pay": [],
-        "equity": [],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
-      },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
-      "refreshState": "Exact employer application evidence checked",
-      "publishedAt": "",
-      "availability": "confirmed"
-    },
-    {
-      "id": "2b152abcfcc0955d",
-      "company": "Sarvam",
-      "lane": "primary",
-      "remote": false,
-      "title": "Senior Manager, Growth Marketing",
-      "location": "Bengaluru",
-      "url": "https://jobs.ashbyhq.com/sarvam/17d13aaa-2faf-40de-82e5-da894ead0856",
-      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/sarvam?includeCompensation=true",
-      "descriptionHash": "92469dc6f20e56017d9e27f86ef191844a1f40ea9e7d8b38159060ece78ef6bd",
-      "excerpt": "ABOUT SARVAM Sarvam is building the bedrock of Sovereign AI for India. The company is developing India’s full-stack sovereign AI platform, building across research, models, infrastructure and applications with a singular focus on making AI genuinely work for India. Sarvam works with leading enterprises and public institutions and is backed by Lightspeed, Peak XV, and Khosla Ventures. Sarvam partners with India’s leading brands, including Tata Capital, SBI Life, CRED, IDFC, and LIC. ABOUT THE ROLE The Senior Manager, Growth Marketing",
-      "fit": {
-        "total": 62,
-        "categories": [
-          {
-            "name": "Responsibilities",
-            "weight": 35,
-            "points": 29,
-            "evidence": "Paid acquisition, Organic acquisition, Demand and lifecycle, Commercial strategy, Measurement"
-          },
-          {
-            "name": "Tools and analysis",
-            "weight": 20,
-            "points": 0,
-            "evidence": "No named tool overlap established"
-          },
-          {
-            "name": "Experience and scope",
-            "weight": 20,
-            "points": 18,
-            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: 7"
-          },
-          {
-            "name": "Industry",
-            "weight": 15,
-            "points": 5,
-            "evidence": "Product/SaaS context needs confirmation"
-          },
-          {
-            "name": "Location",
-            "weight": 10,
-            "points": 10,
-            "evidence": "Bengaluru"
-          }
-        ],
-        "supported": [
-          "Paid acquisition",
-          "Organic acquisition",
-          "Demand and lifecycle",
-          "Commercial strategy",
-          "Measurement"
-        ],
-        "gaps": [],
-        "salary": "Not verified; target not set"
-      },
-      "compensation": {
-        "pay": [],
-        "equity": [],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
-      },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
-      "refreshState": "Exact employer application evidence checked",
-      "publishedAt": "2026-08-19",
-      "availability": "confirmed"
-    },
-    {
-      "id": "7d1c59e5975275c0",
-      "company": "Drivetrain",
-      "lane": "primary",
-      "remote": true,
-      "title": "Product Marketing Manager",
-      "location": "India (fully remote India)",
-      "url": "https://jobs.lever.co/drivetrain/ba7f3003-5832-41c8-accd-3f5a174d68d6",
-      "sourceUrl": "https://api.lever.co/v0/postings/drivetrain/ba7f3003-5832-41c8-accd-3f5a174d68d6",
-      "descriptionHash": "1a807031fdbca0d2aa121611acdc05b4c67068f38f9746b992dd44a5ff2d7094",
-      "excerpt": "Drivetrain is on a mission to empower businesses to make better decisions. Our financial planning & decision-making platform helps companies scale and achieve their targets predictably. Drivetrain is a remote-first company headquartered in the San Francisco Bay Area. Founded in 2021 by a couple of ex-Googlers, Drivetrain is a fast-growing company on a trajectory for success with backing from leading venture capital firms. Drivetrain provides a great culture for its employees to thrive in and be happy. 💜 Remote-friendly: Drivetrain",
-      "fit": {
-        "total": 61,
-        "categories": [
-          {
-            "name": "Responsibilities",
-            "weight": 35,
-            "points": 18,
-            "evidence": "Demand and lifecycle, Commercial strategy, Measurement"
-          },
-          {
-            "name": "Tools and analysis",
-            "weight": 20,
-            "points": 0,
-            "evidence": "No named tool overlap established"
-          },
-          {
-            "name": "Experience and scope",
-            "weight": 20,
-            "points": 18,
-            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: 5"
-          },
-          {
-            "name": "Industry",
-            "weight": 15,
-            "points": 15,
-            "evidence": "SaaS/software context in the description"
-          },
-          {
-            "name": "Location",
-            "weight": 10,
-            "points": 10,
-            "evidence": "India (fully remote India)"
-          }
-        ],
-        "supported": [
-          "Demand and lifecycle",
-          "Commercial strategy",
-          "Measurement"
-        ],
-        "gaps": [],
-        "salary": "Not verified; target not set"
-      },
-      "compensation": {
-        "pay": [],
-        "equity": [],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
-      },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
-      "refreshState": "Exact employer application evidence checked",
-      "publishedAt": "",
       "availability": "confirmed"
     },
     {
@@ -697,18 +681,24 @@
       "descriptionHash": "a2f44f7c9d39e623056bf6a4fcf0efb249e43a16c3a99a69375829ad03ec57a7",
       "excerpt": "PERFORMANCE MARKETING MANAGER Department: Growth / Marketing Location: Remote Employment Type: Independent Contractor ABOUT IMAGINEART We’re redefining how the world creates and designs. ImagineArt is one of the fastest-growing GenAI companies in the world. We’ve scaled faster than most funded startups, with zero outside funding. - $35M+ ARR crossed this year - 100M+ social impressions - Built and shipped our own image generation model, now ranked #3 globally for photo realism No funding. No shortcuts. Just a sharp, driven team",
       "fit": {
-        "total": 58,
+        "total": 67,
         "categories": [
           {
             "name": "Responsibilities",
-            "weight": 35,
-            "points": 18,
+            "weight": 30,
+            "points": 15,
             "evidence": "Paid acquisition, Commercial strategy, Measurement"
           },
           {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (performance marketing)"
+          },
+          {
             "name": "Tools and analysis",
-            "weight": 20,
-            "points": 0,
+            "weight": 15,
+            "points": 2,
             "evidence": "Google Ads, Meta Ads"
           },
           {
@@ -719,8 +709,8 @@
           },
           {
             "name": "Industry",
-            "weight": 15,
-            "points": 15,
+            "weight": 10,
+            "points": 10,
             "evidence": "SaaS/software context in the description"
           },
           {
@@ -753,201 +743,11 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
+        "checkedAt": "2026-12-09T09:01:43+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-19",
-      "availability": "confirmed"
-    },
-    {
-      "id": "49941320e080deab",
-      "company": "Plotline",
-      "lane": "primary",
-      "remote": false,
-      "title": "Head of Marketing - India",
-      "location": "Bengaluru Office",
-      "url": "https://jobs.ashbyhq.com/plotlineso/7dcb7ad3-9598-4054-ab11-94f1602bc8f1",
-      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/plotlineso?includeCompensation=true",
-      "descriptionHash": "8823c81dda14240ed101c4478977b409b5272df273c0d2a6957dc2e50db44573",
-      "excerpt": "THE ROLE We're looking for a Head of Marketing to build and own our pipeline engine. This is a hands-on, player-coach role for someone who has personally run outbound at scale and knows how to turn it into a repeatable, measurable growth channel. You'll set the marketing strategy, build the team, and work shoulder to shoulder with Sales to generate a qualified pipeline based on our ICP. WHAT YOU'LL DO - Run the outbound program end to end: ICP and",
-      "fit": {
-        "total": 56,
-        "categories": [
-          {
-            "name": "Responsibilities",
-            "weight": 35,
-            "points": 23,
-            "evidence": "Paid acquisition, Demand and lifecycle, Commercial strategy, Measurement"
-          },
-          {
-            "name": "Tools and analysis",
-            "weight": 20,
-            "points": 0,
-            "evidence": "No named tool overlap established"
-          },
-          {
-            "name": "Experience and scope",
-            "weight": 20,
-            "points": 18,
-            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
-          },
-          {
-            "name": "Industry",
-            "weight": 15,
-            "points": 5,
-            "evidence": "Product/SaaS context needs confirmation"
-          },
-          {
-            "name": "Location",
-            "weight": 10,
-            "points": 10,
-            "evidence": "Bengaluru Office"
-          }
-        ],
-        "supported": [
-          "Paid acquisition",
-          "Demand and lifecycle",
-          "Commercial strategy",
-          "Measurement"
-        ],
-        "gaps": [],
-        "salary": "Not verified; target not set"
-      },
-      "compensation": {
-        "pay": [],
-        "equity": [],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
-      },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
-      "refreshState": "Exact employer application evidence checked",
-      "publishedAt": "2026-10-16",
-      "availability": "confirmed"
-    },
-    {
-      "id": "b92e2c26e94e3a4d",
-      "company": "Spector.ai",
-      "lane": "primary",
-      "remote": false,
-      "title": "Marketing Manager",
-      "location": "Bengaluru; India",
-      "url": "https://jobs.ashbyhq.com/spector-ai/6cd1d855-4814-4167-b96b-2defb880defd",
-      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/spector-ai?includeCompensation=true",
-      "descriptionHash": "289fe105440a81c3765a487f9d4c6c969dc8a6aeacdeab3ae1aed3bf4d7bf107",
-      "excerpt": "ROLE OVERVIEW We are looking for a hands-on Marketing Manager to own and execute Spector.ai http://Spector.ai’s marketing function end to end. This is a full-stack marketing role: you will set the strategy and then roll up your sleeves to deliver it across the website, content, social, events, webinars, and founder/leadership visibility. Every marketing activity you run will be measured against one north-star outcome: generating qualified sales leads for our pipeline. You will work closely with and report to the Chief",
-      "fit": {
-        "total": 56,
-        "categories": [
-          {
-            "name": "Responsibilities",
-            "weight": 35,
-            "points": 23,
-            "evidence": "Organic acquisition, Demand and lifecycle, Commercial strategy, Measurement"
-          },
-          {
-            "name": "Tools and analysis",
-            "weight": 20,
-            "points": 0,
-            "evidence": "No named tool overlap established"
-          },
-          {
-            "name": "Experience and scope",
-            "weight": 20,
-            "points": 18,
-            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
-          },
-          {
-            "name": "Industry",
-            "weight": 15,
-            "points": 5,
-            "evidence": "Product/SaaS context needs confirmation"
-          },
-          {
-            "name": "Location",
-            "weight": 10,
-            "points": 10,
-            "evidence": "Bengaluru; India"
-          }
-        ],
-        "supported": [
-          "Organic acquisition",
-          "Demand and lifecycle",
-          "Commercial strategy",
-          "Measurement"
-        ],
-        "gaps": [],
-        "salary": "Not verified; target not set"
-      },
-      "compensation": {
-        "pay": [],
-        "equity": [],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
-      },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
-      "refreshState": "Exact employer application evidence checked",
-      "publishedAt": "2026-10-09",
-      "availability": "confirmed"
-    },
-    {
-      "id": "fa453e67f50b6b93",
-      "company": "Sprinto",
-      "lane": "primary",
-      "remote": true,
-      "title": "Associate Director - Field Marketing",
-      "location": "Bengaluru (remote)",
-      "url": "https://jobs.lever.co/Sprinto/f2cf494e-cb33-4afe-99e4-c9a9bdb01b37",
-      "sourceUrl": "https://api.lever.co/v0/postings/Sprinto/f2cf494e-cb33-4afe-99e4-c9a9bdb01b37",
-      "descriptionHash": "69e1059f5e0920de90a763a9fabfa4fe437b0d79aece0ff28810ae649d93f901",
-      "excerpt": "Sprinto is an Autonomous Trust Platform that centralizes trust requirements across security frameworks, vendors, and customers. Sprinto autonomously executes tasks needed to maintain trust across compliance, audits, risk management, vendor risk, privacy, and AI governance, enabling organizations to maintain a strong, reliable trust posture without draining operational bandwidth and resources on repetitive tasks. Backed by top-tier investors such as Accel, Elevation, and Blume Ventures, we’ve raised $31.8M in funding to fuel our mission. Trusted by over 4,000 organizations across 75",
-      "fit": {
-        "total": 55,
-        "categories": [
-          {
-            "name": "Responsibilities",
-            "weight": 35,
-            "points": 12,
-            "evidence": "Demand and lifecycle, Measurement"
-          },
-          {
-            "name": "Tools and analysis",
-            "weight": 20,
-            "points": 0,
-            "evidence": "No named tool overlap established"
-          },
-          {
-            "name": "Experience and scope",
-            "weight": 20,
-            "points": 18,
-            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
-          },
-          {
-            "name": "Industry",
-            "weight": 15,
-            "points": 15,
-            "evidence": "SaaS/software context in the description"
-          },
-          {
-            "name": "Location",
-            "weight": 10,
-            "points": 10,
-            "evidence": "Bengaluru (remote)"
-          }
-        ],
-        "supported": [
-          "Demand and lifecycle",
-          "Measurement"
-        ],
-        "gaps": [],
-        "salary": "Not verified; target not set"
-      },
-      "compensation": {
-        "pay": [],
-        "equity": [],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
-      },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
-      "refreshState": "Exact employer application evidence checked",
-      "publishedAt": "",
       "availability": "confirmed"
     },
     {
@@ -962,17 +762,23 @@
       "descriptionHash": "7c0b0612efee6dc97c4ef9dd358a543741e93daefa18f445ee4808e4493bea70",
       "excerpt": "Konovo is a global healthcare intelligence company on a mission to transform research through technology- enabling faster, better, connected insights. Konovo provides healthcare organisations with access to over 2 million healthcare professionals and patients — the largest network of its kind globally. With a workforce of over 300 employees across 5 countries: India, Bosnia and Herzegovina, the United Kingdom, Mexico, and the United States, we collaborate to support some of the most prominent names in healthcare. Our customers include over",
       "fit": {
-        "total": 54,
+        "total": 64,
         "categories": [
           {
             "name": "Responsibilities",
-            "weight": 35,
-            "points": 18,
+            "weight": 30,
+            "points": 15,
             "evidence": "Paid acquisition, Commercial strategy, Measurement"
           },
           {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (growth marketing)"
+          },
+          {
             "name": "Tools and analysis",
-            "weight": 20,
+            "weight": 15,
             "points": 6,
             "evidence": "Google Ads, Meta Ads"
           },
@@ -984,8 +790,8 @@
           },
           {
             "name": "Industry",
-            "weight": 15,
-            "points": 5,
+            "weight": 10,
+            "points": 3,
             "evidence": "Product/SaaS context needs confirmation"
           },
           {
@@ -1010,315 +816,62 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
+        "checkedAt": "2026-12-09T09:01:43+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-18",
       "availability": "confirmed"
     },
     {
-      "id": "f434a26884d87851",
-      "company": "Sarvam",
+      "id": "49941320e080deab",
+      "company": "Plotline",
       "lane": "primary",
       "remote": false,
-      "title": "Field Marketing Manager",
-      "location": "Bengaluru",
-      "url": "https://jobs.ashbyhq.com/sarvam/dcd78674-dec4-4cd6-b0ba-fba2b835d06a",
-      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/sarvam?includeCompensation=true",
-      "descriptionHash": "dd5ac4c39a5df9f894008fa3db83d8d537c9ad43eeab6b013f00b4beeb0e3728",
-      "excerpt": "ABOUT SARVAM Sarvam is building the bedrock of Sovereign AI for India. The company is developing India's full-stack sovereign AI platform, building across research, models, infrastructure and applications with a singular focus on making AI genuinely work for India. Sarvam works with leading enterprises and public institutions and is backed by Lightspeed, Peak XV, and Khosla Ventures. Sarvam partners with India's leading brands, including Tata Capital, SBI Life, CRED, IDFC, and LIC. ABOUT THE ROLE We’re hiring a Field Marketing",
+      "title": "Head of Marketing - India",
+      "location": "Bengaluru Office",
+      "url": "https://jobs.ashbyhq.com/plotlineso/7dcb7ad3-9598-4054-ab11-94f1602bc8f1",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/plotlineso?includeCompensation=true",
+      "descriptionHash": "8823c81dda14240ed101c4478977b409b5272df273c0d2a6957dc2e50db44573",
+      "excerpt": "THE ROLE We're looking for a Head of Marketing to build and own our pipeline engine. This is a hands-on, player-coach role for someone who has personally run outbound at scale and knows how to turn it into a repeatable, measurable growth channel. You'll set the marketing strategy, build the team, and work shoulder to shoulder with Sales to generate a qualified pipeline based on our ICP. WHAT YOU'LL DO - Run the outbound program end to end: ICP and",
       "fit": {
-        "total": 52,
+        "total": 63,
         "categories": [
           {
             "name": "Responsibilities",
-            "weight": 35,
-            "points": 12,
-            "evidence": "Demand and lifecycle, Measurement"
-          },
-          {
-            "name": "Tools and analysis",
-            "weight": 20,
-            "points": 0,
-            "evidence": "No named tool overlap established"
-          },
-          {
-            "name": "Experience and scope",
-            "weight": 20,
-            "points": 15,
-            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
-          },
-          {
-            "name": "Industry",
-            "weight": 15,
-            "points": 15,
-            "evidence": "SaaS/software context in the description"
-          },
-          {
-            "name": "Location",
-            "weight": 10,
-            "points": 10,
-            "evidence": "Bengaluru"
-          }
-        ],
-        "supported": [
-          "Demand and lifecycle",
-          "Measurement"
-        ],
-        "gaps": [
-          "People-management responsibility is not established in this description"
-        ],
-        "salary": "Not verified; target not set"
-      },
-      "compensation": {
-        "pay": [],
-        "equity": [],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
-      },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
-      "refreshState": "Exact employer application evidence checked",
-      "publishedAt": "2026-11-03",
-      "availability": "confirmed"
-    },
-    {
-      "id": "9bbcadd88c6e687c",
-      "company": "Sarvam",
-      "lane": "primary",
-      "remote": false,
-      "title": "Marketing Operations Manager",
-      "location": "Bengaluru",
-      "url": "https://jobs.ashbyhq.com/sarvam/12d53c76-3b0a-4ced-8320-aa746e962648",
-      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/sarvam?includeCompensation=true",
-      "descriptionHash": "922d64fc3312c11ccf149046467ba76b4c9a19279f9ea0777db197f9a0ab2db1",
-      "excerpt": "About Sarvam Sarvam is building the bedrock of Sovereign AI for India. The company is developing India’s full-stack sovereign AI platform, building across research, models, infrastructure and applications with a singular focus on making AI genuinely work for India. Sarvam works with leading enterprises and public institutions and is backed by Lightspeed, Peak XV, and Khosla Ventures. Sarvam partners with India’s leading brands, including Tata Capital, SBI Life, CRED, IDFC, and LIC. About the Role The Marketing Operations Manager makes",
-      "fit": {
-        "total": 52,
-        "categories": [
-          {
-            "name": "Responsibilities",
-            "weight": 35,
-            "points": 12,
-            "evidence": "Demand and lifecycle, Measurement"
-          },
-          {
-            "name": "Tools and analysis",
-            "weight": 20,
-            "points": 0,
-            "evidence": "No named tool overlap established"
-          },
-          {
-            "name": "Experience and scope",
-            "weight": 20,
-            "points": 15,
-            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: 4"
-          },
-          {
-            "name": "Industry",
-            "weight": 15,
-            "points": 15,
-            "evidence": "SaaS/software context in the description"
-          },
-          {
-            "name": "Location",
-            "weight": 10,
-            "points": 10,
-            "evidence": "Bengaluru"
-          }
-        ],
-        "supported": [
-          "Demand and lifecycle",
-          "Measurement"
-        ],
-        "gaps": [
-          "hubspot experience is not established by the CV",
-          "marketo experience is not established by the CV",
-          "salesforce experience is not established by the CV",
-          "People-management responsibility is not established in this description"
-        ],
-        "salary": "Not verified; target not set"
-      },
-      "compensation": {
-        "pay": [],
-        "equity": [],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
-      },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
-      "refreshState": "Exact employer application evidence checked",
-      "publishedAt": "2026-07-05",
-      "availability": "confirmed"
-    },
-    {
-      "id": "7e1e25939b8d3f8c",
-      "company": "Sarvam",
-      "lane": "primary",
-      "remote": false,
-      "title": "Product Marketing Manager, Enterprise Products",
-      "location": "Bengaluru",
-      "url": "https://jobs.ashbyhq.com/sarvam/ae56bf44-44fd-4966-afe0-eeaceb3bfb20",
-      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/sarvam?includeCompensation=true",
-      "descriptionHash": "79fdd28607c53fc3e7c033d2218f1bf6f775c1001582770396b88e4f28f3f5f5",
-      "excerpt": "About Sarvam Sarvam is building the bedrock of Sovereign AI for India. The company is developing India’s full-stack sovereign AI platform, building across research, models, infrastructure and applications with a singular focus on making AI genuinely work for India. Sarvam works with leading enterprises and public institutions and is backed by Lightspeed, Peak XV, and Khosla Ventures. Sarvam partners with India’s leading brands, including Tata Capital, SBI Life, CRED, IDFC, and LIC. About the Role We’re hiring a Product Marketing",
-      "fit": {
-        "total": 52,
-        "categories": [
-          {
-            "name": "Responsibilities",
-            "weight": 35,
-            "points": 12,
-            "evidence": "Commercial strategy, Measurement"
-          },
-          {
-            "name": "Tools and analysis",
-            "weight": 20,
-            "points": 0,
-            "evidence": "No named tool overlap established"
-          },
-          {
-            "name": "Experience and scope",
-            "weight": 20,
-            "points": 15,
-            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: 4"
-          },
-          {
-            "name": "Industry",
-            "weight": 15,
-            "points": 15,
-            "evidence": "SaaS/software context in the description"
-          },
-          {
-            "name": "Location",
-            "weight": 10,
-            "points": 10,
-            "evidence": "Bengaluru"
-          }
-        ],
-        "supported": [
-          "Commercial strategy",
-          "Measurement"
-        ],
-        "gaps": [
-          "People-management responsibility is not established in this description"
-        ],
-        "salary": "Not verified; target not set"
-      },
-      "compensation": {
-        "pay": [],
-        "equity": [],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
-      },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
-      "refreshState": "Exact employer application evidence checked",
-      "publishedAt": "2026-06-03",
-      "availability": "confirmed"
-    },
-    {
-      "id": "8fe8d779608d97ab",
-      "company": "Sprinto",
-      "lane": "primary",
-      "remote": true,
-      "title": "Organic Growth Manager",
-      "location": "Bengaluru (remote)",
-      "url": "https://jobs.lever.co/Sprinto/7759bc05-738b-4022-97c8-a91f9190d365",
-      "sourceUrl": "https://api.lever.co/v0/postings/Sprinto/7759bc05-738b-4022-97c8-a91f9190d365",
-      "descriptionHash": "0f159996a29fb9e7b5fb30171a9abc06d00a044b03a77f32c945049f4e91b039",
-      "excerpt": "Sprinto is an Autonomous Trust Platform that centralizes trust requirements across security frameworks, vendors, and customers. Sprinto autonomously executes tasks needed to maintain trust across compliance, audits, risk management, vendor risk, privacy, and AI governance, enabling organizations to maintain a strong, reliable trust posture without draining operational bandwidth and resources on repetitive tasks. Backed by top-tier investors such as Accel, Elevation, and Blume Ventures, we’ve raised $31.8M in funding to fuel our mission. Trusted by over 4,000 organizations across 75",
-      "fit": {
-        "total": 52,
-        "categories": [
-          {
-            "name": "Responsibilities",
-            "weight": 35,
-            "points": 12,
-            "evidence": "Organic acquisition, Measurement"
-          },
-          {
-            "name": "Tools and analysis",
-            "weight": 20,
-            "points": 0,
-            "evidence": "No named tool overlap established"
-          },
-          {
-            "name": "Experience and scope",
-            "weight": 20,
-            "points": 15,
-            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
-          },
-          {
-            "name": "Industry",
-            "weight": 15,
-            "points": 15,
-            "evidence": "SaaS/software context in the description"
-          },
-          {
-            "name": "Location",
-            "weight": 10,
-            "points": 10,
-            "evidence": "Bengaluru (remote)"
-          }
-        ],
-        "supported": [
-          "Organic acquisition",
-          "Measurement"
-        ],
-        "gaps": [
-          "People-management responsibility is not established in this description"
-        ],
-        "salary": "Not verified; target not set"
-      },
-      "compensation": {
-        "pay": [],
-        "equity": [],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
-      },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
-      "refreshState": "Exact employer application evidence checked",
-      "publishedAt": "",
-      "availability": "confirmed"
-    },
-    {
-      "id": "be2e447755f47a46",
-      "company": "Future Media",
-      "lane": "international",
-      "remote": true,
-      "title": "E-mail Marketing Manager",
-      "location": "Global (remote)",
-      "url": "https://jobs.ashbyhq.com/futuremedia/9cea23f8-bb06-4af4-b2d5-77f531a9121c",
-      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/futuremedia?includeCompensation=true",
-      "descriptionHash": "48896a06087079e5d8cd92d720ee65294a83a8f5c2dba6cd2734b2265729bceb",
-      "excerpt": "About FutureMedia FutureMedia is a global product portfolio company building practical digital products used by millions of people worldwide. Our products span career, self-discovery, productivity, and digital essentials. We build them by bringing product, engineering, design, data, and growth together around real user needs and shared business goals. We take responsibility for outcomes, learn through experimentation, and believe good ideas can come from any teammate. Right now, FutureMedia is looking for an Email Marketing Manager to turn email and lifecycle",
-      "fit": {
-        "total": 51,
-        "categories": [
-          {
-            "name": "Responsibilities",
-            "weight": 35,
-            "points": 23,
+            "weight": 30,
+            "points": 20,
             "evidence": "Paid acquisition, Demand and lifecycle, Commercial strategy, Measurement"
           },
           {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 12,
+            "evidence": "General marketing leadership title; confirm the paid, growth or demand scope"
+          },
+          {
             "name": "Tools and analysis",
-            "weight": 20,
+            "weight": 15,
             "points": 0,
             "evidence": "No named tool overlap established"
           },
           {
             "name": "Experience and scope",
             "weight": 20,
-            "points": 15,
+            "points": 18,
             "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
           },
           {
             "name": "Industry",
-            "weight": 15,
-            "points": 5,
+            "weight": 10,
+            "points": 3,
             "evidence": "Product/SaaS context needs confirmation"
           },
           {
             "name": "Location",
             "weight": 10,
-            "points": 8,
-            "evidence": "Global (remote)"
+            "points": 10,
+            "evidence": "Bengaluru Office"
           }
         ],
         "supported": [
@@ -1327,21 +880,87 @@
           "Commercial strategy",
           "Measurement"
         ],
-        "gaps": [
-          "braze experience is not established by the CV",
-          "People-management responsibility is not established in this description",
-          "Worldwide/APAC remote scope is stated; confirm India engagement, working hours and location-specific pay before pursuing"
-        ],
+        "gaps": [],
         "salary": "Not verified; target not set"
       },
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
+        "checkedAt": "2026-12-09T09:01:43+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
       "refreshState": "Exact employer application evidence checked",
-      "publishedAt": "2026-12-03",
+      "publishedAt": "2026-10-16",
+      "availability": "confirmed"
+    },
+    {
+      "id": "b92e2c26e94e3a4d",
+      "company": "Spector.ai",
+      "lane": "primary",
+      "remote": false,
+      "title": "Marketing Manager",
+      "location": "Bengaluru; India",
+      "url": "https://jobs.ashbyhq.com/spector-ai/6cd1d855-4814-4167-b96b-2defb880defd",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/spector-ai?includeCompensation=true",
+      "descriptionHash": "289fe105440a81c3765a487f9d4c6c969dc8a6aeacdeab3ae1aed3bf4d7bf107",
+      "excerpt": "ROLE OVERVIEW We are looking for a hands-on Marketing Manager to own and execute Spector.ai http://Spector.ai’s marketing function end to end. This is a full-stack marketing role: you will set the strategy and then roll up your sleeves to deliver it across the website, content, social, events, webinars, and founder/leadership visibility. Every marketing activity you run will be measured against one north-star outcome: generating qualified sales leads for our pipeline. You will work closely with and report to the Chief",
+      "fit": {
+        "total": 63,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 20,
+            "evidence": "Organic acquisition, Demand and lifecycle, Commercial strategy, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 12,
+            "evidence": "General marketing leadership title; confirm the paid, growth or demand scope"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 0,
+            "evidence": "No named tool overlap established"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 18,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 3,
+            "evidence": "Product/SaaS context needs confirmation"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bengaluru; India"
+          }
+        ],
+        "supported": [
+          "Organic acquisition",
+          "Demand and lifecycle",
+          "Commercial strategy",
+          "Measurement"
+        ],
+        "gaps": [],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-09T09:01:43+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-10-09",
       "availability": "confirmed"
     },
     {
@@ -1356,17 +975,23 @@
       "descriptionHash": "bcf2ba341bf3b676830c64e9ac79dcdbee0d8bd032d158cfd3f243191584494c",
       "excerpt": "ABOUT FUTUREMEDIA FutureMedia is a global product portfolio company building practical digital products used by millions of people worldwide. Our products span career, self-discovery, productivity, and digital essentials. We build them by bringing product, engineering, design, data, and growth together around real user needs and shared business goals. We take responsibility for outcomes, learn through experimentation, and believe good ideas can come from any teammate. Right now, FutureMedia is looking for a Senior of PPC to own and scale our",
       "fit": {
-        "total": 51,
+        "total": 61,
         "categories": [
           {
             "name": "Responsibilities",
-            "weight": 35,
-            "points": 23,
+            "weight": 30,
+            "points": 20,
             "evidence": "Paid acquisition, Commercial strategy, Measurement, Leadership"
           },
           {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (ppc)"
+          },
+          {
             "name": "Tools and analysis",
-            "weight": 20,
+            "weight": 15,
             "points": 0,
             "evidence": "Google Ads"
           },
@@ -1378,8 +1003,8 @@
           },
           {
             "name": "Industry",
-            "weight": 15,
-            "points": 5,
+            "weight": 10,
+            "points": 3,
             "evidence": "Product/SaaS context needs confirmation"
           },
           {
@@ -1406,11 +1031,153 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
+        "checkedAt": "2026-12-09T09:01:43+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-07",
+      "availability": "confirmed"
+    },
+    {
+      "id": "d8b9cc1885922de8",
+      "company": "JumpCloud",
+      "lane": "primary",
+      "remote": true,
+      "title": "Product Marketing Manager - India",
+      "location": "Bangalore, India - Remote (fully remote India)",
+      "url": "https://jobs.lever.co/jumpcloud/c081ff01-afbc-41a0-a64c-22a42054d474",
+      "sourceUrl": "https://api.lever.co/v0/postings/jumpcloud/c081ff01-afbc-41a0-a64c-22a42054d474",
+      "descriptionHash": "2f75b3690e47e07e095332316fbcd73ff87d9deb749206fb0b818aa773401a33",
+      "excerpt": "All roles at JumpCloud® are Remote unless otherwise specified in the Job Description. About JumpCloud® JumpCloud® is the AI-powered unified IT management platform designed to secure the modern workforce. By consolidating identity, device, and access management, JumpCloud provides intelligent, secure IT that scales from human users to autonomous AI agents. We help organizations around the globe eliminate complexity and turn AI risk into an optimized advantage, ensuring the right people and agents have secure access to the right resources at",
+      "fit": {
+        "total": 60,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 20,
+            "evidence": "Demand and lifecycle, Commercial strategy, Measurement, Leadership"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 0,
+            "evidence": "No named tool overlap established"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bangalore, India - Remote (fully remote India)"
+          }
+        ],
+        "supported": [
+          "Demand and lifecycle",
+          "Commercial strategy",
+          "Measurement",
+          "Leadership"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-09T09:01:43+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "",
+      "availability": "confirmed"
+    },
+    {
+      "id": "8fe8d779608d97ab",
+      "company": "Sprinto",
+      "lane": "primary",
+      "remote": true,
+      "title": "Organic Growth Manager",
+      "location": "Bengaluru (remote)",
+      "url": "https://jobs.lever.co/Sprinto/7759bc05-738b-4022-97c8-a91f9190d365",
+      "sourceUrl": "https://api.lever.co/v0/postings/Sprinto/7759bc05-738b-4022-97c8-a91f9190d365",
+      "descriptionHash": "0f159996a29fb9e7b5fb30171a9abc06d00a044b03a77f32c945049f4e91b039",
+      "excerpt": "Sprinto is an Autonomous Trust Platform that centralizes trust requirements across security frameworks, vendors, and customers. Sprinto autonomously executes tasks needed to maintain trust across compliance, audits, risk management, vendor risk, privacy, and AI governance, enabling organizations to maintain a strong, reliable trust posture without draining operational bandwidth and resources on repetitive tasks. Backed by top-tier investors such as Accel, Elevation, and Blume Ventures, we’ve raised $31.8M in funding to fuel our mission. Trusted by over 4,000 organizations across 75",
+      "fit": {
+        "total": 60,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 10,
+            "evidence": "Organic acquisition, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (growth)"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 0,
+            "evidence": "No named tool overlap established"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bengaluru (remote)"
+          }
+        ],
+        "supported": [
+          "Organic acquisition",
+          "Measurement"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-09T09:01:43+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "",
       "availability": "confirmed"
     },
     {
@@ -1425,17 +1192,23 @@
       "descriptionHash": "b7c212c78f98d5e456798c1e57cc9d5f4ab8ffc618d58bed9f8f4396d5bfdaeb",
       "excerpt": "ABOUT FUTUREMEDIA FutureMedia is a global product portfolio company building practical digital products used by millions of people worldwide. Our products span career, self-discovery, productivity, and digital essentials. We build them by bringing product, engineering, design, data, and growth together around real user needs and shared business goals. We take responsibility for outcomes, learn through experimentation, and believe good ideas can come from any teammate. Right now, FutureMedia is looking for a Head of Growth to own the company’s growth",
       "fit": {
-        "total": 49,
+        "total": 59,
         "categories": [
           {
             "name": "Responsibilities",
-            "weight": 35,
-            "points": 18,
+            "weight": 30,
+            "points": 15,
             "evidence": "Paid acquisition, Commercial strategy, Measurement"
           },
           {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (growth)"
+          },
+          {
             "name": "Tools and analysis",
-            "weight": 20,
+            "weight": 15,
             "points": 0,
             "evidence": "No named tool overlap established"
           },
@@ -1447,8 +1220,8 @@
           },
           {
             "name": "Industry",
-            "weight": 15,
-            "points": 5,
+            "weight": 10,
+            "points": 3,
             "evidence": "Product/SaaS context needs confirmation"
           },
           {
@@ -1471,11 +1244,152 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
+        "checkedAt": "2026-12-09T09:01:43+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-07",
+      "availability": "confirmed"
+    },
+    {
+      "id": "f361186dc6b4319b",
+      "company": "Meesho",
+      "lane": "primary",
+      "remote": false,
+      "title": "Manager - Performance Marketing (Kirana Club)",
+      "location": "Bangalore, Karnataka",
+      "url": "https://jobs.lever.co/meesho/97213f20-6160-4145-abef-281399ed4885",
+      "sourceUrl": "https://api.lever.co/v0/postings/meesho/97213f20-6160-4145-abef-281399ed4885",
+      "descriptionHash": "58151d84eb79b94dd85e37efe23555960e0783e92c042534d15c4338a5c5e772",
+      "excerpt": "About the Role You'll own the performance marketing budget across Meta, Google, and other paid acquisition channels. This is a hands-on, spend-owning role — you build campaigns, test creatives, manage targeting and bids, and you're accountable for the math behind every rupee, not just the media plan you hand off to an agency. Our audience is largely non-metro, vernacular-first kirana store owners across Bharat, so a standard D2C playbook often won't work as-is — you'll need to build and test",
+      "fit": {
+        "total": 59,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 10,
+            "evidence": "Paid acquisition, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (performance marketing)"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 6,
+            "evidence": "Google Ads, Meta Ads"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 3,
+            "evidence": "Product/SaaS context needs confirmation"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bangalore, Karnataka"
+          }
+        ],
+        "supported": [
+          "Paid acquisition",
+          "Measurement",
+          "Google Ads",
+          "Meta Ads"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-09T09:01:43+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "",
+      "availability": "confirmed"
+    },
+    {
+      "id": "7d1c59e5975275c0",
+      "company": "Drivetrain",
+      "lane": "primary",
+      "remote": true,
+      "title": "Product Marketing Manager",
+      "location": "India (fully remote India)",
+      "url": "https://jobs.lever.co/drivetrain/ba7f3003-5832-41c8-accd-3f5a174d68d6",
+      "sourceUrl": "https://api.lever.co/v0/postings/drivetrain/ba7f3003-5832-41c8-accd-3f5a174d68d6",
+      "descriptionHash": "1a807031fdbca0d2aa121611acdc05b4c67068f38f9746b992dd44a5ff2d7094",
+      "excerpt": "Drivetrain is on a mission to empower businesses to make better decisions. Our financial planning & decision-making platform helps companies scale and achieve their targets predictably. Drivetrain is a remote-first company headquartered in the San Francisco Bay Area. Founded in 2021 by a couple of ex-Googlers, Drivetrain is a fast-growing company on a trajectory for success with backing from leading venture capital firms. Drivetrain provides a great culture for its employees to thrive in and be happy. 💜 Remote-friendly: Drivetrain",
+      "fit": {
+        "total": 58,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 15,
+            "evidence": "Demand and lifecycle, Commercial strategy, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 0,
+            "evidence": "No named tool overlap established"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 18,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: 5"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "India (fully remote India)"
+          }
+        ],
+        "supported": [
+          "Demand and lifecycle",
+          "Commercial strategy",
+          "Measurement"
+        ],
+        "gaps": [],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-09T09:01:43+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "",
       "availability": "confirmed"
     },
     {
@@ -1490,17 +1404,23 @@
       "descriptionHash": "1a51b051c32593dd88fd2e82ae2780c7a3048df554d3c59da3d6e5ea455fff42",
       "excerpt": "About FutureMedia FutureMedia is a global product portfolio company building practical digital products used by millions of people worldwide. Our products span career, self-discovery, productivity, and digital essentials. We build them by bringing product, engineering, design, data, and growth together around real user needs and shared business goals. We take responsibility for outcomes, learn through experimentation, and believe good ideas can come from any teammate. Right now, FutureMedia is looking for a Head of PPC to own and scale our",
       "fit": {
-        "total": 48,
+        "total": 58,
         "categories": [
           {
             "name": "Responsibilities",
-            "weight": 35,
-            "points": 23,
+            "weight": 30,
+            "points": 20,
             "evidence": "Paid acquisition, Commercial strategy, Measurement, Leadership"
           },
           {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (ppc)"
+          },
+          {
             "name": "Tools and analysis",
-            "weight": 20,
+            "weight": 15,
             "points": 0,
             "evidence": "Google Ads"
           },
@@ -1512,8 +1432,8 @@
           },
           {
             "name": "Industry",
-            "weight": 15,
-            "points": 5,
+            "weight": 10,
+            "points": 3,
             "evidence": "Product/SaaS context needs confirmation"
           },
           {
@@ -1541,11 +1461,575 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
+        "checkedAt": "2026-12-09T09:01:43+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-13",
+      "availability": "confirmed"
+    },
+    {
+      "id": "bf34e33917be8e34",
+      "company": "Bureau",
+      "lane": "primary",
+      "remote": false,
+      "title": "Senior Product Marketing Manager",
+      "location": "Bangalore",
+      "url": "https://jobs.ashbyhq.com/bureau/232e9eeb-1a58-44e7-a452-448a1149030e",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/bureau?includeCompensation=true",
+      "descriptionHash": "a483e1500cbaa9697c6d3c7de388e2227d9511a90ba554193cfa3fc5eef5a978",
+      "excerpt": "[https://app.ashbyhq.com/api/images/user-content/eadb4172-e32d-48aa-b2d2-1be048f84b9c/1c9ccfe8-7946-4ad5-a384-897fea8db295/Bureau%20Careers%20gamechanger.png] ABOUT BUREAU Bureau is a unified risk decisioning platform for Compliance, Fraud, and Transaction risks. Our platform is a single decision-making engine, powered by a 1 billion+ identity knowledge graph. Over 150 Banks, fintechs, retailers, and digital platforms use Bureau to verify identities faster and stop fraud earlier globally. Bureau has raised $50M+ from renowned Silicon Valley and global investors including Sorenson Capital and PayPal Ventures and is expanding rapidly from APAC to Americas, Europe, and beyond. WHY BUREAU?",
+      "fit": {
+        "total": 55,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 15,
+            "evidence": "Demand and lifecycle, Commercial strategy, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 0,
+            "evidence": "No named tool overlap established"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: 5"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bangalore"
+          }
+        ],
+        "supported": [
+          "Demand and lifecycle",
+          "Commercial strategy",
+          "Measurement"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-09T09:01:43+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2025-10-24",
+      "availability": "confirmed"
+    },
+    {
+      "id": "be2e447755f47a46",
+      "company": "Future Media",
+      "lane": "international",
+      "remote": true,
+      "title": "E-mail Marketing Manager",
+      "location": "Global (remote)",
+      "url": "https://jobs.ashbyhq.com/futuremedia/9cea23f8-bb06-4af4-b2d5-77f531a9121c",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/futuremedia?includeCompensation=true",
+      "descriptionHash": "48896a06087079e5d8cd92d720ee65294a83a8f5c2dba6cd2734b2265729bceb",
+      "excerpt": "About FutureMedia FutureMedia is a global product portfolio company building practical digital products used by millions of people worldwide. Our products span career, self-discovery, productivity, and digital essentials. We build them by bringing product, engineering, design, data, and growth together around real user needs and shared business goals. We take responsibility for outcomes, learn through experimentation, and believe good ideas can come from any teammate. Right now, FutureMedia is looking for an Email Marketing Manager to turn email and lifecycle",
+      "fit": {
+        "total": 55,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 20,
+            "evidence": "Paid acquisition, Demand and lifecycle, Commercial strategy, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 9,
+            "evidence": "Adjacent specialism in the title (email marketing)"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 0,
+            "evidence": "No named tool overlap established"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 3,
+            "evidence": "Product/SaaS context needs confirmation"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 8,
+            "evidence": "Global (remote)"
+          }
+        ],
+        "supported": [
+          "Paid acquisition",
+          "Demand and lifecycle",
+          "Commercial strategy",
+          "Measurement"
+        ],
+        "gaps": [
+          "braze experience is not established by the CV",
+          "People-management responsibility is not established in this description",
+          "Worldwide/APAC remote scope is stated; confirm India engagement, working hours and location-specific pay before pursuing"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-09T09:01:43+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-12-03",
+      "availability": "confirmed"
+    },
+    {
+      "id": "fa453e67f50b6b93",
+      "company": "Sprinto",
+      "lane": "primary",
+      "remote": true,
+      "title": "Associate Director - Field Marketing",
+      "location": "Bengaluru (remote)",
+      "url": "https://jobs.lever.co/Sprinto/f2cf494e-cb33-4afe-99e4-c9a9bdb01b37",
+      "sourceUrl": "https://api.lever.co/v0/postings/Sprinto/f2cf494e-cb33-4afe-99e4-c9a9bdb01b37",
+      "descriptionHash": "69e1059f5e0920de90a763a9fabfa4fe437b0d79aece0ff28810ae649d93f901",
+      "excerpt": "Sprinto is an Autonomous Trust Platform that centralizes trust requirements across security frameworks, vendors, and customers. Sprinto autonomously executes tasks needed to maintain trust across compliance, audits, risk management, vendor risk, privacy, and AI governance, enabling organizations to maintain a strong, reliable trust posture without draining operational bandwidth and resources on repetitive tasks. Backed by top-tier investors such as Accel, Elevation, and Blume Ventures, we’ve raised $31.8M in funding to fuel our mission. Trusted by over 4,000 organizations across 75",
+      "fit": {
+        "total": 53,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 10,
+            "evidence": "Demand and lifecycle, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 0,
+            "evidence": "No named tool overlap established"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 18,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bengaluru (remote)"
+          }
+        ],
+        "supported": [
+          "Demand and lifecycle",
+          "Measurement"
+        ],
+        "gaps": [],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-09T09:01:43+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "",
+      "availability": "confirmed"
+    },
+    {
+      "id": "d54878735d51e98f",
+      "company": "InMobi",
+      "lane": "primary",
+      "remote": false,
+      "title": "Senior Manager - Product Marketing – Ads Representation Business",
+      "location": "Bangalore",
+      "url": "https://job-boards.greenhouse.io/inmobi/jobs/7977028",
+      "sourceUrl": "https://boards-api.greenhouse.io/v1/boards/inmobi/jobs/7977028",
+      "descriptionHash": "f8d2c0563ea4652d436f2b4cdc6a48ffa8e36198880f5e927e178966453a6332",
+      "excerpt": "InMobi (Corporate) InMobi Group is a global technology company shaping the future of agentic commerce and advertising. Through its ecosystem of businesses — including InMobi Advertising and flagship consumer platform Glance — InMobi leverages data, machine learning, and generative AI to help brands reach audiences more precisely and consumers discover products more intuitively. Glance, which is pioneering new models of agentic commerce, is owned and operated by Glance InMobi Pte. Ltd., a non-consolidated subsidiary of InMobi Pte. Ltd. InMobi Advertising",
+      "fit": {
+        "total": 50,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 10,
+            "evidence": "Commercial strategy, Leadership"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 4,
+            "evidence": "Microsoft Ads"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 18,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 3,
+            "evidence": "Product/SaaS context needs confirmation"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bangalore"
+          }
+        ],
+        "supported": [
+          "Commercial strategy",
+          "Leadership",
+          "Microsoft Ads"
+        ],
+        "gaps": [],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-09T09:01:43+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-12-01",
+      "availability": "confirmed"
+    },
+    {
+      "id": "f434a26884d87851",
+      "company": "Sarvam",
+      "lane": "primary",
+      "remote": false,
+      "title": "Field Marketing Manager",
+      "location": "Bengaluru",
+      "url": "https://jobs.ashbyhq.com/sarvam/dcd78674-dec4-4cd6-b0ba-fba2b835d06a",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/sarvam?includeCompensation=true",
+      "descriptionHash": "dd5ac4c39a5df9f894008fa3db83d8d537c9ad43eeab6b013f00b4beeb0e3728",
+      "excerpt": "ABOUT SARVAM Sarvam is building the bedrock of Sovereign AI for India. The company is developing India's full-stack sovereign AI platform, building across research, models, infrastructure and applications with a singular focus on making AI genuinely work for India. Sarvam works with leading enterprises and public institutions and is backed by Lightspeed, Peak XV, and Khosla Ventures. Sarvam partners with India's leading brands, including Tata Capital, SBI Life, CRED, IDFC, and LIC. ABOUT THE ROLE We’re hiring a Field Marketing",
+      "fit": {
+        "total": 50,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 10,
+            "evidence": "Demand and lifecycle, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 0,
+            "evidence": "No named tool overlap established"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bengaluru"
+          }
+        ],
+        "supported": [
+          "Demand and lifecycle",
+          "Measurement"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-09T09:01:43+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-11-03",
+      "availability": "confirmed"
+    },
+    {
+      "id": "9bbcadd88c6e687c",
+      "company": "Sarvam",
+      "lane": "primary",
+      "remote": false,
+      "title": "Marketing Operations Manager",
+      "location": "Bengaluru",
+      "url": "https://jobs.ashbyhq.com/sarvam/12d53c76-3b0a-4ced-8320-aa746e962648",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/sarvam?includeCompensation=true",
+      "descriptionHash": "922d64fc3312c11ccf149046467ba76b4c9a19279f9ea0777db197f9a0ab2db1",
+      "excerpt": "About Sarvam Sarvam is building the bedrock of Sovereign AI for India. The company is developing India’s full-stack sovereign AI platform, building across research, models, infrastructure and applications with a singular focus on making AI genuinely work for India. Sarvam works with leading enterprises and public institutions and is backed by Lightspeed, Peak XV, and Khosla Ventures. Sarvam partners with India’s leading brands, including Tata Capital, SBI Life, CRED, IDFC, and LIC. About the Role The Marketing Operations Manager makes",
+      "fit": {
+        "total": 50,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 10,
+            "evidence": "Demand and lifecycle, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 0,
+            "evidence": "No named tool overlap established"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: 4"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bengaluru"
+          }
+        ],
+        "supported": [
+          "Demand and lifecycle",
+          "Measurement"
+        ],
+        "gaps": [
+          "hubspot experience is not established by the CV",
+          "marketo experience is not established by the CV",
+          "salesforce experience is not established by the CV",
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-09T09:01:43+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-07-05",
+      "availability": "confirmed"
+    },
+    {
+      "id": "7e1e25939b8d3f8c",
+      "company": "Sarvam",
+      "lane": "primary",
+      "remote": false,
+      "title": "Product Marketing Manager, Enterprise Products",
+      "location": "Bengaluru",
+      "url": "https://jobs.ashbyhq.com/sarvam/ae56bf44-44fd-4966-afe0-eeaceb3bfb20",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/sarvam?includeCompensation=true",
+      "descriptionHash": "79fdd28607c53fc3e7c033d2218f1bf6f775c1001582770396b88e4f28f3f5f5",
+      "excerpt": "About Sarvam Sarvam is building the bedrock of Sovereign AI for India. The company is developing India’s full-stack sovereign AI platform, building across research, models, infrastructure and applications with a singular focus on making AI genuinely work for India. Sarvam works with leading enterprises and public institutions and is backed by Lightspeed, Peak XV, and Khosla Ventures. Sarvam partners with India’s leading brands, including Tata Capital, SBI Life, CRED, IDFC, and LIC. About the Role We’re hiring a Product Marketing",
+      "fit": {
+        "total": 50,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 10,
+            "evidence": "Commercial strategy, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 0,
+            "evidence": "No named tool overlap established"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: 4"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bengaluru"
+          }
+        ],
+        "supported": [
+          "Commercial strategy",
+          "Measurement"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-09T09:01:43+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-06-03",
+      "availability": "confirmed"
+    },
+    {
+      "id": "698a6cb0b4734f39",
+      "company": "Chapters",
+      "lane": "international",
+      "remote": true,
+      "title": "Organic Growth Manager (Social Media)",
+      "location": "Global, Remote",
+      "url": "https://jobs.ashbyhq.com/Chapters/6a87b2f3-1bc3-47ab-b95a-d600de0c4329",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/Chapters?includeCompensation=true",
+      "descriptionHash": "b63b82e5bb3b53d774e99cc482b65d2066ef5bee4660e56e03755597abb0bb59",
+      "excerpt": "[https://app.ashbyhq.com/api/images/user-content/586ac3cb-f234-40cf-96fd-3daae8c41309/bfc51a5c-d15b-494b-a168-851f4185c928/%D0%B1%D0%B0%D0%BD%D0%B5%D1%80_%D0%B2%D0%B5%D1%80%D1%85.gif] Hi! We are Chapters. Chapters is a multi-product tech company that spots big consumer problems and builds products that become part of everyday life for millions. Our goal is to build one of the world’s leading consumer tech companies, and the next generation of leaders who’ll build global businesses. We are looking for an Organic Growth Manager (Social Media) to join our team and help turn organic social into one of the key acquisition channels for Chapters products. Challenge",
+      "fit": {
+        "total": 49,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 5,
+            "evidence": "Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (growth)"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 0,
+            "evidence": "No named tool overlap established"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 18,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 3,
+            "evidence": "Product/SaaS context needs confirmation"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 8,
+            "evidence": "Global, Remote"
+          }
+        ],
+        "supported": [
+          "Measurement"
+        ],
+        "gaps": [
+          "Worldwide/APAC remote scope is stated; confirm India engagement, working hours and location-specific pay before pursuing"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-09T09:01:43+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-11-11",
       "availability": "confirmed"
     },
     {
@@ -1564,13 +2048,19 @@
         "categories": [
           {
             "name": "Responsibilities",
-            "weight": 35,
-            "points": 18,
+            "weight": 30,
+            "points": 15,
             "evidence": "Demand and lifecycle, Commercial strategy, Measurement"
           },
           {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus"
+          },
+          {
             "name": "Tools and analysis",
-            "weight": 20,
+            "weight": 15,
             "points": 0,
             "evidence": "No named tool overlap established"
           },
@@ -1582,8 +2072,8 @@
           },
           {
             "name": "Industry",
-            "weight": 15,
-            "points": 5,
+            "weight": 10,
+            "points": 3,
             "evidence": "Product/SaaS context needs confirmation"
           },
           {
@@ -1606,9 +2096,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
+        "checkedAt": "2026-12-09T09:01:43+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-17",
       "availability": "confirmed"
@@ -1629,13 +2119,19 @@
         "categories": [
           {
             "name": "Responsibilities",
-            "weight": 35,
-            "points": 18,
+            "weight": 30,
+            "points": 15,
             "evidence": "Demand and lifecycle, Commercial strategy, Measurement"
           },
           {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus"
+          },
+          {
             "name": "Tools and analysis",
-            "weight": 20,
+            "weight": 15,
             "points": 0,
             "evidence": "No named tool overlap established"
           },
@@ -1647,8 +2143,8 @@
           },
           {
             "name": "Industry",
-            "weight": 15,
-            "points": 5,
+            "weight": 10,
+            "points": 3,
             "evidence": "Product/SaaS context needs confirmation"
           },
           {
@@ -1672,9 +2168,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
+        "checkedAt": "2026-12-09T09:01:43+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-26",
       "availability": "confirmed"
@@ -1813,6 +2309,76 @@
       "availability": "confirmed"
     },
     {
+      "id": "c685caf96f78f89a",
+      "company": "Sprinto",
+      "lane": "primary",
+      "remote": true,
+      "title": "Manager - Content Marketing",
+      "location": "Bengaluru (remote)",
+      "url": "https://jobs.lever.co/Sprinto/438e57f0-5d7b-4984-92db-ff3f9e04b2e6",
+      "sourceUrl": "https://api.lever.co/v0/postings/Sprinto/438e57f0-5d7b-4984-92db-ff3f9e04b2e6",
+      "descriptionHash": "748d79fe217980de1e3e1ccc27cf8eaa49f789fed2c07eb4090f70d329639de5",
+      "excerpt": "Sprinto is an Autonomous Trust Platform that centralizes trust requirements across security frameworks, vendors, and customers. Sprinto autonomously executes tasks needed to maintain trust across compliance, audits, risk management, vendor risk, privacy, and AI governance, enabling organizations to maintain a strong, reliable trust posture without draining operational bandwidth and resources on repetitive tasks. Backed by top-tier investors such as Accel, Elevation, and Blume Ventures, we’ve raised $31.8M in funding to fuel our mission. Trusted by over 4,000 organizations across 75",
+      "fit": {
+        "total": 43,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 10,
+            "evidence": "Demand and lifecycle, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 0,
+            "evidence": "No named tool overlap established"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 3,
+            "evidence": "Product/SaaS context needs confirmation"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bengaluru (remote)"
+          }
+        ],
+        "supported": [
+          "Demand and lifecycle",
+          "Measurement"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-09T09:01:43+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "",
+      "availability": "confirmed"
+    },
+    {
       "id": "9d7f9d7e089629ff",
       "company": "Rocketlane",
       "lane": "primary",
@@ -1824,17 +2390,23 @@
       "descriptionHash": "5e7b5e1e8319d14d78b7d1076487b28d1c1a95c88161c521999a6b3685aa2ec9",
       "excerpt": "About Rocketlane Rocketlane is a fast-growing, innovative SaaS company making waves in customer onboarding and professional services automation. Our mission? To empower B2B companies with a smooth, consistent, and efficient way to onboard customers and manage client projects—reducing chaos and boosting customer satisfaction across industries. We’re a close-knit team of over 200 passionate professionals, all focused on building a product that teams love to use. Our journey has been fueled by $105M in funding from top investors, including 8VC, Matrix",
       "fit": {
-        "total": 43,
+        "total": 42,
         "categories": [
           {
             "name": "Responsibilities",
-            "weight": 35,
-            "points": 6,
+            "weight": 30,
+            "points": 5,
             "evidence": "Commercial strategy"
           },
           {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus"
+          },
+          {
             "name": "Tools and analysis",
-            "weight": 20,
+            "weight": 15,
             "points": 0,
             "evidence": "No named tool overlap established"
           },
@@ -1846,8 +2418,8 @@
           },
           {
             "name": "Industry",
-            "weight": 15,
-            "points": 15,
+            "weight": 10,
+            "points": 10,
             "evidence": "SaaS/software context in the description"
           },
           {
@@ -1869,9 +2441,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
+        "checkedAt": "2026-12-09T09:01:43+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-07",
       "employerDescription": {
@@ -1895,70 +2467,6 @@
       "availability": "confirmed"
     },
     {
-      "id": "c685caf96f78f89a",
-      "company": "Sprinto",
-      "lane": "primary",
-      "remote": true,
-      "title": "Manager - Content Marketing",
-      "location": "Bengaluru (remote)",
-      "url": "https://jobs.lever.co/Sprinto/438e57f0-5d7b-4984-92db-ff3f9e04b2e6",
-      "sourceUrl": "https://api.lever.co/v0/postings/Sprinto/438e57f0-5d7b-4984-92db-ff3f9e04b2e6",
-      "descriptionHash": "748d79fe217980de1e3e1ccc27cf8eaa49f789fed2c07eb4090f70d329639de5",
-      "excerpt": "Sprinto is an Autonomous Trust Platform that centralizes trust requirements across security frameworks, vendors, and customers. Sprinto autonomously executes tasks needed to maintain trust across compliance, audits, risk management, vendor risk, privacy, and AI governance, enabling organizations to maintain a strong, reliable trust posture without draining operational bandwidth and resources on repetitive tasks. Backed by top-tier investors such as Accel, Elevation, and Blume Ventures, we’ve raised $31.8M in funding to fuel our mission. Trusted by over 4,000 organizations across 75",
-      "fit": {
-        "total": 42,
-        "categories": [
-          {
-            "name": "Responsibilities",
-            "weight": 35,
-            "points": 12,
-            "evidence": "Demand and lifecycle, Measurement"
-          },
-          {
-            "name": "Tools and analysis",
-            "weight": 20,
-            "points": 0,
-            "evidence": "No named tool overlap established"
-          },
-          {
-            "name": "Experience and scope",
-            "weight": 20,
-            "points": 15,
-            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
-          },
-          {
-            "name": "Industry",
-            "weight": 15,
-            "points": 5,
-            "evidence": "Product/SaaS context needs confirmation"
-          },
-          {
-            "name": "Location",
-            "weight": 10,
-            "points": 10,
-            "evidence": "Bengaluru (remote)"
-          }
-        ],
-        "supported": [
-          "Demand and lifecycle",
-          "Measurement"
-        ],
-        "gaps": [
-          "People-management responsibility is not established in this description"
-        ],
-        "salary": "Not verified; target not set"
-      },
-      "compensation": {
-        "pay": [],
-        "equity": [],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
-      },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
-      "refreshState": "Exact employer application evidence checked",
-      "publishedAt": "",
-      "availability": "confirmed"
-    },
-    {
       "id": "70c7c54f073d2eed",
       "company": "Sarvam",
       "lane": "primary",
@@ -1970,17 +2478,23 @@
       "descriptionHash": "a218b13317fc4c5de050bc404bfccbd62fcf00fd5c619162dac3c39febf83a5c",
       "excerpt": "ABOUT SARVAM Sarvam is building the bedrock of Sovereign AI for India. The company is developing India's full-stack sovereign AI platform, building across research, models, infrastructure and applications with a singular focus on making AI genuinely work for India. Sarvam works with leading enterprises and public institutions and is backed by Lightspeed, Peak XV, and Khosla Ventures. Sarvam partners with India's leading brands, including Tata Capital, SBI Life, CRED, IDFC, and LIC. ABOUT THE ROLE Sarvam is looking for a",
       "fit": {
-        "total": 39,
+        "total": 41,
         "categories": [
           {
             "name": "Responsibilities",
-            "weight": 35,
-            "points": 6,
+            "weight": 30,
+            "points": 5,
             "evidence": "Commercial strategy"
           },
           {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus"
+          },
+          {
             "name": "Tools and analysis",
-            "weight": 20,
+            "weight": 15,
             "points": 0,
             "evidence": "No named tool overlap established"
           },
@@ -1992,8 +2506,8 @@
           },
           {
             "name": "Industry",
-            "weight": 15,
-            "points": 5,
+            "weight": 10,
+            "points": 3,
             "evidence": "Product/SaaS context needs confirmation"
           },
           {
@@ -2012,9 +2526,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
+        "checkedAt": "2026-12-09T09:01:43+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-30",
       "availability": "confirmed"
@@ -2083,69 +2597,6 @@
       "availability": "confirmed"
     },
     {
-      "id": "698a6cb0b4734f39",
-      "company": "Chapters",
-      "lane": "international",
-      "remote": true,
-      "title": "Organic Growth Manager (Social Media)",
-      "location": "Global, Remote",
-      "url": "https://jobs.ashbyhq.com/Chapters/6a87b2f3-1bc3-47ab-b95a-d600de0c4329",
-      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/Chapters?includeCompensation=true",
-      "descriptionHash": "b63b82e5bb3b53d774e99cc482b65d2066ef5bee4660e56e03755597abb0bb59",
-      "excerpt": "[https://app.ashbyhq.com/api/images/user-content/586ac3cb-f234-40cf-96fd-3daae8c41309/bfc51a5c-d15b-494b-a168-851f4185c928/%D0%B1%D0%B0%D0%BD%D0%B5%D1%80_%D0%B2%D0%B5%D1%80%D1%85.gif] Hi! We are Chapters. Chapters is a multi-product tech company that spots big consumer problems and builds products that become part of everyday life for millions. Our goal is to build one of the world’s leading consumer tech companies, and the next generation of leaders who’ll build global businesses. We are looking for an Organic Growth Manager (Social Media) to join our team and help turn organic social into one of the key acquisition channels for Chapters products. Challenge",
-      "fit": {
-        "total": 37,
-        "categories": [
-          {
-            "name": "Responsibilities",
-            "weight": 35,
-            "points": 6,
-            "evidence": "Measurement"
-          },
-          {
-            "name": "Tools and analysis",
-            "weight": 20,
-            "points": 0,
-            "evidence": "No named tool overlap established"
-          },
-          {
-            "name": "Experience and scope",
-            "weight": 20,
-            "points": 18,
-            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer minimum: not stated"
-          },
-          {
-            "name": "Industry",
-            "weight": 15,
-            "points": 5,
-            "evidence": "Product/SaaS context needs confirmation"
-          },
-          {
-            "name": "Location",
-            "weight": 10,
-            "points": 8,
-            "evidence": "Global, Remote"
-          }
-        ],
-        "supported": [
-          "Measurement"
-        ],
-        "gaps": [
-          "Worldwide/APAC remote scope is stated; confirm India engagement, working hours and location-specific pay before pursuing"
-        ],
-        "salary": "Not verified; target not set"
-      },
-      "compensation": {
-        "pay": [],
-        "equity": [],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
-      },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
-      "refreshState": "Exact employer application evidence checked",
-      "publishedAt": "2026-11-11",
-      "availability": "confirmed"
-    },
-    {
       "id": "c38181a86f01a1f2",
       "company": "Percona",
       "lane": "international",
@@ -2157,17 +2608,23 @@
       "descriptionHash": "5aa28c0a8ee5409c5725080e34ddc08c79e296580a7361946b7ba896b236b2dc",
       "excerpt": "Reports to: Head of MySQL Product & Engineering · Dotted line: Marketing · Location: Remote ABOUT THE ROLE MySQL is where Percona began, and it remains one of the most widely deployed databases in the world. This role owns how Percona grows and defends that position: with the large installed base of Percona Server for MySQL, Percona XtraDB Cluster and Percona XtraBackup users, and with organizations deciding what to do about end-of-life versions, Oracle's licensing and the cost of managed",
       "fit": {
-        "total": 34,
+        "total": 36,
         "categories": [
           {
             "name": "Responsibilities",
-            "weight": 35,
-            "points": 6,
+            "weight": 30,
+            "points": 5,
             "evidence": "Commercial strategy"
           },
           {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus"
+          },
+          {
             "name": "Tools and analysis",
-            "weight": 20,
+            "weight": 15,
             "points": 0,
             "evidence": "No named tool overlap established"
           },
@@ -2179,8 +2636,8 @@
           },
           {
             "name": "Industry",
-            "weight": 15,
-            "points": 5,
+            "weight": 10,
+            "points": 3,
             "evidence": "Product/SaaS context needs confirmation"
           },
           {
@@ -2207,9 +2664,9 @@
             "evidence": "opportunity to participate in our equity incentive plan."
           }
         ],
-        "checkedAt": "2026-12-09T01:20:56+00:00"
+        "checkedAt": "2026-12-09T09:01:43+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-09T01:20:56+00:00",
+      "lastConfirmedOpenAt": "2026-12-09T09:01:43+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-03",
       "availability": "confirmed"
@@ -2221,9 +2678,9 @@
       "kind": "smart",
       "slug": "Freshworks",
       "status": "Complete",
-      "examined": 24,
+      "examined": 23,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "MicroStrategy",
@@ -2232,7 +2689,7 @@
       "status": "Complete",
       "examined": 10,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "OpenObserve",
@@ -2241,16 +2698,16 @@
       "status": "Complete",
       "examined": 8,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "YipitData",
       "kind": "greenhouse",
       "slug": "yipitdata",
       "status": "Complete",
-      "examined": 41,
+      "examined": 40,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Plane",
@@ -2259,7 +2716,7 @@
       "status": "Complete",
       "examined": 35,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "PostHog",
@@ -2268,7 +2725,7 @@
       "status": "Complete",
       "examined": 11,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Supabase",
@@ -2277,16 +2734,16 @@
       "status": "Complete",
       "examined": 79,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "n8n",
       "kind": "ashby",
       "slug": "n8n",
       "status": "Complete",
-      "examined": 83,
+      "examined": 81,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Zapier",
@@ -2295,34 +2752,34 @@
       "status": "Complete",
       "examined": 6,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Zuora",
       "kind": "greenhouse",
       "slug": "zuora",
       "status": "Complete",
-      "examined": 44,
+      "examined": 43,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Zscaler",
       "kind": "greenhouse",
       "slug": "zscaler",
       "status": "Complete",
-      "examined": 359,
+      "examined": 358,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Rubrik",
       "kind": "greenhouse",
       "slug": "rubrik",
       "status": "Complete",
-      "examined": 231,
+      "examined": 232,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Netskope",
@@ -2331,7 +2788,7 @@
       "status": "Complete",
       "examined": 135,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Canonical",
@@ -2340,43 +2797,43 @@
       "status": "Complete",
       "examined": 319,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Samsara",
       "kind": "greenhouse",
       "slug": "samsara",
       "status": "Complete",
-      "examined": 307,
+      "examined": 309,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "ImagineArt",
       "kind": "ashby",
       "slug": "imagineart",
       "status": "Complete",
-      "examined": 27,
+      "examined": 26,
       "relevant": 1,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Weave",
       "kind": "ashby",
       "slug": "weave",
       "status": "Complete",
-      "examined": 22,
+      "examined": 23,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Kantiv",
       "kind": "ashby",
       "slug": "kantiv",
       "status": "Complete",
-      "examined": 9,
+      "examined": 4,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Spector.ai",
@@ -2385,16 +2842,16 @@
       "status": "Complete",
       "examined": 7,
       "relevant": 1,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "UiPath",
       "kind": "ashby",
       "slug": "uipath",
       "status": "Complete",
-      "examined": 115,
+      "examined": 114,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Xsolla",
@@ -2403,7 +2860,7 @@
       "status": "Complete",
       "examined": 182,
       "relevant": 1,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Interview Kickstart",
@@ -2412,16 +2869,16 @@
       "status": "Complete",
       "examined": 11,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Bolna AI",
       "kind": "ashby",
       "slug": "bolna",
       "status": "Complete",
-      "examined": 9,
+      "examined": 10,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Freehand",
@@ -2430,7 +2887,7 @@
       "status": "Complete",
       "examined": 13,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Glomopay",
@@ -2439,7 +2896,7 @@
       "status": "Complete",
       "examined": 10,
       "relevant": 1,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Konovo",
@@ -2448,34 +2905,34 @@
       "status": "Complete",
       "examined": 25,
       "relevant": 1,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Plotline",
       "kind": "ashby",
       "slug": "plotlineso",
       "status": "Complete",
-      "examined": 17,
+      "examined": 16,
       "relevant": 1,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Sprinto",
       "kind": "lever",
       "slug": "Sprinto",
       "status": "Complete",
-      "examined": 25,
+      "examined": 24,
       "relevant": 3,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Sarvam",
       "kind": "ashby",
       "slug": "sarvam",
       "status": "Complete",
-      "examined": 48,
+      "examined": 47,
       "relevant": 5,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Portcast",
@@ -2484,7 +2941,7 @@
       "status": "Complete",
       "examined": 5,
       "relevant": 1,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Almabase",
@@ -2493,7 +2950,7 @@
       "status": "Complete",
       "examined": 2,
       "relevant": 1,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "JumpCloud",
@@ -2502,7 +2959,7 @@
       "status": "Complete",
       "examined": 32,
       "relevant": 1,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Whippy",
@@ -2511,7 +2968,7 @@
       "status": "Complete",
       "examined": 25,
       "relevant": 1,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Rwazi",
@@ -2520,7 +2977,7 @@
       "status": "Complete",
       "examined": 23,
       "relevant": 1,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "RevenueCat",
@@ -2529,7 +2986,7 @@
       "status": "Complete",
       "examined": 9,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Future Media",
@@ -2538,7 +2995,7 @@
       "status": "Complete",
       "examined": 5,
       "relevant": 4,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Percona",
@@ -2547,7 +3004,7 @@
       "status": "Complete",
       "examined": 13,
       "relevant": 1,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Drivetrain",
@@ -2556,16 +3013,16 @@
       "status": "Complete",
       "examined": 37,
       "relevant": 1,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "HighLevel",
       "kind": "lever",
       "slug": "gohighlevel",
       "status": "Complete",
-      "examined": 88,
+      "examined": 86,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Chapters",
@@ -2574,7 +3031,7 @@
       "status": "Complete",
       "examined": 6,
       "relevant": 1,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Moxie",
@@ -2583,25 +3040,25 @@
       "status": "Complete",
       "examined": 6,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "OpenAI",
       "kind": "ashby",
       "slug": "openai",
       "status": "Complete",
-      "examined": 880,
+      "examined": 882,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Anthropic",
       "kind": "greenhouse",
       "slug": "anthropic",
       "status": "Complete",
-      "examined": 679,
+      "examined": 681,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Cloudflare",
@@ -2610,7 +3067,7 @@
       "status": "Complete",
       "examined": 540,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Notion",
@@ -2619,7 +3076,7 @@
       "status": "Complete",
       "examined": 172,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Vercel",
@@ -2628,34 +3085,34 @@
       "status": "Complete",
       "examined": 81,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Figma",
       "kind": "greenhouse",
       "slug": "figma",
       "status": "Complete",
-      "examined": 142,
+      "examined": 143,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Databricks",
       "kind": "greenhouse",
       "slug": "databricks",
       "status": "Complete",
-      "examined": 818,
+      "examined": 820,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "MongoDB",
       "kind": "greenhouse",
       "slug": "mongodb",
       "status": "Complete",
-      "examined": 433,
+      "examined": 432,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "GitLab",
@@ -2664,7 +3121,7 @@
       "status": "Complete",
       "examined": 232,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Grafana Labs",
@@ -2673,7 +3130,7 @@
       "status": "Complete",
       "examined": 121,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Elastic",
@@ -2682,7 +3139,7 @@
       "status": "Complete",
       "examined": 364,
       "relevant": 0,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     },
     {
       "company": "Rocketlane",
@@ -2691,7 +3148,304 @@
       "status": "Complete",
       "examined": 39,
       "relevant": 2,
-      "checkedAt": "2026-12-09T01:20:56+00:00"
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "InMobi",
+      "kind": "greenhouse",
+      "slug": "inmobi",
+      "status": "Complete",
+      "examined": 65,
+      "relevant": 1,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "Datadog",
+      "kind": "greenhouse",
+      "slug": "datadog",
+      "status": "Complete",
+      "examined": 395,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "HighRadius",
+      "kind": "greenhouse",
+      "slug": "highradius",
+      "status": "Complete",
+      "examined": 67,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "Okta",
+      "kind": "greenhouse",
+      "slug": "okta",
+      "status": "Complete",
+      "examined": 342,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "Groww",
+      "kind": "greenhouse",
+      "slug": "groww",
+      "status": "Complete",
+      "examined": 10,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "Celonis",
+      "kind": "greenhouse",
+      "slug": "celonis",
+      "status": "Complete",
+      "examined": 244,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "6sense",
+      "kind": "greenhouse",
+      "slug": "6sense",
+      "status": "Complete",
+      "examined": 38,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "ZoomInfo",
+      "kind": "greenhouse",
+      "slug": "zoominfo",
+      "status": "Complete",
+      "examined": 85,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "Twilio",
+      "kind": "greenhouse",
+      "slug": "twilio",
+      "status": "Complete",
+      "examined": 100,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "Truecaller",
+      "kind": "greenhouse",
+      "slug": "truecaller",
+      "status": "Complete",
+      "examined": 34,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "Glance",
+      "kind": "greenhouse",
+      "slug": "glance",
+      "status": "Complete",
+      "examined": 23,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "Observe.AI",
+      "kind": "greenhouse",
+      "slug": "observeai",
+      "status": "Complete",
+      "examined": 10,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "Toast",
+      "kind": "greenhouse",
+      "slug": "toast",
+      "status": "Complete",
+      "examined": 273,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "Stripe",
+      "kind": "greenhouse",
+      "slug": "stripe",
+      "status": "Complete",
+      "examined": 738,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "Coinbase",
+      "kind": "greenhouse",
+      "slug": "coinbase",
+      "status": "Complete",
+      "examined": 255,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "New Relic",
+      "kind": "greenhouse",
+      "slug": "newrelic",
+      "status": "Complete",
+      "examined": 40,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "Razorpay",
+      "kind": "greenhouse",
+      "slug": "razorpaysoftwareprivatelimited",
+      "status": "Complete",
+      "examined": 16,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "Harness",
+      "kind": "greenhouse",
+      "slug": "harnessinc",
+      "status": "Complete",
+      "examined": 62,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "Druva",
+      "kind": "greenhouse",
+      "slug": "druva",
+      "status": "Complete",
+      "examined": 15,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "Sumo Logic",
+      "kind": "greenhouse",
+      "slug": "sumologic",
+      "status": "Complete",
+      "examined": 26,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "Meesho",
+      "kind": "lever",
+      "slug": "meesho",
+      "status": "Complete",
+      "examined": 62,
+      "relevant": 1,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "Hevo Data",
+      "kind": "lever",
+      "slug": "hevodata",
+      "status": "Complete",
+      "examined": 41,
+      "relevant": 1,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "Zeta",
+      "kind": "lever",
+      "slug": "zeta",
+      "status": "Complete",
+      "examined": 38,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "CRED",
+      "kind": "lever",
+      "slug": "cred",
+      "status": "Complete",
+      "examined": 10,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "Mindtickle",
+      "kind": "lever",
+      "slug": "mindtickle",
+      "status": "Complete",
+      "examined": 16,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "Paytm",
+      "kind": "lever",
+      "slug": "paytm",
+      "status": "Complete",
+      "examined": 189,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "FamPay",
+      "kind": "lever",
+      "slug": "fampay",
+      "status": "Complete",
+      "examined": 8,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "Tekion",
+      "kind": "ashby",
+      "slug": "Tekion",
+      "status": "Complete",
+      "examined": 81,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "Atlan",
+      "kind": "ashby",
+      "slug": "atlan",
+      "status": "Complete",
+      "examined": 9,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "SpotDraft",
+      "kind": "ashby",
+      "slug": "spotdraft",
+      "status": "Complete",
+      "examined": 12,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "G2",
+      "kind": "ashby",
+      "slug": "G2",
+      "status": "Complete",
+      "examined": 43,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "Airwallex",
+      "kind": "ashby",
+      "slug": "airwallex",
+      "status": "Complete",
+      "examined": 521,
+      "relevant": 0,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
+    },
+    {
+      "company": "Bureau",
+      "kind": "ashby",
+      "slug": "bureau",
+      "status": "Complete",
+      "examined": 19,
+      "relevant": 1,
+      "checkedAt": "2026-12-09T09:01:43+00:00"
     }
   ],
   "observations": [
@@ -2808,9 +3562,15 @@
       "confirmed": 20,
       "internationalConfirmed": 11,
       "sourceFailures": 0
+    },
+    {
+      "checkedAt": "2026-12-09T09:01:43+00:00",
+      "confirmed": 24,
+      "internationalConfirmed": 11,
+      "sourceFailures": 0
     }
   ],
-  "confirmedCount": 20,
+  "confirmedCount": 24,
   "internationalConfirmedCount": 11,
   "paidSearchCalls": 0,
   "scanDateIst": "2026-12-09"

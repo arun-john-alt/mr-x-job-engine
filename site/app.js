@@ -1,4 +1,4 @@
-import {isFresh, visibleJobs, loadSaved, reliability, groupJobs, availabilityNotice} from './model.js';
+import {isFresh, visibleJobs, loadSaved, reliability, groupJobs, availabilityNotice, postedLabel, newSinceLastVisit} from './model.js';
 import {loadListing, safeDescription, clearReaderCache, ListingUnavailableError} from './reader.js';
 
 const $ = selector => document.querySelector(selector);
@@ -11,6 +11,7 @@ let storage;
 try {storage = window.localStorage;} catch {storage = null;}
 let saved = storage ? loadSaved(storage) : {};
 const expanded = new Set();
+let newRoles = new Set();
 const companyExpanded = new Set();
 const readerStates = new Map();
 const viewFilters = new Map();
@@ -94,11 +95,11 @@ function jobRow(job) {
   const isExpanded = expanded.has(job.id);
   const isSaved = Boolean(saved[job.id]);
   const notice=availabilityNotice(job,readerStates.get(job.id)?.unavailable);
-  const highlights = [job.location,
+  const highlights = [job.location, postedLabel(job),
     `Experience overlap: ${job.fit.supported.slice(0,3).join(', ') || 'Review the match evidence'}`,
     `Pay: ${job.compensation?.pay?.join(' · ') || 'range not stated'}`,
     `Check: ${job.fit.gaps[0] || 'team scope, working hours and compensation'}`];
-  return `<article class="job${isExpanded ? ' is-open' : ''}" id="role-${escape(job.id)}" data-job-id="${escape(job.id)}"><div class="job-summary"><p class="availability-note" role="status"${notice ? '' : ' hidden'}>${escape(notice)}</p><h3><button class="role-open" data-details="${escape(job.id)}" aria-label="Read ${escape(job.title)} at ${escape(job.company)}" aria-expanded="${isExpanded}" aria-controls="detail-${escape(job.id)}">${escape(job.title)}</button></h3><span class="role-score">${escape(job.fit.total)}% <span>evidence match</span></span><ul class="role-highlights">${highlights.map(item => `<li>${escape(item)}</li>`).join('')}${job.lane === 'international' ? '<li>Global remote; confirm India engagement and working hours</li>' : ''}</ul>${job.compensation?.equity?.length ? `<div class="tags">${job.compensation.equity.map(item => `<span class="tag equity-tag">${escape(item.label)} · listing</span>`).join('')}</div>` : ''}<div class="row-actions"><span class="read-label" aria-hidden="true">${isExpanded ? 'Hide role details' : 'Read role details'} <svg viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></svg></span><button class="save" data-save="${escape(job.id)}" aria-pressed="${isSaved}" aria-label="${isSaved ? 'Unsave' : 'Save'} ${escape(job.title)} at ${escape(job.company)}">${isSaved ? 'Saved' : 'Save role'}</button></div></div><section class="details" id="detail-${escape(job.id)}"${isExpanded ? '' : ' hidden'}>${isExpanded ? roleDetails(job) : ''}</section></article>`;
+  return `<article class="job${isExpanded ? ' is-open' : ''}" id="role-${escape(job.id)}" data-job-id="${escape(job.id)}"><div class="job-summary"><p class="availability-note" role="status"${notice ? '' : ' hidden'}>${escape(notice)}</p>${newRoles.has(job.id) ? '<span class="tag new-tag">New since your last visit</span>' : ''}<h3><button class="role-open" data-details="${escape(job.id)}" aria-label="Read ${escape(job.title)} at ${escape(job.company)}" aria-expanded="${isExpanded}" aria-controls="detail-${escape(job.id)}">${escape(job.title)}</button></h3><span class="role-score">${escape(job.fit.total)}% <span>evidence match</span></span><ul class="role-highlights">${highlights.map(item => `<li>${escape(item)}</li>`).join('')}${job.lane === 'international' ? '<li>Global remote; confirm India engagement and working hours</li>' : ''}</ul>${job.compensation?.equity?.length ? `<div class="tags">${job.compensation.equity.map(item => `<span class="tag equity-tag">${escape(item.label)} · listing</span>`).join('')}</div>` : ''}<div class="row-actions"><span class="read-label" aria-hidden="true">${isExpanded ? 'Hide role details' : 'Read role details'} <svg viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></svg></span><button class="save" data-save="${escape(job.id)}" aria-pressed="${isSaved}" aria-label="${isSaved ? 'Unsave' : 'Save'} ${escape(job.title)} at ${escape(job.company)}">${isSaved ? 'Saved' : 'Save role'}</button></div></div><section class="details" id="detail-${escape(job.id)}"${isExpanded ? '' : ' hidden'}>${isExpanded ? roleDetails(job) : ''}</section></article>`;
 }
 
 function companyGroup(group) {
@@ -128,16 +129,23 @@ function toggleRole(id, close = false) {
 }
 
 function renderJobs() {
-  const filters = {query:$('#search').value, location:view === 'international' ? 'all' : $('#location').value, minimum:Number($('#minimum').value), savedOnly:view === 'saved', lane:view === 'international' ? 'international' : view === 'saved' ? null : 'primary'};
+  const filters = {query:$('#search').value, location:view === 'international' ? 'all' : $('#location').value, minimum:Number($('#minimum').value), sort:$('#sort').value, savedOnly:view === 'saved', lane:view === 'international' ? 'international' : view === 'saved' ? null : 'primary'};
   const jobs = visibleJobs(research.jobs, filters, saved);
   const fresh = research.jobs.filter(job => isFresh(job) && (!filters.lane || (job.lane || 'primary') === filters.lane)).length;
-  $('#content').innerHTML = (view === 'international' ? '<p class="notice">A separate search for worldwide and APAC remote roles open to India. Manager level and above. India engagement, time-zone requirements and country-specific pay still need confirmation. Chennai, Bengaluru and India-specific results stay in Discover.</p>' : '') + `<div class="summary" role="status"><span><strong>${jobs.length} ${view === 'saved' ? 'saved' : 'matching'} role${jobs.length === 1 ? '' : 's'}</strong> · ${fresh} confirmed within 48h</span><span>Companies ordered by best evidence match · <button class="text-button" data-view="sources">${research.sources.length} employer feeds</button></span></div>` + (jobs.length ? `<div class="company-list">${groupJobs(jobs).map(companyGroup).join('')}</div>` : `<div class="empty"><h2>${view === 'saved' ? 'Your shortlist starts here.' : 'No roles match these filters.'}</h2><p>${view === 'saved' ? 'Save a role from Discover to return to its evidence and employer listing.' : 'Try a broader title or remove the match filter. Only roles confirmed within the last 48 hours appear here.'}</p><button class="quiet-button" data-reset>${view === 'saved' ? 'Browse current roles' : 'Clear filters'}</button></div>`);
+  $('#content').innerHTML = (view === 'international' ? '<p class="notice">A separate search for worldwide and APAC remote roles open to India. Manager level and above. India engagement, time-zone requirements and country-specific pay still need confirmation. Chennai, Bengaluru and India-specific results stay in Discover.</p>' : '') + `<div class="summary" role="status"><span><strong>${jobs.length} ${view === 'saved' ? 'saved' : 'matching'} role${jobs.length === 1 ? '' : 's'}</strong> · ${fresh} confirmed within 48h</span><span>Companies ordered by ${filters.sort === 'newest' ? 'newest posting' : 'best evidence match'}${newRoles.size ? ` · ${[...newRoles].filter(id => jobs.some(job => job.id === id)).length} new since your last visit` : ''} · <button class="text-button" data-view="sources">${research.sources.length} employer feeds</button></span></div>` + (jobs.length ? `<div class="company-list">${groupJobs(jobs, filters.sort).map(companyGroup).join('')}</div>` : `<div class="empty"><h2>${view === 'saved' ? 'Your shortlist starts here.' : 'No roles match these filters.'}</h2><p>${view === 'saved' ? 'Save a role from Discover to return to its evidence and employer listing.' : 'Try a broader title or remove the match filter. Only roles confirmed within the last 48 hours appear here.'}</p><button class="quiet-button" data-reset>${view === 'saved' ? 'Browse current roles' : 'Clear filters'}</button></div>`);
   for (const job of jobs) if (expanded.has(job.id)) ensureReader(job);
+}
+
+function weightSummary() {
+  const categories = research.jobs.find(job => job.fit?.categories?.length)?.fit.categories || [];
+  if (!categories.length) return 'Each role is scored on responsibilities, role alignment, tools, experience, industry and location.';
+  const parts = categories.map(category => `${category.name.toLowerCase()} ${category.weight}`);
+  return `Out of 100 points: ${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}.`;
 }
 
 function renderProfile() {
   const profile = research.profile;
-  $('#content').innerHTML = `<section class="document"><h2>A search shaped around mr.x.</h2><dl class="fact-list"><dt>Primary focus</dt><dd>Manager level and above: digital marketing, demand generation, growth, Head of Marketing and marketing director roles</dd><dt>Employer preference</dt><dd>${escape(profile.employerPreference)}</dd><dt>Locations</dt><dd>${escape(profile.locations.join(' · '))}${profile.locationPreferenceConfirmed ? '' : ' (provisional)'}</dd><dt>Pay target</dt><dd>${profile.minimumTotalCtcLpa === null ? 'Open. No salary threshold has been assumed.' : `₹${escape(profile.minimumTotalCtcLpa)}L annual total CTC`}</dd><dt>Documented experience</dt><dd>${escape(profile.experienceYears)} years through June 2026. Manager-level responsibility confirmed. Later experience needs confirmation.</dd></dl><h3>CV-supported capabilities</h3><p>${escape(Object.keys(profile.responsibilities).join(' · '))}</p><h3>Named tools</h3><p>${escape(Object.values(profile.tools).flat().join(' · '))}</p><h3>How matching works</h3><p>Responsibilities carry 35 points, tools and analysis 20, experience and scope 20, industry 15, and location 10. Scores use full employer descriptions and the supplied CV evidence. Missing tools remain gaps; unknown salary never causes rejection. These are evidence heuristics, not interview probabilities or independent Career Ops ratings.</p><h3>What stays out</h3><p>The source CV, real name, contact details, education history and identifying employment history are excluded from this app and its public build. No application, message or resume upload happens here. Saved roles stay in this browser.</p></section>`;
+  $('#content').innerHTML = `<section class="document"><h2>A search shaped around mr.x.</h2><dl class="fact-list"><dt>Primary focus</dt><dd>Manager level and above: digital marketing, demand generation, growth, Head of Marketing and marketing director roles</dd><dt>Employer preference</dt><dd>${escape(profile.employerPreference)}</dd><dt>Locations</dt><dd>${escape(profile.locations.join(' · '))}${profile.locationPreferenceConfirmed ? '' : ' (provisional)'}</dd><dt>Pay target</dt><dd>${profile.minimumTotalCtcLpa === null ? 'Open. No salary threshold has been assumed.' : `₹${escape(profile.minimumTotalCtcLpa)}L annual total CTC`}</dd><dt>Documented experience</dt><dd>${escape(profile.experienceYears)} years through June 2026. Manager-level responsibility confirmed. Later experience needs confirmation.</dd></dl><h3>CV-supported capabilities</h3><p>${escape(Object.keys(profile.responsibilities).join(' · '))}</p><h3>Named tools</h3><p>${escape(Object.values(profile.tools).flat().join(' · '))}</p><h3>How matching works</h3><p>${escape(weightSummary())} Role alignment rewards titles naming the growth, demand, performance, paid or organic focus and downranks other specialisms such as product or field marketing without hiding them. Scores use full employer descriptions and the supplied CV evidence. Missing tools remain gaps; unknown salary never causes rejection. These are evidence heuristics, not interview probabilities or independent Career Ops ratings.</p><h3>What stays out</h3><p>The source CV, real name, contact details, education history and identifying employment history are excluded from this app and its public build. No application, message or resume upload happens here. Saved roles stay in this browser.</p></section>`;
 }
 
 function renderSources() {
@@ -148,10 +156,10 @@ function renderSources() {
 }
 
 function switchView(next) {
-  if (['jobs','saved','international'].includes(view)) viewFilters.set(view,{query:$('#search').value,location:$('#location').value,minimum:$('#minimum').value});
+  if (['jobs','saved','international'].includes(view)) viewFilters.set(view,{query:$('#search').value,location:$('#location').value,minimum:$('#minimum').value,sort:$('#sort').value});
   view=next;
-  const filters=viewFilters.get(view) || {query:'',location:'all',minimum:'0'};
-  $('#search').value=filters.query;$('#location').value=filters.location;$('#minimum').value=filters.minimum;
+  const filters=viewFilters.get(view) || {query:'',location:'all',minimum:'0',sort:'match'};
+  $('#search').value=filters.query;$('#location').value=filters.location;$('#minimum').value=filters.minimum;$('#sort').value=filters.sort;
   render();
   window.scrollTo({top:0,behavior:'instant'});
   $('#heading').tabIndex=-1;$('#heading').focus({preventScroll:true});
@@ -197,6 +205,7 @@ async function load() {
     if (incoming.candidate !== 'mr.x' || !Array.isArray(incoming.jobs)) throw new Error('Unexpected research dataset');
     if (research && research.checkedAt !== incoming.checkedAt) {readerGeneration++;readerStates.clear();clearReaderCache();}
     research = incoming;
+    newRoles = new Set([...newRoles, ...newSinceLastVisit(storage, incoming.jobs.filter(job => isFresh(job)).map(job => job.id))]);
     $('#status').innerHTML = '';
     render();
   } catch {
@@ -218,7 +227,7 @@ document.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
   if (button.dataset.view) switchView(button.dataset.view);
-  if (button.hasAttribute('data-reset')) {if(view==='saved')view='jobs';$('#search').value='';$('#minimum').value='0';$('#location').value='all';render();}
+  if (button.hasAttribute('data-reset')) {if(view==='saved')view='jobs';$('#search').value='';$('#minimum').value='0';$('#location').value='all';$('#sort').value='match';render();}
   if (button.dataset.save) {
     const id = button.dataset.save;
     const next = {...saved};
@@ -256,5 +265,6 @@ $('#reload').addEventListener('click',load);
 $('#search').addEventListener('input',renderJobs);
 $('#location').addEventListener('change',renderJobs);
 $('#minimum').addEventListener('change',renderJobs);
+$('#sort').addEventListener('change',renderJobs);
 $('.brand').addEventListener('click',event => {event.preventDefault();switchView('jobs');});
 load();

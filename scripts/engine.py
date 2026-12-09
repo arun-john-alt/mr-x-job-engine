@@ -41,7 +41,7 @@ def eligible(title, location, description, profile):
     if (not ROLE.search(title) or not SENIORITY.search(title) or JUNIOR.search(title)
             or re.search(r'\bassistant\b|\bproduct\s+(?:manager|management)\b', title, re.I)):
         return False
-    if re.search(r'\b(?:sales|engineering|developer|recruitment|recruiting|talent)\b', title, re.I) and not re.search(r'marketing|demand|paid media', title, re.I):
+    if re.search(r'\b(?:sales|engineering|developer|recruitment|recruiting|talent|customer success|client|account (?:manager|executive)|business development|partnerships?)\b', title, re.I) and not re.search(r'marketing|demand|paid media', title, re.I):
         return False
     local_cities = [city for city in profile['locations'] if city != 'Fully remote India']
     if any(contains(location, city) or city == 'Bengaluru' and contains(location, 'Bangalore') for city in local_cities):
@@ -88,6 +88,39 @@ def search_lane(posting, profile):
     return None
 
 
+LEVEL_WORDS = re.compile(r'\b(?:senior|sr|associate|staff|principal|lead|manager|head|of|director|vp|vice president|chief|officer|cmo|regional|india|apac|global|and|&)\b', re.I)
+
+
+def title_core(title):
+    """Title with seniority, geography and punctuation removed: 'Head of Marketing - India' -> 'marketing'."""
+    return ' '.join(LEVEL_WORDS.sub(' ', re.sub(r'[^\w&]+', ' ', title.replace('E-mail', 'email').replace('e-mail', 'email'))).split()).lower()
+
+
+def focus_terms(profile):
+    """Specialisations named in the confirmed role focus, e.g. 'growth marketing' and its lead word 'growth'."""
+    terms = set()
+    for role in profile['roleFocus']:
+        core = title_core(role)
+        if core and core != 'marketing':
+            terms.update({core, core.split()[0]})
+    return sorted(terms, key=len, reverse=True)
+
+
+def role_alignment(title, profile):
+    """Title closeness to the confirmed focus. Off-focus specialisms are downranked, never excluded."""
+    core = title_core(title)
+    acquisition = profile['responsibilities'].get('Paid acquisition', []) + profile['responsibilities'].get('Organic acquisition', [])
+    hit = next((term for term in focus_terms(profile) + acquisition if contains(core, term)), None)
+    if hit:
+        return 15, f'Title names a core focus area ({hit})'
+    if core in ('marketing', ''):
+        return 12, 'General marketing leadership title; confirm the paid, growth or demand scope'
+    adjacent = next((term for terms in profile['responsibilities'].values() for term in terms if contains(core, term)), None)
+    if adjacent:
+        return 9, f'Adjacent specialism in the title ({adjacent})'
+    return 5, 'Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus'
+
+
 def assess(posting, profile):
     description = posting['description']
     international = posting.get('lane') == 'international'
@@ -128,11 +161,13 @@ def assess(posting, profile):
     if international:
         requirements.append('Worldwide/APAC remote scope is stated; confirm India engagement, working hours and location-specific pay before pursuing')
     industry = bool(re.search(r'\bsaas\b|software.{0,25}platform|b2b.{0,25}(?:software|technology)|cloud.{0,15}(?:platform|software)', description, re.I))
+    alignment, alignment_evidence = role_alignment(posting['title'], profile)
     categories = [
-        dict(name='Responsibilities', weight=35, points=round(35 * len(matched) / len(profile['responsibilities'])), evidence=', '.join(matched)),
-        dict(name='Tools and analysis', weight=20, points=max(0, min(20, len(tools) * 4) - min(8, len(requirements) * 2)), evidence=', '.join(tools) or 'No named tool overlap established'),
+        dict(name='Responsibilities', weight=30, points=round(30 * len(matched) / len(profile['responsibilities'])), evidence=', '.join(matched)),
+        dict(name='Role alignment', weight=15, points=alignment, evidence=alignment_evidence),
+        dict(name='Tools and analysis', weight=15, points=max(0, min(15, len(tools) * 4) - min(6, len(requirements) * 2)), evidence=', '.join(tools) or 'No named tool overlap established'),
         dict(name='Experience and scope', weight=20, points=max(3, 18 - max(0, minimum - profile['experienceYears']) * 3 - (0 if has_leadership else 3) - (5 if is_adjacent_level else 0)), evidence=f'{profile["experienceYears"]} documented years through {profile["profileAsOf"]}; manager-equivalent scope confirmed; employer minimum: {minimum or "not stated"}'),
-        dict(name='Industry', weight=15, points=15 if industry else 5, evidence='SaaS/software context in the description' if industry else 'Product/SaaS context needs confirmation'),
+        dict(name='Industry', weight=10, points=10 if industry else 3, evidence='SaaS/software context in the description' if industry else 'Product/SaaS context needs confirmation'),
         dict(name='Location', weight=10, points=8 if international else 10, evidence=posting['location']),
     ]
     return dict(total=sum(category['points'] for category in categories), categories=categories, supported=list(matched) + tools, gaps=list(dict.fromkeys(requirements)), salary='Not verified; target not set' if profile['minimumTotalCtcLpa'] is None else 'Annual total CTC not verified')
@@ -165,7 +200,7 @@ def scan(root=ROOT):
     previous = json.loads(path.read_text()) if path.exists() else dict(jobs=[], observations=[])
     now = dt.datetime.now(dt.timezone.utc)
     stamp = now.isoformat(timespec='seconds')
-    configuration_hash = hashlib.sha256(json.dumps([profile, boards, 'company-groups-remote-v10'], sort_keys=True).encode()).hexdigest()
+    configuration_hash = hashlib.sha256(json.dumps([profile, boards, 'role-alignment-v11'], sort_keys=True).encode()).hexdigest()
     last = timestamp(previous.get('checkedAt'))
     if last and previous.get('configurationHash') == configuration_hash and 0 <= (now - last).total_seconds() < 25 * 60:
         print('Employer scan cooldown: existing evidence retained.')

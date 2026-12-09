@@ -13,7 +13,50 @@ export function visibleJobs(jobs, filters, saved, now = new Date()) {
     if (filters.location === 'remote' && !/remote/i.test(job.location)) return false;
     if (job.fit.total < filters.minimum) return false;
     return `${job.company} ${job.title} ${job.location} ${job.fit.supported.join(' ')}`.toLowerCase().includes(filters.query.trim().toLowerCase());
-  }).sort((a, b) => b.fit.total - a.fit.total || a.company.localeCompare(b.company));
+  }).sort(compareJobs(filters.sort));
+}
+
+export function postedTime(job) {
+  const time = /^\d{4}-\d{2}-\d{2}/.test(job.publishedAt || '') ? Date.parse(job.publishedAt.slice(0, 10) + 'T00:00:00Z') : NaN;
+  return Number.isFinite(time) ? time : null;
+}
+
+export function postedLabel(job, now = new Date()) {
+  const time = postedTime(job);
+  if (time === null) return 'Posting date not published';
+  const days = Math.max(0, Math.floor((now.getTime() - time) / 86400000));
+  if (days === 0) return 'Posted today';
+  if (days === 1) return 'Posted yesterday';
+  if (days < 60) return `Posted ${days} days ago`;
+  return `Posted ${Math.round(days / 30)} months ago; confirm it is still being filled`;
+}
+
+// 'newest' orders by employer posting date; undated roles follow dated ones, then best match.
+export function compareJobs(sort = 'match') {
+  return (a, b) => {
+    if (sort === 'newest') {
+      const [left, right] = [postedTime(a), postedTime(b)];
+      if (left !== right) {
+        if (left === null) return 1;
+        if (right === null) return -1;
+        return right - left;
+      }
+    }
+    return b.fit.total - a.fit.total || a.company.localeCompare(b.company) || a.title.localeCompare(b.title);
+  };
+}
+
+// Roles first seen on this device since the previous visit. A first visit marks nothing as new.
+export function newSinceLastVisit(storage, ids) {
+  let previous = null;
+  try {
+    const stored = JSON.parse(storage?.getItem('mr.x.seen') || 'null');
+    if (Array.isArray(stored)) previous = new Set(stored);
+  } catch {}
+  try {
+    storage?.setItem('mr.x.seen', JSON.stringify([...new Set([...(previous || []), ...ids])].slice(-2000)));
+  } catch {}
+  return new Set(previous ? ids.filter(id => !previous.has(id)) : []);
 }
 
 export function loadSaved(storage) {
@@ -33,14 +76,15 @@ export function reliability(observations, now = new Date()) {
   return {days: days.size, required: 7};
 }
 
-export function groupJobs(jobs) {
+export function groupJobs(jobs, sort = 'match') {
   const groups = new Map();
   for (const job of jobs) {
     if (!groups.has(job.company)) groups.set(job.company, {company:job.company,jobs:[]});
     groups.get(job.company).jobs.push(job);
   }
-  return [...groups.values()].map(group => ({...group,jobs:group.jobs.sort((a,b)=>b.fit.total-a.fit.total || a.title.localeCompare(b.title))}))
-    .sort((a,b)=>b.jobs[0].fit.total-a.jobs[0].fit.total || a.company.localeCompare(b.company));
+  const compare = compareJobs(sort);
+  return [...groups.values()].map(group => ({...group,jobs:group.jobs.sort(compare)}))
+    .sort((a,b)=>compare(a.jobs[0],b.jobs[0]) || a.company.localeCompare(b.company));
 }
 
 export function availabilityNotice(job, unavailable = false) {
