@@ -1,0 +1,24 @@
+{
+  "note": "Employer website domains used once to fetch a public site icon into site/logos/. Companies without a confident domain show a lettered monogram.",
+  "domains": {
+    "6sense": "6sense.com", "Airwallex": "airwallex.com", "Almabase": "almabase.com", "Anthropic": "anthropic.com",
+    "Atlan": "atlan.com", "Bolna AI": "bolna.ai", "Bureau": "bureau.id", "CRED": "cred.club", "Canonical": "canonical.com",
+    "Celonis": "celonis.com", "Chapters": "chapters.global", "Cloudflare": "cloudflare.com", "Coinbase": "coinbase.com",
+    "Databricks": "databricks.com", "Datadog": "datadoghq.com", "Drivetrain": "drivetrain.ai", "Druva": "druva.com",
+    "Elastic": "elastic.co", "FamPay": "fampay.in", "Figma": "figma.com", "Freehand": "freehand.ai", "Freshworks": "freshworks.com",
+    "G2": "g2.com", "GitLab": "gitlab.com", "Glance": "glance.com", "Glomopay": "glomopay.com", "Grafana Labs": "grafana.com",
+    "Groww": "groww.in", "Harness": "harness.io", "Hevo Data": "hevodata.com", "HighLevel": "gohighlevel.com",
+    "HighRadius": "highradius.com", "ImagineArt": "imagine.art", "InMobi": "inmobi.com", "Interview Kickstart": "interviewkickstart.com",
+    "JumpCloud": "jumpcloud.com", "Konovo": "konovo.com", "Meesho": "meesho.com", "MicroStrategy": "microstrategy.com",
+    "Mindtickle": "mindtickle.com", "MongoDB": "mongodb.com", "Netskope": "netskope.com", "New Relic": "newrelic.com",
+    "Notion": "notion.so", "Observe.AI": "observe.ai", "Okta": "okta.com", "OpenAI": "openai.com", "OpenObserve": "openobserve.ai",
+    "Paytm": "paytm.com", "Percona": "percona.com", "Plane": "plane.so", "Plotline": "plotline.so", "Portcast": "portcast.io",
+    "PostHog": "posthog.com", "Razorpay": "razorpay.com", "RevenueCat": "revenuecat.com", "Rocketlane": "rocketlane.com",
+    "Rubrik": "rubrik.com", "Rwazi": "rwazi.com", "Samsara": "samsara.com", "Sarvam": "sarvam.ai", "Spector.ai": "spector.ai",
+    "SpotDraft": "spotdraft.com", "Sprinto": "sprinto.com", "Stripe": "stripe.com", "Sumo Logic": "sumologic.com",
+    "Supabase": "supabase.com", "Tekion": "tekion.com", "Toast": "toasttab.com", "Truecaller": "truecaller.com",
+    "Twilio": "twilio.com", "UiPath": "uipath.com", "Vercel": "vercel.com", "Weave": "getweave.com", "Xsolla": "xsolla.com",
+    "YipitData": "yipitdata.com", "Zapier": "zapier.com", "Zeta": "zeta.tech", "ZoomInfo": "zoominfo.com",
+    "Zscaler": "zscaler.com", "Zuora": "zuora.com", "n8n": "n8n.io"
+  }
+}

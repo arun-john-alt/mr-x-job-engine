@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {isFresh,visibleJobs,loadSaved,reliability,groupJobs,availabilityNotice,postedLabel,newSinceLastVisit} from '../site/model.js';
+import {isFresh,visibleJobs,loadSaved,reliability,groupJobs,availabilityNotice,postedLabel,newSinceLastVisit,loadPassed,triageProgress,decide} from '../site/model.js';
 const now = new Date('2026-12-07T10:00:00Z');
 const role = {id:'a',company:'Employer',title:'Growth Marketing Manager',location:'Bangalore, India',lastConfirmedOpenAt:'2026-12-07T09:00:00Z',fit:{total:75,supported:['Paid acquisition']}};
 const filters = {query:'',location:'all',minimum:0,savedOnly:false};
@@ -79,4 +79,27 @@ test('new-since-last-visit marks nothing on a first visit and survives storage f
   const broken={getItem(){throw new Error('blocked');},setItem(){throw new Error('blocked');}};
   assert.equal(newSinceLastVisit(broken,['a']).size,0);
   assert.equal(newSinceLastVisit(null,['a']).size,0);
+});
+
+test('passed roles leave Discover, can be shown again, and never hide saved ones',()=>{
+  const other={...role,id:'b'};
+  assert.deepEqual(visibleJobs([role,other],{...filters,passed:{a:'x'}},{},now).map(j=>j.id),['b']);
+  assert.equal(visibleJobs([role,other],{...filters,passed:{a:'x'},showPassed:true},{},now).length,2);
+  assert.equal(visibleJobs([role,other],{...filters,savedOnly:true,passed:{a:'x'}},{a:true},now).length,1);
+});
+
+test('triage progress counts every fresh role in the lane and a decision replaces the previous one',()=>{
+  const jobs=[role,{...role,id:'b'},{...role,id:'c'},{...role,id:'g',lane:'international'},{...role,id:'old',lastConfirmedOpenAt:'2026-12-01T00:00:00Z'}];
+  let state=decide({},{},'a','save');
+  state=decide(state.saved,state.passed,'b','pass');
+  assert.deepEqual(triageProgress(jobs,'primary',state.saved,state.passed,now),{total:3,kept:1,skipped:1,reviewed:2,done:false});
+  state=decide(state.saved,state.passed,'a','pass');
+  assert.equal(state.saved.a,undefined);
+  state=decide(state.saved,state.passed,'c','save');
+  assert.equal(triageProgress(jobs,'primary',state.saved,state.passed,now).done,true);
+  state=decide(state.saved,state.passed,'c','clear');
+  assert.equal(triageProgress(jobs,'primary',state.saved,state.passed,now).reviewed,2);
+  assert.equal(triageProgress([],'primary',{},{},now).done,false);
+  assert.deepEqual(loadPassed(null),{});
+  assert.deepEqual(loadPassed({getItem(){throw new Error('blocked');}}),{});
 });

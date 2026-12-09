@@ -22,7 +22,7 @@
     <div class="sidebar-bottom"><span class="privacy-mark">Identity protected</span><p>The candidate is always mr.x.<br>Saved roles stay on this device.</p></div>
   </aside>
   <main id="main">
-    <header class="topbar"><span>mr.x / <strong id="page-name">Discover</strong></span><button id="reload" class="quiet-button">Refresh listings <span aria-hidden="true">↻</span></button></header>
+    <header class="topbar"><span>mr.x / <strong id="page-name">Discover</strong></span><div class="topbar-actions"><button id="shortcuts-toggle" class="quiet-button" aria-expanded="false" aria-controls="shortcuts">Shortcuts <kbd>?</kbd></button><button id="reload" class="quiet-button">Refresh listings <span aria-hidden="true">↻</span></button></div></header>
     <section class="page-heading"><div><h1 id="heading">Explore what’s next.</h1><p id="intro">SaaS and technology opportunities, checked against your experience.</p></div><span id="freshness" class="freshness">Loading research</span></section>
     <div id="status" role="status" aria-live="polite"></div>
     <section id="filters" class="filters" aria-label="Filter roles">
@@ -30,6 +30,18 @@
       <label><span class="sr-only">Location</span><select id="location"><option value="all">All locations</option><option value="chennai">Chennai</option><option value="bengaluru">Bengaluru</option><option value="remote">Remote India</option></select></label>
       <label><span class="sr-only">Minimum match</span><select id="minimum"><option value="0">All matches</option><option value="65">65% or higher</option><option value="80">80% or higher</option></select></label>
       <label><span class="sr-only">Sort roles</span><select id="sort"><option value="match">Best match</option><option value="newest">Newest posted</option></select></label>
+    </section>
+    <section id="shortcuts" class="shortcuts" aria-labelledby="shortcuts-heading" hidden>
+      <h2 id="shortcuts-heading">Move through roles from the keyboard</h2>
+      <dl>
+        <div><dt><kbd>J</kbd> <kbd>K</kbd></dt><dd>Next or previous role</dd></div>
+        <div><dt><kbd>S</kbd></dt><dd>Save or unsave</dd></div>
+        <div><dt><kbd>X</kbd></dt><dd>Pass, or restore a passed role</dd></div>
+        <div><dt><kbd>O</kbd></dt><dd>Open or close details</dd></div>
+        <div><dt><kbd>U</kbd></dt><dd>Undo the last decision</dd></div>
+        <div><dt><kbd>?</kbd></dt><dd>Show or hide this panel</dd></div>
+      </dl>
+      <p>Decisions stay in this browser. Passing only hides a role from your list; it says nothing to the employer.</p>
     </section>
     <div id="content"><p class="loading">Reading employer research…</p></div>
     <footer><a class="back-top" href="#main">Back to filters</a><span>Only current employer evidence counts.</span><span>Match scores are research aids, not hiring probabilities.</span></footer>

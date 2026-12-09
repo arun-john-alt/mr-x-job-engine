@@ -1,4 +1,4 @@
-import {isFresh, visibleJobs, loadSaved, reliability, groupJobs, availabilityNotice, postedLabel, newSinceLastVisit} from './model.js';
+import {isFresh, visibleJobs, loadSaved, reliability, groupJobs, availabilityNotice, postedLabel, newSinceLastVisit, loadPassed, triageProgress, decide} from './model.js';
 import {loadListing, safeDescription, clearReaderCache, ListingUnavailableError} from './reader.js';
 
 const $ = selector => document.querySelector(selector);
@@ -10,6 +10,13 @@ let view = 'jobs';
 let storage;
 try {storage = window.localStorage;} catch {storage = null;}
 let saved = storage ? loadSaved(storage) : {};
+let passed = loadPassed(storage);
+let showPassed = false;
+let logos = {};
+let lastDecision = null;
+const caughtUp = new Set();
+const renderedViews = new Set();
+const motion = () => window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
 const expanded = new Set();
 let newRoles = new Set();
 const companyExpanded = new Set();
@@ -18,11 +25,36 @@ const viewFilters = new Map();
 let toastTimer;
 let readerGeneration = 0;
 
-function toast(message) {
-  $('#toast').textContent = message;
+function toast(message, undo = false) {
+  $('#toast').innerHTML = `<span>${escape(message)}</span>${undo ? '<button class="toast-action" data-undo>Undo <kbd>U</kbd></button>' : ''}`;
   $('#toast').classList.add('visible');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => $('#toast').classList.remove('visible'), 2600);
+  toastTimer = setTimeout(() => $('#toast').classList.remove('visible'), undo ? 6500 : 2600);
+}
+
+function persist(next) {
+  try {
+    if (!storage) throw new Error('Storage unavailable');
+    storage.setItem('mr.x.saved', JSON.stringify(next.saved));
+    storage.setItem('mr.x.passed', JSON.stringify(next.passed));
+    saved = next.saved; passed = next.passed; updateCounts();
+    return true;
+  } catch {
+    toast('This browser could not keep that decision. Check storage permissions.');
+    return false;
+  }
+}
+
+function monogram(company) {
+  const words = company.replace(/[^\p{L}\p{N} ]/gu, ' ').trim().split(/\s+/);
+  return ((words[0]?.[0] || '') + (words[1]?.[0] || '')).toUpperCase() || '·';
+}
+
+function logo(company) {
+  const file = logos[company];
+  return file && /^[a-z0-9-]+\.png$/.test(file)
+    ? `<span class="logo"><img class="logo-img" src="logos/${escape(file)}" alt="" width="40" height="40" loading="lazy" decoding="async" data-monogram="${escape(monogram(company))}"></span>`
+    : `<span class="logo monogram" aria-hidden="true">${escape(monogram(company))}</span>`;
 }
 
 function updateCounts() {
@@ -94,17 +126,18 @@ function roleDetails(job) {
 function jobRow(job) {
   const isExpanded = expanded.has(job.id);
   const isSaved = Boolean(saved[job.id]);
+  const isPassed = !isSaved && Boolean(passed[job.id]);
   const notice=availabilityNotice(job,readerStates.get(job.id)?.unavailable);
   const highlights = [job.location, postedLabel(job),
     `Experience overlap: ${job.fit.supported.slice(0,3).join(', ') || 'Review the match evidence'}`,
     `Pay: ${job.compensation?.pay?.join(' · ') || 'range not stated'}`,
     `Check: ${job.fit.gaps[0] || 'team scope, working hours and compensation'}`];
-  return `<article class="job${isExpanded ? ' is-open' : ''}" id="role-${escape(job.id)}" data-job-id="${escape(job.id)}"><div class="job-summary"><p class="availability-note" role="status"${notice ? '' : ' hidden'}>${escape(notice)}</p>${newRoles.has(job.id) ? '<span class="tag new-tag">New since your last visit</span>' : ''}<h3><button class="role-open" data-details="${escape(job.id)}" aria-label="Read ${escape(job.title)} at ${escape(job.company)}" aria-expanded="${isExpanded}" aria-controls="detail-${escape(job.id)}">${escape(job.title)}</button></h3><span class="role-score">${escape(job.fit.total)}% <span>evidence match</span></span><ul class="role-highlights">${highlights.map(item => `<li>${escape(item)}</li>`).join('')}${job.lane === 'international' ? '<li>Global remote; confirm India engagement and working hours</li>' : ''}</ul>${job.compensation?.equity?.length ? `<div class="tags">${job.compensation.equity.map(item => `<span class="tag equity-tag">${escape(item.label)} · listing</span>`).join('')}</div>` : ''}<div class="row-actions"><span class="read-label" aria-hidden="true">${isExpanded ? 'Hide role details' : 'Read role details'} <svg viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></svg></span><button class="save" data-save="${escape(job.id)}" aria-pressed="${isSaved}" aria-label="${isSaved ? 'Unsave' : 'Save'} ${escape(job.title)} at ${escape(job.company)}">${isSaved ? 'Saved' : 'Save role'}</button></div></div><section class="details" id="detail-${escape(job.id)}"${isExpanded ? '' : ' hidden'}>${isExpanded ? roleDetails(job) : ''}</section></article>`;
+  return `<article class="job${isExpanded ? ' is-open' : ''}${isPassed ? ' is-passed' : ''}" id="role-${escape(job.id)}" data-job-id="${escape(job.id)}"><div class="job-summary"><p class="availability-note" role="status"${notice ? '' : ' hidden'}>${escape(notice)}</p>${isPassed ? '<span class="tag passed-tag">Passed</span>' : newRoles.has(job.id) ? '<span class="tag new-tag">New since your last visit</span>' : ''}<h3><button class="role-open" data-details="${escape(job.id)}" aria-label="Read ${escape(job.title)} at ${escape(job.company)}" aria-expanded="${isExpanded}" aria-controls="detail-${escape(job.id)}">${escape(job.title)}</button></h3><span class="role-score">${escape(job.fit.total)}% <span>evidence match</span></span><ul class="role-highlights">${highlights.map(item => `<li>${escape(item)}</li>`).join('')}${job.lane === 'international' ? '<li>Global remote; confirm India engagement and working hours</li>' : ''}</ul>${job.compensation?.equity?.length ? `<div class="tags">${job.compensation.equity.map(item => `<span class="tag equity-tag">${escape(item.label)} · listing</span>`).join('')}</div>` : ''}<div class="row-actions"><span class="read-label" aria-hidden="true">${isExpanded ? 'Hide role details' : 'Read role details'} <svg viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></svg></span><span class="decision">${view === 'saved' ? '' : isPassed ? `<button class="pass" data-restore="${escape(job.id)}" aria-label="Restore ${escape(job.title)} at ${escape(job.company)}">Restore</button>` : `<button class="pass" data-pass="${escape(job.id)}" aria-label="Pass on ${escape(job.title)} at ${escape(job.company)}">Pass</button>`}<button class="save" data-save="${escape(job.id)}" aria-pressed="${isSaved}" aria-label="${isSaved ? 'Unsave' : 'Save'} ${escape(job.title)} at ${escape(job.company)}">${isSaved ? 'Saved' : 'Save role'}</button></span></div></div><section class="details" id="detail-${escape(job.id)}"${isExpanded ? '' : ' hidden'}>${isExpanded ? roleDetails(job) : ''}</section></article>`;
 }
 
 function companyGroup(group) {
   const example = group.jobs[0];
-  return `<section class="company-group" aria-label="${escape(group.company)} roles"><header class="company-header"><h2>${escape(group.company)}</h2><span>${group.jobs.length} role${group.jobs.length===1 ? '' : 's'}</span></header>${companyContext(example)}<div class="company-roles">${group.jobs.map(jobRow).join('')}</div></section>`;
+  return `<section class="company-group" aria-label="${escape(group.company)} roles"><header class="company-header"><h2>${logo(group.company)}<span>${escape(group.company)}</span></h2><span>${group.jobs.length} role${group.jobs.length===1 ? '' : 's'}</span></header>${companyContext(example)}<div class="company-roles">${group.jobs.map(jobRow).join('')}</div></section>`;
 }
 
 function toggleRole(id, close = false) {
@@ -129,10 +162,19 @@ function toggleRole(id, close = false) {
 }
 
 function renderJobs() {
-  const filters = {query:$('#search').value, location:view === 'international' ? 'all' : $('#location').value, minimum:Number($('#minimum').value), sort:$('#sort').value, savedOnly:view === 'saved', lane:view === 'international' ? 'international' : view === 'saved' ? null : 'primary'};
+  const filters = {query:$('#search').value, location:view === 'international' ? 'all' : $('#location').value, minimum:Number($('#minimum').value), sort:$('#sort').value, passed, showPassed, savedOnly:view === 'saved', lane:view === 'international' ? 'international' : view === 'saved' ? null : 'primary'};
   const jobs = visibleJobs(research.jobs, filters, saved);
   const fresh = research.jobs.filter(job => isFresh(job) && (!filters.lane || (job.lane || 'primary') === filters.lane)).length;
-  $('#content').innerHTML = (view === 'international' ? '<p class="notice">A separate search for worldwide and APAC remote roles open to India. Manager level and above. India engagement, time-zone requirements and country-specific pay still need confirmation. Chennai, Bengaluru and India-specific results stay in Discover.</p>' : '') + `<div class="summary" role="status"><span><strong>${jobs.length} ${view === 'saved' ? 'saved' : 'matching'} role${jobs.length === 1 ? '' : 's'}</strong> · ${fresh} confirmed within 48h</span><span>Companies ordered by ${filters.sort === 'newest' ? 'newest posting' : 'best evidence match'}${newRoles.size ? ` · ${[...newRoles].filter(id => jobs.some(job => job.id === id)).length} new since your last visit` : ''} · <button class="text-button" data-view="sources">${research.sources.length} employer feeds</button></span></div>` + (jobs.length ? `<div class="company-list">${groupJobs(jobs, filters.sort).map(companyGroup).join('')}</div>` : `<div class="empty"><h2>${view === 'saved' ? 'Your shortlist starts here.' : 'No roles match these filters.'}</h2><p>${view === 'saved' ? 'Save a role from Discover to return to its evidence and employer listing.' : 'Try a broader title or remove the match filter. Only roles confirmed within the last 48 hours appear here.'}</p><button class="quiet-button" data-reset>${view === 'saved' ? 'Browse current roles' : 'Clear filters'}</button></div>`);
+  const progress = triageProgress(research.jobs, filters.lane, saved, passed);
+  const filtered = Boolean(filters.query.trim()) || filters.location !== 'all' || filters.minimum > 0;
+  // The completion moment plays only when the last decision is made in this session, never on load.
+  const arriving = progress.done && renderedViews.has(view) && !caughtUp.has(view);
+  renderedViews.add(view);
+  if (progress.done) caughtUp.add(view); else caughtUp.delete(view);
+  const triage = view === 'saved' || !progress.total ? '' : `<div class="triage"><div class="triage-count"><strong>${progress.reviewed} of ${progress.total} reviewed</strong><span>${progress.kept} saved · ${progress.skipped} passed</span>${progress.skipped ? `<button class="text-button" data-show-passed aria-pressed="${showPassed}">${showPassed ? 'Hide passed roles' : `Show ${progress.skipped} passed`}</button>` : ''}</div><progress max="${progress.total}" value="${progress.reviewed}" aria-label="Roles reviewed in ${view === 'international' ? 'Global remote' : 'Discover'}">${progress.reviewed} of ${progress.total}</progress></div>`;
+  const place = view === 'international' ? 'Global remote' : 'Discover';
+  const done = `<div class="caught-up${arriving ? ' arrive' : ''}"><svg class="done-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="m15 25 6 6 12-13"/></svg><h2>That’s every role in ${place}.</h2><p>${progress.kept} saved for a closer look, ${progress.skipped} passed. Employers are checked every hour; anything new comes back here marked New.</p><div class="caught-up-actions">${progress.kept ? `<button class="quiet-button" data-view="saved">Review ${progress.kept} saved role${progress.kept === 1 ? '' : 's'}</button>` : ''}<button class="quiet-button" data-show-passed aria-pressed="false">Show passed roles</button></div></div>`;
+  $('#content').innerHTML = (view === 'international' ? '<p class="notice">A separate search for worldwide and APAC remote roles open to India. Manager level and above. India engagement, time-zone requirements and country-specific pay still need confirmation. Chennai, Bengaluru and India-specific results stay in Discover.</p>' : '') + `<div class="summary" role="status"><span><strong>${!jobs.length && progress.done && !filtered && view !== 'saved' ? `All ${progress.total} roles reviewed` : `${jobs.length} ${view === 'saved' ? 'saved' : 'matching'} role${jobs.length === 1 ? '' : 's'}`}</strong> · ${fresh} confirmed within 48h</span><span>Companies ordered by ${filters.sort === 'newest' ? 'newest posting' : 'best evidence match'}${newRoles.size ? ` · ${[...newRoles].filter(id => jobs.some(job => job.id === id)).length} new since your last visit` : ''} · <button class="text-button" data-view="sources">${research.sources.length} employer feeds</button></span></div>` + triage + (!jobs.length && progress.done && !filtered && view !== 'saved' ? done : jobs.length ? `<div class="company-list">${groupJobs(jobs, filters.sort).map(companyGroup).join('')}</div>` : `<div class="empty"><h2>${view === 'saved' ? 'Your shortlist starts here.' : 'No roles match these filters.'}</h2><p>${view === 'saved' ? 'Save a role from Discover to return to its evidence and employer listing.' : (progress.skipped && !showPassed ? `${progress.skipped} passed role${progress.skipped === 1 ? ' is' : 's are'} hidden and may match. Try a broader title, remove a filter or show passed roles.` : 'Try a broader title or remove the match filter. Only roles confirmed within the last 48 hours appear here.')}</p>${view !== 'saved' && progress.skipped && !showPassed ? '<button class="quiet-button" data-show-passed aria-pressed="false">Show passed roles</button> ' : ''}<button class="quiet-button" data-reset>${view === 'saved' ? 'Browse current roles' : 'Clear filters'}</button></div>`);
   for (const job of jobs) if (expanded.has(job.id)) ensureReader(job);
 }
 
@@ -203,6 +245,10 @@ async function load() {
       companyResearch = incomingContext;
     } catch {companyResearch = null;}
     if (incoming.candidate !== 'mr.x' || !Array.isArray(incoming.jobs)) throw new Error('Unexpected research dataset');
+    try {
+      const index = await (await fetch('logos/index.json', {signal:controller.signal})).json();
+      if (index && typeof index === 'object' && !Array.isArray(index)) logos = index;
+    } catch {logos = {};}
     if (research && research.checkedAt !== incoming.checkedAt) {readerGeneration++;readerStates.clear();clearReaderCache();}
     research = incoming;
     newRoles = new Set([...newRoles, ...newSinceLastVisit(storage, incoming.jobs.filter(job => isFresh(job)).map(job => job.id))]);
@@ -218,6 +264,102 @@ async function load() {
   }
 }
 
+function jobTitle(id) {
+  const job = research.jobs.find(item => item.id === id);
+  return job ? job.title : 'role';
+}
+
+// Re-render the list, keeping the viewport anchored and focus on the same or the next role.
+function renderInPlace(id, focusNext = false, control = '.role-open') {
+  const cards = [...document.querySelectorAll('.job')];
+  const card = document.getElementById(`role-${id}`);
+  const index = cards.indexOf(card);
+  const top = card ? card.getBoundingClientRect().top : 0;
+  const candidates = focusNext ? [...cards.slice(index + 1), ...cards.slice(0, Math.max(index, 0)).reverse()].map(item => item.id) : [`role-${id}`];
+  renderJobs();
+  const target = candidates.map(item => document.getElementById(item)).find(Boolean);
+  if (target) {
+    if (index >= 0) window.scrollBy({top: target.getBoundingClientRect().top - top, behavior:'instant'});
+    (target.querySelector(focusNext ? '.role-open' : control) || target.querySelector('.role-open')).focus({preventScroll:true});
+    target.scrollIntoView({block:'nearest', behavior:'instant'});
+  } else {
+    const panel = document.querySelector('.caught-up h2, .empty h2');
+    if (panel) {panel.tabIndex = -1; panel.focus({preventScroll:true}); panel.scrollIntoView({block:'center', behavior: motion() ? 'smooth' : 'instant'});}
+  }
+}
+
+function pass(id) {
+  const before = {saved:{...saved},passed:{...passed}};
+  if (!persist(decide(saved, passed, id, 'pass'))) return;
+  lastDecision = {id, before};
+  const card = document.getElementById(`role-${id}`);
+  const finish = () => {renderInPlace(id, true); toast(`Passed on ${jobTitle(id)}.`, true);};
+  if (card && motion() && !showPassed) {card.classList.add('leaving'); setTimeout(finish, 170);} else finish();
+}
+
+function restore(id) {
+  const before = {saved:{...saved},passed:{...passed}};
+  if (!persist(decide(saved, passed, id, 'clear'))) return;
+  lastDecision = {id, before};
+  renderInPlace(id, false, '[data-pass]');
+  toast(`${jobTitle(id)} is back in the list.`, true);
+}
+
+function undo() {
+  if (!lastDecision) return;
+  const {id, before} = lastDecision;
+  lastDecision = null;
+  if (!persist(before)) return;
+  $('#toast').classList.remove('visible');
+  renderJobs();
+  const card = document.getElementById(`role-${id}`);
+  if (card) {card.scrollIntoView({block:'center', behavior:'instant'}); card.querySelector('.role-open').focus({preventScroll:true});}
+  toast('Decision undone.');
+}
+
+function toggleShortcuts(force) {
+  const panel = $('#shortcuts');
+  const open = force ?? panel.hidden;
+  panel.hidden = !open;
+  $('#shortcuts-toggle').setAttribute('aria-expanded', String(open));
+  if (open) panel.scrollIntoView({block:'nearest', behavior:'instant'});
+}
+
+document.addEventListener('keydown', event => {
+  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+  if (event.target.closest('input, select, textarea, [contenteditable]')) return;
+  if (event.key === '?' || (event.shiftKey && (event.key === '/' || event.code === 'Slash'))) {event.preventDefault(); toggleShortcuts(); return;}
+  if (event.key === 'Escape' && !$('#shortcuts').hidden) {toggleShortcuts(false); $('#shortcuts-toggle').focus(); return;}
+  if (!research || !['jobs','international','saved'].includes(view)) return;
+  const key = event.key.toLowerCase();
+  if (key === 'u') {event.preventDefault(); undo(); return;}
+  const openers = [...document.querySelectorAll('.job .role-open')];
+  if (!openers.length) return;
+  const current = event.target.closest?.('.job');
+  const index = current ? openers.indexOf(current.querySelector('.role-open')) : -1;
+  if (key === 'j' || key === 'k') {
+    event.preventDefault();
+    const next = openers[Math.min(openers.length - 1, Math.max(0, index < 0 ? 0 : index + (key === 'j' ? 1 : -1)))];
+    next.focus({preventScroll:true});
+    next.closest('.job').scrollIntoView({block:'nearest', behavior: motion() ? 'smooth' : 'instant'});
+    return;
+  }
+  // Decisions act only on the role that has focus, never on an off-screen default.
+  if (!current || !['s','x','o'].includes(key)) return;
+  const card = current;
+  if (key === 's') {event.preventDefault(); card.querySelector('[data-save]')?.click();}
+  if (key === 'x') {event.preventDefault(); card.querySelector('[data-pass], [data-restore]')?.click();}
+  if (key === 'o') {event.preventDefault(); card.querySelector('[data-details]')?.click();}
+});
+
+document.addEventListener('error', event => {
+  const image = event.target;
+  if (image.classList?.contains('logo-img')) {
+    const tile = image.parentElement;
+    tile.classList.add('monogram'); tile.setAttribute('aria-hidden','true'); tile.textContent = image.dataset.monogram;
+  }
+}, true);
+
 document.addEventListener('toggle',event => {
   const id=event.target.dataset.companyContext;
   if (id) {if (event.target.open) companyExpanded.add(id); else companyExpanded.delete(id);}
@@ -227,12 +369,18 @@ document.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
   if (button.dataset.view) switchView(button.dataset.view);
-  if (button.hasAttribute('data-reset')) {if(view==='saved')view='jobs';$('#search').value='';$('#minimum').value='0';$('#location').value='all';$('#sort').value='match';render();}
+  if (button.hasAttribute('data-reset')) {if(view==='saved')view='jobs';$('#search').value='';$('#minimum').value='0';$('#location').value='all';$('#sort').value='match';showPassed=false;render();}
+  if (button.hasAttribute('data-undo')) undo();
+  if (button.hasAttribute('data-show-passed')) {showPassed = !showPassed; renderJobs(); $('[data-show-passed]')?.focus({preventScroll:true});}
+  if (button.dataset.pass) pass(button.dataset.pass);
+  if (button.dataset.restore) restore(button.dataset.restore);
   if (button.dataset.save) {
     const id = button.dataset.save;
-    const next = {...saved};
-    if (next[id]) delete next[id]; else next[id] = true;
-    try {if (!storage) throw new Error('Storage unavailable');storage.setItem('mr.x.saved',JSON.stringify(next)); saved=next; updateCounts();
+    const before = {saved:{...saved},passed:{...passed}};
+    const decision = decide(saved, passed, id, saved[id] ? 'clear' : 'save');
+    const next = decision.saved;
+    if (persist(decision)) {
+      lastDecision = {id, before};
       if (view === 'saved' && !next[id]) {
         const card=document.getElementById(`role-${id}`);const top=card.getBoundingClientRect().top;
         const cards=[...document.querySelectorAll('.job')];const index=cards.indexOf(card);
@@ -240,9 +388,8 @@ document.addEventListener('click', event => {
         renderJobs();const target=following && document.getElementById(following);
         if (target) {window.scrollBy({top:target.getBoundingClientRect().top-top,behavior:'instant'});target.querySelector('.role-open').focus({preventScroll:true});}
         else {window.scrollTo({top:0,behavior:'instant'});$('#heading').focus({preventScroll:true});}
-      } else {button.textContent=next[id] ? 'Saved' : 'Save role';button.setAttribute('aria-pressed',String(Boolean(next[id])));button.setAttribute('aria-label',`${next[id] ? 'Unsave' : 'Save'} ${research.jobs.find(job=>job.id===id).title} at ${research.jobs.find(job=>job.id===id).company}`);}
-      toast(next[id] ? 'Role saved on this device.' : 'Role removed from saved.');}
-    catch {toast('This browser could not save the role. Check storage permissions.');}
+      } else if (view !== 'saved') {renderInPlace(id, false, '[data-save]');} else {button.textContent=next[id] ? 'Saved' : 'Save role';button.setAttribute('aria-pressed',String(Boolean(next[id])));button.setAttribute('aria-label',`${next[id] ? 'Unsave' : 'Save'} ${research.jobs.find(job=>job.id===id).title} at ${research.jobs.find(job=>job.id===id).company}`);}
+      toast(next[id] ? 'Saved on this device.' : 'Removed from saved.', true);}
   }
   if (button.dataset.readerRetry) {
     const job=research.jobs.find(job => job.id === button.dataset.readerRetry);
@@ -262,6 +409,7 @@ document.addEventListener('click', event => {
 });
 $('.brand').addEventListener('click',event=>{if(research){event.preventDefault();switchView('jobs');}});
 $('#reload').addEventListener('click',load);
+$('#shortcuts-toggle').addEventListener('click',() => toggleShortcuts());
 $('#search').addEventListener('input',renderJobs);
 $('#location').addEventListener('change',renderJobs);
 $('#minimum').addEventListener('change',renderJobs);

@@ -8,6 +8,7 @@ export function visibleJobs(jobs, filters, saved, now = new Date()) {
     if (!isFresh(job, now)) return false;
     if (filters.lane && (job.lane || 'primary') !== filters.lane) return false;
     if (filters.savedOnly && !saved[job.id]) return false;
+    if (!filters.savedOnly && filters.passed?.[job.id] && !filters.showPassed) return false;
     if (filters.location === 'chennai' && !/chennai/i.test(job.location)) return false;
     if (filters.location === 'bengaluru' && !/bengaluru|bangalore/i.test(job.location)) return false;
     if (filters.location === 'remote' && !/remote/i.test(job.location)) return false;
@@ -59,9 +60,9 @@ export function newSinceLastVisit(storage, ids) {
   return new Set(previous ? ids.filter(id => !previous.has(id)) : []);
 }
 
-export function loadSaved(storage) {
+export function loadSaved(storage, key = 'mr.x.saved') {
   try {
-    const saved = JSON.parse(storage.getItem('mr.x.saved') || '{}');
+    const saved = JSON.parse(storage.getItem(key) || '{}');
     return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
   } catch {
     return {};
@@ -91,4 +92,25 @@ export function availabilityNotice(job, unavailable = false) {
   if (unavailable) return 'Missing from the current employer feed. Availability needs confirmation; this does not establish closure.';
   if (job.refreshState?.startsWith('Not returned')) return 'Not returned in the latest scan. Availability needs confirmation; the last successful check is retained for up to 48 hours.';
   return '';
+}
+
+export function loadPassed(storage) {
+  return storage ? loadSaved(storage, 'mr.x.passed') : {};
+}
+
+// Triage progress for one collection: every fresh role in the lane counts, whatever the current search.
+export function triageProgress(jobs, lane, saved, passed, now = new Date()) {
+  const pool = jobs.filter(job => isFresh(job, now) && (!lane || (job.lane || 'primary') === lane));
+  const kept = pool.filter(job => saved[job.id]).length;
+  const skipped = pool.filter(job => !saved[job.id] && passed[job.id]).length;
+  return {total: pool.length, kept, skipped, reviewed: kept + skipped, done: pool.length > 0 && kept + skipped === pool.length};
+}
+
+// A saved and a passed decision exclude each other.
+export function decide(saved, passed, id, decision) {
+  const nextSaved = {...saved}, nextPassed = {...passed};
+  delete nextSaved[id]; delete nextPassed[id];
+  if (decision === 'save') nextSaved[id] = true;
+  if (decision === 'pass') nextPassed[id] = new Date().toISOString();
+  return {saved: nextSaved, passed: nextPassed};
 }

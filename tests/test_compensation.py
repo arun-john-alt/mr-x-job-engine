@@ -88,3 +88,31 @@ class CompanyResearchTests(unittest.TestCase):
         data=copy.deepcopy(self.payload)
         data['companies']['Almabase']['facts'][0]['sources'][0]['url']='javascript:alert(1)'
         with self.assertRaises(ValueError):validate_companies(data)
+
+
+class LogoBuildTests(unittest.TestCase):
+    def setUp(self):
+        import shutil, tempfile
+        self.tmp = Path(tempfile.mkdtemp())
+        self.source = self.tmp / 'site'
+        (self.source / 'logos').mkdir(parents=True)
+        (self.source / 'logos/acme.png').write_bytes(b'\x89PNG\r\n\x1a\n' + b'0' * 64)
+        (self.source / 'logos/index.json').write_text('{"Acme": "acme.png"}')
+        self.addCleanup(shutil.rmtree, self.tmp)
+
+    def actual(self):
+        return {path.relative_to(self.source).as_posix() for path in self.source.rglob('*') if path.is_file()}
+
+    def test_listed_png_logos_are_accepted(self):
+        from scripts.build import validate_logos
+        self.assertEqual(validate_logos(self.source, self.actual()), {'logos/acme.png'})
+
+    def test_unlisted_or_non_png_logos_are_rejected(self):
+        from scripts.build import validate_logos
+        (self.source / 'logos/extra.png').write_bytes(b'\x89PNG\r\n\x1a\n')
+        with self.assertRaises(ValueError):
+            validate_logos(self.source, self.actual())
+        (self.source / 'logos/extra.png').unlink()
+        (self.source / 'logos/acme.png').write_bytes(b'<svg onload="x">')
+        with self.assertRaises(ValueError):
+            validate_logos(self.source, self.actual())

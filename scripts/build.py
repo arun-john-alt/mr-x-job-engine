@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = {'index.html', 'styles.css', 'app.js', 'model.js', 'reader.js', 'favicon.svg', 'data/jobs.json', 'data/companies.json'}
+LOGO = re.compile(r'logos/[a-z0-9-]+\.png')
 BLOCKED = {'email', 'phone', 'resume', 'master', 'contact', 'currentCtcLpa', 'employmentHistory', 'education', 'privateNotes'}
 
 
@@ -56,15 +57,30 @@ def validate_companies(payload):
                 raise ValueError('Unsafe research source URL')
 
 
+def validate_logos(source, actual):
+    """Logos must be small PNGs listed in logos/index.json; nothing else may enter logos/."""
+    index = json.loads((source / 'logos/index.json').read_text())
+    listed = {'logos/' + name for name in index.values()}
+    files = {path for path in actual if path.startswith('logos/') and path != 'logos/index.json'}
+    if files != listed or not all(LOGO.fullmatch(path) for path in files):
+        raise ValueError('Logo files must match logos/index.json')
+    for path in files:
+        blob = (source / path).read_bytes()
+        if blob[:8] != b'\x89PNG\r\n\x1a\n' or len(blob) > 100_000:
+            raise ValueError('Logos must be PNG files under 100 KB')
+    return files
+
+
 def build():
     source = ROOT / 'site'
     actual = {path.relative_to(source).as_posix() for path in source.rglob('*') if path.is_file()}
-    if actual != ALLOWED or any(path.is_symlink() for path in source.rglob('*')):
+    logos = validate_logos(source, actual)
+    if actual != ALLOWED | logos | {'logos/index.json'} or any(path.is_symlink() for path in source.rglob('*')):
         raise ValueError('Unexpected or missing public files')
     validate(json.loads((source / 'data/jobs.json').read_text()))
     validate_companies(json.loads((source / 'data/companies.json').read_text()))
     for path in source.rglob('*'):
-        if path.is_file() and re.search(r'gh[pousr]_[A-Za-z0-9]{20,}|-----BEGIN .*PRIVATE KEY', path.read_text()):
+        if path.is_file() and path.suffix != '.png' and re.search(r'gh[pousr]_[A-Za-z0-9]{20,}|-----BEGIN .*PRIVATE KEY', path.read_text()):
             raise ValueError('Credential-like text in public output')
     target = ROOT / 'dist'
     if target.exists():

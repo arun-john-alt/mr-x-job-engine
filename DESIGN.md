@@ -161,3 +161,16 @@ Expanded descriptions use document scrolling, with a sticky title and Close deta
 At widths below 380px, location and score selects occupy separate full-width rows. Unreturned or missing employer evidence is visible on collapsed summaries and in reader errors, with no closure inferred. Initial research failures disable dependent controls while keeping Refresh available; failures after a successful load retain usable research. Removing a saved role restores visible focus to an adjacent remaining role across company groups.
 
 Mobile navigation reserves the same 20px icon row and 28px label row for every destination. Labels align to the top of their shared row, including two-line names; count badges attach beside the icon without moving the label. Company-research disclosures use a separate marker column, with the title and explanatory line sharing one text edge.
+
+### Company logos
+
+Each company heading leads with a 40px logo tile (36px on mobile): white, 1px line border and 10px radius, with the employer's own site icon contained inside. Logos are fetched once by `scripts/logos.py`, stored in `site/logos/` and served from this site, so viewers never contact third parties. Companies without a confidently identified domain, or whose icon fails to load, show a lettered monogram on the soft tag green instead of a guessed mark.
+
+### Triage
+
+Each Discover and Global remote role has Pass beside Save. Saving and passing exclude each other and stay in this browser. Passing fades the row out (170ms, motion-preference only), moves focus to the next role and offers Undo in the toast for 6.5 seconds. A slim progress bar under the summary counts reviewed roles for the whole collection, independent of search filters, and Show passed reveals passed roles with Restore.
+
+When the last role in a collection is decided during the session, a completion panel replaces the list: a drawn check on the pale accent, the saved and passed counts, and actions to review saved roles or show passed ones. This is the surface's one authored motion moment; it never replays on page load.
+
+Keyboard: J/K move between roles, S saves, X passes or restores, O opens details, U undoes and ? toggles an inline shortcuts panel (Escape closes it and returns focus). S, X and O act only on the focused role; nothing happens when focus is outside a role. Save and Restore keep focus on the control just pressed. Shortcuts ignore form fields and modifier keys. A search that only matches passed roles says how many are hidden and offers Show passed roles. The Shortcuts button and panel are hidden on mobile widths.
+
