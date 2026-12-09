@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-ALLOWED = {'index.html', 'styles.css', 'app.js', 'model.js', 'reader.js', 'favicon.svg', 'data/jobs.json', 'data/companies.json'}
+ALLOWED = {'index.html', 'styles.css', 'app.js', 'model.js', 'reader.js', 'map.js', 'favicon.svg', 'fonts/instrument-serif.woff2', 'fonts/instrument-serif-italic.woff2', 'fonts/inter.woff2', 'fonts/OFL-instrument-serif.txt', 'fonts/OFL-inter.txt', 'data/jobs.json', 'data/companies.json'}
 LOGO = re.compile(r'logos/[a-z0-9-]+\.png')
 BLOCKED = {'email', 'phone', 'resume', 'master', 'contact', 'currentCtcLpa', 'employmentHistory', 'education', 'privateNotes'}
 
@@ -80,7 +80,7 @@ def build():
     validate(json.loads((source / 'data/jobs.json').read_text()))
     validate_companies(json.loads((source / 'data/companies.json').read_text()))
     for path in source.rglob('*'):
-        if path.is_file() and path.suffix != '.png' and re.search(r'gh[pousr]_[A-Za-z0-9]{20,}|-----BEGIN .*PRIVATE KEY', path.read_text()):
+        if path.is_file() and path.suffix not in ('.png', '.woff2') and re.search(r'gh[pousr]_[A-Za-z0-9]{20,}|-----BEGIN .*PRIVATE KEY', path.read_text()):
             raise ValueError('Credential-like text in public output')
     target = ROOT / 'dist'
     if target.exists():
@@ -88,7 +88,7 @@ def build():
     shutil.copytree(source, target)
     # Imported modules also need stable content versions.
     app = (target / 'app.js').read_text()
-    for module in ['model.js','reader.js']:
+    for module in ['model.js','reader.js','map.js']:
         version = hashlib.sha256((target / module).read_bytes()).hexdigest()[:12]
         app = app.replace(f"'./{module}'", f"'./{module}?v={version}'")
     (target / 'app.js').write_text(app)

@@ -1,176 +1,141 @@
 ---
 name: mr.x job search
-description: A restrained workspace for reviewing marketing roles and employer evidence.
+description: A night field of current roles around an anonymous candidate, with paper files for close reading.
 colors:
-  paper: "#f5f5ef"
-  surface: "#fff"
-  ink: "#23342c"
-  muted: "#58675f"
-  line: "#dce2d8"
-  green: "#22372d"
-  accent: "#e0edb7"
-  warning: "#755329"
-  focus: "#55752c"
-  nav-active: "#3b5042"
-  nav-hover: "#344b3c"
-  tag-bg: "#f1f4ed"
-  tag-text: "#435741"
+  night: "#0b130f"
+  surface: "#121c16"
+  raised: "#18251d"
+  line: "#27372d"
+  line-soft: "#1d2a22"
+  ink: "#eef2e6"
+  muted: "#a3b3a6"
+  faint: "#6f8275"
+  signal: "#d4f06a"
+  signal-ink: "#111a0c"
+  signal-dim: "#8fa64a"
+  amber: "#f0b860"
+  paper: "#f4f1e6"
+  paper-ink: "#1b2a21"
+  paper-muted: "#55655a"
+  paper-line: "#d9d6c6"
 typography:
-  headline:
-    fontFamily: 'Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
-    fontSize: "34px"
-    fontWeight: 600
-    lineHeight: 1.2
-    letterSpacing: "-0.03em"
+  display:
+    fontFamily: '"Instrument Serif", "Iowan Old Style", Georgia, serif'
+    fontSize: "clamp(46px, 7vw, 92px)"
+    fontWeight: 400
+    lineHeight: 0.98
+    letterSpacing: "-0.025em"
   title:
-    fontFamily: 'Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif'
     fontSize: "19px"
     fontWeight: 600
-    lineHeight: 1.35
-    letterSpacing: "-0.015em"
+    lineHeight: 1.3
+    letterSpacing: "-0.012em"
   body:
-    fontFamily: 'Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif'
     fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: 'Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
-    fontSize: "12px"
+    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif'
+    fontSize: "13px"
     fontWeight: 400
     lineHeight: 1.5
 rounded:
-  tag: "4px"
-  save: "6px"
-  quiet-button: "7px"
-  control: "8px"
-  container: "12px"
+  control: "999px"
+  logo: "13px"
+  row: "14px"
+  panel: "20px"
+  card: "28px"
 spacing:
   compact: "8px"
-  control: "12px"
-  inset: "24px"
-  document: "32px"
-  workspace: "48px"
+  control: "14px"
+  row: "22px"
+  section: "34px"
+  page: "clamp(20px, 4vw, 56px)"
 components:
+  button-primary:
+    backgroundColor: "{colors.signal}"
+    textColor: "{colors.signal-ink}"
+    rounded: "{rounded.control}"
+    padding: "12px 26px"
   button-quiet:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
-    rounded: "{rounded.quiet-button}"
-    padding: "8px 12px"
-  button-save:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.save}"
-    padding: "6px 12px"
+    rounded: "{rounded.control}"
+    padding: "8px 14px"
   button-save-selected:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.save}"
-    padding: "6px 12px"
-  role-list:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.container}"
-  skill-tag:
-    backgroundColor: "{colors.tag-bg}"
-    textColor: "{colors.tag-text}"
-    rounded: "{rounded.tag}"
-    padding: "3px 7px"
+    backgroundColor: "{colors.signal}"
+    textColor: "{colors.signal-ink}"
+    rounded: "{rounded.control}"
+    padding: "9px 16px"
+  role-file:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.paper-ink}"
+  review-card:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.paper-ink}"
+    rounded: "{rounded.card}"
 ---
 
 # Design System: mr.x job search
 
 ## Overview
 
-The established direction is a restrained workspace. Deep-green navigation anchors a warm off-white canvas; flat white rows keep role titles, evidence and actions readable. Compact metadata supports comparison without competing with the role title.
+Two materials. The workspace is a night field: a deep green-black canvas where every current role is a mark placed around mr.x. Anything meant to be read closely is paper: the review card and the role file are warm off-white sheets laid over the field. One signal colour, a sharp lime, marks what the candidate has chosen and what to do next.
+
+The use scene is a private search, often after hours, on a laptop or phone. The dark field keeps it discreet; paper keeps long employer text comfortable.
 
 The candidate identity is always mr.x. Keep identifying candidate information out of interface examples and design assets.
 
-Key characteristics:
-
-- Quiet borders and tonal surface separation.
-- Compact controls with explicit text labels.
-- Inline evidence and visible saved states.
-
 ## Colors
 
-Primary colors are deep green for navigation and pale green for saved feedback and text selection. The green focus color marks keyboard position. Neutral paper, white surfaces, ink and muted text establish the reading hierarchy; fine lines divide content.
-
-Navigation has separate active and hover greens. Skill tags use their own soft green background and darker text. Warning brown accompanies confirmation gaps and source problems. Notices and loading errors use muted green and warm tan treatments respectively; each also states its meaning in text.
+Night, surface and raised are three steps of the same green-black. Ink and muted text are tinted from that hue. Signal lime is reserved for the active view, the primary action, saved state, progress and the centre of the field. Amber marks things to confirm and source problems, always with text. Paper surfaces carry their own ink, muted and line colours and never use lime for text.
 
 ## Typography
 
-The same Inter/system sans-serif stack handles headings, body and labels. Inter is named in CSS but is not bundled or fetched, so the available system font may render instead.
-
-Page headings use the headline role; role titles use the title role. Supporting text ranges from compact labels (11–13px) to body text. Scores use tabular numerals (27px, weight 550); source counts and evidence dates also use tabular numerals. Headings use sentence case and slightly tightened spacing.
-
-At mobile widths, page headings use 27px, role titles 19px and evidence-match scores 14px. Supporting paragraphs have observed reading limits of 65–75ch, depending on context.
+Instrument Serif sets display headings, role titles on paper and score numerals; page headings stay roman, with their second half in lime; the italic is used only for the small mr.x label at the centre of the field. Inter sets everything else. Both are self-hosted in `site/fonts/` under the Open Font License, so no font request leaves the site. Numerals in counts, dates and scores are tabular. Keyboard keys use Inter, not a monospace face.
 
 ## Layout
 
-Desktop navigation is fixed at 232px wide. The main workspace has matching left offset, 48px side padding and a 1650px maximum width. Its top bar is 85px tall. Company headings group related roles. Each role summary places its title beside a compact evidence-match score on desktop, followed by bullets for location, supported experience, published pay and a gap to check. Read details and Save sit in the action row. Summaries have 24px padding.
+A sticky mast holds the brand, five destinations as pills and two utility actions. Discover and Global remote open with a two-column hero: heading, a one-sentence summary of the collection, review progress and the primary action on the left; the field on the right. Filters follow in a sticky bar, then a flat list of role rows. Saved, Profile and Sources use a single-column hero.
 
-At widths up to 1100px, navigation narrows to 200px, main padding becomes 28px, headings stack and search occupies a full filter row. At widths up to 760px, navigation is fixed at the bottom with safe-area padding, visible counts and labelled icons. The brand and refresh action share the top strip; main padding is 16px and role-summary padding is 20px by 18px. Titles occupy the full width and the score moves below them. Profile facts stack; source tables scroll horizontally. On mobile, each match-table row puts component and points first, then stacks its full evidence below; column headers remain available to assistive technology. Above 1500px, main padding grows to 64px.
+Below 1080px the hero stacks. Below 860px the destinations move to a fixed bottom bar with labelled icons and counts, the mast becomes opaque (a filtered ancestor would trap the fixed bar), filters stop sticking and sort takes its own row, role rows stack their actions full width, and field labels grow so they stay legible at the smaller scale.
 
-## Elevation & Depth
+## The field
 
-Surfaces are flat. White containers, borders and green navigation establish depth without card shadows. The only shadow is the transient toast (`0 5px 18px #17251e25`), which floats above the workspace.
+`site/map.js` places each fresh role: distance from the centre follows the evidence match (rings at 90, 70 and 50 percent) and the wedge follows the specialism named in the title. Wedges widen with the number of roles they hold, then a relaxation pass keeps marks from overlapping. A mark is the employer's logo in a white disc, or a monogram. A lime ring means saved, a faded mark means passed, a lime dot means new since the last visit. Hover shows the title, company and score; a click opens the role file. The field is a pointer convenience and is hidden from assistive technology; the list below carries the same roles.
 
-## Shapes
-
-Containers have softly rounded corners; controls use smaller radii and skill tags use the smallest radius. Role rows share one enclosing list border and internal dividers. Icons are unfilled strokes (1.6px) with rounded caps and joins. The brand dot and privacy indicator are circles.
+Positions are applied through the CSSOM because the content security policy blocks inline style attributes.
 
 ## Components
 
-### Buttons and links
+### Role rows
 
-Refresh and recovery actions use outlined, transparent quiet buttons. Save buttons are white at rest and pale green on hover or when `aria-pressed` is true. Selected save buttons also change their text to Saved. Detail actions are underlined text buttons; employer links retain explicit text and an external-link arrow. Disabled refresh controls reduce opacity and use the wait cursor.
+Logo, title, a meta line (company, location, posting age), a quiet line of overlap, published pay and the first thing to check in amber, then the score with a six-segment strip (one segment per match component, as wide as its weight, filled by its points), then Pass and Save. The whole row opens the role file; Pass and Save keep their own targets.
 
-### Navigation
+### Review deck
 
-Desktop navigation uses icon-and-text buttons with a distinct active fill. The active view has `aria-current="page"`. Mobile buttons retain text labels, icons and numeric counts in a fixed five-item bottom navigation.
+A full-screen dialog showing one undecided role at a time on a paper card: logo, title, location, a large score with the strip, overlap, pay and the first check. Pass, Read the full file and Save sit below. X or the left arrow passes, S or the right arrow saves, O opens the file, U undoes. Cards leave to the side they were decided. When the collection is finished the card is replaced by the completion panel.
 
-### Fields
+### Role file
 
-Search and native selects use white backgrounds, fine borders and control-radius corners. Search has an inline stroke icon and a programmatic label. Select labels are visually hidden but remain available to assistive technology.
+A paper sheet from the right edge (full screen on phones), opened as a modal dialog. Top: employer link and collection. Body: logo, company, title, location; the score beside the per-component breakdown with evidence; what to confirm; compensation and equity; the complete employer listing; company research in a disclosure. Bottom bar: Close, Pass, Save. S and X act on the open file.
 
-### Role rows and evidence
+### Feedback
 
-A shared company heading and research disclosure precede its role rows. Location, published-pay wording, supported experience and a gap appear as bullets below each title. A numeric score is labelled evidence match. A stretched native button opens details from the summary; the separate Save action retains its own click and focus. Closing details returns to the role and restores focus to its open button.
+Decisions raise a paper toast with Undo for 6.5 seconds; the toast moves into whichever dialog is open. Hero progress counts the whole collection regardless of filters. Show passed reveals passed roles with Restore. Empty and failed states name the problem and offer the recovery.
 
-### Feedback and accessibility
+## Motion
 
-Empty states provide a recovery action. Load failures provide a refresh instruction. Status updates and save feedback use polite live regions. The keyboard skip link becomes visible on focus. Buttons, links and fields share a visible focus outline (3px, 4px offset).
-
-Color transitions (140ms ease-out) and the clipped detail reveal (180ms ease-out) run only when `prefers-reduced-motion: no-preference` matches. Reduced-motion users receive immediate state changes.
-
-The listing reader expands in the role row. Employer terms use a two-column definition list on desktop and one column on mobile; published description headings and lists follow in a readable measure. Match evidence remains below the employer text. Loading, retry and refresh preserve keyboard focus and show a specific status.
-
-Global remote is a separate navigation item and result collection. The mobile navigation stays within thumb reach at the bottom. Its filters and count stay independent of Discover; Saved can include either collection with a scope label.
+Everything is gated on `prefers-reduced-motion: no-preference`. The authored moment is the field's first arrival: marks travel out from mr.x to their places, staggered. Supporting motion is short and functional: rows leave when passed, the deck card exits toward its decision, the file slides in, the completion check draws once when the last decision is made (never on load), and the centre pulses slowly.
 
 ## Do's and Don'ts
 
 - Do keep the anonymous identity mr.x in all interface examples.
-- Do use typography, spacing, borders and explicit labels to organize evidence.
-- Do preserve keyboard focus, accessible control names and text feedback for state changes.
-- Do keep animation inside the existing motion-preference query.
-- Don't add shadows to resting role rows or use color alone to communicate a saved state or problem.
+- Do keep lime for choices, progress and the next action only.
+- Do put long reading on paper and keep the field for orientation.
+- Do preserve keyboard focus, accessible names and text feedback for every state change.
 - Don't present evidence-match scores as hiring probabilities.
-
-Expanded descriptions use document scrolling, with a sticky title and Close details action. Company research is shown once per company, preserves its disclosure state and has its own close control. Sources distinguish automated employer feeds from dated manual checks of separate career systems.
-
-At widths below 380px, location and score selects occupy separate full-width rows. Unreturned or missing employer evidence is visible on collapsed summaries and in reader errors, with no closure inferred. Initial research failures disable dependent controls while keeping Refresh available; failures after a successful load retain usable research. Removing a saved role restores visible focus to an adjacent remaining role across company groups.
-
-Mobile navigation reserves the same 20px icon row and 28px label row for every destination. Labels align to the top of their shared row, including two-line names; count badges attach beside the icon without moving the label. Company-research disclosures use a separate marker column, with the title and explanatory line sharing one text edge.
-
-### Company logos
-
-Each company heading leads with a 40px logo tile (36px on mobile): white, 1px line border and 10px radius, with the employer's own site icon contained inside. Logos are fetched once by `scripts/logos.py`, stored in `site/logos/` and served from this site, so viewers never contact third parties. Companies without a confidently identified domain, or whose icon fails to load, show a lettered monogram on the soft tag green instead of a guessed mark.
-
-### Triage
-
-Each Discover and Global remote role has Pass beside Save. Saving and passing exclude each other and stay in this browser. Passing fades the row out (170ms, motion-preference only), moves focus to the next role and offers Undo in the toast for 6.5 seconds. A slim progress bar under the summary counts reviewed roles for the whole collection, independent of search filters, and Show passed reveals passed roles with Restore.
-
-When the last role in a collection is decided during the session, a completion panel replaces the list: a drawn check on the pale accent, the saved and passed counts, and actions to review saved roles or show passed ones. This is the surface's one authored motion moment; it never replays on page load.
-
-Keyboard: J/K move between roles, S saves, X passes or restores, O opens details, U undoes and ? toggles an inline shortcuts panel (Escape closes it and returns focus). S, X and O act only on the focused role; nothing happens when focus is outside a role. Save and Restore keep focus on the control just pressed. Shortcuts ignore form fields and modifier keys. A search that only matches passed roles says how many are hidden and offers Show passed roles. The Shortcuts button and panel are hidden on mobile widths.
-
+- Don't load fonts, logos or scripts from another origin.
+- Don't use colour alone for saved, passed, new or problem states.
