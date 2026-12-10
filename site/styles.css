@@ -43,7 +43,8 @@ nav{display:flex;gap:4px;flex:1}
 .nav svg{width:17px;height:17px}
 .nav:hover{color:var(--ink);background:var(--surface)}
 .nav.active{color:var(--signal-ink);background:var(--signal)}
-.nav-count{font-size:12px;font-variant-numeric:tabular-nums;opacity:.75}
+.nav-count{font-size:12px;font-variant-numeric:tabular-nums;color:var(--faint)}
+.nav.active .nav-count{color:inherit}
 .nav-count:empty{display:none}
 .mast-actions{display:flex;gap:8px}
 .quiet-button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font-size:14px;font-weight:500;text-decoration:none}
