@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0b130f">
+  <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#2431dd">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.ashbyhq.com https://api.lever.co https://boards-api.greenhouse.io https://api.smartrecruiters.com; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>mr.x · Opportunities</title>
-  <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="favicon.svg"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -27,7 +27,7 @@
   <main id="main">
     <section class="hero" id="hero">
       <div class="hero-copy">
-        <h1 id="heading">Your next move, <em>in view.</em></h1>
+        <h1 id="heading">Your next move, <em>in view</em></h1>
         <p id="intro">Reading employer research…</p>
         <p id="freshness" class="freshness">Loading research</p>
         <div id="hero-triage"></div>
@@ -38,6 +38,7 @@
         <p class="field-key">Each mark is a role. Closer to the centre means a stronger evidence match.</p>
       </div>
     </section>
+    <div class="sheet">
     <div id="status" role="status" aria-live="polite"></div>
     <section id="shortcuts" class="shortcuts" aria-labelledby="shortcuts-heading" hidden>
       <h2 id="shortcuts-heading">Move through roles from the keyboard</h2>
@@ -60,6 +61,7 @@
     </section>
     <div id="content"><p class="loading">Reading employer research…</p></div>
     <footer><span>Only current employer evidence counts.</span><span>Match scores are research aids, not hiring probabilities.</span><span>The candidate is always mr.x. Decisions stay on this device.</span></footer>
+    </div>
   </main>
   <dialog id="deck" class="deck" aria-labelledby="deck-heading">
     <header class="deck-top">

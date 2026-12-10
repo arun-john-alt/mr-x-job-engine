@@ -107,6 +107,12 @@ class LogoBuildTests(unittest.TestCase):
         from scripts.build import validate_logos
         self.assertEqual(validate_logos(self.source, self.actual()), {'logos/acme.png'})
 
+    def test_every_configured_employer_has_a_logo(self):
+        root = Path(__file__).resolve().parents[1]
+        index = json.loads((root / 'site/logos/index.json').read_text())
+        boards = json.loads((root / 'config/sources.json').read_text())['boards']
+        self.assertEqual([board['company'] for board in boards if board['company'] not in index], [])
+
     def test_unlisted_or_non_png_logos_are_rejected(self):
         from scripts.build import validate_logos
         (self.source / 'logos/extra.png').write_bytes(b'\x89PNG\r\n\x1a\n')

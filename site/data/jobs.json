@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "candidate": "mr.x",
-  "checkedAt": "2026-12-10T09:10:00+00:00",
-  "configurationHash": "fdc955ca823a2c3f96e552e70c1b9be415b1f4f8ddecdc39b191c527a0b8cf5b",
+  "checkedAt": "2026-12-10T09:45:42+00:00",
+  "configurationHash": "2db0292ae35fbaee90b38224ba7391ea65e5df5bfb930c471a88c20639acf02f",
   "profile": {
     "name": "mr.x",
     "profileAsOf": "2026-06",
@@ -211,11 +211,87 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-17",
+      "availability": "confirmed"
+    },
+    {
+      "id": "9d184457c9ebe026",
+      "company": "Findem",
+      "lane": "primary",
+      "remote": false,
+      "title": "Digital Marketing Manager — Paid Media & Digital Execution",
+      "location": "Bangalore",
+      "url": "https://jobs.lever.co/findem/ae77d4a7-f6dc-4efc-a4c3-1a059ecece35",
+      "sourceUrl": "https://api.lever.co/v0/postings/findem/ae77d4a7-f6dc-4efc-a4c3-1a059ecece35",
+      "descriptionHash": "eba773b8c3e30903caa7c4b4db0d247bc5f944a8456b59e97f88cb966cc7ba10",
+      "excerpt": "What is Findem: Findem is the only talent data platform that combines 3D data with AI. It automates and consolidates top-of-funnel activities across your entire talent ecosystem, bringing together sourcing, CRM, and analytics into one place. Only 3D data connects people and company data over time — making an individual's entire career instantly accessible in a single click, removing the guesswork, and unlocking insights about the market and your competition that no one else can. Powered by 3D data, Findem's",
+      "fit": {
+        "total": 88,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 25,
+            "evidence": "Paid acquisition, Demand and lifecycle, Commercial strategy, Measurement, Leadership"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (digital marketing)"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 10,
+            "evidence": "Google Ads, LinkedIn Ads, Meta Ads"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 18,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 4+ years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bangalore"
+          }
+        ],
+        "supported": [
+          "Paid acquisition",
+          "Demand and lifecycle",
+          "Commercial strategy",
+          "Measurement",
+          "Leadership",
+          "Google Ads",
+          "LinkedIn Ads",
+          "Meta Ads"
+        ],
+        "gaps": [
+          "Asks for hubspot; not established by the CV"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T09:45:42+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-09-08",
       "availability": "confirmed"
     },
     {
@@ -282,9 +358,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-08-19",
       "availability": "confirmed"
@@ -353,9 +429,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-07-06",
       "availability": "confirmed"
@@ -426,9 +502,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2025-08-04",
       "employerDescription": {
@@ -514,11 +590,157 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-09",
+      "availability": "confirmed"
+    },
+    {
+      "id": "5c77e030bd64c4ce",
+      "company": "Blood",
+      "lane": "primary",
+      "remote": false,
+      "title": "Performance Marketing & Growth Manager",
+      "location": "Bangalore",
+      "url": "https://jobs.lever.co/pslove-pte/32a5892e-5846-443b-994e-5e858e57e801",
+      "sourceUrl": "https://api.lever.co/v0/postings/pslove-pte/32a5892e-5846-443b-994e-5e858e57e801",
+      "descriptionHash": "200f09e0ba33b97dcd51de18b3dfd74ed316a9600ea6062e8d2f140b170b51f0",
+      "excerpt": "Location: Bangalore Experience: 3-5+ years Reporting to: Country Lead Hello. We’re Blood. Our purpose is to revolutionize periods. Who are we? Blood is a challenger brand in the period care space. We exist to challenge taboos, push boundaries, and help people with periods to bleed unapologetically. Our focus on deeply understanding our users drives our innovation in creating products that are both high performing, and better for their bodies and skin. Blood is the creator of the world’s first Sanitary",
+      "fit": {
+        "total": 73,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 20,
+            "evidence": "Paid acquisition, Commercial strategy, Measurement, Leadership"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (performance marketing)"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 6,
+            "evidence": "The listing names no specific tools; neutral"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 12,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 3 to 5 years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bangalore"
+          }
+        ],
+        "supported": [
+          "Paid acquisition",
+          "Commercial strategy",
+          "Measurement",
+          "Leadership"
+        ],
+        "gaps": [
+          "Advertised range tops out at 5 years; the role may sit below the confirmed manager-level scope",
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T09:45:42+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-09-24",
+      "availability": "confirmed"
+    },
+    {
+      "id": "1a3739040164301c",
+      "company": "Gushwork",
+      "lane": "primary",
+      "remote": false,
+      "title": "Performance Marketing Manager",
+      "location": "Bengaluru",
+      "url": "https://jobs.lever.co/gushwork/46ea5ebb-43b1-43fd-a0e4-cc88f2294366",
+      "sourceUrl": "https://api.lever.co/v0/postings/gushwork/46ea5ebb-43b1-43fd-a0e4-cc88f2294366",
+      "descriptionHash": "c716b4a717b77dd300ae4746b9f6a54717b424ab01270d28477476900ddd44be",
+      "excerpt": "Gushwork is building an Agent Operating System for small and mid-sized businesses around the world. It is modern business software where AI agents and humans work together. Business owners and leaders set the goals. They decide what each agent is allowed to do. Then they review the metric each agent delivers. We started with an SEO agent. It owns one metric: organic leads. Once it ranks pages and brings in leads, it reports them back to the customer. We are",
+      "fit": {
+        "total": 73,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 15,
+            "evidence": "Paid acquisition, Organic acquisition, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (performance marketing)"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 8,
+            "evidence": "Google Ads, Meta Ads"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 2+ years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bengaluru"
+          }
+        ],
+        "supported": [
+          "Paid acquisition",
+          "Organic acquisition",
+          "Measurement",
+          "Google Ads",
+          "Meta Ads"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T09:45:42+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-11-09",
       "availability": "confirmed"
     },
     {
@@ -587,11 +809,84 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-09-25",
+      "availability": "confirmed"
+    },
+    {
+      "id": "7b175ef521724002",
+      "company": "PhonePe",
+      "lane": "primary",
+      "remote": false,
+      "title": "Digital Marketing Manager",
+      "location": "Bengaluru, Karnataka, India",
+      "url": "https://jobs.smartrecruiters.com/PHONEPELIMITED/1000000000003511",
+      "sourceUrl": "https://api.smartrecruiters.com/v1/companies/PHONEPELIMITED/postings/1000000000003511",
+      "descriptionHash": "1778a171e9d605f4025c538e872d162d493938ad969e1bf2ad52cad439eff3fc",
+      "excerpt": "PhonePe Limited (Formerly PhonePe Private Limited) is a technology company that builds digital platforms for Payments, Digital Distribution Services and Financial Services. Headquartered in India, the PhonePe digital payments app was launched in 2016. As of April 2026, PhonePe has over 70 Crore life-till-date registered users and a digital payments acceptance network spread across over 5 Crore merchants. PhonePe’s products and services include Consumer Payments (including Digital Distribution Services), Merchant Payments, Lending and Insurance Distribution services, and New Platforms, which",
+      "fit": {
+        "total": 73,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 15,
+            "evidence": "Paid acquisition, Commercial strategy, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (digital marketing)"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 8,
+            "evidence": "Google Ads, Meta Ads"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 2 to 6 years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bengaluru, Karnataka, India"
+          }
+        ],
+        "supported": [
+          "Paid acquisition",
+          "Commercial strategy",
+          "Measurement",
+          "Google Ads",
+          "Meta Ads"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T09:45:42+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-10-01",
       "availability": "confirmed"
     },
     {
@@ -662,11 +957,155 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-06-23",
+      "availability": "confirmed"
+    },
+    {
+      "id": "7da12231a589fb9a",
+      "company": "Meraki Labs",
+      "lane": "primary",
+      "remote": true,
+      "title": "Performance Marketing Manager",
+      "location": "Bangalore, India (fully remote India)",
+      "url": "https://jobs.ashbyhq.com/Meraki-Labs/c334481f-2e7f-45e6-90c8-0bb74cc33b00",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/Meraki-Labs?includeCompensation=true",
+      "descriptionHash": "0ad043ac150ea885ec123d7bce162cebba07156f2ed3a2b11b2e8e239238b989",
+      "excerpt": "SCOPE One person, hands-on, running paid acquisition for Fermi Test Prep (India, Android and web) now, and for Fermi University (US/UK) as it launches. You run the accounts yourself; this is not an agency-management role. HOW WE EXPECT YOU TO THINK - Optimise for the business event, not the platform's number. Installs and clicks are cheap. Students who sign up and keep studying are what matter. Example from our account: installs cost about ₹6, but only about 21% of installs",
+      "fit": {
+        "total": 72,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 10,
+            "evidence": "Paid acquisition, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (performance marketing)"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 12,
+            "evidence": "Google Ads, Meta Ads, Reporting"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 4 to 7 years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bangalore, India (fully remote India)"
+          }
+        ],
+        "supported": [
+          "Paid acquisition",
+          "Measurement",
+          "Google Ads",
+          "Meta Ads",
+          "Reporting"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T09:45:42+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-12-09",
+      "availability": "confirmed"
+    },
+    {
+      "id": "3492193f277b9dab",
+      "company": "Omniscient Digital",
+      "lane": "international",
+      "remote": true,
+      "title": "Director of AEO & SEO",
+      "location": "USA - Remote; Global - Remote",
+      "url": "https://jobs.ashbyhq.com/omniscient/36a4d0f5-011d-4332-9bd5-56c81b90cb5b",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/omniscient?includeCompensation=true",
+      "descriptionHash": "4c7037b3f73a1b440f06eba3e65c357be31fb4672048d0c042a174fa0a58e4aa",
+      "excerpt": "Omniscient is an organic growth agency that builds revenue-focused organic growth systems for B2B software companies — optimized for both search engines and generative AI. We pride ourselves on being lean, agile, and experimental. Our team thrives on R&D and innovation, always exploring the smartest ways to deliver exceptional results. We believe in a culture of building and shipping — whether it’s client deliverables, new services, or internal tools that keep us ahead of the game. If you’re looking for",
+      "fit": {
+        "total": 72,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 15,
+            "evidence": "Organic acquisition, Measurement, Leadership"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (seo)"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 6,
+            "evidence": "The listing names no specific tools; neutral"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 18,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 7+ years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 8,
+            "evidence": "USA - Remote; Global - Remote"
+          }
+        ],
+        "supported": [
+          "Organic acquisition",
+          "Measurement",
+          "Leadership"
+        ],
+        "gaps": [
+          "Worldwide/APAC remote scope is stated; confirm India engagement, working hours and location-specific pay before pursuing"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T09:45:42+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-10-02",
       "availability": "confirmed"
     },
     {
@@ -735,9 +1174,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-07",
       "availability": "confirmed"
@@ -808,9 +1247,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-03",
       "availability": "confirmed"
@@ -884,11 +1323,83 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-07",
+      "availability": "confirmed"
+    },
+    {
+      "id": "192935a1b7834336",
+      "company": "Razorpay",
+      "lane": "primary",
+      "remote": false,
+      "title": "Manager,Growth Marketing",
+      "location": "Bengaluru",
+      "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4760744005",
+      "sourceUrl": "https://boards-api.greenhouse.io/v1/boards/razorpaysoftwareprivatelimited/jobs/4760744005",
+      "descriptionHash": "604c05efcfdbbc8ff940577d888254c4b4a984a362eb5653f63a5ee4cd89d9d1",
+      "excerpt": "Razorpay is one of India’s leading full-stack financial technology companies, powering the way businesses move, manage, and grow money. Founded in 2014 by Harshil Mathur and Shashank Kumar with a simple vision - to simplify payments for Indian businesses - we’ve since grown into a fintech powerhouse driving India’s digital payment revolution. Razorpay powers millions of businesses with a smarter, scalable stack that goes beyond transactions to help them truly build and grow. From building AI-native agentic payments, to AI-assisted",
+      "fit": {
+        "total": 70,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 20,
+            "evidence": "Paid acquisition, Demand and lifecycle, Commercial strategy, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (growth marketing)"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 0,
+            "evidence": "Named tools are not established by the CV"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: not stated"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bengaluru"
+          }
+        ],
+        "supported": [
+          "Paid acquisition",
+          "Demand and lifecycle",
+          "Commercial strategy",
+          "Measurement"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T09:45:42+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-12-10",
       "availability": "confirmed"
     },
     {
@@ -954,11 +1465,155 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-14",
+      "availability": "confirmed"
+    },
+    {
+      "id": "0a3d95c58ce88034",
+      "company": "PhonePe",
+      "lane": "primary",
+      "remote": false,
+      "title": "Digital Marketing Manager",
+      "location": "Bengaluru, Karnataka, India",
+      "url": "https://jobs.smartrecruiters.com/PHONEPELIMITED/1000000000007631",
+      "sourceUrl": "https://api.smartrecruiters.com/v1/companies/PHONEPELIMITED/postings/1000000000007631",
+      "descriptionHash": "745e820412b6ebfe5e0ecea45d67e87a6182fb196e8310f6ae04d56ef47b0427",
+      "excerpt": "PhonePe Limited (Formerly PhonePe Private Limited) is a technology company that builds digital platforms for Payments, Digital Distribution Services and Financial Services. Headquartered in India, the PhonePe digital payments app was launched in 2016. As of April 2026, PhonePe has over 70 Crore life-till-date registered users and a digital payments acceptance network spread across over 5 Crore merchants. PhonePe’s products and services include Consumer Payments (including Digital Distribution Services), Merchant Payments, Lending and Insurance Distribution services, and New Platforms, which",
+      "fit": {
+        "total": 69,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 15,
+            "evidence": "Organic acquisition, Measurement, Leadership"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (digital marketing)"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 4,
+            "evidence": "SEO research"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 5 to 8 years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bengaluru, Karnataka, India"
+          }
+        ],
+        "supported": [
+          "Organic acquisition",
+          "Measurement",
+          "Leadership",
+          "SEO research"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T09:45:42+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-12-03",
+      "availability": "confirmed"
+    },
+    {
+      "id": "24f7569d2adca66a",
+      "company": "Emergent Labs",
+      "lane": "primary",
+      "remote": false,
+      "title": "Growth Manager - Performance (YouTube & Programmatic)",
+      "location": "Bengaluru",
+      "url": "https://job-boards.greenhouse.io/emergentlabsinc/jobs/4473691009",
+      "sourceUrl": "https://boards-api.greenhouse.io/v1/boards/emergentlabsinc/jobs/4473691009",
+      "descriptionHash": "350000035645b8e98feb3836071dd485fb7f06b6269bf86d07a23a3b4af120c6",
+      "excerpt": "Emergent builds autonomous coding agents that replace traditional software development by generating, testing, and deploying production applications directly from plain-language intent. Our systems run in production at global scale and are used to build millions of real applications. Since our public launch, we’ve crossed $130M in Annualised Revenue and grown to over 10M users across 190+ countries , who have built 12M+ applications on Emergent. We’re backed by Creaegis, Khosla Ventures, SoftBank, Lightspeed, Together, Y Combinator, Google, Claypond and Sentinel",
+      "fit": {
+        "total": 68,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 10,
+            "evidence": "Commercial strategy, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (performance)"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 8,
+            "evidence": "Google Ads, DV360"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 4 to 6 years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bengaluru"
+          }
+        ],
+        "supported": [
+          "Commercial strategy",
+          "Measurement",
+          "Google Ads",
+          "DV360"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T09:45:42+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-10-30",
       "availability": "confirmed"
     },
     {
@@ -1026,9 +1681,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-26",
       "availability": "confirmed"
@@ -1098,11 +1753,84 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-18",
+      "availability": "confirmed"
+    },
+    {
+      "id": "4a28aea122183f79",
+      "company": "Bosch Group",
+      "lane": "primary",
+      "remote": false,
+      "title": "Product-led Growth Manager, D.OS (Cloud and Data Platform)_MPIN",
+      "location": "Bengaluru, KA, India",
+      "url": "https://jobs.smartrecruiters.com/BoschGroup/744000162700979",
+      "sourceUrl": "https://api.smartrecruiters.com/v1/companies/BoschGroup/postings/744000162700979",
+      "descriptionHash": "bf86c1310a1e24e565c3aefde37d7c466314735336096bccdb6894f38454f1d4",
+      "excerpt": "Purpose of the role Bosch Mobility Platform and Solutions (MPS) builds software platforms and digital services for the mobility ecosystem: tolling and traffic, logistics and fleets, commerce and marketplaces, financial services, and the cloud and data platform that runs underneath them. MPS works with partners and customers across India, Europe and North America, and operates like a digital-native business inside Bosch. D.OS is the cloud and data platform of Bosch MPS. Its products, including cloud cost and AI spend management,",
+      "fit": {
+        "total": 67,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 20,
+            "evidence": "Organic acquisition, Demand and lifecycle, Commercial strategy, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (growth)"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 0,
+            "evidence": "Named tools are not established by the CV"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 12,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 8 to 12 years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bengaluru, KA, India"
+          }
+        ],
+        "supported": [
+          "Organic acquisition",
+          "Demand and lifecycle",
+          "Commercial strategy",
+          "Measurement"
+        ],
+        "gaps": [
+          "Advertised 8+ years exceeds the 7 years documented through 2026-06; later experience needs confirmation",
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T09:45:42+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-11-20",
       "availability": "confirmed"
     },
     {
@@ -1175,9 +1903,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-13",
       "availability": "confirmed"
@@ -1250,11 +1978,230 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-19",
+      "availability": "confirmed"
+    },
+    {
+      "id": "3230b3772303bd55",
+      "company": "Mitsogo",
+      "lane": "primary",
+      "remote": false,
+      "title": "Senior Marketing Manager",
+      "location": "Chennai",
+      "url": "https://job-boards.greenhouse.io/mitsogoinc/jobs/5214017008",
+      "sourceUrl": "https://boards-api.greenhouse.io/v1/boards/mitsogoinc/jobs/5214017008",
+      "descriptionHash": "698dc20dc6a1d3173fc8bb3198efd4b39a0b12dd8d900a6940979ff39d25b926",
+      "excerpt": "About Hexnode Hexnode is a global leader in Unified Endpoint Management (UEM) , trusted by over 100 countries and managing millions of devices worldwide. With a rapid pace of innovation, we have established ourselves as a dominant force across Apple, Windows, Android, macOS, Linux, and tvOS. Why Hexnode? Hexnode is a rare combination of global scale, product excellence, and startup-level velocity. We operate in a mission-critical category—supporting organizations that rely on secure, reliable device management every single day. Joining Hexnode",
+      "fit": {
+        "total": 67,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 20,
+            "evidence": "Demand and lifecycle, Commercial strategy, Measurement, Leadership"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 12,
+            "evidence": "General marketing leadership title; confirm the paid, growth or demand scope"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 0,
+            "evidence": "Named tools are not established by the CV"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 8 to 12 years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Chennai"
+          }
+        ],
+        "supported": [
+          "Demand and lifecycle",
+          "Commercial strategy",
+          "Measurement",
+          "Leadership"
+        ],
+        "gaps": [
+          "Asks for amplitude, mixpanel; not established by the CV",
+          "Advertised 8+ years exceeds the 7 years documented through 2026-06; later experience needs confirmation",
+          "Posted 7 months ago; confirm the role is still being filled"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T09:45:42+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-05-20",
+      "availability": "confirmed"
+    },
+    {
+      "id": "0306916cbe67efcd",
+      "company": "CertifyOS",
+      "lane": "primary",
+      "remote": true,
+      "title": "Head of Product Marketing",
+      "location": "Bengaluru, India; Pune, India (fully remote India)",
+      "url": "https://jobs.ashbyhq.com/certifyos/64e4e5e8-fd5a-43b5-b7e4-9b66fa00c6e0",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/certifyos?includeCompensation=true",
+      "descriptionHash": "2017e7adb39d864a1036ec6afd8a6d8fa5041bf8165866f801db265b61b1c12c",
+      "excerpt": "About CertifyOS CertifyOS is building the data infrastructure that powers modern healthcare. Today, healthcare organizations rely on fragmented and outdated provider data. This creates unnecessary administrative work, regulatory risk, and higher costs across the system. We’re solving that problem. Our API-first platform automates provider licensing, enrollment, credentialing, and network monitoring by connecting directly to hundreds of primary data sources. We help healthcare organizations maintain accurate, compliant, and reliable provider networks at scale. Our vision is simple: One API. One provider",
+      "fit": {
+        "total": 66,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 20,
+            "evidence": "Demand and lifecycle, Commercial strategy, Measurement, Leadership"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 6,
+            "evidence": "The listing names no specific tools; neutral"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 5 to 8 years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bengaluru, India; Pune, India (fully remote India)"
+          }
+        ],
+        "supported": [
+          "Demand and lifecycle",
+          "Commercial strategy",
+          "Measurement",
+          "Leadership"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T09:45:42+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-12-01",
+      "availability": "confirmed"
+    },
+    {
+      "id": "966cf4506b8e7f31",
+      "company": "Brillio",
+      "lane": "primary",
+      "remote": false,
+      "title": "Senior Manager, Marketing - R01568434",
+      "location": "Bangalore, Karnataka, India",
+      "url": "https://jobs.lever.co/brillio-2/f0e6d0a8-fb05-444d-8038-3e25b340852f",
+      "sourceUrl": "https://api.lever.co/v0/postings/brillio-2/f0e6d0a8-fb05-444d-8038-3e25b340852f",
+      "descriptionHash": "775623568c02a493c8addb006a049ce721201bad6c3d93a1d9e3fb85ac6d49c3",
+      "excerpt": "Senior Manager, Marketing Role Overview Brillio is looking for a Field Marketing Manager to lead BFSI marketing programmes across banking, financial services and insurance sector. This role will drive field marketing, ABM, demand generation, executive engagement and sales-aligned campaigns that create access, open buying centres, accelerate opportunities and support pipeline growth. The ideal candidate is an AI-native marketer who uses AI as part of their everyday workflow—to uncover account and buyer insights, identify opportunities, personalize engagement, accelerate execution, and continuously",
+      "fit": {
+        "total": 65,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 25,
+            "evidence": "Paid acquisition, Demand and lifecycle, Commercial strategy, Measurement, Leadership"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 0,
+            "evidence": "Named tools are not established by the CV"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 7 to 10 years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bangalore, Karnataka, India"
+          }
+        ],
+        "supported": [
+          "Paid acquisition",
+          "Demand and lifecycle",
+          "Commercial strategy",
+          "Measurement",
+          "Leadership"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T09:45:42+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-07-13",
       "availability": "confirmed"
     },
     {
@@ -1319,9 +2266,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-07-27",
       "availability": "confirmed"
@@ -1392,11 +2339,83 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-07",
+      "availability": "confirmed"
+    },
+    {
+      "id": "60540301c03cfaad",
+      "company": "Riveron",
+      "lane": "primary",
+      "remote": false,
+      "title": "Manager - Social Media & Performance Marketing",
+      "location": "Bangalore, India",
+      "url": "https://jobs.ashbyhq.com/riveron/69aa02c5-f6e6-47c0-996e-d1db798ce6c9",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/riveron?includeCompensation=true",
+      "descriptionHash": "c0f9d72aa02246338bd77b67ec37499a6a44dac9b8adbbcbf4997aaf71528e16",
+      "excerpt": "MANAGER – SOCIAL MEDIA AND PERFORMANCE MARKETING Role Overview: Riveron is seeking a Manager, Social Media and Performance Marketing to run Riveron's social channels and paid digital programs. You will plan and publish a themed, LinkedIn-first content calendar that supports Riveron's campaigns, events and thought leadership, and run paid social campaigns within budgets set by the US team. You will report on business impact, not volume. This is an individual contributor role reporting to the Director, Marketing Technology and Operations.",
+      "fit": {
+        "total": 63,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 15,
+            "evidence": "Paid acquisition, Demand and lifecycle, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (performance marketing)"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 2,
+            "evidence": "Google Ads"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 18,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 6 to 9 years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 3,
+            "evidence": "Product/SaaS context needs confirmation"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bangalore, India"
+          }
+        ],
+        "supported": [
+          "Paid acquisition",
+          "Demand and lifecycle",
+          "Measurement",
+          "Google Ads"
+        ],
+        "gaps": [
+          "Asks for creative testing; not established by the CV"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T09:45:42+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-11-17",
       "availability": "confirmed"
     },
     {
@@ -1460,9 +2479,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-08",
       "availability": "confirmed"
@@ -1529,9 +2548,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-11",
       "availability": "confirmed"
@@ -1604,11 +2623,82 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-03",
+      "availability": "confirmed"
+    },
+    {
+      "id": "2a6bfe5061186fa3",
+      "company": "Axelera AI",
+      "lane": "primary",
+      "remote": true,
+      "title": "APAC Marketing Manager/Director - Edge AI Semiconductors",
+      "location": "India (remote) (fully remote India)",
+      "url": "https://jobs.ashbyhq.com/axelera/460f2f71-652a-4360-b034-ea290b4120aa",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/axelera?includeCompensation=true",
+      "descriptionHash": "537ce650c0c2b8828b4b68eca04ffb8e4f9c3617bdbb0c3233d9fc4269114157",
+      "excerpt": "About Us Axelera AI https://www.axelera.ai is not your regular deep-tech company. We are creating the next-generation AI platform to support anyone who wants to help advancing humanity and improve the world around us. In just five years, we have raised a total of $450 million and have built a world-class team of 250+ employees (including 60+ PhDs with more than 40,000 citations), both remotely from 20 different countries and with offices in Belgium, France, Switzerland, Italy, the UK, headquartered at",
+      "fit": {
+        "total": 61,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 15,
+            "evidence": "Demand and lifecycle, Commercial strategy, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 6,
+            "evidence": "The listing names no specific tools; neutral"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: not stated"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "India (remote) (fully remote India)"
+          }
+        ],
+        "supported": [
+          "Demand and lifecycle",
+          "Commercial strategy",
+          "Measurement"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T09:45:42+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-10-30",
       "availability": "confirmed"
     },
     {
@@ -1676,9 +2766,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2025-10-24",
       "availability": "confirmed"
@@ -1747,83 +2837,11 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-17",
-      "availability": "confirmed"
-    },
-    {
-      "id": "d8b9cc1885922de8",
-      "company": "JumpCloud",
-      "lane": "primary",
-      "remote": true,
-      "title": "Product Marketing Manager - India",
-      "location": "Bangalore, India - Remote (fully remote India)",
-      "url": "https://jobs.lever.co/jumpcloud/c081ff01-afbc-41a0-a64c-22a42054d474",
-      "sourceUrl": "https://api.lever.co/v0/postings/jumpcloud/c081ff01-afbc-41a0-a64c-22a42054d474",
-      "descriptionHash": "2f75b3690e47e07e095332316fbcd73ff87d9deb749206fb0b818aa773401a33",
-      "excerpt": "All roles at JumpCloud® are Remote unless otherwise specified in the Job Description. About JumpCloud® JumpCloud® is the AI-powered unified IT management platform designed to secure the modern workforce. By consolidating identity, device, and access management, JumpCloud provides intelligent, secure IT that scales from human users to autonomous AI agents. We help organizations around the globe eliminate complexity and turn AI risk into an optimized advantage, ensuring the right people and agents have secure access to the right resources at",
-      "fit": {
-        "total": 60,
-        "categories": [
-          {
-            "name": "Responsibilities",
-            "weight": 30,
-            "points": 20,
-            "evidence": "Demand and lifecycle, Commercial strategy, Measurement, Leadership"
-          },
-          {
-            "name": "Role alignment",
-            "weight": 15,
-            "points": 5,
-            "evidence": "Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus"
-          },
-          {
-            "name": "Tools and analysis",
-            "weight": 15,
-            "points": 0,
-            "evidence": "Named tools are not established by the CV"
-          },
-          {
-            "name": "Experience and scope",
-            "weight": 20,
-            "points": 15,
-            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: not stated"
-          },
-          {
-            "name": "Industry",
-            "weight": 10,
-            "points": 10,
-            "evidence": "SaaS/software context in the description"
-          },
-          {
-            "name": "Location",
-            "weight": 10,
-            "points": 10,
-            "evidence": "Bangalore, India - Remote (fully remote India)"
-          }
-        ],
-        "supported": [
-          "Demand and lifecycle",
-          "Commercial strategy",
-          "Measurement",
-          "Leadership"
-        ],
-        "gaps": [
-          "People-management responsibility is not established in this description"
-        ],
-        "salary": "Not verified; target not set"
-      },
-      "compensation": {
-        "pay": [],
-        "equity": [],
-        "checkedAt": "2026-12-09T10:08:57+00:00"
-      },
-      "lastConfirmedOpenAt": "2026-12-09T10:08:57+00:00",
-      "refreshState": "Not returned in this scan; closure unconfirmed",
-      "publishedAt": "2026-11-25",
       "availability": "confirmed"
     },
     {
@@ -1891,11 +2909,227 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-16",
+      "availability": "confirmed"
+    },
+    {
+      "id": "2fc01c2323ff2ec9",
+      "company": "Meraki Labs",
+      "lane": "primary",
+      "remote": false,
+      "title": "Global Product Marketing Manager - NuPlay (Nurix AI)",
+      "location": "Bangalore, India",
+      "url": "https://jobs.ashbyhq.com/Meraki-Labs/f6f255f3-9632-481b-ac66-064224c58ac3",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/Meraki-Labs?includeCompensation=true",
+      "descriptionHash": "3518bceafee74afe58fce77e6623bb9bc84f9a03604b94b5e97aec3381e0cef4",
+      "excerpt": "ABOUT US At NuPlay AI (formerly Nurix AI) , we envision a world powered by super-intelligent AI agents that transform how businesses engage with customers. Our cutting-edge AI agents do more than just solve problems, they create opportunities. From suggesting next purchases to boosting revenue while maintaining customer satisfaction, to analyzing vast datasets for actionable insights, our technologies shape your business and product strategies. By resolving queries with precision and delivering highly personalized interactions, we redefine the customer experience and",
+      "fit": {
+        "total": 58,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 15,
+            "evidence": "Demand and lifecycle, Commercial strategy, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 6,
+            "evidence": "The listing names no specific tools; neutral"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 12,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 8+ years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bangalore, India"
+          }
+        ],
+        "supported": [
+          "Demand and lifecycle",
+          "Commercial strategy",
+          "Measurement"
+        ],
+        "gaps": [
+          "Advertised 8+ years exceeds the 7 years documented through 2026-06; later experience needs confirmation",
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T09:45:42+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-10-28",
+      "availability": "confirmed"
+    },
+    {
+      "id": "5ba19fbc095d68f2",
+      "company": "Ethos Life",
+      "lane": "primary",
+      "remote": false,
+      "title": "Lifecycle Operations Manager",
+      "location": "Bangalore, India",
+      "url": "https://job-boards.greenhouse.io/ethoslife/jobs/8956043002",
+      "sourceUrl": "https://boards-api.greenhouse.io/v1/boards/ethoslife/jobs/8956043002",
+      "descriptionHash": "dcefbd3dc5d33a25c12400709f3a78b15bbb6dab3010b7114d12270ee60434e2",
+      "excerpt": "About Ethos Ethos (Nasdaq: $LIFE) is a leading life insurance technology company on a mission to protect families by democratizing access to life insurance and empowering agents at scale. With its robust three-sided technology platform, Ethos is transforming the life insurance experience for consumers, agents, and carriers alike. Ethos offers instant, accessible products and a seamless online process that requires no medical exams and just a few health questions; it eliminates traditional barriers, making it easier than ever for everyone",
+      "fit": {
+        "total": 56,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 15,
+            "evidence": "Demand and lifecycle, Measurement, Leadership"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 9,
+            "evidence": "Adjacent specialism in the title (lifecycle)"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 0,
+            "evidence": "Named tools are not established by the CV"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 12,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 3 to 5 years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bangalore, India"
+          }
+        ],
+        "supported": [
+          "Demand and lifecycle",
+          "Measurement",
+          "Leadership"
+        ],
+        "gaps": [
+          "Asks for hubspot, marketo, braze; not established by the CV",
+          "Advertised range tops out at 5 years; the role may sit below the confirmed manager-level scope",
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T09:45:42+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-11-26",
+      "availability": "confirmed"
+    },
+    {
+      "id": "e22a5f3c37bc4700",
+      "company": "Riveron",
+      "lane": "primary",
+      "remote": false,
+      "title": "Manager - SEO & Website",
+      "location": "Bangalore, India",
+      "url": "https://jobs.ashbyhq.com/riveron/46435cc1-a75f-4d25-9548-7a1c9e810b4a",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/riveron?includeCompensation=true",
+      "descriptionHash": "6c323fa1b9bfbf696b58cd3cafaffaea1219938977b26a13bab51317090b5865",
+      "excerpt": "MANAGER – SEO AND WEBSITE Role Overview: Riveron is seeking a Manager, SEO and Website to own riveron.com http://riveron.com and how Riveron is found in search and in AI-generated answers. You will manage the site day to day, improve technical SEO and organic performance, and build Riveron's visibility in AI search (AEO and GEO). You will direct Riveron's web development partner and search vendors and support the planned website rebuild. This is an individual contributor role reporting to the Director,",
+      "fit": {
+        "total": 56,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 10,
+            "evidence": "Organic acquisition, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (seo)"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 0,
+            "evidence": "SEO research"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 18,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 7 to 10 years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 3,
+            "evidence": "Product/SaaS context needs confirmation"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bangalore, India"
+          }
+        ],
+        "supported": [
+          "Organic acquisition",
+          "Measurement",
+          "SEO research"
+        ],
+        "gaps": [
+          "Asks for google analytics 4, google tag manager; not established by the CV"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T09:45:42+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-11-17",
       "availability": "confirmed"
     },
     {
@@ -1962,9 +3196,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-06-03",
       "availability": "confirmed"
@@ -2034,9 +3268,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-06-05",
       "availability": "confirmed"
@@ -2101,11 +3335,82 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-30",
+      "availability": "confirmed"
+    },
+    {
+      "id": "b8e03aae8d9dcb0a",
+      "company": "PhonePe",
+      "lane": "primary",
+      "remote": false,
+      "title": "Marketing Operations Manager",
+      "location": "Bengaluru, Karnataka, India",
+      "url": "https://jobs.smartrecruiters.com/PHONEPELIMITED/1000000000007608",
+      "sourceUrl": "https://api.smartrecruiters.com/v1/companies/PHONEPELIMITED/postings/1000000000007608",
+      "descriptionHash": "e8391981d40743a7b8b4626a8924219c7a7208fe922f24cfe34df6fc5b8c83cd",
+      "excerpt": "PhonePe Limited (Formerly PhonePe Private Limited) is a technology company that builds digital platforms for Payments, Digital Distribution Services and Financial Services. Headquartered in India, the PhonePe digital payments app was launched in 2016. As of April 2026, PhonePe has over 70 Crore life-till-date registered users and a digital payments acceptance network spread across over 5 Crore merchants. PhonePe’s products and services include Consumer Payments (including Digital Distribution Services), Merchant Payments, Lending and Insurance Distribution services, and New Platforms, which",
+      "fit": {
+        "total": 53,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 10,
+            "evidence": "Demand and lifecycle, Leadership"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 6,
+            "evidence": "The listing names no specific tools; neutral"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 12,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 3 to 5 years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bengaluru, Karnataka, India"
+          }
+        ],
+        "supported": [
+          "Demand and lifecycle",
+          "Leadership"
+        ],
+        "gaps": [
+          "Advertised range tops out at 5 years; the role may sit below the confirmed manager-level scope",
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T09:45:42+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-12-03",
       "availability": "confirmed"
     },
     {
@@ -2172,9 +3477,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-03",
       "availability": "confirmed"
@@ -2243,9 +3548,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-20",
       "availability": "confirmed"
@@ -2314,9 +3619,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-07-05",
       "availability": "confirmed"
@@ -2384,9 +3689,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-19",
       "availability": "confirmed"
@@ -2459,9 +3764,9 @@
             "evidence": "opportunity to participate in our equity incentive plan."
           }
         ],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-03",
       "availability": "confirmed"
@@ -2529,9 +3834,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:10:00+00:00"
+        "checkedAt": "2026-12-10T09:45:42+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:10:00+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-07",
       "employerDescription": {
@@ -2553,6 +3858,144 @@
         ]
       },
       "availability": "confirmed"
+    },
+    {
+      "id": "c5d005db351494c8",
+      "company": "Riveron",
+      "lane": "primary",
+      "remote": false,
+      "title": "Manager - Marketing Operations",
+      "location": "Bangalore, India",
+      "url": "https://jobs.ashbyhq.com/riveron/a12893c9-e4d9-4349-8d60-64afd38d82b3",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/riveron?includeCompensation=true",
+      "descriptionHash": "33e636df1496ea5990976aebc729c0ea0778d4ca5ba73a63845f02e1248bb313",
+      "excerpt": "MANAGER – MARKETING OPERATIONS Role Overview: Riveron is seeking a Manager, Marketing Operations to make its marketing team run on clear, repeatable process. You will own how work comes in, gets assigned, moves and gets delivered across Riveron's marketing team in India, and you will build the reporting that shows US marketing leaders what is working. This is an individual contributor role that coordinates work across the team. You report to the Director, Marketing Technology and Operations, and work closely",
+      "fit": {
+        "total": 41,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 5,
+            "evidence": "Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 0,
+            "evidence": "Named tools are not established by the CV"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 18,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 7 to 10 years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 3,
+            "evidence": "Product/SaaS context needs confirmation"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bangalore, India"
+          }
+        ],
+        "supported": [
+          "Measurement"
+        ],
+        "gaps": [],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T09:45:42+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-11-17",
+      "availability": "confirmed"
+    },
+    {
+      "id": "99516948b18172cc",
+      "company": "Riveron",
+      "lane": "primary",
+      "remote": false,
+      "title": "Director - Marketing Technology and Operations",
+      "location": "Bangalore, India",
+      "url": "https://jobs.ashbyhq.com/riveron/44a066ce-ee23-4755-8b76-7b35139388d1",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/riveron?includeCompensation=true",
+      "descriptionHash": "a4b71358939912f83db0d86b1d1e3dca6e954773d28240fac22801075c5af1fc",
+      "excerpt": "DIRECTOR – MARKETING TECHNOLOGY AND OPERATIONS Role Overview: Riveron is seeking a Director, Marketing Technology and Operations to lead the strategy, implementation and optimization of its marketing systems, data pipelines and technology stack, driving pipeline generation and operational efficiency. You will lead Riveron's India marketing team including other functional areas outside of marketing technology and own the technology that runs Riveron's marketing. You will also drive the adoption of AI-powered automation and predictive analytics, and establish the governance that keeps",
+      "fit": {
+        "total": 38,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 10,
+            "evidence": "Demand and lifecycle, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 0,
+            "evidence": "Named tools are not established by the CV"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 3,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 14+ years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bangalore, India"
+          }
+        ],
+        "supported": [
+          "Demand and lifecycle",
+          "Measurement"
+        ],
+        "gaps": [
+          "Asks for google analytics 4, google tag manager; not established by the CV",
+          "Advertised 14+ years exceeds the 7 years documented through 2026-06; later experience needs confirmation"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T09:45:42+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-11-17",
+      "availability": "confirmed"
     }
   ],
   "sources": [
@@ -2563,7 +4006,7 @@
       "status": "Complete",
       "examined": 23,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "MicroStrategy",
@@ -2572,7 +4015,7 @@
       "status": "Complete",
       "examined": 9,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "OpenObserve",
@@ -2581,7 +4024,7 @@
       "status": "Complete",
       "examined": 8,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "YipitData",
@@ -2590,7 +4033,7 @@
       "status": "Complete",
       "examined": 42,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Plane",
@@ -2599,7 +4042,7 @@
       "status": "Complete",
       "examined": 36,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "PostHog",
@@ -2608,7 +4051,7 @@
       "status": "Complete",
       "examined": 11,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Supabase",
@@ -2617,16 +4060,16 @@
       "status": "Complete",
       "examined": 80,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "n8n",
       "kind": "ashby",
       "slug": "n8n",
       "status": "Complete",
-      "examined": 81,
+      "examined": 82,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Zapier",
@@ -2635,7 +4078,7 @@
       "status": "Complete",
       "examined": 6,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Zuora",
@@ -2644,7 +4087,7 @@
       "status": "Complete",
       "examined": 44,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Zscaler",
@@ -2653,16 +4096,16 @@
       "status": "Complete",
       "examined": 355,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Rubrik",
       "kind": "greenhouse",
       "slug": "rubrik",
       "status": "Complete",
-      "examined": 232,
+      "examined": 233,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Netskope",
@@ -2671,7 +4114,7 @@
       "status": "Complete",
       "examined": 139,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Canonical",
@@ -2680,7 +4123,7 @@
       "status": "Complete",
       "examined": 319,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Samsara",
@@ -2689,7 +4132,7 @@
       "status": "Complete",
       "examined": 313,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "ImagineArt",
@@ -2698,7 +4141,7 @@
       "status": "Complete",
       "examined": 27,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Weave",
@@ -2707,7 +4150,7 @@
       "status": "Complete",
       "examined": 24,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Kantiv",
@@ -2716,7 +4159,7 @@
       "status": "Complete",
       "examined": 4,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Spector.ai",
@@ -2725,7 +4168,7 @@
       "status": "Complete",
       "examined": 7,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "UiPath",
@@ -2734,7 +4177,7 @@
       "status": "Complete",
       "examined": 103,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Xsolla",
@@ -2743,7 +4186,7 @@
       "status": "Complete",
       "examined": 179,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Interview Kickstart",
@@ -2752,7 +4195,7 @@
       "status": "Complete",
       "examined": 11,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Bolna AI",
@@ -2761,7 +4204,7 @@
       "status": "Complete",
       "examined": 10,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Freehand",
@@ -2770,7 +4213,7 @@
       "status": "Complete",
       "examined": 14,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Glomopay",
@@ -2779,7 +4222,7 @@
       "status": "Complete",
       "examined": 9,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Konovo",
@@ -2788,7 +4231,7 @@
       "status": "Complete",
       "examined": 26,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Plotline",
@@ -2797,16 +4240,16 @@
       "status": "Complete",
       "examined": 16,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Sprinto",
       "kind": "lever",
       "slug": "Sprinto",
       "status": "Complete",
-      "examined": 24,
+      "examined": 23,
       "relevant": 3,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Sarvam",
@@ -2815,7 +4258,7 @@
       "status": "Complete",
       "examined": 48,
       "relevant": 5,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Portcast",
@@ -2824,7 +4267,7 @@
       "status": "Complete",
       "examined": 5,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Almabase",
@@ -2833,7 +4276,7 @@
       "status": "Complete",
       "examined": 2,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "JumpCloud",
@@ -2842,7 +4285,7 @@
       "status": "Complete",
       "examined": 32,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Whippy",
@@ -2851,7 +4294,7 @@
       "status": "Complete",
       "examined": 25,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Rwazi",
@@ -2860,7 +4303,7 @@
       "status": "Complete",
       "examined": 23,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "RevenueCat",
@@ -2869,7 +4312,7 @@
       "status": "Complete",
       "examined": 9,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Future Media",
@@ -2878,7 +4321,7 @@
       "status": "Complete",
       "examined": 5,
       "relevant": 4,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Percona",
@@ -2887,7 +4330,7 @@
       "status": "Complete",
       "examined": 13,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Drivetrain",
@@ -2896,7 +4339,7 @@
       "status": "Complete",
       "examined": 37,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "HighLevel",
@@ -2905,7 +4348,7 @@
       "status": "Complete",
       "examined": 84,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Chapters",
@@ -2914,7 +4357,7 @@
       "status": "Complete",
       "examined": 6,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Moxie",
@@ -2923,16 +4366,16 @@
       "status": "Complete",
       "examined": 6,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "OpenAI",
       "kind": "ashby",
       "slug": "openai",
       "status": "Complete",
-      "examined": 881,
+      "examined": 882,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Anthropic",
@@ -2941,16 +4384,16 @@
       "status": "Complete",
       "examined": 690,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Cloudflare",
       "kind": "greenhouse",
       "slug": "cloudflare",
       "status": "Complete",
-      "examined": 546,
+      "examined": 547,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Notion",
@@ -2959,7 +4402,7 @@
       "status": "Complete",
       "examined": 170,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Vercel",
@@ -2968,7 +4411,7 @@
       "status": "Complete",
       "examined": 79,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Figma",
@@ -2977,25 +4420,25 @@
       "status": "Complete",
       "examined": 147,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Databricks",
       "kind": "greenhouse",
       "slug": "databricks",
       "status": "Complete",
-      "examined": 818,
+      "examined": 819,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "MongoDB",
       "kind": "greenhouse",
       "slug": "mongodb",
       "status": "Complete",
-      "examined": 443,
+      "examined": 442,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "GitLab",
@@ -3004,7 +4447,7 @@
       "status": "Complete",
       "examined": 231,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Grafana Labs",
@@ -3013,7 +4456,7 @@
       "status": "Complete",
       "examined": 127,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Elastic",
@@ -3022,7 +4465,7 @@
       "status": "Complete",
       "examined": 350,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Rocketlane",
@@ -3031,7 +4474,7 @@
       "status": "Complete",
       "examined": 37,
       "relevant": 2,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "InMobi",
@@ -3040,7 +4483,7 @@
       "status": "Complete",
       "examined": 68,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Datadog",
@@ -3049,7 +4492,7 @@
       "status": "Complete",
       "examined": 389,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "HighRadius",
@@ -3058,7 +4501,7 @@
       "status": "Complete",
       "examined": 63,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Okta",
@@ -3067,7 +4510,7 @@
       "status": "Complete",
       "examined": 349,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Groww",
@@ -3076,7 +4519,7 @@
       "status": "Complete",
       "examined": 11,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Celonis",
@@ -3085,7 +4528,7 @@
       "status": "Complete",
       "examined": 244,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "6sense",
@@ -3094,7 +4537,7 @@
       "status": "Complete",
       "examined": 38,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "ZoomInfo",
@@ -3103,16 +4546,16 @@
       "status": "Complete",
       "examined": 89,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Twilio",
       "kind": "greenhouse",
       "slug": "twilio",
       "status": "Complete",
-      "examined": 109,
+      "examined": 110,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Truecaller",
@@ -3121,7 +4564,7 @@
       "status": "Complete",
       "examined": 36,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Glance",
@@ -3130,7 +4573,7 @@
       "status": "Complete",
       "examined": 23,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Observe.AI",
@@ -3139,7 +4582,7 @@
       "status": "Complete",
       "examined": 10,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Toast",
@@ -3148,7 +4591,7 @@
       "status": "Complete",
       "examined": 275,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Stripe",
@@ -3157,7 +4600,7 @@
       "status": "Complete",
       "examined": 738,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Coinbase",
@@ -3166,7 +4609,7 @@
       "status": "Complete",
       "examined": 254,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "New Relic",
@@ -3175,16 +4618,16 @@
       "status": "Complete",
       "examined": 40,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Razorpay",
       "kind": "greenhouse",
       "slug": "razorpaysoftwareprivatelimited",
       "status": "Complete",
-      "examined": 17,
-      "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "examined": 21,
+      "relevant": 1,
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Harness",
@@ -3193,7 +4636,7 @@
       "status": "Complete",
       "examined": 61,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Druva",
@@ -3202,7 +4645,7 @@
       "status": "Complete",
       "examined": 16,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Sumo Logic",
@@ -3211,7 +4654,7 @@
       "status": "Complete",
       "examined": 28,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Meesho",
@@ -3220,7 +4663,7 @@
       "status": "Complete",
       "examined": 63,
       "relevant": 2,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Hevo Data",
@@ -3229,7 +4672,7 @@
       "status": "Complete",
       "examined": 41,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Zeta",
@@ -3238,7 +4681,7 @@
       "status": "Complete",
       "examined": 36,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "CRED",
@@ -3247,7 +4690,7 @@
       "status": "Complete",
       "examined": 8,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Mindtickle",
@@ -3256,7 +4699,7 @@
       "status": "Complete",
       "examined": 17,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Paytm",
@@ -3265,7 +4708,7 @@
       "status": "Complete",
       "examined": 189,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "FamPay",
@@ -3274,7 +4717,7 @@
       "status": "Complete",
       "examined": 8,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Tekion",
@@ -3283,7 +4726,7 @@
       "status": "Complete",
       "examined": 81,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Atlan",
@@ -3292,7 +4735,7 @@
       "status": "Complete",
       "examined": 9,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "SpotDraft",
@@ -3301,7 +4744,7 @@
       "status": "Complete",
       "examined": 11,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "G2",
@@ -3310,7 +4753,7 @@
       "status": "Complete",
       "examined": 43,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Airwallex",
@@ -3319,7 +4762,7 @@
       "status": "Complete",
       "examined": 527,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     },
     {
       "company": "Bureau",
@@ -3328,7 +4771,169 @@
       "status": "Complete",
       "examined": 18,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:10:00+00:00"
+      "checkedAt": "2026-12-10T09:45:42+00:00"
+    },
+    {
+      "company": "Reo.Dev",
+      "kind": "ashby",
+      "slug": "reo-dev",
+      "status": "Complete",
+      "examined": 10,
+      "relevant": 2,
+      "checkedAt": "2026-12-10T09:45:42+00:00"
+    },
+    {
+      "company": "CertifyOS",
+      "kind": "ashby",
+      "slug": "certifyos",
+      "status": "Complete",
+      "examined": 23,
+      "relevant": 1,
+      "checkedAt": "2026-12-10T09:45:42+00:00"
+    },
+    {
+      "company": "Riveron",
+      "kind": "ashby",
+      "slug": "riveron",
+      "status": "Complete",
+      "examined": 60,
+      "relevant": 4,
+      "checkedAt": "2026-12-10T09:45:42+00:00"
+    },
+    {
+      "company": "Meraki Labs",
+      "kind": "ashby",
+      "slug": "Meraki-Labs",
+      "status": "Complete",
+      "examined": 15,
+      "relevant": 2,
+      "checkedAt": "2026-12-10T09:45:42+00:00"
+    },
+    {
+      "company": "Axelera AI",
+      "kind": "ashby",
+      "slug": "axelera",
+      "status": "Complete",
+      "examined": 18,
+      "relevant": 1,
+      "checkedAt": "2026-12-10T09:45:42+00:00"
+    },
+    {
+      "company": "Omniscient Digital",
+      "kind": "ashby",
+      "slug": "omniscient",
+      "status": "Complete",
+      "examined": 7,
+      "relevant": 1,
+      "checkedAt": "2026-12-10T09:45:42+00:00"
+    },
+    {
+      "company": "Oyster",
+      "kind": "ashby",
+      "slug": "oyster",
+      "status": "Complete",
+      "examined": 15,
+      "relevant": 0,
+      "checkedAt": "2026-12-10T09:45:42+00:00"
+    },
+    {
+      "company": "Kenko AI",
+      "kind": "lever",
+      "slug": "kenko",
+      "status": "Complete",
+      "examined": 5,
+      "relevant": 1,
+      "checkedAt": "2026-12-10T09:45:42+00:00"
+    },
+    {
+      "company": "Gushwork",
+      "kind": "lever",
+      "slug": "gushwork",
+      "status": "Complete",
+      "examined": 12,
+      "relevant": 1,
+      "checkedAt": "2026-12-10T09:45:42+00:00"
+    },
+    {
+      "company": "Findem",
+      "kind": "lever",
+      "slug": "findem",
+      "status": "Complete",
+      "examined": 6,
+      "relevant": 1,
+      "checkedAt": "2026-12-10T09:45:42+00:00"
+    },
+    {
+      "company": "Brillio",
+      "kind": "lever",
+      "slug": "brillio-2",
+      "status": "Complete",
+      "examined": 197,
+      "relevant": 1,
+      "checkedAt": "2026-12-10T09:45:42+00:00"
+    },
+    {
+      "company": "Blood",
+      "kind": "lever",
+      "slug": "pslove-pte",
+      "status": "Complete",
+      "examined": 8,
+      "relevant": 1,
+      "checkedAt": "2026-12-10T09:45:42+00:00"
+    },
+    {
+      "company": "Mitsogo",
+      "kind": "greenhouse",
+      "slug": "mitsogoinc",
+      "status": "Complete",
+      "examined": 39,
+      "relevant": 1,
+      "checkedAt": "2026-12-10T09:45:42+00:00"
+    },
+    {
+      "company": "Emergent Labs",
+      "kind": "greenhouse",
+      "slug": "emergentlabsinc",
+      "status": "Complete",
+      "examined": 25,
+      "relevant": 1,
+      "checkedAt": "2026-12-10T09:45:42+00:00"
+    },
+    {
+      "company": "Ethos Life",
+      "kind": "greenhouse",
+      "slug": "ethoslife",
+      "status": "Complete",
+      "examined": 70,
+      "relevant": 1,
+      "checkedAt": "2026-12-10T09:45:42+00:00"
+    },
+    {
+      "company": "PhonePe",
+      "kind": "smart",
+      "slug": "PHONEPELIMITED",
+      "status": "Complete",
+      "examined": 177,
+      "relevant": 3,
+      "checkedAt": "2026-12-10T09:45:42+00:00"
+    },
+    {
+      "company": "Bosch Group",
+      "kind": "smart",
+      "slug": "BoschGroup",
+      "status": "Complete",
+      "examined": 663,
+      "relevant": 2,
+      "checkedAt": "2026-12-10T09:45:42+00:00"
+    },
+    {
+      "company": "Swiggy",
+      "kind": "smart",
+      "slug": "Swiggy",
+      "status": "Complete",
+      "examined": 135,
+      "relevant": 1,
+      "checkedAt": "2026-12-10T09:45:42+00:00"
     }
   ],
   "observations": [
@@ -3475,10 +5080,34 @@
       "confirmed": 26,
       "internationalConfirmed": 7,
       "sourceFailures": 0
+    },
+    {
+      "checkedAt": "2026-12-10T09:35:52+00:00",
+      "confirmed": 54,
+      "internationalConfirmed": 9,
+      "sourceFailures": 0
+    },
+    {
+      "checkedAt": "2026-12-10T09:42:24+00:00",
+      "confirmed": 49,
+      "internationalConfirmed": 8,
+      "sourceFailures": 0
+    },
+    {
+      "checkedAt": "2026-12-10T09:43:53+00:00",
+      "confirmed": 45,
+      "internationalConfirmed": 9,
+      "sourceFailures": 0
+    },
+    {
+      "checkedAt": "2026-12-10T09:45:42+00:00",
+      "confirmed": 45,
+      "internationalConfirmed": 8,
+      "sourceFailures": 0
     }
   ],
-  "confirmedCount": 26,
-  "internationalConfirmedCount": 7,
+  "confirmedCount": 45,
+  "internationalConfirmedCount": 8,
   "paidSearchCalls": 0,
   "scanDateIst": "2026-12-10"
 }

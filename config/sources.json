@@ -505,6 +505,114 @@
       "slug": "bureau",
       "company": "Bureau",
       "ownershipEvidence": "https://jobs.ashbyhq.com/bureau"
+    },
+    {
+      "kind": "ashby",
+      "slug": "reo-dev",
+      "company": "Reo.Dev",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/reo-dev"
+    },
+    {
+      "kind": "ashby",
+      "slug": "certifyos",
+      "company": "CertifyOS",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/certifyos"
+    },
+    {
+      "kind": "ashby",
+      "slug": "riveron",
+      "company": "Riveron",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/riveron"
+    },
+    {
+      "kind": "ashby",
+      "slug": "Meraki-Labs",
+      "company": "Meraki Labs",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/Meraki-Labs"
+    },
+    {
+      "kind": "ashby",
+      "slug": "axelera",
+      "company": "Axelera AI",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/axelera"
+    },
+    {
+      "kind": "ashby",
+      "slug": "omniscient",
+      "company": "Omniscient Digital",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/omniscient"
+    },
+    {
+      "kind": "ashby",
+      "slug": "oyster",
+      "company": "Oyster",
+      "ownershipEvidence": "https://jobs.ashbyhq.com/oyster"
+    },
+    {
+      "kind": "lever",
+      "slug": "kenko",
+      "company": "Kenko AI",
+      "ownershipEvidence": "https://jobs.lever.co/kenko"
+    },
+    {
+      "kind": "lever",
+      "slug": "gushwork",
+      "company": "Gushwork",
+      "ownershipEvidence": "https://jobs.lever.co/gushwork"
+    },
+    {
+      "kind": "lever",
+      "slug": "findem",
+      "company": "Findem",
+      "ownershipEvidence": "https://jobs.lever.co/findem"
+    },
+    {
+      "kind": "lever",
+      "slug": "brillio-2",
+      "company": "Brillio",
+      "ownershipEvidence": "https://jobs.lever.co/brillio-2"
+    },
+    {
+      "kind": "lever",
+      "slug": "pslove-pte",
+      "company": "Blood",
+      "ownershipEvidence": "https://jobs.lever.co/pslove-pte"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "mitsogoinc",
+      "company": "Mitsogo",
+      "ownershipEvidence": "https://job-boards.greenhouse.io/mitsogoinc"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "emergentlabsinc",
+      "company": "Emergent Labs",
+      "ownershipEvidence": "https://job-boards.greenhouse.io/emergentlabsinc"
+    },
+    {
+      "kind": "greenhouse",
+      "slug": "ethoslife",
+      "company": "Ethos Life",
+      "ownershipEvidence": "https://job-boards.greenhouse.io/ethoslife"
+    },
+    {
+      "kind": "smart",
+      "slug": "PHONEPELIMITED",
+      "company": "PhonePe",
+      "ownershipEvidence": "https://jobs.smartrecruiters.com/PHONEPELIMITED"
+    },
+    {
+      "kind": "smart",
+      "slug": "BoschGroup",
+      "company": "Bosch Group",
+      "ownershipEvidence": "https://jobs.smartrecruiters.com/BoschGroup"
+    },
+    {
+      "kind": "smart",
+      "slug": "Swiggy",
+      "company": "Swiggy",
+      "ownershipEvidence": "https://jobs.smartrecruiters.com/Swiggy"
     }
   ]
 }

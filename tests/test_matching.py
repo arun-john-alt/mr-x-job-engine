@@ -105,6 +105,11 @@ class MatchingTests(unittest.TestCase):
             self.assertIsNone(search_lane(dict(common, description=description(text)), PROFILE), text)
         self.assertEqual(search_lane(dict(common, description=description('Open to candidates in India, Europe and the Americas.')), PROFILE), 'international')
 
+    def test_time_zone_band_must_include_india(self):
+        base = 'Lead marketing for a software company. ' * 30
+        self.assertFalse(international_eligible('Marketing Manager', 'Global', base + 'This role requires you to be based within UTC−6 to UTC+3.', True, PROFILE))
+        self.assertTrue(international_eligible('Marketing Manager', 'Global', base + 'This role requires you to be based within UTC+1 to UTC+8.', True, PROFILE))
+
     def test_listing_quality_checks(self):
         base = dict(title='Growth Marketing Manager', location='Bengaluru')
         fit = assess(dict(base, description=description('Experience with the US market is required. Hands-on experience with Marketo and HubSpot is required.'), posted='2025-08-04'), PROFILE)
@@ -114,6 +119,16 @@ class MatchingTests(unittest.TestCase):
         plain = 'Own demand generation and the pipeline for a software platform. ' * 30
         tools = next(c for c in assess(dict(base, description=plain), PROFILE)['categories'] if c['name'] == 'Tools and analysis')
         self.assertEqual((tools['points'], tools['evidence']), (6, 'The listing names no specific tools; neutral'))
+
+    def test_sales_work_entry_level_asks_and_company_history_are_not_misread(self):
+        from scripts.engine import marketing_work
+        selling = 'Own sales targets within your territory and track your pipeline. ' * 30
+        self.assertFalse(marketing_work('Growth Manager I', selling))
+        self.assertTrue(marketing_work('Growth Manager', 'Lead marketing campaigns. Own the marketing budget and paid acquisition. ' * 20))
+        self.assertTrue(marketing_work('Organic Growth Manager (Social Media)', selling))
+        self.assertIsNone(assess(dict(title='Growth Marketing Manager', lane='primary', location='Chennai', remote=False, posted='', description=description('0-2 years in field roles is enough.')), PROFILE))
+        self.assertEqual(experience_range('For more than 25 years, we have worked with hospitals. You bring 6+ years in marketing.'), (6, 0))
+        self.assertEqual(experience_range('Founded 12 years later, the team asks for 5 years of experience.'), (5, 0))
 
     def test_brand_and_dual_level_titles_are_found_and_lookalikes_stay_out(self):
         for title in ['Manager - Branding', 'Assistant Manager/ Manager, Performance Marketing']:

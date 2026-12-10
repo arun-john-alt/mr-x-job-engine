@@ -83,6 +83,11 @@ def international_eligible(title, location, description, remote, profile):
             return False
     if re.search(r'(?:able|required|expected|need) to work (?:in |on |during )?(?:US|U\.S\.|Eastern|Pacific|EST|PST|ET|PT)\b[^.]{0,20}(?:hours|time)', description, re.I):
         return False
+    # "Based within UTC-6 to UTC+3" names a time-zone band; India (UTC+5:30) must fall inside it.
+    for low, high in re.findall(r'UTC\s*([+\-−–]\s*\d{1,2})(?::\d\d)?\s*(?:to|and|through|[-–—])\s*UTC\s*([+\-−–]\s*\d{1,2})', description):
+        offset = lambda text: int(re.sub(r'\s', '', text).replace('−', '-').replace('–', '-'))
+        if not offset(low) <= 5.5 <= offset(high):
+            return False
     return True
 
 
@@ -134,11 +139,28 @@ def role_alignment(title, profile):
 YEARS = re.compile(r'(\d{1,2})\s*\+?\s*(?:(?:[-–—]|to)\s*(\d{1,2})\s*\+?)?\s*(?:years?|yrs?)\b(?!\s*(?:ago|old|in business|of history))', re.I)
 
 
+HISTORY_BEFORE = re.compile(r'(?:for|in|over|nearly|almost|after)\s+(?:more than|over|nearly|almost|the (?:last|past))\s*$|(?:nearly|almost|last|past)\s*$', re.I)
+HISTORY_AFTER = re.compile(r'\s*(?:later\b|,?\s*(?:we|our)\b|of (?:innovation|history|service|growth)\b)', re.I)
+ENTRY_LEVEL = re.compile(r'\b[0-2]\s*(?:[-–—]|to)\s*[1-3]\s*\+?\s*(?:years?|yrs?)\b', re.I)
+SALES_WORK = re.compile(r'\b(?:field sales|b2b sales|inside sales|sales targets?|sales quota|own(?:ing)? (?:a )?quota|territory|cold call)', re.I)
+
+
+def marketing_work(title, description):
+    """A growth or acquisition title only counts when the employer's text describes marketing work, not selling."""
+    mentions = len(re.findall(r'\bmarketing\b', description, re.I))
+    if MARKETING_TITLE.search(title) or re.search(r'social media|content|brand|lifecycle|e-?mail|performance|organic', title, re.I):
+        return True
+    return mentions >= 2 and not (SALES_WORK.search(description) and mentions < 4)
+
+
 def experience_range(description):
     """The employer's main experience ask: the largest stated minimum, with that range's upper bound if given."""
     best = (0, 0)
-    for low, high in YEARS.findall(description):
-        low, high = int(low), int(high or 0)
+    for match in YEARS.finditer(description):
+        # "For more than 25 years, we have..." is the employer's history, not an ask.
+        if HISTORY_BEFORE.search(description[max(0, match.start() - 24):match.start()]) or HISTORY_AFTER.match(description[match.end():match.end() + 24]):
+            continue
+        low, high = int(match.group(1)), int(match.group(2) or 0)
         if 0 < low <= 25 and low > best[0]:
             best = (low, high if high > low else 0)
     return best
@@ -179,6 +201,11 @@ def assess(posting, profile):
     # One line for every named requirement the CV does not establish, instead of one gap per tool.
     requirements = [f'Asks for {", ".join(missing)}; not established by the CV'] if missing else []
     minimum, ceiling = experience_range(description)
+    # An ask such as "0-2 years" is an entry-level role whatever the title says.
+    if minimum <= 2 and ENTRY_LEVEL.search(description):
+        return None
+    if not marketing_work(posting['title'], description):
+        return None
     if minimum > profile['experienceYears']:
         requirements.append(f'Advertised {minimum}+ years exceeds the {profile["experienceYears"]} years documented through {profile["profileAsOf"]}; later experience needs confirmation')
     below_level = bool(ceiling and ceiling <= profile['experienceYears'] - 2)
@@ -242,7 +269,7 @@ def scan(root=ROOT):
     previous = json.loads(path.read_text()) if path.exists() else dict(jobs=[], observations=[])
     now = dt.datetime.now(dt.timezone.utc)
     stamp = now.isoformat(timespec='seconds')
-    configuration_hash = hashlib.sha256(json.dumps([profile, boards, 'listing-qa-v13'], sort_keys=True).encode()).hexdigest()
+    configuration_hash = hashlib.sha256(json.dumps([profile, boards, 'listing-qa-v16'], sort_keys=True).encode()).hexdigest()
     last = timestamp(previous.get('checkedAt'))
     if last and previous.get('configurationHash') == configuration_hash and 0 <= (now - last).total_seconds() < 25 * 60:
         print('Employer scan cooldown: existing evidence retained.')
@@ -260,6 +287,9 @@ def scan(root=ROOT):
             confirmed.append(dict(id=hashlib.sha256(posting['url'].encode()).hexdigest()[:16], company=posting['company'], lane=posting['lane'], remote=posting['remote'], title=posting['title'], location=posting['location'], url=posting['url'], sourceUrl=posting['api'], descriptionHash=hashlib.sha256(posting['description'].encode()).hexdigest(), excerpt=' '.join(re.sub(r'\[https?://[^\]\s]+\]', ' ', network.plain(posting['description'])).split()[:80]), fit=fit, compensation=dict(posting.get('compensation',dict(pay=[],equity=[])),checkedAt=stamp), lastConfirmedOpenAt=stamp, refreshState='Exact employer application evidence checked', publishedAt=posting['posted'], **({'employerDescription': posting['employerDescription']} if posting.get('employerDescription') else {})))
     # Search-scope changes remove excluded roles from results, without declaring closure.
     in_scope = [job for job in previous.get('jobs', []) if search_lane(dict(job, description=job.get('excerpt','')), profile) == job.get('lane','primary')]
+    # A role from an employer that is no longer configured leaves the results too.
+    configured = {board['company'] for board in boards}
+    in_scope = [job for job in in_scope if job['company'] in configured]
     if previous.get('configurationHash') != configuration_hash:
         # After a rule change, a role the new rules did not select from a completely read feed leaves the results.
         complete = {source['company'] for source in sources if source['status'] in ('Complete', 'Search complete')}

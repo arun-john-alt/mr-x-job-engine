@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-ALLOWED = {'index.html', 'styles.css', 'app.js', 'model.js', 'reader.js', 'map.js', 'favicon.svg', 'fonts/instrument-serif.woff2', 'fonts/instrument-serif-italic.woff2', 'fonts/inter.woff2', 'fonts/OFL-instrument-serif.txt', 'fonts/OFL-inter.txt', 'data/jobs.json', 'data/companies.json'}
+ALLOWED = {'index.html', 'styles.css', 'app.js', 'model.js', 'reader.js', 'map.js', 'favicon.svg', 'fonts/archivo.woff2', 'fonts/archivo-ext.woff2', 'fonts/Archivo-OFL.txt', 'data/jobs.json', 'data/companies.json'}
 LOGO = re.compile(r'logos/[a-z0-9-]+\.png')
 BLOCKED = {'email', 'phone', 'resume', 'master', 'contact', 'currentCtcLpa', 'employmentHistory', 'education', 'privateNotes'}
 

@@ -80,7 +80,7 @@ def normalize(board,row,scan):
         desc=' '.join(scan.plain(v.get('text','')) for v in sections.values() if isinstance(v,dict))
         url=f'https://jobs.smartrecruiters.com/{slug}/{ident}'
         req=row.get('refNumber','');posted=row.get('releasedDate','')
-        company=row.get('company',{}).get('name') or board['company']
+        company=board['company']
     elif kind=='ashby':
         loc='; '.join(dict.fromkeys([row.get('location','')] + [item.get('location','') for item in row.get('secondaryLocations',[]) if isinstance(item,dict)]));remote=row.get('workplaceType')=='Remote' or row.get('workplaceType') not in ('Hybrid','OnSite') and (row.get('isRemote') is True or bool(re.search(r'\bremote\b|home.based',loc+' '+str(title),re.I)) or bool(board.get('remoteOnlyEvidence')))
         desc=row.get('descriptionPlain') or scan.plain(row.get('descriptionHtml',''))

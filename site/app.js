@@ -130,7 +130,7 @@ function renderMap(pool, lane) {
   const svg = $('#map');
   const centre = FIELD.size / 2;
   const polar = (radius, degrees) => [centre + radius * Math.cos(degrees * Math.PI / 180), centre + radius * Math.sin(degrees * Math.PI / 180)];
-  const rings = [90,70,50].map(fit => `<circle class="ring" cx="${centre}" cy="${centre}" r="${radiusFor(fit)}"/><text class="ring-label" x="${centre + radiusFor(fit) - 4}" y="${centre - 5}" text-anchor="end">${fit}%</text>`).join('');
+  const rings = [90,70,50].map(fit => `<circle class="ring${fit === 90 ? ' best' : ''}" cx="${centre}" cy="${centre}" r="${radiusFor(fit)}"/><text class="ring-label" x="${centre + radiusFor(fit) - 4}" y="${centre - 5}" text-anchor="end">${fit}%</text>`).join('');
   const points = pool.map(job => ({id:job.id, title:job.title, fit:job.fit.total}));
   const spans = wedges(points);
   const spokes = spans.map(({from}) => {
@@ -141,8 +141,10 @@ function renderMap(pool, lane) {
     const [x,y] = polar(FIELD.outer + 30, (spans[index].from + spans[index].to) / 2);
     return `<text class="sector-label" x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle">${escape(sector.label)}</text>`;
   }).join('');
-  const places = layout(points);
-  const radius = FIELD.node;
+  // Marks shrink as the field fills so they keep their own space.
+  const field = {...FIELD, node:pool.length > 44 ? 12 : pool.length > 30 ? 14 : FIELD.node};
+  const places = layout(points, field);
+  const radius = field.node;
   const nodes = places.map(place => {
     const job = pool.find(item => item.id === place.id);
     const name = logoFile(job.company);
@@ -152,7 +154,7 @@ function renderMap(pool, lane) {
       : `<text>${escape(monogram(job.company))}</text>`;
     return `<g class="node${name ? '' : ' monogram'}${state}${newRoles.has(job.id) ? ' is-new' : ''}" data-node="${escape(job.id)}" data-x="${place.x}" data-y="${place.y}"><g class="node-body"><circle class="node-bg" r="${radius}"/>${mark}<circle class="node-ring" r="${radius}"/><circle class="node-flag" cx="${radius - 3}" cy="${-radius + 3}" r="4.5"/></g></g>`;
   }).join('');
-  svg.innerHTML = `<defs><clipPath id="node-clip" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath></defs><circle class="ring outer" cx="${centre}" cy="${centre}" r="${FIELD.outer + 8}"/>${rings}${spokes}${labels}<circle class="you-pulse" cx="${centre}" cy="${centre}" r="7"/><circle class="you" cx="${centre}" cy="${centre}" r="7"/><text class="you-label" x="${centre}" y="${centre + 30}" text-anchor="middle">mr.x</text>${nodes}`;
+  svg.innerHTML = `<defs><clipPath id="node-clip" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath></defs><circle class="zone" cx="${centre}" cy="${centre}" r="${FIELD.outer + 8}"/><circle class="zone mid" cx="${centre}" cy="${centre}" r="${radiusFor(70)}"/>${rings}${spokes}${labels}<circle class="you" cx="${centre}" cy="${centre}" r="30"/><circle class="you-halo" cx="${centre}" cy="${centre}" r="36"/><text class="you-label" x="${centre}" y="${centre}" text-anchor="middle" dominant-baseline="central">mr.x</text>${nodes}`;
   // Positions are set through the CSSOM (allowed by the style-src policy) so the first arrival can animate.
   const first = !mapShown.has(lane) && motion();
   mapShown.add(lane);
@@ -173,7 +175,7 @@ function renderMap(pool, lane) {
 
 function renderHero(progress, lane, undecided) {
   const hero = $('#hero');
-  const titles = {jobs:'Your next move, <em>in view.</em>', international:'The wider <em>field.</em>', saved:'The ones worth <em>a closer look.</em>', profile:'The experience behind <em>the search.</em>', sources:'Know what <em>was checked.</em>'};
+  const titles = {jobs:'Your next move, <em>in view</em>', international:'The wider <em>field</em>', saved:'The ones worth <em>a closer look</em>', profile:'The experience behind <em>the search</em>', sources:'Know what <em>was checked</em>'};
   $('#heading').innerHTML = titles[view];
   hero.classList.toggle('solo', !['jobs','international'].includes(view));
   const feeds = research.sources.length;
