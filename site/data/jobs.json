@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "candidate": "mr.x",
-  "checkedAt": "2026-12-10T09:45:42+00:00",
-  "configurationHash": "2db0292ae35fbaee90b38224ba7391ea65e5df5bfb930c471a88c20639acf02f",
+  "checkedAt": "2026-12-10T10:48:22+00:00",
+  "configurationHash": "1a89b21d9039e49c2670ecdca94d6c726512ad8fb21546c4865471cdc8e3ee04",
   "profile": {
     "name": "mr.x",
     "profileAsOf": "2026-06",
@@ -211,9 +211,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-17",
       "availability": "confirmed"
@@ -287,9 +287,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-09-08",
       "availability": "confirmed"
@@ -358,11 +358,86 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-08-19",
+      "availability": "confirmed"
+    },
+    {
+      "id": "7dafb5e9da246a99",
+      "company": "Swiggy",
+      "lane": "primary",
+      "remote": false,
+      "title": "Manager - Performance Marketing",
+      "location": "Bengaluru, KA, India",
+      "url": "https://jobs.smartrecruiters.com/Swiggy/6000000001642851",
+      "sourceUrl": "https://api.smartrecruiters.com/v1/companies/Swiggy/postings/6000000001642851",
+      "descriptionHash": "41e7d9a29625feb9a14125e20d0c1935c4c1c73dfa3e6f4693c9a4393abf4d4c",
+      "excerpt": "Swiggy is India’s leading on-demand delivery platform with a tech-first approach to logistics and a solution-first approach to consumer demands. With a presence in 500+ cities across India, partnerships with hundreds of thousands of restaurants, an employee base of over 5000, a 2 lakh+ strong independent fleet of Delivery Executives, we deliver unparalleled convenience driven by continuous innovation. Built on the back of robust ML technology and fuelled by terabytes of data processed every day, Swiggy offers a fast, seamless",
+      "fit": {
+        "total": 82,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 20,
+            "evidence": "Paid acquisition, Commercial strategy, Measurement, Leadership"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (performance marketing)"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 12,
+            "evidence": "Google Ads, DV360, Meta Ads"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: not stated"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bengaluru, KA, India"
+          }
+        ],
+        "supported": [
+          "Paid acquisition",
+          "Commercial strategy",
+          "Measurement",
+          "Leadership",
+          "Google Ads",
+          "DV360",
+          "Meta Ads"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T10:48:22+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-12-10",
       "availability": "confirmed"
     },
     {
@@ -429,9 +504,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-07-06",
       "availability": "confirmed"
@@ -502,9 +577,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2025-08-04",
       "employerDescription": {
@@ -590,9 +665,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-09",
       "availability": "confirmed"
@@ -663,9 +738,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-09-24",
       "availability": "confirmed"
@@ -736,9 +811,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-09",
       "availability": "confirmed"
@@ -809,9 +884,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-09-25",
       "availability": "confirmed"
@@ -882,9 +957,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-01",
       "availability": "confirmed"
@@ -957,9 +1032,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-06-23",
       "availability": "confirmed"
@@ -1030,9 +1105,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-09",
       "availability": "confirmed"
@@ -1101,9 +1176,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-02",
       "availability": "confirmed"
@@ -1174,9 +1249,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-07",
       "availability": "confirmed"
@@ -1247,9 +1322,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-03",
       "availability": "confirmed"
@@ -1323,9 +1398,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-07",
       "availability": "confirmed"
@@ -1395,9 +1470,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-10",
       "availability": "confirmed"
@@ -1465,9 +1540,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-14",
       "availability": "confirmed"
@@ -1537,9 +1612,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-03",
       "availability": "confirmed"
@@ -1609,9 +1684,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-30",
       "availability": "confirmed"
@@ -1681,9 +1756,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-26",
       "availability": "confirmed"
@@ -1753,9 +1828,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-18",
       "availability": "confirmed"
@@ -1826,9 +1901,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-20",
       "availability": "confirmed"
@@ -1903,9 +1978,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-13",
       "availability": "confirmed"
@@ -1978,9 +2053,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-19",
       "availability": "confirmed"
@@ -2052,9 +2127,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-05-20",
       "availability": "confirmed"
@@ -2124,9 +2199,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-01",
       "availability": "confirmed"
@@ -2197,9 +2272,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-07-13",
       "availability": "confirmed"
@@ -2266,9 +2341,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-07-27",
       "availability": "confirmed"
@@ -2339,9 +2414,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-07",
       "availability": "confirmed"
@@ -2411,9 +2486,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-17",
       "availability": "confirmed"
@@ -2479,9 +2554,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-08",
       "availability": "confirmed"
@@ -2548,9 +2623,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-11",
       "availability": "confirmed"
@@ -2623,9 +2698,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-03",
       "availability": "confirmed"
@@ -2694,9 +2769,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-30",
       "availability": "confirmed"
@@ -2766,11 +2841,82 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2025-10-24",
+      "availability": "confirmed"
+    },
+    {
+      "id": "df7f285f03da2985",
+      "company": "Freshworks",
+      "lane": "primary",
+      "remote": false,
+      "title": "Lead - Product Marketing",
+      "location": "Chennai, , India",
+      "url": "https://jobs.smartrecruiters.com/Freshworks/744000147910359",
+      "sourceUrl": "https://api.smartrecruiters.com/v1/companies/Freshworks/postings/744000147910359",
+      "descriptionHash": "93b05333cc81890ee604b390b646642120653e0a11241aae997ae4d8871d838a",
+      "excerpt": "Organizations everywhere struggle under the crushing costs and complexities of “solutions” that promise to simplify their lives. To create a better experience for their customers and employees. To help them grow. Software is a choice that can make or break a business. Create better or worse experiences. Propel or throttle growth. Business software has become a blocker instead of ways to get work done. There’s another option. Freshworks. With a fresh vision for how the world works. At Freshworks, we",
+      "fit": {
+        "total": 61,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 15,
+            "evidence": "Demand and lifecycle, Commercial strategy, Leadership"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 6,
+            "evidence": "The listing names no specific tools; neutral"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 7 to 9 years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Chennai, , India"
+          }
+        ],
+        "supported": [
+          "Demand and lifecycle",
+          "Commercial strategy",
+          "Leadership"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T10:48:22+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-09-07",
       "availability": "confirmed"
     },
     {
@@ -2837,9 +2983,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-17",
       "availability": "confirmed"
@@ -2909,11 +3055,84 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-16",
+      "availability": "confirmed"
+    },
+    {
+      "id": "c9e9f0dc98023b4f",
+      "company": "Weave",
+      "lane": "primary",
+      "remote": true,
+      "title": "Product Marketing Manager",
+      "location": "India (fully remote India)",
+      "url": "https://jobs.ashbyhq.com/weave/985f788d-aaab-41dd-9680-127a35967479",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/weave?includeCompensation=true",
+      "descriptionHash": "c27487bbd5ca0e64bfa82397aaf0f562a6e92737f47b87c21a97e08df6406fff",
+      "excerpt": "We are seeking a strategic, data-driven Product Marketing Manager to own the inbound and growth product marketing strategy for Weave’s AI-powered healthcare solutions. This role will be the expert on Weave’s key verticals, map out their unique workflows, and translate our value proposition into accelerated pipeline and revenue - This position will be remote - India - Reports to: Director, Product Marketing WHAT YOU WILL OWN The duties and responsibilities of the role. - Market Research & Insights: Proven experience",
+      "fit": {
+        "total": 60,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 20,
+            "evidence": "Demand and lifecycle, Commercial strategy, Measurement, Leadership"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 0,
+            "evidence": "Named tools are not established by the CV"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 3 to 8 years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "India (fully remote India)"
+          }
+        ],
+        "supported": [
+          "Demand and lifecycle",
+          "Commercial strategy",
+          "Measurement",
+          "Leadership"
+        ],
+        "gaps": [
+          "Asks for amplitude, mixpanel; not established by the CV",
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T10:48:22+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-12-10",
       "availability": "confirmed"
     },
     {
@@ -2981,9 +3200,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-28",
       "availability": "confirmed"
@@ -3054,11 +3273,82 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-26",
+      "availability": "confirmed"
+    },
+    {
+      "id": "f14fba65be0ec993",
+      "company": "ImagineArt",
+      "lane": "primary",
+      "remote": true,
+      "title": "SEO Lead",
+      "location": "India (fully remote India)",
+      "url": "https://jobs.ashbyhq.com/imagineart/900fdc22-08ee-4803-bd4f-a03f2f691276",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/imagineart?includeCompensation=true",
+      "descriptionHash": "23015d759ad96a30a9588292cd8cbbe9ce9a6de8c2e7b11583be372e6b6e783a",
+      "excerpt": "Job Title: SEO Lead Department: Growth Location: On-Site, H-12, NSTP, Islamabad About ImagineArt We're redefining how the world creates and designs. ImagineArt is one of the fastest-growing GenAI companies in the world. We've scaled faster than most funded startups, with zero outside funding. - 100M+ social impressions - Built and shipped our own image generation model, now ranked #3 globally for photo realism No funding. No shortcuts. Just a sharp, driven team building one of the strongest GenAI products in",
+      "fit": {
+        "total": 56,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 5,
+            "evidence": "Organic acquisition"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (seo)"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 4,
+            "evidence": "SEO research"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 12,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 3 to 5 years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "India (fully remote India)"
+          }
+        ],
+        "supported": [
+          "Organic acquisition",
+          "SEO research"
+        ],
+        "gaps": [
+          "Advertised range tops out at 5 years; the role may sit below the confirmed manager-level scope",
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T10:48:22+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-11-02",
       "availability": "confirmed"
     },
     {
@@ -3125,9 +3415,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-17",
       "availability": "confirmed"
@@ -3196,9 +3486,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-06-03",
       "availability": "confirmed"
@@ -3268,9 +3558,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-06-05",
       "availability": "confirmed"
@@ -3335,9 +3625,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-30",
       "availability": "confirmed"
@@ -3406,9 +3696,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-03",
       "availability": "confirmed"
@@ -3477,9 +3767,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-03",
       "availability": "confirmed"
@@ -3548,9 +3838,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-20",
       "availability": "confirmed"
@@ -3619,9 +3909,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-07-05",
       "availability": "confirmed"
@@ -3689,9 +3979,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-19",
       "availability": "confirmed"
@@ -3764,9 +4054,9 @@
             "evidence": "opportunity to participate in our equity incentive plan."
           }
         ],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-03",
       "availability": "confirmed"
@@ -3834,9 +4124,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-07",
       "employerDescription": {
@@ -3857,6 +4147,78 @@
           ]
         ]
       },
+      "availability": "confirmed"
+    },
+    {
+      "id": "8434490dc370ed46",
+      "company": "Rwazi",
+      "lane": "international",
+      "remote": true,
+      "title": "Supply and Acquisition Lead",
+      "location": "Global (Remote)",
+      "url": "https://jobs.ashbyhq.com/rwazi/80746e2e-8e5c-4c43-aa5c-cca211c169c5",
+      "sourceUrl": "https://api.ashbyhq.com/posting-api/job-board/rwazi?includeCompensation=true",
+      "descriptionHash": "195ea9e8b5de42dd46610f25a8515f66ff784cf8d62c92a1233e9d3b0595d940",
+      "excerpt": "Full-time · Global (Remote) · Reports to: Head of Supply and Delivery WHERE THIS ROLE SITS Every dataset Rwazi sells is captured by people: verified, consenting contributors and supply partners on Rwazi Supply. This role brings them in. You own acquisition across our priority hubs in Latin America, Africa and Southeast Asia, through paid channels, communities, partners and workplaces. THE MANDATE Grow the number of contributors who complete paid work, at a falling cost. A sign-up is where the funnel",
+      "fit": {
+        "total": 48,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 10,
+            "evidence": "Paid acquisition, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 0,
+            "evidence": "Named tools are not established by the CV"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 5+ years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 8,
+            "evidence": "Global (Remote)"
+          }
+        ],
+        "supported": [
+          "Paid acquisition",
+          "Measurement"
+        ],
+        "gaps": [
+          "Asks for creative testing; not established by the CV",
+          "People-management responsibility is not established in this description",
+          "Worldwide/APAC remote scope is stated; confirm India engagement, working hours and location-specific pay before pursuing"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T10:48:22+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-12-07",
       "availability": "confirmed"
     },
     {
@@ -3919,9 +4281,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-17",
       "availability": "confirmed"
@@ -3990,9 +4352,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T09:45:42+00:00"
+        "checkedAt": "2026-12-10T10:48:22+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T09:45:42+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T10:48:22+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-17",
       "availability": "confirmed"
@@ -4005,8 +4367,8 @@
       "slug": "Freshworks",
       "status": "Complete",
       "examined": 23,
-      "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "relevant": 1,
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "MicroStrategy",
@@ -4015,7 +4377,7 @@
       "status": "Complete",
       "examined": 9,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "OpenObserve",
@@ -4024,7 +4386,7 @@
       "status": "Complete",
       "examined": 8,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "YipitData",
@@ -4033,7 +4395,7 @@
       "status": "Complete",
       "examined": 42,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Plane",
@@ -4042,7 +4404,7 @@
       "status": "Complete",
       "examined": 36,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "PostHog",
@@ -4051,16 +4413,16 @@
       "status": "Complete",
       "examined": 11,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Supabase",
       "kind": "ashby",
       "slug": "supabase",
       "status": "Complete",
-      "examined": 80,
+      "examined": 81,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "n8n",
@@ -4069,7 +4431,7 @@
       "status": "Complete",
       "examined": 82,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Zapier",
@@ -4078,7 +4440,7 @@
       "status": "Complete",
       "examined": 6,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Zuora",
@@ -4087,16 +4449,16 @@
       "status": "Complete",
       "examined": 44,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Zscaler",
       "kind": "greenhouse",
       "slug": "zscaler",
       "status": "Complete",
-      "examined": 355,
+      "examined": 354,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Rubrik",
@@ -4105,7 +4467,7 @@
       "status": "Complete",
       "examined": 233,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Netskope",
@@ -4114,7 +4476,7 @@
       "status": "Complete",
       "examined": 139,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Canonical",
@@ -4123,7 +4485,7 @@
       "status": "Complete",
       "examined": 319,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Samsara",
@@ -4132,7 +4494,7 @@
       "status": "Complete",
       "examined": 313,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "ImagineArt",
@@ -4140,17 +4502,17 @@
       "slug": "imagineart",
       "status": "Complete",
       "examined": 27,
-      "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "relevant": 2,
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Weave",
       "kind": "ashby",
       "slug": "weave",
       "status": "Complete",
-      "examined": 24,
-      "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "examined": 25,
+      "relevant": 1,
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Kantiv",
@@ -4159,7 +4521,7 @@
       "status": "Complete",
       "examined": 4,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Spector.ai",
@@ -4168,7 +4530,7 @@
       "status": "Complete",
       "examined": 7,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "UiPath",
@@ -4177,7 +4539,7 @@
       "status": "Complete",
       "examined": 103,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Xsolla",
@@ -4186,7 +4548,7 @@
       "status": "Complete",
       "examined": 179,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Interview Kickstart",
@@ -4195,7 +4557,7 @@
       "status": "Complete",
       "examined": 11,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Bolna AI",
@@ -4204,7 +4566,7 @@
       "status": "Complete",
       "examined": 10,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Freehand",
@@ -4213,7 +4575,7 @@
       "status": "Complete",
       "examined": 14,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Glomopay",
@@ -4222,7 +4584,7 @@
       "status": "Complete",
       "examined": 9,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Konovo",
@@ -4231,7 +4593,7 @@
       "status": "Complete",
       "examined": 26,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Plotline",
@@ -4240,7 +4602,7 @@
       "status": "Complete",
       "examined": 16,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Sprinto",
@@ -4249,7 +4611,7 @@
       "status": "Complete",
       "examined": 23,
       "relevant": 3,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Sarvam",
@@ -4258,7 +4620,7 @@
       "status": "Complete",
       "examined": 48,
       "relevant": 5,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Portcast",
@@ -4267,7 +4629,7 @@
       "status": "Complete",
       "examined": 5,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Almabase",
@@ -4276,16 +4638,16 @@
       "status": "Complete",
       "examined": 2,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "JumpCloud",
       "kind": "lever",
       "slug": "jumpcloud",
       "status": "Complete",
-      "examined": 32,
+      "examined": 30,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Whippy",
@@ -4294,7 +4656,7 @@
       "status": "Complete",
       "examined": 25,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Rwazi",
@@ -4302,8 +4664,8 @@
       "slug": "rwazi",
       "status": "Complete",
       "examined": 23,
-      "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "relevant": 2,
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "RevenueCat",
@@ -4312,7 +4674,7 @@
       "status": "Complete",
       "examined": 9,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Future Media",
@@ -4321,7 +4683,7 @@
       "status": "Complete",
       "examined": 5,
       "relevant": 4,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Percona",
@@ -4330,7 +4692,7 @@
       "status": "Complete",
       "examined": 13,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Drivetrain",
@@ -4339,7 +4701,7 @@
       "status": "Complete",
       "examined": 37,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "HighLevel",
@@ -4348,7 +4710,7 @@
       "status": "Complete",
       "examined": 84,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Chapters",
@@ -4357,7 +4719,7 @@
       "status": "Complete",
       "examined": 6,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Moxie",
@@ -4366,16 +4728,16 @@
       "status": "Complete",
       "examined": 6,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "OpenAI",
       "kind": "ashby",
       "slug": "openai",
       "status": "Complete",
-      "examined": 882,
+      "examined": 883,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Anthropic",
@@ -4384,16 +4746,16 @@
       "status": "Complete",
       "examined": 690,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Cloudflare",
       "kind": "greenhouse",
       "slug": "cloudflare",
       "status": "Complete",
-      "examined": 547,
+      "examined": 548,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Notion",
@@ -4402,7 +4764,7 @@
       "status": "Complete",
       "examined": 170,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Vercel",
@@ -4411,7 +4773,7 @@
       "status": "Complete",
       "examined": 79,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Figma",
@@ -4420,16 +4782,16 @@
       "status": "Complete",
       "examined": 147,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Databricks",
       "kind": "greenhouse",
       "slug": "databricks",
       "status": "Complete",
-      "examined": 819,
+      "examined": 821,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "MongoDB",
@@ -4438,7 +4800,7 @@
       "status": "Complete",
       "examined": 442,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "GitLab",
@@ -4447,7 +4809,7 @@
       "status": "Complete",
       "examined": 231,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Grafana Labs",
@@ -4456,16 +4818,16 @@
       "status": "Complete",
       "examined": 127,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Elastic",
       "kind": "greenhouse",
       "slug": "elastic",
       "status": "Complete",
-      "examined": 350,
+      "examined": 352,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Rocketlane",
@@ -4474,7 +4836,7 @@
       "status": "Complete",
       "examined": 37,
       "relevant": 2,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "InMobi",
@@ -4483,16 +4845,16 @@
       "status": "Complete",
       "examined": 68,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Datadog",
       "kind": "greenhouse",
       "slug": "datadog",
       "status": "Complete",
-      "examined": 389,
+      "examined": 388,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "HighRadius",
@@ -4501,7 +4863,7 @@
       "status": "Complete",
       "examined": 63,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Okta",
@@ -4510,7 +4872,7 @@
       "status": "Complete",
       "examined": 349,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Groww",
@@ -4519,7 +4881,7 @@
       "status": "Complete",
       "examined": 11,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Celonis",
@@ -4528,7 +4890,7 @@
       "status": "Complete",
       "examined": 244,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "6sense",
@@ -4537,7 +4899,7 @@
       "status": "Complete",
       "examined": 38,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "ZoomInfo",
@@ -4546,25 +4908,25 @@
       "status": "Complete",
       "examined": 89,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Twilio",
       "kind": "greenhouse",
       "slug": "twilio",
       "status": "Complete",
-      "examined": 110,
+      "examined": 109,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Truecaller",
       "kind": "greenhouse",
       "slug": "truecaller",
       "status": "Complete",
-      "examined": 36,
+      "examined": 35,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Glance",
@@ -4573,16 +4935,16 @@
       "status": "Complete",
       "examined": 23,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Observe.AI",
       "kind": "greenhouse",
       "slug": "observeai",
       "status": "Complete",
-      "examined": 10,
+      "examined": 9,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Toast",
@@ -4591,7 +4953,7 @@
       "status": "Complete",
       "examined": 275,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Stripe",
@@ -4600,7 +4962,7 @@
       "status": "Complete",
       "examined": 738,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Coinbase",
@@ -4609,7 +4971,7 @@
       "status": "Complete",
       "examined": 254,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "New Relic",
@@ -4618,7 +4980,7 @@
       "status": "Complete",
       "examined": 40,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Razorpay",
@@ -4627,7 +4989,7 @@
       "status": "Complete",
       "examined": 21,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Harness",
@@ -4636,7 +4998,7 @@
       "status": "Complete",
       "examined": 61,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Druva",
@@ -4645,7 +5007,7 @@
       "status": "Complete",
       "examined": 16,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Sumo Logic",
@@ -4654,16 +5016,16 @@
       "status": "Complete",
       "examined": 28,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Meesho",
       "kind": "lever",
       "slug": "meesho",
       "status": "Complete",
-      "examined": 63,
+      "examined": 62,
       "relevant": 2,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Hevo Data",
@@ -4672,7 +5034,7 @@
       "status": "Complete",
       "examined": 41,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Zeta",
@@ -4681,16 +5043,16 @@
       "status": "Complete",
       "examined": 36,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "CRED",
       "kind": "lever",
       "slug": "cred",
       "status": "Complete",
-      "examined": 8,
+      "examined": 7,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Mindtickle",
@@ -4699,7 +5061,7 @@
       "status": "Complete",
       "examined": 17,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Paytm",
@@ -4708,7 +5070,7 @@
       "status": "Complete",
       "examined": 189,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "FamPay",
@@ -4717,7 +5079,7 @@
       "status": "Complete",
       "examined": 8,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Tekion",
@@ -4726,7 +5088,7 @@
       "status": "Complete",
       "examined": 81,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Atlan",
@@ -4735,7 +5097,7 @@
       "status": "Complete",
       "examined": 9,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "SpotDraft",
@@ -4744,7 +5106,7 @@
       "status": "Complete",
       "examined": 11,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "G2",
@@ -4753,7 +5115,7 @@
       "status": "Complete",
       "examined": 43,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Airwallex",
@@ -4762,7 +5124,7 @@
       "status": "Complete",
       "examined": 527,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Bureau",
@@ -4771,7 +5133,7 @@
       "status": "Complete",
       "examined": 18,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Reo.Dev",
@@ -4779,8 +5141,8 @@
       "slug": "reo-dev",
       "status": "Complete",
       "examined": 10,
-      "relevant": 2,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "relevant": 3,
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "CertifyOS",
@@ -4789,7 +5151,7 @@
       "status": "Complete",
       "examined": 23,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Riveron",
@@ -4798,16 +5160,16 @@
       "status": "Complete",
       "examined": 60,
       "relevant": 4,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Meraki Labs",
       "kind": "ashby",
       "slug": "Meraki-Labs",
       "status": "Complete",
-      "examined": 15,
+      "examined": 16,
       "relevant": 2,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Axelera AI",
@@ -4816,7 +5178,7 @@
       "status": "Complete",
       "examined": 18,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Omniscient Digital",
@@ -4825,7 +5187,7 @@
       "status": "Complete",
       "examined": 7,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Oyster",
@@ -4834,7 +5196,7 @@
       "status": "Complete",
       "examined": 15,
       "relevant": 0,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Kenko AI",
@@ -4843,7 +5205,7 @@
       "status": "Complete",
       "examined": 5,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Gushwork",
@@ -4852,7 +5214,7 @@
       "status": "Complete",
       "examined": 12,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Findem",
@@ -4861,7 +5223,7 @@
       "status": "Complete",
       "examined": 6,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Brillio",
@@ -4870,7 +5232,7 @@
       "status": "Complete",
       "examined": 197,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Blood",
@@ -4879,7 +5241,7 @@
       "status": "Complete",
       "examined": 8,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Mitsogo",
@@ -4888,7 +5250,7 @@
       "status": "Complete",
       "examined": 39,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Emergent Labs",
@@ -4897,7 +5259,7 @@
       "status": "Complete",
       "examined": 25,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Ethos Life",
@@ -4906,34 +5268,34 @@
       "status": "Complete",
       "examined": 70,
       "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "PhonePe",
       "kind": "smart",
       "slug": "PHONEPELIMITED",
       "status": "Complete",
-      "examined": 177,
+      "examined": 178,
       "relevant": 3,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Bosch Group",
       "kind": "smart",
       "slug": "BoschGroup",
       "status": "Complete",
-      "examined": 663,
+      "examined": 660,
       "relevant": 2,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     },
     {
       "company": "Swiggy",
       "kind": "smart",
       "slug": "Swiggy",
       "status": "Complete",
-      "examined": 135,
-      "relevant": 1,
-      "checkedAt": "2026-12-10T09:45:42+00:00"
+      "examined": 131,
+      "relevant": 2,
+      "checkedAt": "2026-12-10T10:48:22+00:00"
     }
   ],
   "observations": [
@@ -5104,10 +5466,16 @@
       "confirmed": 45,
       "internationalConfirmed": 8,
       "sourceFailures": 0
+    },
+    {
+      "checkedAt": "2026-12-10T10:48:22+00:00",
+      "confirmed": 49,
+      "internationalConfirmed": 9,
+      "sourceFailures": 0
     }
   ],
-  "confirmedCount": 45,
-  "internationalConfirmedCount": 8,
+  "confirmedCount": 49,
+  "internationalConfirmedCount": 9,
   "paidSearchCalls": 0,
   "scanDateIst": "2026-12-10"
 }

@@ -127,7 +127,7 @@ Every configured employer has a logo in `site/logos/`, enforced by a test. `scri
 
 ### Role rows
 
-Logo, title, a meta line (company, location, posting age), a quiet line of overlap, published pay and the first thing to check in vermilion, then the score with a six-segment strip (one segment per match component, as wide as its weight, filled by its points), then Pass and Save. The whole row opens the role file; Pass and Save keep their own targets.
+Kept to what is needed to decide whether to open a role. Logo; employer name above the title; one line of short facts (first city, "+1" for further places, "Remote", posting age as "23d ago", published pay); at most one caution with a warning icon, on a single line, with "+2" when more exist. The score is a bare number. Pass and Save follow. Overlap, the per-component strip, equity, the full location and every other check live in the review card and the role file. The whole row opens the role file; Pass and Save keep their own targets.
 
 ### Review deck
 

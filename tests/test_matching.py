@@ -29,7 +29,7 @@ class MatchingTests(unittest.TestCase):
     def test_manager_and_higher_scope(self):
         for title in ['Digital Marketing Manager', 'Senior Marketing Manager', 'Head of Marketing', 'Head of Growth', 'Marketing Director', 'VP Marketing', 'Chief Marketing Officer', 'Organic Growth Manager']:
             self.assertTrue(eligible(title, 'Bengaluru', description(), PROFILE), title)
-        for title in ['Performance Marketing Analyst', 'Marketing Associate', 'Lead - Product Marketing', 'Assistant Marketing Manager', 'SEO Specialist']:
+        for title in ['Performance Marketing Analyst', 'Marketing Associate', 'Lead Generation Specialist', 'Assistant Marketing Manager', 'SEO Specialist']:
             self.assertFalse(eligible(title, 'Bengaluru', description(), PROFILE), title)
 
     def test_marketing_titles_do_not_admit_product_management(self):
@@ -104,6 +104,12 @@ class MatchingTests(unittest.TestCase):
         for text in ['Remote, open to candidates in the United States or Latin America.', 'You must be able to work US Eastern hours.']:
             self.assertIsNone(search_lane(dict(common, description=description(text)), PROFILE), text)
         self.assertEqual(search_lane(dict(common, description=description('Open to candidates in India, Europe and the Americas.')), PROFILE), 'international')
+
+    def test_lead_titles_count_as_manager_level(self):
+        for title in ['Lead - Product Marketing', 'SEO Lead', 'Growth Marketing Lead']:
+            self.assertTrue(eligible(title, 'Chennai', description(), PROFILE), title)
+        for title in ['Lead Generation Executive', 'Lead - Account Management - Paid Search', 'Tech Lead, Growth']:
+            self.assertFalse(eligible(title, 'Chennai', description(), PROFILE), title)
 
     def test_time_zone_band_must_include_india(self):
         base = 'Lead marketing for a software company. ' * 30

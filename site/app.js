@@ -1,4 +1,4 @@
-import {isFresh, visibleJobs, loadSaved, reliability, availabilityNotice, postedLabel, newSinceLastVisit, loadPassed, triageProgress, decide} from './model.js';
+import {isFresh, visibleJobs, loadSaved, reliability, availabilityNotice, postedLabel, postedTime, newSinceLastVisit, loadPassed, triageProgress, decide} from './model.js';
 import {loadListing, safeDescription, clearReaderCache, ListingUnavailableError} from './reader.js';
 import {SECTORS, FIELD, radiusFor, layout, wedges} from './map.js';
 
@@ -115,14 +115,33 @@ function decisionButtons(job, allowPass = true) {
   return `<span class="decision">${passButton}<button class="save" data-save="${escape(job.id)}" aria-pressed="${isSaved}" aria-label="${isSaved ? 'Unsave' : 'Save'} ${name}">${isSaved ? 'Saved' : 'Save'}</button></span>`;
 }
 
+// Short forms for the list; the role file keeps the employer's full wording.
+function shortPlace(location) {
+  const places = String(location || '').split(';').map(part => part.replace(/\(.*?\)/g, '').split(',')[0].trim()).filter(Boolean);
+  const remote = /remote/i.test(location) && !/remote/i.test(places[0] || '');
+  return `${places[0] || 'Location not stated'}${places.length > 1 ? ` +${places.length - 1}` : ''}${remote ? ' · Remote' : ''}`;
+}
+
+function shortAge(job) {
+  const time = postedTime(job);
+  if (time === null) return '';
+  const days = Math.max(0, Math.floor((Date.now() - time) / 86400000));
+  return days === 0 ? 'Today' : days < 60 ? `${days}d ago` : `${Math.round(days / 30)}mo ago`;
+}
+
 function row(job) {
   const isSaved = Boolean(saved[job.id]);
   const isPassed = !isSaved && Boolean(passed[job.id]);
   const notice = availabilityNotice(job, readerStates.get(job.id)?.unavailable);
   const tag = isPassed ? '<span class="tag">Passed</span>' : newRoles.has(job.id) ? '<span class="tag new-tag">New</span>' : '';
-  const scope = view === 'saved' && job.lane === 'international' ? ' · Global remote' : '';
-  const equity = (job.compensation?.equity || []).map(item => `<span class="tag equity-tag">${escape(item.label)}</span>`).join('');
-  return `<article class="row${isPassed ? ' is-passed' : ''}" id="role-${escape(job.id)}" data-job-id="${escape(job.id)}">${logo(job.company)}<div class="row-main"><p class="availability-note" role="status"${notice ? '' : ' hidden'}>${escape(notice)}</p><h3><button class="role-open" data-open="${escape(job.id)}" aria-haspopup="dialog" aria-label="Open ${escape(job.title)} at ${escape(job.company)}">${escape(job.title)}</button>${tag}${equity}</h3><p class="row-meta"><b>${escape(job.company)}</b> · ${escape(job.location)}${scope} · ${escape(postedLabel(job))}</p><p class="row-why">${escape(job.fit.supported.slice(0,3).join(' · ') || 'Review the match evidence')}${job.compensation?.pay?.length ? ` · Pay: ${escape(job.compensation.pay.join(' · '))}` : ''}${job.fit.gaps[0] ? ` · <span class="check">Check: ${escape(job.fit.gaps[0])}</span>` : ''}</p></div><div class="row-fit"><span class="score">${escape(job.fit.total)}<small>%<span> match</span></small></span>${strip(job)}</div>${decisionButtons(job, view !== 'saved')}</article>`;
+  const scope = view === 'saved' && job.lane === 'international' ? 'Global remote' : '';
+  const pay = job.compensation?.pay?.length ? job.compensation.pay.join(' · ') : '';
+  const meta = [shortPlace(job.location), scope, shortAge(job), pay].filter(Boolean).map(escape).join(' · ');
+  const check = job.fit.gaps[0];
+  const more = job.fit.gaps.length - 1;
+  // One line of caution at most; overlap, the breakdown and the rest of the checks live in the role file.
+  const note = check ? `<p class="row-check" title="${escape(check)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 3 20h18zM12 10v5M12 17.5v.5"/></svg><span>${escape(check)}</span>${more > 0 ? `<b>+${more}</b>` : ''}</p>` : '';
+  return `<article class="row${isPassed ? ' is-passed' : ''}" id="role-${escape(job.id)}" data-job-id="${escape(job.id)}">${logo(job.company)}<div class="row-main"><p class="availability-note" role="status"${notice ? '' : ' hidden'}>${escape(notice)}</p><p class="row-company">${escape(job.company)}${tag}</p><h3><button class="role-open" data-open="${escape(job.id)}" aria-haspopup="dialog" aria-label="Open ${escape(job.title)} at ${escape(job.company)}">${escape(job.title)}</button></h3><p class="row-meta">${meta}</p>${note}</div><div class="row-fit"><span class="score" aria-label="${escape(job.fit.total)} percent evidence match">${escape(job.fit.total)}<small>%</small></span></div>${decisionButtons(job, view !== 'saved')}</article>`;
 }
 
 /* The field */
