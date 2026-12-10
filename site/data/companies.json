@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "reviewedAt": "2026-12-07T14:19:23+00:00",
   "newsWindowDays": 90,
-  "methodology": "Manual public-source review. News window: 8 September to 7 December 2026. Older context is dated separately. Financial estimates, employer claims and anonymous employee reviews are labelled. Review snapshots may be indexed or cached, are self-selected and may not represent the India or marketing team. Missing reports do not establish safety or absence of layoffs. Company research does not affect evidence-match percentages. Hourly vacancy scans do not refresh this research.",
+  "methodology": "Manual public-source review. Each employer shows its own review date; recent news covers the 90 days before that date and older context is dated separately. Financial estimates, employer claims and anonymous employee reviews are labelled. Review ratings are public snapshots, may be cached, are self-selected and may not represent the India or marketing team. Missing reports do not establish safety or absence of layoffs. Company research does not affect evidence-match percentages. Hourly vacancy scans do not refresh this research.",
   "companies": {
     "Almabase": {
       "facts": [
@@ -837,6 +837,2727 @@
         }
       ],
       "news": []
+    },
+    "2070Health": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "2070 Health describes itself as India's first healthcare venture studio: it ideates, staffs, launches and scales patient-centric healthcare companies using shared clinical, technology, talent, marketing and finance teams. It is linked to the investor W Health Ventures.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "2070 Health website",
+              "url": "https://2070health.com"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "No public revenue figure for 2070 Health was found in this review.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "Raised US$30 million in seed funding from W Health Ventures, reported in June 2023; no newer round for the studio itself was found. W Health Ventures, which builds companies with 2070 Health, was reported in September 2026 to have closed its Fund II at INR 700 crore.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "YourStory, June 2023",
+              "url": "https://yourstory.com/2023/06/healthcare-venture-studio-2070-health-seed-funding-w-health-ventures"
+            },
+            {
+              "label": "YourStory, September 2026",
+              "url": "https://yourstory.com/2026/09/w-health-ventures-closes-fund-ii-at-rs-700-crore"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "The studio's website lists four companies it has built: Elevate Now (2022, weight loss), Nivaan Care (2023, pain clinics), Reveal Healthtech (2023, tech services for US healthcare) and BabyMD (2024, paediatric care). It publishes no patient, revenue or headcount numbers.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "2070 Health website",
+              "url": "https://2070health.com"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "No Glassdoor or AmbitionBox company rating for 2070 Health was found; only a few individual Glassdoor interview posts exist. Similar-sounding listings (for example 2050 Healthcare) are different companies.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": []
+    },
+    "A2MAC1": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "A2MAC1 sells competitive benchmarking and costing services, mainly to the automotive industry: teardown-based benchmarking data, costing libraries and software, and technology trend analysis. Its site names customers such as GM, Ford, Renault and Stellantis.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "A2MAC1 website",
+              "url": "https://www.a2mac1.com"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "The only sourced figure found is old: turnover of more than EUR 35 million at the time of the 2017 buyout by Five Arrows. No current revenue figure was found.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "Alantra deal page (2017 transaction)",
+              "url": "https://www.alantra.com/ib-transaction/five-arrows-principal-investments-buy-side-advisory-a2mac1/"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Private-equity owned, not venture funded. Providence Equity Partners agreed in November 2022 to buy the company from Five Arrows, which reinvested alongside management; the deal value was reported, not confirmed, at up to EUR 1.4 billion.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "Unquote, Providence deal",
+              "url": "https://www.unquote.com/france/official-record/3028137/providence-to-close-a2mac1-deal-in-1q23-five-arrows-reinvests"
+            },
+            {
+              "label": "PE Insights",
+              "url": "https://pe-insights.com/providence-seals-investment-in-five-arrows-a2mac1-company-believed-to-be-valued-at-up-to-e1-4bn/"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "On 18 June 2026 A2MAC1 signed a binding agreement to acquire Tset, a Vienna-based cost engineering software firm, with completion expected in Q3 2026. No report confirming completion was found in this review.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "AutoGuide India, 18 June 2026",
+              "url": "https://www.autoguideindia.com/world-news/a2mac1-acquires-tset-ai-powered-costing-intelligence/"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 3.5 out of 5 from 62 reviews on its main site (another country page shows 110 reviews); the sample is global, not India-specific. Reviewers praise the automotive work and international teams; the main concern is leadership and management, with several sharply critical reviews in 2023 and 2024.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor A2MAC1 reviews",
+              "url": "https://www.glassdoor.com/Reviews/A2MAC1-Reviews-E456374.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": []
+    },
+    "Apna": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Apna runs a jobs and hiring platform in India for job seekers and recruiters, with AI interview and calling tools for employers. In October 2025 it launched Blue Machines, an enterprise voice AI platform.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Entrackr on Blue Machines",
+              "url": "https://entrackr.com/snippets/apnaco-expands-into-voice-ai-with-bluemachinesai-sees-fast-enterprise-ai-adoption-10561621"
+            },
+            {
+              "label": "The Week (PTI), 14 October 2025",
+              "url": "https://www.theweek.in/wire-updates/business/2025/10/14/dcm33-biz-briefs.html"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "FY25 operating revenue was reported at INR 122 crore, down 4% from INR 127.7 crore in FY24, with a consolidated net loss of INR 50.1 crore. Inc42's data page shows total revenue including other income of INR 144.1 crore.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Inc42, 24 October 2025",
+              "url": "https://inc42.com/buzz/apna-narrows-fy25-loss-to-inr-50-cr-even-as-revenue-dips"
+            },
+            {
+              "label": "Inc42 financials page",
+              "url": "https://inc42.com/company/apna/financials/"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Last reported round was a US$100 million Series C led by Tiger Global in September 2021, at a valuation of about US$1.1 billion. No newer round was found in this review.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "Entrepreneur India",
+              "url": "https://www.entrepreneur.com/en-in/finance/apnaturns-unicornsecures-100-mn-series-c-funding-led-by/385902"
+            },
+            {
+              "label": "Fortune, 16 September 2021",
+              "url": "https://fortune.com/2021/09/16/apna-startup-india-digital-jobs-hiring-unicorn-covid-recovery/"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "Core operating revenue fell 4% in FY25. In October 2025 Apna said its Blue Machines voice AI platform signed more than US$6 million of enterprise contracts within 45 days of launch; that figure is the company's own and is not audited.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "Entrackr on Blue Machines",
+              "url": "https://entrackr.com/snippets/apnaco-expands-into-voice-ai-with-bluemachinesai-sees-fast-enterprise-ai-adoption-10561621"
+            },
+            {
+              "label": "Inc42, 24 October 2025",
+              "url": "https://inc42.com/buzz/apna-narrows-fy25-loss-to-inr-50-cr-even-as-revenue-dips"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "AmbitionBox shows 3.1 out of 5 from about 197 reviews, below its industry average. Salary is the best-rated area (3.4) and job security the weakest (2.6) in an earlier snapshot of the same page.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "AmbitionBox Apna overview",
+              "url": "https://ambitionbox.com/overview/apna-overview"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": []
+    },
+    "Axelera AI": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Axelera AI, based in Eindhoven, designs chips and software for running AI models (inference) at the edge and in data centres. Its platforms are Metis and Europa, with the Voyager software kit; a third-generation design, Titania, was detailed in November 2026.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Axelera AI press release, 24 February 2026",
+              "url": "https://axelera.ai/news/axelera-ai-secures-more-than-250-million-funding-on-global-commercial-growth"
+            },
+            {
+              "label": "Axelera AI newsroom",
+              "url": "https://axelera.ai/news"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "No public revenue figure for Axelera AI was found in this review; the company is private and has not disclosed one.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "Announced more than US$250 million on 24 February 2026, led by Innovation Industries with BlackRock and SiteGround Capital as new investors; the company says it has attracted over US$450 million in equity, grants and venture debt since 2021. On 24 November 2026 it was reported to be in talks to raise about US$400 million more, which is not a completed deal.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Axelera AI press release, 24 February 2026",
+              "url": "https://axelera.ai/news/axelera-ai-secures-more-than-250-million-funding-on-global-commercial-growth"
+            },
+            {
+              "label": "The Next Web, 24 November 2026",
+              "url": "https://thenextweb.com/news/axelera-400mn-funding-talks"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "In February 2026 the company said it was shipping to its 500th customer, across defence, manufacturing, retail, robotics and security. It has not published revenue or headcount.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "Axelera AI press release, 24 February 2026",
+              "url": "https://axelera.ai/news/axelera-ai-secures-more-than-250-million-funding-on-global-commercial-growth"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 3.8 out of 5, but from only a handful of reviews (between 2 and 5 depending on the snapshot), so it is not a reliable signal and is not India-specific.",
+          "status": "Sparse anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor Axelera AI reviews",
+              "url": "https://www.glassdoor.com/Reviews/Axelera-AI-Reviews-E6945115.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-11-24",
+          "text": "Citing Bloomberg, The Next Web reported that Axelera AI is in talks to raise about US$400 million and is also seeking EU grants; the talks may not lead to a deal.",
+          "source": "The Next Web",
+          "url": "https://thenextweb.com/news/axelera-400mn-funding-talks"
+        },
+        {
+          "date": "2026-11-12",
+          "text": "Axelera AI unveiled details of Titania, its third-generation chip architecture aimed at high-performance AI without liquid-cooled racks.",
+          "source": "Axelera AI",
+          "url": "https://axelera.ai/news/axelera-ai-unveils-titania-architecture-hpc-class-ai-responsiveness-without-liquid-cooled-racks-targeting-110b-underserved-market"
+        },
+        {
+          "date": "2026-09-15",
+          "text": "Axelera AI launched its Europa architecture with a group of hardware partners, including validated systems from Dell and Supermicro.",
+          "source": "Axelera AI",
+          "url": "https://axelera.ai/news/axelera-ai-launches-europa-delivers-physical-and-enterprise-ai-through-growing-partner-ecosystem-including-dell-and-supermicro"
+        }
+      ]
+    },
+    "Blood": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Blood (formerly PSLove) is a Singapore period-care brand. It sells corn-based sanitary pads, menstrual cups and heat patches for cramps and pain (MenstruHeat, NeckHeat, BackHeat) through retailers and its own website.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Tatler Asia, 6 March 2025",
+              "url": "https://www.tatlerasia.com/power-purpose/impact/blood-co-founder-menstrual-wellness-tan-peck-ying-founder-stories"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "No public revenue figure for Blood or PSLove Pte was found in this review.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "Tatler Asia reported in March 2025 a S$2 million Series A in May 2023 led by DSG Consumer Partners with AngelCentral, and a seven-figure Series B in 2024 from the same investors (amount not disclosed). Femtech Insider gave the Series A as US$1.5 million.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "Tatler Asia, 6 March 2025",
+              "url": "https://www.tatlerasia.com/power-purpose/impact/blood-co-founder-menstrual-wellness-tan-peck-ying-founder-stories"
+            },
+            {
+              "label": "Femtech Insider on Series A",
+              "url": "https://femtechinsider.com/blood-series-a/"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "As of March 2025 the brand was reported to have sold more than 15 million units and to be stocked in over 7,000 retail locations across Singapore, Malaysia and Indonesia. These are company-supplied figures and are more than a year old.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "Tatler Asia, 6 March 2025",
+              "url": "https://www.tatlerasia.com/power-purpose/impact/blood-co-founder-menstrual-wellness-tan-peck-ying-founder-stories"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "No Glassdoor or AmbitionBox rating for Blood or PSLove was found in this review.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": []
+    },
+    "Bosch Group": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Bosch supplies technology and services in mobility, industrial technology, consumer goods, and energy and building technology. In India the group runs 14 companies, 17 manufacturing sites and 7 development centres, including its largest development centre outside Germany.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Bosch India press release, 20 May 2026",
+              "url": "https://www.bosch-presse.de/pressportal/in/en/press-release-7744.html"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Listed Bosch Limited reported FY2025-26 revenue from operations of INR 20,035 crore, up 10.8%, and profit after tax of INR 2,770 crore. The wider Bosch Group reported India net sales of INR 373,457 million for FY2024-25 and global sales of about EUR 91 billion in 2025.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Bosch India press release, 20 May 2026",
+              "url": "https://www.bosch-presse.de/pressportal/in/en/press-release-7744.html"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Not venture funded. The Indian flagship, Bosch Limited, is a listed company on India's stock exchanges (ticker BOSCHLTD).",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Screener, Bosch Ltd",
+              "url": "https://www.screener.in/company/BOSCHLTD/"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "Bosch Limited's consolidated revenue for the quarter ended 30 September 2026 rose 28.2% to INR 7,655 crore and profit after tax rose 19% to INR 840 crore. The quarter includes Bosch Chassis Systems India, consolidated for the first time from 1 July 2026, and quarterly figures are unaudited.",
+          "status": "Reported, unaudited",
+          "sources": [
+            {
+              "label": "Autocar Professional, 6 November 2026",
+              "url": "https://www.autocarpro.in/news/bosch-limited-q2-profit-rises-19-percent-to-rs-840-crore-as-automotive-sales-jump-298-percent-135806"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "AmbitionBox rates Bosch Global Software Technologies at roughly 3.8 to 4.0 out of 5 from about 4,100 to 5,000 reviews, depending on the snapshot. Job security and work-life balance are rated highest (about 4.2 to 4.3); promotions and salary are the main concerns (about 3.1 to 3.3).",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "AmbitionBox, Bosch Global Software Technologies reviews",
+              "url": "https://www.ambitionbox.com/reviews/bosch-global-software-technologies-reviews/devops-engineer"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "Bosch's global job cuts were reported in January 2024 (about 1,200 software-division roles by end 2026) and in late September 2025 (about 13,000 roles, centred on Germany). These are older, not India-specific reports; no confirmed India layoff was found, though a possible transfer of up to 3,000 India tech staff to TCS was reported in November 2026 (see news).",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "The Star (Reuters), 18 January 2024",
+              "url": "https://www.thestar.com.my/tech/tech-news/2024/01/18/bosch-aims-to-cut-1200-jobs-in-software-division-by-end-2026---handelsblatt"
+            },
+            {
+              "label": "Business Standard, September 2025",
+              "url": "https://www.business-standard.com/industry/news/bosch-job-cuts-13000-germany-auto-industry-tesla-byd-trump-tariffs-125092601114_1.html"
+            }
+          ]
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-11-18",
+          "text": "Robert Bosch was reported to be in early talks with TCS to sell part of its India technology and product development operations, which could move up to 3,000 employees; Bosch said it does not comment on market speculation.",
+          "source": "Deccan Chronicle",
+          "url": "https://www.deccanchronicle.com/business/robert-bosch-in-early-talks-with-tcs-to-sell-part-of-indian-tech-operations-2005483"
+        },
+        {
+          "date": "2026-11-06",
+          "text": "Bosch Limited reported second-quarter consolidated revenue of INR 7,655 crore, up 28.2%, and profit after tax of INR 840 crore, up 19%.",
+          "source": "Autocar Professional",
+          "url": "https://www.autocarpro.in/news/bosch-limited-q2-profit-rises-19-percent-to-rs-840-crore-as-automotive-sales-jump-298-percent-135806"
+        }
+      ]
+    },
+    "Brillio": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Brillio is an IT services firm headquartered in Dallas that brands itself an enterprise AI accelerator. It offers AI and data engineering, digital and infrastructure engineering and customer experience work for large enterprises, built around its ADAM platform.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Brillio press release via UNI/PR Newswire, 14 September 2026",
+              "url": "https://www.uniindia.com/prnewswire/brillio-joins-salesforces-forward-deployed-engineering-partner-network-302877639/179678"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Brillio is private and does not publish revenue. Growjo estimates about US$1.1 billion a year, while CB Insights lists US$500 million for 2020; both are third-party estimates and should not be treated as filed figures.",
+          "status": "Provider estimate",
+          "sources": [
+            {
+              "label": "Growjo estimate",
+              "url": "https://growjo.com/company/Brillio"
+            },
+            {
+              "label": "CB Insights profile",
+              "url": "https://www.cbinsights.com/company/brillio"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Private-equity backed: Bain Capital agreed to buy a majority stake in January 2019, and in 2023 The Orogen Group invested with Bain Capital staying on as an investor. A November 2021 report said banks were hired to prepare an IPO, but no listing was found.",
+          "status": "Investor announcement",
+          "sources": [
+            {
+              "label": "Bain Capital on its Brillio investment",
+              "url": "https://www.baincapital.com/news/brillio-announces-investment-bain-capital-private-equity"
+            },
+            {
+              "label": "Bain Capital on the Orogen investment",
+              "url": "https://www.baincapital.com/news/brillio-announces-investment-orogen-group"
+            },
+            {
+              "label": "Euronews (Reuters) on IPO preparation, 6 November 2021",
+              "url": "https://www.euronews.com/next/2021/11/06/brillio-ipo"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "Brillio says it has more than 5,500 staff across 14 delivery locations. In 2026 it announced being named an OpenAI Select Partner (July) and joining Salesforce's Forward Deployed Engineering Partner Network (September); it has not published growth figures.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Brillio press release via UNI/PR Newswire, 14 September 2026",
+              "url": "https://www.uniindia.com/prnewswire/brillio-joins-salesforces-forward-deployed-engineering-partner-network-302877639/179678"
+            },
+            {
+              "label": "Yorkshire Post (press release), OpenAI Select Partner",
+              "url": "https://www.yorkshirepost.co.uk/must-read/brillio-openai-select-partner-ai-8826468"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "AmbitionBox (India) shows 3.4 out of 5 from about 1,200 reviews, with job security the weakest area at about 3.1. Glassdoor's global figure is higher, about 3.9 to 4.0 from roughly 2,600 reviews, with praise for learning and exposure.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "AmbitionBox Brillio reviews",
+              "url": "https://ambitionbox.com/reviews/brillio-reviews"
+            },
+            {
+              "label": "Glassdoor Brillio overview",
+              "url": "https://www.glassdoor.co.uk/Overview/Working-at-EI_IE821879.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-09-14",
+          "text": "Brillio announced it had joined Salesforce's invitation-only Forward Deployed Engineering Partner Network to work on Agentforce deployments.",
+          "source": "UNI (PR Newswire release)",
+          "url": "https://www.uniindia.com/prnewswire/brillio-joins-salesforces-forward-deployed-engineering-partner-network-302877639/179678"
+        }
+      ]
+    },
+    "Bureau": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Bureau, founded in 2020 and headquartered in San Francisco, sells a risk decisioning platform for fraud prevention, compliance and identity checks. Products include device fingerprinting, behavioural biometrics and real-time risk scores.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "ID Tech, 17 November 2026",
+              "url": "https://idtechwire.com/trulioo-adds-bureaus-device-intelligence-and-behavioral-biometrics-to-its-identity-risk-platform/"
+            },
+            {
+              "label": "Bureau blog on its Series B",
+              "url": "https://bureau.id/resources/blog/bureau-raises-30m-series-b-as-global-fraud-losses-hit-486b"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Inc42's data page shows the Indian entity, BureauID India Private Limited, at INR 51.6 crore revenue in FY25 (up 6% from INR 48.7 crore) with profit after tax of INR 4.5 crore. This covers the Indian entity only, not the US parent's global revenue.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Inc42 financials page",
+              "url": "https://inc42.com/company/bureau/financials/"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Raised a US$30 million Series B in December 2024 led by Sorenson Capital, with PayPal Ventures, Commerce Ventures, GMO Venture Partners, Quona and others. Total raised is put at roughly US$50 million to US$55 million depending on the source.",
+          "status": "Investor announcement",
+          "sources": [
+            {
+              "label": "PayPal newsroom, 18 December 2024",
+              "url": "https://newsroom.paypal-corp.com/2024-12-18-PayPal-Ventures-Invests-in-Bureau"
+            },
+            {
+              "label": "SecurityWeek",
+              "url": "https://www.securityweek.com/bureau-raises-30m-to-tackle-deepfakes-payment-fraud/"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "The Indian entity's revenue grew about 6% in FY25, per Inc42, which also lists 286 employees. In November 2026 Trulioo announced it would embed Bureau's device and behavioural tools in its platform for customers in Asia-Pacific and the US.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Inc42 financials page",
+              "url": "https://inc42.com/company/bureau/financials/"
+            },
+            {
+              "label": "ID Tech, 17 November 2026",
+              "url": "https://idtechwire.com/trulioo-adds-bureaus-device-intelligence-and-behavioral-biometrics-to-its-identity-risk-platform/"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "No Glassdoor or AmbitionBox rating that could be confirmed as belonging to this company was found in this review.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-11-17",
+          "text": "Trulioo and Bureau announced a go-to-market partnership that adds Bureau's device fingerprinting, behavioural biometrics and network-graph fraud tools to Trulioo's identity risk platform.",
+          "source": "ID Tech",
+          "url": "https://idtechwire.com/trulioo-adds-bureaus-device-intelligence-and-behavioral-biometrics-to-its-identity-risk-platform/"
+        }
+      ]
+    },
+    "CertifyOS": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "CertifyOS (also branded Certify) sells provider data management software for US healthcare: credentialing, licensing, monitoring and roster management, delivered through one API. Its customers are health plans, digital health companies and health systems.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "CertifyOS newsroom",
+              "url": "https://certifyos.com/company/news"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "No public revenue figure for CertifyOS was found in this review; the company is private and has not disclosed one.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "Announced a US$40 million Series B on 26 June 2025, led by Transformation Capital with General Catalyst, Upfront Ventures and SemperVirens. Press coverage put total funding at about US$69 million, while some databases show about US$59 million.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "CertifyOS Series B announcement",
+              "url": "https://www.certifyos.com/company/news/series-b-announcement"
+            },
+            {
+              "label": "Fierce Healthcare",
+              "url": "https://www.fiercehealthcare.com/health-tech/provider-data-intelligence-startup-certify-nabs-40m-backed-transformation-capital"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "At its June 2025 funding the company said it had tripled growth year over year, a claim it has not backed with figures. In September 2026 it launched a National Shared Credentialing Program with UnitedHealthcare, Cigna and Centene as first participants.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "CertifyOS Series B announcement",
+              "url": "https://www.certifyos.com/company/news/series-b-announcement"
+            },
+            {
+              "label": "MedCity News, 24 September 2026",
+              "url": "https://medcitynews.com/2026/09/uhc-cigna-and-centene-sign-on-to-new-national-shared-credentialing-program/"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 3.4 to 3.5 out of 5 from roughly 45 reviews, a small and not India-specific sample. Reviewers praise remote flexibility and supportive colleagues; the main concerns are management decisions, limited career progression and a few sharply negative accounts of leadership.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor CertifyOS reviews",
+              "url": "https://www.glassdoor.com/Reviews/CertifyOS-Reviews-E7177005.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-09-24",
+          "text": "CertifyOS launched a national programme letting providers complete credentialing with several health plans through one submission, with UnitedHealthcare, Cigna and Centene as first participants.",
+          "source": "MedCity News",
+          "url": "https://medcitynews.com/2026/09/uhc-cigna-and-centene-sign-on-to-new-national-shared-credentialing-program/"
+        }
+      ]
+    },
+    "Chapters": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Chapters describes itself as a Ukrainian multi-product tech company that identifies large consumer problems and builds consumer products around them. Its website and job listings do not name specific products, founders or a headquarters.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Chapters website",
+              "url": "https://chapters.global"
+            },
+            {
+              "label": "Chapters vacancy on DOU",
+              "url": "https://jobs.dou.ua/companies/chapters/vacancies/380022/"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "No public revenue figure for Chapters (chapters.global) was found in this review.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "No funding round for Chapters (chapters.global) was found in this review. Funding data for similarly named companies called Chapter was excluded as a different entity.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Business growth",
+          "text": "The company's site refers to products used by millions of people but gives no figures, and no independent growth data was found.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "No Glassdoor or AmbitionBox snapshot that could be tied to chapters.global was found in this review.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": []
+    },
+    "Drivetrain": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Drivetrain sells cloud software for finance teams to build business plans, budgets and forecasts and track actuals against them, pulling data from tools such as CRM, ERP and HR systems. The company describes it as an AI-native business planning platform.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Drivetrain website",
+              "url": "https://drivetrain.ai/"
+            },
+            {
+              "label": "YourStory, 19 Oct 2022",
+              "url": "https://yourstory.com/2022/10/funding-us-saas-startup-drivetrain-ai-elevation-capital-jungle-ventures"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "No public revenue or ARR figure for Drivetrain was found in this review.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "The only round found is a $15 million Series A reported on 19 October 2022 from Elevation Capital, Jungle Ventures and Venture Highway, plus about 25 angel investors. No later round was found, so this is over four years old.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "YourStory, 19 Oct 2022",
+              "url": "https://yourstory.com/2022/10/funding-us-saas-startup-drivetrain-ai-elevation-capital-jungle-ventures"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "No sourced customer-count, revenue-growth or headcount-growth figure for Drivetrain was found in this review.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 4.6 out of 5 from 62 reviews (global, not India-specific; snapshot date not shown), with review titles praising remote work, colleagues and the product; no dominant concern was visible in the snapshot. AmbitionBox has only 1 review (4.0).",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor: Drivetrain reviews",
+              "url": "https://www.glassdoor.co.in/Reviews/Drivetrain-Reviews-E8914494.htm"
+            },
+            {
+              "label": "AmbitionBox: Drivetrain reviews",
+              "url": "https://ambitionbox.com/reviews/drivetrain-reviews"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": []
+    },
+    "Emergent Labs": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Emergent is an AI software-creation (\"vibe coding\") platform where users describe an idea and AI agents build full-stack web and mobile apps such as CRMs, marketplaces and internal tools. The company says about 70% of its users have no prior coding experience.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Emergent Series C release via AAP, 17 Jul 2026",
+              "url": "https://www.aap.com.au/aapreleases/cision20260717ae06972/"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Emergent said in February 2026 that it had passed $100 million in annual run-rate revenue eight months after launch. This is an unaudited company claim based on annualising about one month of revenue, and the method was publicly debated; no later figure was found.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "TechCrunch, 17 Feb 2026",
+              "url": "https://techcrunch.com/2026/02/17/emergent-hits-100m-arr-eight-months-after-launch-rolls-out-mobile-app"
+            },
+            {
+              "label": "Outlook Business on the ARR debate",
+              "url": "https://www.outlookbusiness.com/corporate/the-100-million-question-how-emergents-arr-debate-is-forcing-re-evaluation-of-saas-metrics"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Emergent announced a $130 million Series C on 17 July 2026 at a $1.5 billion valuation, led by Creaegis with MNI Ventures - Claypond Capital and Sentinel Global as co-leads. It followed a $70 million Series B in January 2026 from Khosla Ventures and SoftBank Vision Fund 2; total raised is stated as $230 million.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Emergent Series C release via AAP, 17 Jul 2026",
+              "url": "https://www.aap.com.au/aapreleases/cision20260717ae06972/"
+            },
+            {
+              "label": "SiliconANGLE, 20 Jan 2026",
+              "url": "https://siliconangle.com/2026/01/20/vibe-coding-startup-emergent-triples-valuation-70m-funding-round/"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "The company said in July 2026 that more than 12 million applications had been built on the platform since launch and that its valuation rose about fivefold in four months. These are company figures and are not independently verified.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "Emergent Series C release via AAP, 17 Jul 2026",
+              "url": "https://www.aap.com.au/aapreleases/cision20260717ae06972/"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "No Glassdoor or AmbitionBox page that could be confirmed as emergent.sh was found; a Glassdoor page named \"Emergent\" exists but could not be matched to this company, so it was not used.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": []
+    },
+    "Ethos Life": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Ethos Technologies runs a technology platform for selling and underwriting life insurance online, sold through a direct-to-consumer channel and a third-party channel. It works with insurers including Banner Life and Liberty Mutual.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Ethos Q3 2026 release (SEC 8-K exhibit)",
+              "url": "https://www.sec.gov/Archives/edgar/data/0001788451/000119312526443655/life-ex99_1.htm"
+            },
+            {
+              "label": "TechCrunch, 29 Jan 2026",
+              "url": "https://techcrunch.com/2026/01/29/how-sequoia-backed-ethos-reached-the-public-market-while-rivals-fell-short/"
+            },
+            {
+              "label": "Ethos and Liberty Mutual release via Finviz, 28 Oct 2026",
+              "url": "https://finviz.com/news/410023/ethos-and-liberty-mutual-expand-relationship-to-help-protect-who-and-what-matters-most"
+            },
+            {
+              "label": "Banner Life news, 25 Mar 2026",
+              "url": "https://www.bannerlife.com/about-us/news/2026/03/25/ethos-and-banner-life-expand-offering-to-bring-final-expense-coverage-to-more-families"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Ethos reported fiscal 2025 (calendar year) revenue of $387.6 million, up 52%. For the quarter ended 30 September 2026 it reported revenue of $235.2 million, up 151% year on year, and $617.9 million for the first nine months; quarterly figures are unaudited.",
+          "status": "Reported, unaudited",
+          "sources": [
+            {
+              "label": "Ethos Q4 and FY2025 release (SEC 8-K exhibit)",
+              "url": "https://www.sec.gov/Archives/edgar/data/1788451/000119312526071749/d109531dex991.htm"
+            },
+            {
+              "label": "Ethos Q3 2026 release (SEC 8-K exhibit)",
+              "url": "https://www.sec.gov/Archives/edgar/data/0001788451/000119312526443655/life-ex99_1.htm"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Ethos is publicly listed on Nasdaq under the ticker LIFE. It priced its IPO at $19 a share on 28 January 2026, with the company and selling shareholders raising about $200 million, and began trading on 29 January 2026.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "SiliconANGLE, 29 Jan 2026",
+              "url": "https://siliconangle.com/2026/01/29/ethos-shares-slide-11-life-insurance-platform-debuts-nasdaq/"
+            },
+            {
+              "label": "Yahoo Finance / Reuters",
+              "url": "https://finance.yahoo.com/news/ethos-technologies-prices-us-ipo-020542323.html"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "In its Q3 2026 release (2 November 2026) Ethos said it activated 142,111 new policies in the quarter, up 189% year on year, and raised full-year 2026 revenue guidance to $838-842 million. Guidance is a company forecast, not a result.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Ethos Q3 2026 release (SEC 8-K exhibit)",
+              "url": "https://www.sec.gov/Archives/edgar/data/0001788451/000119312526443655/life-ex99_1.htm"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 4.2 out of 5 from roughly 209 reviews (not India-specific; snapshot date not shown); pay is praised, while critical reviews cite repeated layoffs, disorganised management and doubt the authenticity of some 5-star reviews. Blind shows a lower 3.4 from 17 reviews.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor: Ethos Life reviews",
+              "url": "https://static.glassdoor.be/Reviews/Ethos-Life-Reviews-E2520810_P8.htm"
+            },
+            {
+              "label": "Blind: Ethos reviews",
+              "url": "https://www.teamblind.com/company/Ethos/reviews?page=1"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-11-02",
+          "text": "Ethos reported third-quarter 2026 revenue of $235.2 million, up 151% year on year, with net income of $4.7 million, and raised its full-year revenue guidance to $838-842 million.",
+          "source": "Ethos press release (SEC filing)",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001788451/000119312526443655/life-ex99_1.htm"
+        },
+        {
+          "date": "2026-10-28",
+          "text": "Ethos and Liberty Mutual expanded their partnership so Liberty Mutual's Ethos-powered life insurance is sold online and through its call centres, with auto and home discounts for eligible Ethos policyholders.",
+          "source": "Finviz (company press release)",
+          "url": "https://finviz.com/news/410023/ethos-and-liberty-mutual-expand-relationship-to-help-protect-who-and-what-matters-most"
+        }
+      ]
+    },
+    "Findem": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Findem sells an AI talent acquisition platform built on a large labelled dataset of candidate profiles, combining sourcing, a candidate CRM, analytics and AI recruiting agents. In October 2026 it added ReadySlate, agents that produce candidate shortlists from job requirements.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Findem Series C announcement, 21 Oct 2025",
+              "url": "https://www.findem.ai/news/findem-series-c-funding"
+            },
+            {
+              "label": "Findem ReadySlate release, 21 Oct 2026",
+              "url": "https://www.prweb.com/releases/findem-launches-readyslate-to-deliver-candidate-slates-with-ai-recruiting-agents-302915194.html"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Findem has not published revenue, and no attributable revenue figure was found in this review.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "Findem announced $51 million in new funding on 21 October 2025: a Series C led by SLW with Wing Ventures, Harmony Capital and Four Rivers Group, plus growth financing from J.P. Morgan. The company put total funding at $105 million; this round is now over a year old and no later round was confirmed.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "Findem Series C announcement, 21 Oct 2025",
+              "url": "https://www.findem.ai/news/findem-series-c-funding"
+            },
+            {
+              "label": "Staffing Industry Analysts",
+              "url": "https://www.staffingindustry.com/news/global-daily-news/findem-candidate-sourcing-platform-raises-51m"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "Findem said on 19 November 2026 that it ranked No. 131 on the 2026 Deloitte Technology Fast 500 on 546% revenue growth from 2022 to 2025. The percentage is company-submitted and no absolute revenue is disclosed; it also acquired Glider AI in March 2026.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "Findem Fast 500 release, 19 Nov 2026",
+              "url": "https://www.prweb.com/releases/findem-named-to-deloitte-technology-fast-500-for-second-consecutive-year-302944593.html"
+            },
+            {
+              "label": "Staffing Industry Analysts on Glider AI deal",
+              "url": "https://www.staffingindustry.com/news/global-daily-news/findem-acquires-glider-ai-bringing-hiring-stack-firms-together"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 3.8 out of 5 from 52 reviews with 73% recommending (global, not India-specific; snapshot date not shown). AmbitionBox (India) shows about 3.6 from only 11 reviews, with culture rated highest and promotions, skill development and work satisfaction lower.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor: Findem reviews",
+              "url": "https://www.glassdoor.com/Reviews/Findem-Reviews-E3201320.htm"
+            },
+            {
+              "label": "AmbitionBox: Findem overview",
+              "url": "https://ambitionbox.com/overview/findem-overview"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-11-19",
+          "text": "Findem said it ranked No. 131 in North America on the 2026 Deloitte Technology Fast 500, its second year on the list, citing 546% revenue growth from 2022 to 2025.",
+          "source": "PRWeb (company press release)",
+          "url": "https://www.prweb.com/releases/findem-named-to-deloitte-technology-fast-500-for-second-consecutive-year-302944593.html"
+        },
+        {
+          "date": "2026-10-21",
+          "text": "Findem launched ReadySlate, AI recruiting agents in Enterprise and self-service Lite versions that generate candidate shortlists from hiring requirements.",
+          "source": "PRWeb (company press release)",
+          "url": "https://www.prweb.com/releases/findem-launches-readyslate-to-deliver-candidate-slates-with-ai-recruiting-agents-302915194.html"
+        }
+      ]
+    },
+    "Freshworks": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Freshworks sells cloud software for customer service and IT service management, chiefly Freshdesk and Freshservice, with AI features across them. In October 2026 it agreed to buy Torii to add software and AI spend management to Freshservice.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Freshworks Q3 2026 release (SEC 8-K)",
+              "url": "https://www.sec.gov/Archives/edgar/data/0001544522/000154452226000170/q326quarterlyearningsrelea.htm"
+            },
+            {
+              "label": "Freshworks press release on Torii, 12 Oct 2026",
+              "url": "https://www.freshworks.com/pressrelease/freshworks-to-extend-freshservice-into-ai-and-software-spend-governance-with-agreement-to-acquire-torii/"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Freshworks reported full-year 2025 revenue of $838.8 million, up 16% from $720.4 million in 2024. Third-quarter 2026 revenue was $245.4 million, up 14% year on year (quarterly figure unaudited).",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Freshworks Form 10-K for FY2025",
+              "url": "https://www.sec.gov/Archives/edgar/data/1544522/000154452226000036/frsh-20251231.htm"
+            },
+            {
+              "label": "Freshworks Q4 and FY2025 release via Finviz",
+              "url": "https://finviz.com/news/306469/freshworks-reports-fourth-quarter-and-full-year-2025-results"
+            },
+            {
+              "label": "Freshworks Q3 2026 release (SEC 8-K)",
+              "url": "https://www.sec.gov/Archives/edgar/data/0001544522/000154452226000170/q326quarterlyearningsrelea.htm"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Freshworks is a public company listed on Nasdaq under the ticker FRSH, so it is funded through public markets rather than venture rounds.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Freshworks Q3 2026 release (SEC 8-K)",
+              "url": "https://www.sec.gov/Archives/edgar/data/0001544522/000154452226000170/q326quarterlyearningsrelea.htm"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "In its Q3 2026 release (3 November 2026) Freshworks said it passed $1 billion in annual recurring revenue shortly after quarter end, had 1,821 customers paying over $100,000 a year (up 25%), and net dollar retention of 104%. It guided full-year 2026 revenue to $965-966 million, about 15% growth.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Freshworks Q3 2026 release (SEC 8-K)",
+              "url": "https://www.sec.gov/Archives/edgar/data/0001544522/000154452226000170/q326quarterlyearningsrelea.htm"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "AmbitionBox (India) showed 3.5 out of 5 from about 708 reviews in a March 2025 snapshot, so it predates the 2026 layoffs. Work-life balance scored highest (3.7), while career growth and job security scored lowest (3.0 each).",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "AmbitionBox: Freshworks reviews",
+              "url": "https://ambitionbox.com/reviews/freshworks-reviews"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "Freshworks announced on 5 May 2026, alongside Q1 results, that it would cut about 500 jobs, roughly 11% of its workforce, as part of an AI-led restructuring, with one-time charges of about $7-9 million. Reports said both India and US staff were affected.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Inc42, 6 May 2026",
+              "url": "https://inc42.com/buzz/freshworks-posts-4-8-mn-loss-in-q1-2026-to-lay-off-11-workforce/"
+            },
+            {
+              "label": "YourStory, May 2026",
+              "url": "https://yourstory.com/2026/05/freshworks-to-cut-11-staff-registers-16-rise-in-revenue"
+            }
+          ]
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-11-03",
+          "text": "Freshworks reported third-quarter 2026 revenue of $245.4 million, up 14% year on year, GAAP net income of $18.3 million, and said it had passed $1 billion in annual recurring revenue.",
+          "source": "Freshworks press release (SEC filing)",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001544522/000154452226000170/q326quarterlyearningsrelea.htm"
+        },
+        {
+          "date": "2026-10-12",
+          "text": "Freshworks agreed to acquire Torii, a SaaS and AI spend management company, to add software cost governance to Freshservice; the price was not disclosed and closing is expected in the fourth quarter of 2026.",
+          "source": "Freshworks press release",
+          "url": "https://www.freshworks.com/pressrelease/freshworks-to-extend-freshservice-into-ai-and-software-spend-governance-with-agreement-to-acquire-torii/"
+        }
+      ]
+    },
+    "Gushwork": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Gushwork uses AI agents to create and update search-optimised content, build backlinks and track inbound leads so that small and mid-sized businesses appear in both traditional search results and AI-generated answers. It is headquartered in Delaware with an office in Bengaluru.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "TechCrunch, 25 Feb 2026",
+              "url": "https://techcrunch.com/2026/02/25/gushwork-bets-on-ai-search-for-customer-leads-and-early-results-are-emerging/"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Gushwork told TechCrunch in February 2026 that it was at about $1.5 million in annual recurring revenue. This is an unaudited company figure about ten months old, and no later figure was found.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "TechCrunch, 25 Feb 2026",
+              "url": "https://techcrunch.com/2026/02/25/gushwork-bets-on-ai-search-for-customer-leads-and-early-results-are-emerging/"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Gushwork raised a $9 million seed round announced in February 2026, led by Susquehanna (SIG) with Lightspeed, B Capital, Beenext and others, at a reported $33 million post-money valuation. Total funding was reported as about $11 million.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "TechCrunch, 25 Feb 2026",
+              "url": "https://techcrunch.com/2026/02/25/gushwork-bets-on-ai-search-for-customer-leads-and-early-results-are-emerging/"
+            },
+            {
+              "label": "YourStory, Feb 2026",
+              "url": "https://yourstory.com/2026/02/gushwork-ai-raises-9-million-in-seed-round-led-by-susquehanna-asia-vc"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "In February 2026 the company said it had more than 300 paying customers, about 95% in the US, was growing 50-80% month over month and had about 70 employees in India. These are company claims from that date and have not been independently verified.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "TechCrunch, 25 Feb 2026",
+              "url": "https://techcrunch.com/2026/02/25/gushwork-bets-on-ai-search-for-customer-leads-and-early-results-are-emerging/"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 4.6 out of 5 from roughly 77 reviews with 95% recommending (snapshot date not shown; the page's review count is inconsistent). AmbitionBox (India) shows about 4.0 from 19-27 reviews, a small sample, with salary rated highest and job security lowest.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor: Gushwork reviews",
+              "url": "https://www.glassdoor.co.in/Reviews/Gushwork-Reviews-E9534890.htm"
+            },
+            {
+              "label": "AmbitionBox: Gushwork reviews",
+              "url": "https://ambitionbox.com/reviews/gushwork-reviews"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": []
+    },
+    "Hevo Data": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Hevo Data provides a no-code data pipeline service that moves data from business applications and databases into data warehouses. It was founded in 2017.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "TechCrunch on Hevo's no-code data pipeline service",
+              "url": "https://techcrunch.com/?p=2023230"
+            },
+            {
+              "label": "Inc42 on Series B",
+              "url": "https://inc42.com/buzz/hevo-data-grabs-30-mn-funding-from-sequoia-capital-qualgro/"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Inc42's data page lists standalone FY25 revenue of Rs 80.5 crore for the Indian entity, down from Rs 97.6 crore in FY24, with profit after tax of Rs 9.2 crore. The page does not state its filing basis, covers only the Indian entity, and other providers show different figures.",
+          "status": "Provider estimate",
+          "sources": [
+            {
+              "label": "Inc42: Hevo Data financials",
+              "url": "https://inc42.com/company/hevo-data/financials"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "The latest disclosed round is a $30 million Series B in December 2021 led by Sequoia Capital India with Qualgro, Lachy Groom and Chiratae Ventures; total funding is listed at about $43 million. This is five years old and no later priced round was confirmed.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "Inc42 on Series B",
+              "url": "https://inc42.com/buzz/hevo-data-grabs-30-mn-funding-from-sequoia-capital-qualgro/"
+            },
+            {
+              "label": "Inc42: Hevo Data financials",
+              "url": "https://inc42.com/company/hevo-data/financials"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "Inc42's data page shows standalone revenue falling about 17.5% from FY24 to FY25 while the Indian entity stayed profitable. This is a provider figure for the Indian entity only and may not reflect global billings.",
+          "status": "Provider estimate",
+          "sources": [
+            {
+              "label": "Inc42: Hevo Data financials",
+              "url": "https://inc42.com/company/hevo-data/financials"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "AmbitionBox (India) showed 3.7 out of 5 from about 50 reviews in a March 2025 snapshot, with work-life balance rated highest (3.9) and promotions and appraisal lowest (2.9). Glassdoor shows a higher 4.1 from 154 reviews (snapshot date not shown).",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "AmbitionBox: Hevo Data reviews",
+              "url": "https://ambitionbox.com/reviews/hevo-data-reviews"
+            },
+            {
+              "label": "Glassdoor: Hevo Data reviews",
+              "url": "https://www.glassdoor.co.in/Reviews/Hevo-Data-Reviews-E2022361.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": []
+    },
+    "InMobi": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "InMobi is an advertising technology company founded in 2007, known as India's first unicorn; its group also includes Glance. In November 2026 it launched InMobi Accelerate, a self-serve AI advertising platform for small and mid-sized businesses.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "FinTech BizNews, 19 Nov 2026",
+              "url": "https://fintechbiznews.com/fintech-technology/inmobi-accelerate-unveiled"
+            },
+            {
+              "label": "Entrepreneur India, 10 Feb 2026",
+              "url": "https://india.entrepreneur.com/finance/public-market-litmus-test-inmobis-much-hyped-debut-fractals-unexpected-weak-start"
+            },
+            {
+              "label": "Exchange4media on InMobi's Glance",
+              "url": "https://www.exchange4media.com/digital-news/inmobis-glance-grows-78-in-fy23-76-of-operating-rev-from-advertising-133837.html"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Inc42 reported in December 2025 that InMobi's FY24 operating revenue fell 18% to $220 million with a net loss of $76.9 million, and that FY25 statements had not yet been filed. Newer filed figures were not found, and other unsourced figures in circulation are much higher, so treat this as dated.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "Inc42, 4 Dec 2025",
+              "url": "https://inc42.com/buzz/inmobi-cofounders-buy-back-major-stake-from-softbank/"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "InMobi is privately held. In December 2025 it was reported to have raised $350 million in debt from Varde Partners, Elham Credit Partners and SeaTown Holdings to fund the cofounders' buyback of most of SoftBank's stake; in July 2026 it was reported to have appointed JPMorgan, Jefferies, Kotak and Axis for an India IPO of about $1 billion, with no filing confirmed as of that July 2026 report.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Inc42, 4 Dec 2025",
+              "url": "https://inc42.com/buzz/inmobi-cofounders-buy-back-major-stake-from-softbank/"
+            },
+            {
+              "label": "Business Standard, 21 Jul 2026",
+              "url": "https://business-standard.com/markets/ipo/inmobi-appoints-jpmorgan-jefferies-kotak-and-axis-for-1-billion-ipo-126072101655_1.html"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "Cofounder Naveen Tewari told Inc42 in December 2025 that InMobi was at an annual run rate of about $300 million in FY26, against $220 million of operating revenue in FY24. This is an unaudited founder statement; the company also acquired iOS growth platform MobileAction in 2026.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "Inc42, 4 Dec 2025",
+              "url": "https://inc42.com/buzz/inmobi-cofounders-buy-back-major-stake-from-softbank/"
+            },
+            {
+              "label": "Entrepreneur India on MobileAction",
+              "url": "https://india.entrepreneur.com/business-news/inmobi-acquires-mobileaction-to-boost-ios-advertising-capabilities"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "AmbitionBox (India) showed 3.5 out of 5 from about 182 reviews in a March 2025 snapshot. Salary and benefits scored highest (3.6), while job security and work satisfaction scored lowest (2.9 each).",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "AmbitionBox: InMobi reviews",
+              "url": "https://ambitionbox.com/reviews/inmobi-reviews"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "The last layoff with press coverage found was in January 2024, when InMobi was reported to be cutting about 125 jobs, around 5% of staff, in an AI-led restructuring. A crowd-sourced tracker lists a further cut of about 100 India staff in March 2026, but no press report confirming it was found.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "YourStory, 11 Jan 2024",
+              "url": "https://yourstory.com/2024/01/inmobi-cuts-125-jobs-implementing-ai-in-global-oveerhaul"
+            },
+            {
+              "label": "Entrackr, Jan 2024",
+              "url": "https://entrackr.com/2024/01/adtech-unicorn-inmobi-to-lay-off-125-employees/"
+            }
+          ]
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-11-19",
+          "text": "InMobi launched InMobi Accelerate, a self-serve agentic AI advertising platform that plans, builds, launches and measures campaigns across major ad platforms for small and mid-sized businesses.",
+          "source": "FinTech BizNews",
+          "url": "https://fintechbiznews.com/fintech-technology/inmobi-accelerate-unveiled"
+        },
+        {
+          "date": "2026-11-05",
+          "text": "InMobi named Hema Namburi, previously its Global Financial Controller, as Group Chief Financial Officer.",
+          "source": "MediaNews4U",
+          "url": "https://www.medianews4u.com/inmobi-names-hema-namburi-as-group-chief-financial-officer/"
+        }
+      ]
+    },
+    "Interview Kickstart": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Paid interview-preparation and AI-upskilling courses for experienced tech professionals, taught by instructors from large tech firms; founded 2014, with programmes priced at $2,500 to $10,000 as of February 2024. It also has a B2B arm offering AI training to enterprises, per its co-founder in June 2026.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "TechCrunch, 26 Feb 2024",
+              "url": "https://techcrunch.com/2024/02/26/interview-kickstart-attracts-maiden-investment-for-tackling-tech-talent-crunch/amp"
+            },
+            {
+              "label": "Inc42, 2 Jun 2026",
+              "url": "https://inc42.com/buzz/blume-backed-interview-kickstart-lays-off-nearly-50-employees-amid-ai-automation-push/"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "No verifiable public revenue figure was found; the company told TechCrunch in February 2024 that it had always been profitable but gave no numbers.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "Raised $10 million from Blume Ventures in its first external round, reported on 26 February 2024. No later round was found.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "TechCrunch, 26 Feb 2024",
+              "url": "https://techcrunch.com/2024/02/26/interview-kickstart-attracts-maiden-investment-for-tackling-tech-talent-crunch/amp"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "Co-founder Soham Mehta told Inc42 (2 June 2026) that the AI business grew 90% last year and that the company grew 26% year on year until March 2026. Unnamed sources in the same report said 2026 enrolments were down 20-25%, which he disputed; neither claim is audited.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "Inc42, 2 Jun 2026",
+              "url": "https://inc42.com/buzz/blume-backed-interview-kickstart-lays-off-nearly-50-employees-amid-ai-automation-push/"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 3.7/5 from roughly 362 reviews (65% would recommend), a global figure; AmbitionBox (India) showed 3.8/5 from 71 reviews in a May 2025 snapshot. Culture is rated best and job security lowest (3.2 on AmbitionBox).",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor",
+              "url": "https://www.glassdoor.com/Reviews/Interview-Kickstart-Reviews-E2128049.htm"
+            },
+            {
+              "label": "AmbitionBox",
+              "url": "https://ambitionbox.com/reviews/interview-kickstart-reviews"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "Inc42 reported on 2 June 2026 that staff were told of a restructuring on 29 May 2026; the co-founder said fewer than 50 people were affected, while unnamed sources put it at 80-100, mostly in operations and support. This rests on one outlet's report.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Inc42, 2 Jun 2026",
+              "url": "https://inc42.com/buzz/blume-backed-interview-kickstart-lays-off-nearly-50-employees-amid-ai-automation-push/"
+            }
+          ]
+        }
+      ],
+      "news": []
+    },
+    "JoVE": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Publishes the Journal of Visualized Experiments, a peer-reviewed journal in which each article is a video of a lab method with accompanying text, and sells video libraries to universities under names such as JoVE Research (a Drexel library notice refers to a November-December 2026 trial). The journal description is from a 2012 article.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "MIT Technology Review, 24 May 2012",
+              "url": "https://www.technologyreview.com/2012/05/24/185967/science-journal-produces-a-different-kind-of-viral-video/"
+            },
+            {
+              "label": "Drexel University Libraries notice",
+              "url": "https://drexel.edu/research/news/announcements/2026/November/JoVE-Research-Free-Trial"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "MIT Technology Review reported revenue of about $3 million in 2010 and $5 million in 2011 (article dated 24 May 2012). No current figure was verified; a Growjo estimate of $121.2 million is unconfirmed and far from other directory estimates.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "MIT Technology Review, 24 May 2012",
+              "url": "https://www.technologyreview.com/2012/05/24/185967/science-journal-produces-a-different-kind-of-viral-video/"
+            },
+            {
+              "label": "Growjo estimate",
+              "url": "https://growjo.com/company/JoVE"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "As of May 2012 JoVE had raised $1.7 million in angel funding and had not taken money from outside investors, according to MIT Technology Review. No later funding round was found.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "MIT Technology Review, 24 May 2012",
+              "url": "https://www.technologyreview.com/2012/05/24/185967/science-journal-produces-a-different-kind-of-viral-video/"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "No verifiable recent growth figures (subscribers, revenue or headcount trend) were found; this is not verified.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 2.6/5 from roughly 319 reviews, with 37% recommending the company; this is a global figure, not India-specific. Reviewers praise remote and flexible work, the mission and colleagues; concerns centre on sales-team turnover, micromanagement by leadership and workload.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor",
+              "url": "https://www.glassdoor.com/Reviews/JoVE-Reviews-E423768.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": []
+    },
+    "Lokal": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Described in its April 2023 funding announcement as a hyperlocal content, community and classifieds platform for mostly non-English-speaking users in India's tier 2+ towns, with digital marketing services for small businesses. The description is from 2023.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Entrepreneur India, 25 Apr 2023",
+              "url": "https://india.entrepreneur.com/news-and-trends/lokal-raises-inr-120-crore-in-series-b-funding/450316"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Revenue was about Rs 24.4 crore in FY24 (year to March 2024), up 21.6% from Rs 20.1 crore in FY23, with a net loss of about Rs 33.5 crore, per Inc42's financials page and TheKredible. No FY25 or FY26 figures were found, so this is over a year old.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "Inc42 company financials",
+              "url": "https://inc42.com/company/lokal/financials/"
+            },
+            {
+              "label": "TheKredible",
+              "url": "https://thekredible.com/blogs/lokal-fy24-revenue-jumps-21-6-to-rs-24-5-cr"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Raised Rs 120 crore in a Series B announced on 25 April 2023 from new investors Global Brain and Sony Innovation Fund, with India Quotient and other existing investors; total raised was put at over Rs 225 crore. No later round was found.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "Entrepreneur India, 25 Apr 2023",
+              "url": "https://india.entrepreneur.com/news-and-trends/lokal-raises-inr-120-crore-in-series-b-funding/450316"
+            },
+            {
+              "label": "Inc42 company financials",
+              "url": "https://inc42.com/company/lokal/financials/"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "The latest growth data found is FY24: revenue up 21.6% while the company remained loss-making. Nothing more recent was verified.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "Inc42 company financials",
+              "url": "https://inc42.com/company/lokal/financials/"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "AmbitionBox shows about 3.6/5 from 108 reviews (snapshot from early 2025), below its stated internet-sector average of 3.8. Salary is rated highest (3.6) and job security lowest (about 3.0), and some reviewers mention abrupt terminations.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "AmbitionBox",
+              "url": "https://ambitionbox.com/reviews/lokal-app-reviews"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": []
+    },
+    "Meesho": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Runs an online shopping marketplace connecting buyers and sellers in India, including Meesho Mall, content commerce and an AI voice shopping assistant, plus its own logistics network, Valmo.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Free Press Journal, 7 May 2026",
+              "url": "https://www.freepressjournal.in/business/meesho-reports-43-growth-to-11371-crore-losses-narrow-sharply-on-ai-led-efficiency-gains"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "FY26 (year to March 2026) revenue from operations was Rs 12,626 crore, up 34.4% from Rs 9,390 crore, with a net loss of Rs 1,358 crore versus Rs 3,942 crore, as reported from the company's results in May 2026. Q2 FY27 revenue was Rs 4,131.58 crore (quarterly figure, not a full-year audit).",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Upstox, 7 May 2026",
+              "url": "https://upstox.com/news/market-news/stocks/meesho-shares-jump-over-7-intraday-as-q4-net-loss-narrows-88-yo-y-to-166-crore/article-193289/"
+            },
+            {
+              "label": "YourStory, 28 Oct 2026",
+              "url": "https://yourstory.com/2026/10/meesho-reduces-losses-by-68-while-revenues-rises-34-in-q2-of-fy27"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Publicly listed: shares began trading on the NSE and BSE on 10 December 2025 after an IPO of about Rs 5,421 crore priced at Rs 111 a share.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Business Standard, 10 Dec 2025",
+              "url": "https://www.business-standard.com/markets/news/meesho-ipo-listing-brings-windfall-gain-shares-debut-with-46-premium-125121000217_1.html"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "In Q2 FY27 (July-September 2026) revenue rose about 34% year on year, net merchandise value rose 23% to Rs 12,911 crore and annual transacting users reached 284 million; net loss narrowed about 68% to Rs 132.44 crore. These are quarterly results, not audited annual figures.",
+          "status": "Reported, unaudited",
+          "sources": [
+            {
+              "label": "YourStory, 28 Oct 2026",
+              "url": "https://yourstory.com/2026/10/meesho-reduces-losses-by-68-while-revenues-rises-34-in-q2-of-fy27"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "AmbitionBox shows about 3.7/5 from roughly 1,600-1,700 reviews, and Glassdoor about 4.1/5 from about 1,530 reviews (87% would recommend); snapshot dates vary. Reviewers praise culture and policies; the main concerns are job security, past layoffs and work-life balance.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "AmbitionBox",
+              "url": "https://ambitionbox.com/reviews/meesho-reviews?page=24"
+            },
+            {
+              "label": "Glassdoor",
+              "url": "https://www.glassdoor.ca/Reviews/Meesho-Reviews-E1503776.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "Meesho cut 251 jobs, about 15% of staff, in May 2023, following cuts in its grocery business in 2022. No layoff report from 2025 or 2026 was found in this review, which does not establish that none occurred.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "TechCrunch, 4 May 2023",
+              "url": "https://techcrunch.com/2023/05/04/india-meesho-cuts-251-jobs/"
+            }
+          ]
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-10-28",
+          "text": "Meesho reported Q2 FY27 revenue of Rs 4,131.58 crore, up about 34% year on year, and a net loss of Rs 132.44 crore, down about 68%.",
+          "source": "YourStory",
+          "url": "https://yourstory.com/2026/10/meesho-reduces-losses-by-68-while-revenues-rises-34-in-q2-of-fy27"
+        },
+        {
+          "date": "2026-11-13",
+          "text": "A SoftBank affiliate sold about 1.65% of Meesho (roughly 7.64 crore shares) for about Rs 1,885 crore through a block deal.",
+          "source": "Trade Brains",
+          "url": "https://tradebrains.in/indian-markets/softbank-offloads-stake-in-meesho-worth-1885-crore-via-block-deal-as-global-institutional-buyers-step-in-12805507"
+        },
+        {
+          "date": "2026-11-30",
+          "text": "Peak XV nominee Mohit Bhatnagar and lead independent director Rohit Bhagat resigned from Meesho's board, effective 30 November 2026.",
+          "source": "Inc42",
+          "url": "https://inc42.com/buzz/peak-xvs-mohit-bhatnagar-rohit-bhagat-resign-from-meeshos-board/"
+        }
+      ]
+    },
+    "Meraki Labs": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Its website describes it as one of India's first venture studios, incubating idea-stage founders (Incubate) and backing pre-seed and seed startups (Catalyze); companies shown include Nurix, Fermi AI, Lyskraft and NextLeap. It is led by Mukesh Bansal and Peeyush Ranjan.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Meraki Labs website",
+              "url": "https://www.merakilabs.com"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "No public revenue figure for Meraki Labs itself was found; this is not verified.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "No sourced information on how Meraki Labs itself is funded was found; this is not verified. Funding raised by its venture Nurix AI is a separate matter.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Business growth",
+          "text": "Former Flipkart CTO Peeyush Ranjan joined as partner in May 2025 to sharpen its AI focus. Its venture Nurix AI raised $27.5 million in September 2024 from General Catalyst and Accel with Meraki Labs participating, and Inc42 reported a further investment by Prosus in March 2026; these are portfolio-company events, not Meraki Labs' own financials.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Storyboard18, 9 May 2025",
+              "url": "https://storyboard18.com/brand-makers/flipkarts-former-cto-peeyush-ranjan-joins-meraki-labs-as-partner-65113.htm"
+            },
+            {
+              "label": "Entrackr, Sep 2024",
+              "url": "https://entrackr.com/2024/09/mukesh-bansals-nurix-ai-bags-27-5-mn-from-accel-general-catalyst-meraki-labs"
+            },
+            {
+              "label": "Inc42 on Prosus and Nurix AI",
+              "url": "https://inc42.com/buzz/prosus-joins-mukesh-bansal-led-nurix-ais-cap-table-with-fresh-capital-infusion/"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "No Glassdoor or AmbitionBox page for this Meraki Labs was found in this review; employee sentiment is not verified.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": []
+    },
+    "Mitsogo": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Enterprise device-management company founded in 2013 and headquartered in San Francisco with offices including Chennai, Kochi and Bengaluru; its main product is Hexnode, an endpoint management platform that has added a threat detection and response (XDR) product.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Built In company profile",
+              "url": "https://builtin.com/company/mitsogo"
+            },
+            {
+              "label": "IT Brief UK, 1 Oct 2026",
+              "url": "https://itbrief.co.uk/story/hexnode-adds-macos-support-new-xdr-response-tools"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Estimates disagree widely: Tracxn places the Indian entity, Mitsogo Technologies Private Limited, in a Rs 50-100 crore band for FY2024-25, while ZoomInfo lists about $105 million for Hexnode. None is a company-confirmed or audited group figure, and the Tracxn band covers only the Indian entity.",
+          "status": "Conflicting reports",
+          "sources": [
+            {
+              "label": "Tracxn",
+              "url": "https://tracxn.com/d/companies/hexnode/__zDkCfaPKSwQOe8S4Zuctss4Fmxsr9digTbpXkfzysrU"
+            },
+            {
+              "label": "ZoomInfo",
+              "url": "https://www.zoominfo.com/c/hexnode/372534935"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Tracxn lists the company as unfunded, and no external funding round was found in this review. This is a data-provider listing, not a company statement.",
+          "status": "Provider estimate",
+          "sources": [
+            {
+              "label": "Tracxn",
+              "url": "https://tracxn.com/d/companies/hexnode/__zDkCfaPKSwQOe8S4Zuctss4Fmxsr9digTbpXkfzysrU"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "No verifiable recent growth figures were found; this is not verified.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "AmbitionBox rates Mitsogo Inc about 3.2/5 from 49 reviews and the Indian entity Mitsogo Technologies about 2.6/5 from 29 reviews (early-2025 snapshot), with job security and promotions rated weakest. Glassdoor's Hexnode page shows 4.0/5 from only 10 reviews, with praise for learning and global exposure; all samples are small.",
+          "status": "Sparse anonymous reviews",
+          "sources": [
+            {
+              "label": "AmbitionBox",
+              "url": "https://ambitionbox.com/overview/mitsogo-overview"
+            },
+            {
+              "label": "AmbitionBox (Mitsogo Technologies)",
+              "url": "https://ambitionbox.com/reviews/mitsogo-technologies-reviews"
+            },
+            {
+              "label": "Glassdoor (Hexnode)",
+              "url": "https://www.glassdoor.co.uk/Reviews/Hexnode-Reviews-E10802249.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-09-11",
+          "text": "At its HexCon26 conference Hexnode announced Synapse, an invite-only beta layer linking endpoint, identity and threat signals, along with a mobile admin app and patching and Windows Server management updates.",
+          "source": "Hexnode Blog",
+          "url": "https://www.hexnode.com/blogs/hexcon26-product-feature-announcements/"
+        },
+        {
+          "date": "2026-10-01",
+          "text": "Hexnode added macOS support and new threat detection, alert prioritisation and automated response features to its XDR product.",
+          "source": "IT Brief UK",
+          "url": "https://itbrief.co.uk/story/hexnode-adds-macos-support-new-xdr-response-tools"
+        }
+      ]
+    },
+    "Omniscient Digital": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Describes itself as an organic growth agency helping B2B brands be found across search engines and AI platforms, offering SEO, answer engine optimisation, content production, digital PR and analytics. It names Jasper, SAP, TikTok, Asana and Hotjar as clients and lists 28 people on its team page.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Omniscient Digital About page",
+              "url": "https://beomniscient.com/about/"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "No audited or company-confirmed figure was found. LeadIQ estimates $25-50 million, while an undated founder post on Indie Hackers describes mid-seven-figure revenue, so the estimate looks high for a team of this size.",
+          "status": "Conflicting reports",
+          "sources": [
+            {
+              "label": "LeadIQ estimate",
+              "url": "https://leadiq.com/c/omniscient-digital/5d3f2f62f45f783eced0db47"
+            },
+            {
+              "label": "Indie Hackers founder post",
+              "url": "https://www.indiehackers.com/post/am2Fpo4m4IjqZq5A5jdn"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "No sourced record of external funding or ownership was found; this is not verified.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Business growth",
+          "text": "No verifiable recent growth figures were found; this is not verified.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "No Glassdoor or AmbitionBox page for Omniscient Digital was found in this review; employee sentiment is not verified.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": []
+    },
+    "Percona": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Open source database software, support and services company for MySQL, PostgreSQL, MongoDB, Valkey and Redis, operating since 2006 as a remote-only company.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Percona team page",
+              "url": "https://www.percona.com/about-percona/team"
+            },
+            {
+              "label": "Percona press release, 29 Oct 2026",
+              "url": "https://www.financialcontent.com/article/gnwcq-2026-10-29-percona-names-kris-buytaert-observability-practice-lead"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "GetLatka estimates about $37.3 million for 2025 and notes that Percona has not published its revenue. This is a third-party estimate; other aggregators give different figures.",
+          "status": "Provider estimate",
+          "sources": [
+            {
+              "label": "GetLatka",
+              "url": "https://getlatka.com/companies/percona.com"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Privately held and not listed. No venture round was found; ZoomInfo lists about $1 million from a single 2020 debt round, which is an aggregator figure rather than a company statement.",
+          "status": "Provider estimate",
+          "sources": [
+            {
+              "label": "ZoomInfo",
+              "url": "https://zoominfo.com/financial/percona-llc/353782621"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "Percona's team page says it has 350 teammates across 52 countries. No verified revenue growth figure was found.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "Percona team page",
+              "url": "https://www.percona.com/about-percona/team"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 4.0/5 from roughly 135 reviews, with 83% recommending the company; this is global, not India-specific. Reviewers praise remote-first flexibility and work-life balance; concerns include contractor status without benefits and management.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor",
+              "url": "https://www.glassdoor.com/Reviews/Percona-Reviews-E283779.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-10-29",
+          "text": "Percona named open source consultant Kris Buytaert as Observability Practice Lead.",
+          "source": "GlobeNewswire via FinancialContent",
+          "url": "https://www.financialcontent.com/article/gnwcq-2026-10-29-percona-names-kris-buytaert-observability-practice-lead"
+        },
+        {
+          "date": "2026-11-03",
+          "text": "Percona announced general availability of Percona Search for MongoDB, adding full-text, vector and hybrid search to its MongoDB offering at no cost.",
+          "source": "Percona Blog",
+          "url": "https://www.percona.com/blog/general-availability-of-percona-search-for-mongodb/"
+        },
+        {
+          "date": "2026-11-16",
+          "text": "Percona launched a high-availability version of Percona Monitoring and Management that keeps monitoring running if a server or node fails.",
+          "source": "IT Brief UK",
+          "url": "https://itbrief.co.uk/story/percona-launches-high-availability-pmm-monitoring-platform"
+        }
+      ]
+    },
+    "PhonePe": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "PhonePe describes itself as a technology company building digital platforms for payments, digital distribution and financial services: consumer and merchant payments (UPI), lending and insurance distribution, Share.Market (stock broking and mutual funds) and the Indus Appstore.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "PhonePe press release, 24 Sep 2026 (company boilerplate)",
+              "url": "https://www.phonepe.com/press/phonepe-announces-big-rural-merchant-expansion-plans-to-hire-20-000-additional-on-roll-sales-employees-in-rural-india-and-deploy-50-lakh-payment-devices"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "FY26 (year to March 2026) operating revenue was Rs 7,920.5 crore, up about 11.5%, with a consolidated net loss of Rs 2,792 crore (FY25: Rs 1,727 crore), as reported from company filings. The FY25 base is given as Rs 7,105 crore or Rs 7,115 crore depending on the outlet.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Inc42: PhonePe posts Rs 2,792 Cr loss in FY26",
+              "url": "https://inc42.com/buzz/ipo-bound-phonepe-posts-%e2%82%b92792-cr-loss-in-fy26-revenue-up-11-5-yoy/"
+            },
+            {
+              "label": "Outlook Business: PhonePe FY26 results",
+              "url": "https://www.outlookbusiness.com/corporate/phonepe-fy26-losses-rs-2792-cr-revenue-rises-11-pc-lending-wealth-insurance-grow-ipo-plans"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Latest private round found: USD 600 million from General Atlantic at a reported USD 14.5 billion valuation (reported 31 October 2025, more than a year ago). Not listed: the IPO was deferred in March 2026, and Reuters reported on 25 November 2026 that the process has restarted at a valuation of up to USD 15 billion (source-based, not a company announcement).",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "Entrepreneur India, 31 Oct 2025: PhonePe secures USD 600 Mn from General Atlantic",
+              "url": "https://india.entrepreneur.com/news-and-trends/phonepe-secures-usd-600-mn-from-general-atlantic-ahead-of/499017"
+            },
+            {
+              "label": "The Star (Reuters), 25 Nov 2026: PhonePe restarts IPO process",
+              "url": "https://www.thestar.com.my/tech/tech-news/2026/11/25/walmart-backed-phonepe-restarts-ipo-process-eyes-up-to-15-billion-valuation-in-market-debut-source-says"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "FY26 operating revenue grew about 11.5% and lending revenue more than doubled to Rs 945 crore, while the loss widened 62%. The company says it had over 72 crore registered users and over 5 crore merchants as of August 2026 (company claim).",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Outlook Business: PhonePe FY26 results",
+              "url": "https://www.outlookbusiness.com/corporate/phonepe-fy26-losses-rs-2792-cr-revenue-rises-11-pc-lending-wealth-insurance-grow-ipo-plans"
+            },
+            {
+              "label": "PhonePe press release, 24 Sep 2026",
+              "url": "https://www.phonepe.com/press/phonepe-announces-big-rural-merchant-expansion-plans-to-hire-20-000-additional-on-roll-sales-employees-in-rural-india-and-deploy-50-lakh-payment-devices"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "AmbitionBox shows about 4.0/5 from roughly 2,300 reviews (snapshot seen in search results dated March 2025, so it may have moved). Salary is rated highest (4.0) and career growth lowest (3.5).",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "AmbitionBox: PhonePe reviews",
+              "url": "https://ambitionbox.com/reviews/phonepe-reviews?page=8"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "Inc42 reported on 11 September 2026, relaying a Times of India report, that PhonePe shut its US (Bay Area) engineering office, a team of seven to eight engineers; the company had not commented. No broad layoff report was found.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Inc42, 11 Sep 2026: PhonePe shuts down engineering office in the US",
+              "url": "https://inc42.com/buzz/phonepe-shuts-down-engineering-office-in-the-us-report/"
+            }
+          ]
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-11-25",
+          "text": "Reuters, citing a source, reported that PhonePe has restarted its IPO process and is seeking a valuation of up to USD 15 billion.",
+          "source": "The Star (Reuters)",
+          "url": "https://www.thestar.com.my/tech/tech-news/2026/11/25/walmart-backed-phonepe-restarts-ipo-process-eyes-up-to-15-billion-valuation-in-market-debut-source-says"
+        },
+        {
+          "date": "2026-09-24",
+          "text": "PhonePe announced plans to hire more than 20,000 on-roll frontline sales staff and deploy over 50 lakh payment devices over the next year, about half in rural India.",
+          "source": "PhonePe press release",
+          "url": "https://www.phonepe.com/press/phonepe-announces-big-rural-merchant-expansion-plans-to-hire-20-000-additional-on-roll-sales-employees-in-rural-india-and-deploy-50-lakh-payment-devices"
+        },
+        {
+          "date": "2026-09-11",
+          "text": "PhonePe reportedly shut its US engineering office of seven to eight engineers after about four years.",
+          "source": "Inc42",
+          "url": "https://inc42.com/buzz/phonepe-shuts-down-engineering-office-in-the-us-report/"
+        }
+      ]
+    },
+    "Razorpay": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Razorpay is an Indian fintech that processes online payments for businesses and B2B payments within India, with smaller international (including Razorpay Curlec in Malaysia) and consumer (POP app) businesses, according to coverage of its IPO filing.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Business Today, 8 Dec 2026",
+              "url": "https://www.businesstoday.in/latest/corporate/story/razorpay-crosses-rs16-16-lakh-crore-in-payments-in-fy26-572012-2026-12-08"
+            },
+            {
+              "label": "Inc42: Razorpay eyes international, consumer business expansion",
+              "url": "https://inc42.com/buzz/razorpay-eyes-international-consumer-business-expansion-after-core-b2b-turns-profitable/"
+            },
+            {
+              "label": "Inc42, 3 Dec 2026: Razorpay discloses security breach (Curlec, POP app)",
+              "url": "https://inc42.com/buzz/razorpay-hit-by-cybersecurity-incidents-involving-%e2%82%b976-9-cr-ahead-of-ipo/"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "FY26 revenue from operations was Rs 4,401 crore, up 16.9% from a restated Rs 3,764 crore in FY25, with the restated loss after tax narrowing to Rs 392 crore from Rs 1,225 crore, per its draft prospectus as reported.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Entrackr: Razorpay DRHP figures",
+              "url": "https://entrackr.com/news/razorpay-crosses-100-bn-in-platform-tpv-within-nine-years-of-inception-drhp-12874002"
+            },
+            {
+              "label": "Business Today, 8 Dec 2026",
+              "url": "https://www.businesstoday.in/latest/corporate/story/razorpay-crosses-rs16-16-lakh-crore-in-payments-in-fy26-572012-2026-12-08"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Not listed yet. Its updated draft prospectus dated 2 December 2026 proposes an IPO with a fresh issue of up to Rs 2,700 crore plus an offer for sale of up to 30.64 crore shares by investors including Tiger Global, Ribbit Capital and Matrix Partners India and both founders. Inc42 puts total funding raised to date at USD 816.62 million; the date and size of the last private round were not confirmed in this review.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Inc42, 4 Dec 2026: Razorpay files UDRHP-I for Rs 2,700 Cr IPO",
+              "url": "https://inc42.com/buzz/razorpay-files-udrhp-i-for-%E2%82%B92700-cr-ipo-tiger-global-to-sell-11-45-cr-shares/"
+            },
+            {
+              "label": "Business Today, 3 Dec 2026: Razorpay IPO updated DRHP",
+              "url": "https://www.businesstoday.in/markets/ipo-corner/story/razorpay-ipo-updated-drhp-sebi-fresh-issue-ofs-570936-2026-12-03"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "FY26 payment volume was Rs 16.16 lakh crore and about 2.27 million businesses have been onboarded, per its filing as reported. The loss for the six months to September 2026 was Rs 170 crore (Rs 225 crore a year earlier), with the India B2B segment at an operating profit of Rs 39 crore.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Business Today, 8 Dec 2026",
+              "url": "https://www.businesstoday.in/latest/corporate/story/razorpay-crosses-rs16-16-lakh-crore-in-payments-in-fy26-572012-2026-12-08"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "AmbitionBox shows about 3.6/5 from just over 500 reviews (snapshot seen in search results dated 2025, so it may have moved). Company culture is rated highest (3.5) and career growth lowest (2.9).",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "AmbitionBox: Razorpay reviews",
+              "url": "https://ambitionbox.com/reviews/razorpay-reviews"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-12-08",
+          "text": "Razorpay's IPO filing shows FY26 payment volume of Rs 16.16 lakh crore, revenue of Rs 4,401 crore and a narrower loss of Rs 392 crore.",
+          "source": "Business Today",
+          "url": "https://www.businesstoday.in/latest/corporate/story/razorpay-crosses-rs16-16-lakh-crore-in-payments-in-fy26-572012-2026-12-08"
+        },
+        {
+          "date": "2026-12-03",
+          "text": "Razorpay filed an updated draft red herring prospectus with SEBI for an IPO comprising a Rs 2,700 crore fresh issue and an offer for sale.",
+          "source": "Business Today",
+          "url": "https://www.businesstoday.in/markets/ipo-corner/story/razorpay-ipo-updated-drhp-sebi-fresh-issue-ofs-570936-2026-12-03"
+        },
+        {
+          "date": "2026-12-03",
+          "text": "Razorpay's filing disclosed two incidents in October-November 2026 involving about Rs 76.9 crore (a Malaysian merchant-account breach and an India test-environment gap); the company later said merchants and customers suffered no financial loss.",
+          "source": "Inc42",
+          "url": "https://inc42.com/buzz/razorpay-hit-by-cybersecurity-incidents-involving-%e2%82%b976-9-cr-ahead-of-ipo/"
+        }
+      ]
+    },
+    "Riveron": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Riveron is a US business advisory firm working with CFO offices on accounting and finance operations, transactions, technology and ERP, performance improvement, restructuring and exit readiness. Its website lists 13 US offices plus Toronto, Pune and Bengaluru (RMZ Ecoworld, Bellandur).",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Riveron: Locations",
+              "url": "https://riveron.com/locations/"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "No verifiable public revenue figure was found; Riveron is privately held and does not publish financials.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "Private equity owned: Kohlberg & Company acquired Riveron from H.I.G. Capital, with the sale completed on 13 July 2023 and H.I.G. keeping a minority stake (historical).",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "Business Wire, 13 Jul 2023: H.I.G. Capital completes sale of Riveron",
+              "url": "https://www.businesswire.com/news/home/20230713298936/en/H.I.G.-Capital-Completes-Sale-of-Riveron"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "Growth has come largely through deals: a strategic investment in data and AI consultancy Cuesta Partners (reported 2 April 2026) and the acquisition of Eden Data (October 2025). No headcount or revenue growth figure was found.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Consulting.us: Riveron news",
+              "url": "https://www.consulting.us/firms/riveron/news"
+            },
+            {
+              "label": "Business Wire, 15 Oct 2025: Riveron partners with Eden Data",
+              "url": "https://www.businesswire.com/news/home/20251015070764/en/Riveron-Partners-with-Eden-Data-to-Enhance-Risk-Advisory-Solutions"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 4.1/5 from roughly 290 reviews, but this is a global figure, not India-specific. India data is thin: AmbitionBox shows 3.4/5 from only 2 reviews; praise is for culture and workload lighter than Big Four, concerns are office politics and slower pay growth.",
+          "status": "Sparse anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor: Riveron reviews",
+              "url": "https://www.glassdoor.co.uk/Reviews/Riveron-Reviews-E672242.htm"
+            },
+            {
+              "label": "AmbitionBox: Riveron overview",
+              "url": "https://ambitionbox.com/overview/riveron-overview"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": []
+    },
+    "Rocketlane": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Rocketlane sells professional services automation software that combines project management, resource planning, collaboration and customer-facing portals for implementation and services teams. In March 2026 it launched Nitro, an AI-agent layer for delivery work.",
+          "status": "Investor announcement",
+          "sources": [
+            {
+              "label": "Insight Partners, 25 Mar 2026: Rocketlane raises $60 million Series C",
+              "url": "https://www.insightpartners.com/ideas/rocketlane-raises-60-million-series-c-to-redefine-professional-services-for-the-ai-era/"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "No verifiable absolute revenue figure was found. The company has only said revenue more than doubled in the year before March 2026, without giving a base.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "Raised a USD 60 million Series C led by Insight Partners, announced 25 March 2026, taking total funding to USD 105 million. The company also announced a strategic investment from Atlassian Ventures on 7 July 2026 (amount undisclosed).",
+          "status": "Investor announcement",
+          "sources": [
+            {
+              "label": "Insight Partners, 25 Mar 2026",
+              "url": "https://www.insightpartners.com/ideas/rocketlane-raises-60-million-series-c-to-redefine-professional-services-for-the-ai-era/"
+            },
+            {
+              "label": "Rocketlane press: Atlassian Ventures strategic investment",
+              "url": "https://blog.rocketlane.com/press/atlassian-ventures-makes-strategic-investment-in-rocketlane-backing-the-next-era-of-professional-services-delivery"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "At its March 2026 Series C the company said revenue had more than doubled over the past year, average deal size was up 4.5x since 2023, and it had more than 750 customers. These are company claims and not audited.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "Insight Partners, 25 Mar 2026",
+              "url": "https://www.insightpartners.com/ideas/rocketlane-raises-60-million-series-c-to-redefine-professional-services-for-the-ai-era/"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "AmbitionBox shows 4.2/5 from only 7 reviews (page last updated July 2024), with skill development rated highest and salary lowest. The sample is too small and too old to rely on.",
+          "status": "Sparse anonymous reviews",
+          "sources": [
+            {
+              "label": "AmbitionBox: Rocketlane reviews",
+              "url": "https://ambitionbox.com/reviews/rocketlane-reviews"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": []
+    },
+    "Swiggy": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Swiggy runs a consumer app covering food delivery (Swiggy Food), quick commerce (Instamart), dining out (Dineout), events (Scenes) and the Swiggy One membership. In December 2025 it said it worked with over 2.6 lakh restaurants in 700+ cities and ran Instamart in 128 cities.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Swiggy press release, 13 Dec 2025",
+              "url": "https://www.swiggy.com/corporate/press-release/swiggy-successfully-completes-inr-10000-crore-qualified-institutions-placement/"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "FY26 (year to March 2026) consolidated revenue from operations was about Rs 23,053 crore (FY25: Rs 15,227 crore) with a net loss of Rs 4,154 crore, announced 8 May 2026. Q2 FY27 revenue was Rs 7,571 crore with a net loss of Rs 922 crore (quarterly figures unaudited).",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "IANS, 8 May 2026: Swiggy FY26 net loss rises 33% to Rs 4,154 crore",
+              "url": "https://ianslive.in/swiggys-fy26-net-loss-rises-33-pc-to-rs-4154-crore--20260508170011"
+            },
+            {
+              "label": "ScanX: Swiggy FY26 results, revenue Rs 23,053 Cr",
+              "url": "https://scanx.trade/stock-market-news/companies/swiggy-reports-fy26-consolidated-revenue-of-23-053-crore-net-loss-at-4-154-crore-as-quick-commerce-expansion-weighs-on-profitability/39789866"
+            },
+            {
+              "label": "YourStory, 22 Oct 2026: Swiggy Q2 results",
+              "url": "https://yourstory.com/2026/10/swiggy-net-loss-drops-nearly-16-pc-to-rs-922-cr-in-q2"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Publicly listed in India. Its most recent capital raise found is a Rs 10,000 crore qualified institutions placement at Rs 375 per share, completed 13 December 2025, with investors including SBI MF, ICICI Prudential MF, Capital Group, GIC, BlackRock and Temasek.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Swiggy press release, 13 Dec 2025",
+              "url": "https://www.swiggy.com/corporate/press-release/swiggy-successfully-completes-inr-10000-crore-qualified-institutions-placement/"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "Q2 FY27 (July-September 2026) revenue rose about 36% year on year to Rs 7,571 crore and the net loss narrowed about 16% to Rs 922 crore. Instamart revenue rose to Rs 1,306 crore but its loss widened to Rs 764 crore.",
+          "status": "Reported, unaudited",
+          "sources": [
+            {
+              "label": "YourStory, 22 Oct 2026: Swiggy Q2 results",
+              "url": "https://yourstory.com/2026/10/swiggy-net-loss-drops-nearly-16-pc-to-rs-922-cr-in-q2"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "AmbitionBox shows about 3.8/5 from roughly 4,600 reviews (snapshot seen in search results dated July 2025, so it may have moved). Salary and benefits are rated highest (3.7) and job security lowest (3.2).",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "AmbitionBox: Swiggy reviews",
+              "url": "https://www.ambitionbox.com/reviews/swiggy-reviews"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "Reuters, citing an unnamed source, reported in late November 2026 that Swiggy will cut about 340 roles at Instamart in a restructuring, with severance and health cover until May 2027. Swiggy did not respond to Reuters' request for comment.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "IndiaBlooms (Reuters), 28 Nov 2026",
+              "url": "https://www.indiablooms.com/finance/swiggy-to-cut-340-jobs-at-instamart-amid-restructuring-and-fierce-quick-commerce-rivalry/details"
+            },
+            {
+              "label": "YourStory: Instamart to lay off 340 employees",
+              "url": "https://yourstory.com/2026/11/swiggy-instamart-let-go-over-300-employees-ai-led-restructuring-move"
+            }
+          ]
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-11-28",
+          "text": "Swiggy is reported to be cutting about 340 jobs at Instamart as part of a restructuring amid quick-commerce competition; the company did not comment.",
+          "source": "IndiaBlooms (Reuters)",
+          "url": "https://www.indiablooms.com/finance/swiggy-to-cut-340-jobs-at-instamart-amid-restructuring-and-fierce-quick-commerce-rivalry/details"
+        },
+        {
+          "date": "2026-10-22",
+          "text": "Swiggy reported Q2 FY27 revenue of Rs 7,571 crore, up about 36%, and a net loss of Rs 922 crore, down about 16% year on year.",
+          "source": "YourStory",
+          "url": "https://yourstory.com/2026/10/swiggy-net-loss-drops-nearly-16-pc-to-rs-922-cr-in-q2"
+        }
+      ]
+    },
+    "Vestd": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Vestd is a UK equity management platform for private companies, covering share schemes, cap tables and compliance. The FCA approved it as a PISCES operator (a venue for trading private company shares) on 27 April 2026, as reported.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Vestd blog: first institutional round with Foresight Group",
+              "url": "https://www.vestd.com/blog/vestd-raises-its-first-institutional-round-with-foresight-group"
+            },
+            {
+              "label": "FF News: FCA approves Vestd as a PISCES operator",
+              "url": "https://ffnews.com/newsarticle/fca-approves-vestd-as-a-pisces-operator/"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "GetLatka estimates revenue of about USD 9.4 million a year as of September 2025. This is a provider estimate, not a filed figure; Vestd has not published its revenue and its Companies House accounts were not checked in this review.",
+          "status": "Provider estimate",
+          "sources": [
+            {
+              "label": "GetLatka: Vestd",
+              "url": "https://getlatka.com/companies/vestd.com"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Vestd announced a growth investment from Foresight Group in June 2026, described as its first institutional round. The amount was not disclosed.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Vestd blog: first institutional round with Foresight Group",
+              "url": "https://www.vestd.com/blog/vestd-raises-its-first-institutional-round-with-foresight-group"
+            },
+            {
+              "label": "FinTech Global, 9 Jun 2026: Vestd secures Foresight backing",
+              "url": "https://fintech.global/2026/06/09/vestd-secures-foresight-backing-for-growth-push/"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "The company says it has been profitable for ten years and is building enterprise features; it gained FCA approval as a PISCES operator in April 2026. No customer-count or revenue-growth figure was found; GetLatka lists about 85 employees as of September 2025.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "Vestd blog: first institutional round with Foresight Group",
+              "url": "https://www.vestd.com/blog/vestd-raises-its-first-institutional-round-with-foresight-group"
+            },
+            {
+              "label": "GetLatka: Vestd",
+              "url": "https://getlatka.com/companies/vestd.com"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 4.1/5 from only 15 reviews (UK staff, not India-specific). Praise is for fully remote working and open leadership; concerns are limited career structure, pay, and one 2025 review alleging poorer progression for women.",
+          "status": "Sparse anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor: Vestd reviews",
+              "url": "https://www.glassdoor.co.in/Reviews/Vestd-Reviews-E5996955.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": []
+    },
+    "Virallens": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Virallens (Virallens Advertising Pvt. Ltd., Bengaluru) describes itself as building AI-native software (custom apps, AI agents, search over documents, integrations) alongside digital marketing, research and creative work. Tofler lists the company as incorporated on 24 July 2017 with a registered office in Indiranagar; Built In lists about 50 employees.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Virallens website",
+              "url": "https://virallens.com"
+            },
+            {
+              "label": "Tofler: Virallens Advertising Private Limited",
+              "url": "https://www.tofler.in/virallens-advertising-private-limited/company/U72900KA2017PTC104968"
+            },
+            {
+              "label": "Built In: Virallens Advertising Pvt. Ltd.",
+              "url": "https://builtin.com/company/virallens-advertising-pvt-ltd"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "No verifiable public revenue figure was found. Filed financials exist on Tofler but the figures are behind a paywall and were not seen.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "No verifiable report of external funding was found; the company appears to be a small privately held firm.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Business growth",
+          "text": "No verifiable growth figures (revenue, customers or headcount trend) were found.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "No Glassdoor or AmbitionBox rating for Virallens was found in this review.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": []
+    },
+    "Weave": {
+      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Weave is a Lehi, Utah software company for healthcare practices, combining patient communication by phone and text with scheduling, insurance verification and payments. It says it serves more than 40,000 practice locations.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Business Wire via Webull, 26 Oct 2026: Francisco Partners completes acquisition of Weave",
+              "url": "https://www.webull.com/news/15814655143366656"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Full-year 2025 revenue was USD 239.0 million, up 17.0% from USD 204.3 million in 2024. Second-quarter 2026 revenue was USD 67.5 million, up 15.5% (unaudited); no third-quarter 2026 release was found, as the company went private in October 2026.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Business Wire, 18 Feb 2026: Weave Q4 and full year 2025 results",
+              "url": "https://www.businesswire.com/news/home/20260218591820/en/Weave-Announces-Fourth-Quarter-and-Full-Year-2025-Financial-Results/"
+            },
+            {
+              "label": "Weave investor relations: Q2 2026 results",
+              "url": "https://investors.getweave.com/news/news-details/2026/Weave-Announces-Second-Quarter-2026-Financial-Results/default.aspx"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "No longer listed. Francisco Partners completed an all-cash acquisition at USD 7.40 per share (about USD 650 million equity value) on 26 October 2026, and Weave's shares stopped trading on the NYSE (formerly NYSE: WEAV).",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Business Wire via Webull, 26 Oct 2026",
+              "url": "https://www.webull.com/news/15814655143366656"
+            },
+            {
+              "label": "Orrick: Weave acquired by Francisco Partners",
+              "url": "https://www.orrick.com/en/News/2026/10/Weave-Acquired-by-Francisco-Partners"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "Revenue grew 17.0% in 2025 and 15.5% year on year in Q2 2026, and it ended 2025 with 39,625 customer locations. On its Q2 2026 call management said a sales-organisation transition caused a temporary bookings shortfall and a lower full-year revenue outlook.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Business Wire, 18 Feb 2026: Weave Q4 and full year 2025 results",
+              "url": "https://www.businesswire.com/news/home/20260218591820/en/Weave-Announces-Fourth-Quarter-and-Full-Year-2025-Financial-Results/"
+            },
+            {
+              "label": "Nasdaq: Weave Communications Q2 earnings call highlights",
+              "url": "https://www.nasdaq.com/articles/weave-communications-q2-earnings-call-highlights"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 3.5/5 from roughly 560 reviews, with 63% recommending it (snapshot seen in search results; mostly US staff, not India-specific). Praise is for coworkers, benefits and work-life balance; concerns are leadership being disconnected from frontline teams and pay.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor: Weave reviews",
+              "url": "https://www.glassdoor.com/Reviews/Weave-Reviews-E1018088.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-10-26",
+          "text": "Francisco Partners completed its all-cash acquisition of Weave at USD 7.40 per share (about USD 650 million), and Weave's stock was delisted from the NYSE.",
+          "source": "Business Wire (via Webull)",
+          "url": "https://www.webull.com/news/15814655143366656"
+        }
+      ]
     }
   },
   "careerChecks": [
