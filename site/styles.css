@@ -357,22 +357,20 @@ html:has(dialog[open]){overflow:hidden}
 
 @media(prefers-reduced-motion:no-preference){
   button,a,.row,.node-ring{transition:background-color .16s ease-out,color .16s ease-out,border-color .16s ease-out,stroke .16s ease-out}
-  .node{transition:transform .9s var(--ease),opacity .5s ease-out}
+  .node{transition:opacity .4s ease-out}
   .node-body{transition:transform .25s var(--ease)}
   .node:hover .node-body{transform:scale(1.12)}
   progress::-webkit-progress-value{transition:width .45s var(--ease)}
-  .row.leaving{animation:leave .17s cubic-bezier(.4,0,1,1) forwards}
-  @keyframes leave{to{opacity:0;transform:translateX(18px)}}
   .file[open]{animation:file-in .34s var(--ease)}
   @keyframes file-in{from{transform:translateX(48px);opacity:0}}
   .deck[open]{animation:deck-in .3s var(--ease)}
   @keyframes deck-in{from{opacity:0}}
   .card{animation:card-in .36s var(--ease)}
   @keyframes card-in{from{transform:translateY(18px) scale(.97);opacity:0}}
-  .card.out-pass{animation:card-pass .2s cubic-bezier(.4,0,1,1) forwards}
-  .card.out-save{animation:card-save .2s cubic-bezier(.4,0,1,1) forwards}
-  @keyframes card-pass{to{transform:translateX(-90px) rotate(-5deg);opacity:0}}
-  @keyframes card-save{to{transform:translateX(90px) rotate(5deg);opacity:0}}
+  .card.out-pass{animation:card-pass .26s cubic-bezier(.4,0,1,1) forwards}
+  .card.out-save{animation:card-save .26s cubic-bezier(.4,0,1,1) forwards}
+  @keyframes card-pass{to{transform:translateX(-70vw) rotate(-14deg);opacity:0}}
+  @keyframes card-save{to{transform:translateX(70vw) rotate(14deg);opacity:0}}
   .caught-up.arrive{animation:card-in .5s var(--ease)}
   .caught-up.arrive .done-mark path{stroke-dasharray:32;stroke-dashoffset:32;animation:draw .46s .18s var(--ease) forwards}
   @keyframes draw{to{stroke-dashoffset:0}}
@@ -434,4 +432,72 @@ html:has(dialog[open]){overflow:hidden}
   .row-fit .score{font-size:32px}
   .row h3{font-size:18px}
   .row-facts,.row-signals{gap:4px 14px}
+}
+
+/* Motion support: states the motion module animates between. Content is complete without any of it. */
+.word{display:inline-block;overflow:hidden;vertical-align:top;padding:.1em 0 .16em;margin:-.1em 0 -.16em}
+.word>span{display:inline-block}
+.zone,.ring,.you,.you-halo,.you-label,.node-body{transform-box:fill-box;transform-origin:center}
+.beam{stroke:var(--hot);stroke-width:2.5;stroke-linecap:round;transform-box:view-box;transform-origin:300px 300px;pointer-events:none}
+.node.is-lit .node-ring{stroke:var(--hot);stroke-width:3}
+.bar .fill,.strip .fill{transform-box:fill-box;transform-origin:left center}
+.flyer{position:fixed;left:0;top:0;z-index:60;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--signal);pointer-events:none}
+.flyer.hot{background:var(--hot)}
+.flyer.ink{background:var(--paper-ink)}
+.flyer.spark{width:9px;height:9px;margin:-4.5px 0 0 -4.5px}
+.ghost{position:fixed;left:0;top:0;z-index:5;margin:0;transform-origin:0 0;pointer-events:none}
+.logo.awaiting{visibility:hidden}
+.row.folding{overflow:hidden;pointer-events:none}
+.card{position:relative;touch-action:pan-y}
+.card.dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.card[data-lean="save"]::after,.card[data-lean="pass"]::after{position:absolute;top:22px;padding:4px 14px;border-radius:8px;font-stretch:62%;font-weight:800;font-size:26px;line-height:1.2;opacity:var(--lean,0);pointer-events:none}
+.card[data-lean="save"]::after{content:"Save";left:22px;background:var(--signal);color:var(--signal-ink);transform:rotate(-8deg)}
+.card[data-lean="pass"]::after{content:"Pass";right:22px;background:var(--paper-ink);color:var(--paper);transform:rotate(8deg)}
+
+/* Navigation marker: one pill that slides to the current destination. */
+nav{position:relative}
+.nav{position:relative;z-index:1}
+.nav.active{background:none}
+.nav-pill{position:absolute;left:0;top:0;border-radius:12px;background:var(--signal);pointer-events:none}
+.nav-pill[hidden]~.nav.active{background:var(--signal)}
+
+@media(max-width:860px){
+  /* A floating dock: every destination is an icon over a one-line label, the marker sits behind the icon only. */
+  body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));gap:0;padding:6px 4px;border:1px solid var(--line-soft);border-radius:22px;background:var(--deep);box-shadow:0 12px 28px -12px #000a;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .nav{gap:6px;padding:6px 0 4px;min-height:56px;border-radius:16px;font-size:11px;font-weight:500;line-height:1;white-space:nowrap;color:var(--muted)}
+  .nav:hover{background:none}
+  .nav svg{width:22px;height:22px;margin:4px 0}
+  .nav.active{color:var(--ink);font-weight:600}
+  .nav.active svg{color:var(--signal-ink)}
+  .nav-long{display:none}
+  .nav-count{top:2px;left:calc(50% + 9px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--ink);color:var(--signal-ink);font-size:10px;font-weight:700;line-height:17px;text-align:center;opacity:1}
+  .nav-pill{border-radius:15px}
+  #toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  .nav-pill{view-transition-name:nav-pill}
+  .nav-pill.ready{transition:transform .42s var(--ease),width .42s var(--ease)}
+  .mast{view-transition-name:mast}
+  ::view-transition-old(root){animation:view-out .16s cubic-bezier(.4,0,1,1) both}
+  ::view-transition-new(root){animation:view-in .38s var(--ease) both}
+  ::view-transition-group(nav-pill){animation-duration:.42s;animation-timing-function:var(--ease)}
+  @keyframes view-out{to{opacity:0}}
+  @keyframes view-in{from{opacity:0;transform:translateY(16px)}}
+  button{transition:background-color .16s ease-out,color .16s ease-out,border-color .16s ease-out,scale .12s ease-out}
+  button:active{scale:.97}
+  .logo{transition:transform .25s var(--ease)}
+  .row:has(.role-open:hover) .logo{transform:scale(1.07)}
+  .node.is-lit .node-body{transform:scale(1.4)}
+  #toast.visible{animation:toast-in .32s var(--ease)}
+  @keyframes toast-in{from{opacity:0;translate:0 14px}}
+  .card[data-lean]::after{transition:opacity .1s linear}
+}
+/* The field drifts back as the list takes over the screen; only where the browser can tie it to scrolling. */
+@supports (animation-timeline:scroll()){
+  @media(prefers-reduced-motion:no-preference) and (min-width:1081px){
+    .field{animation:field-drift linear both;animation-timeline:scroll(root);animation-range:0 640px}
+    @keyframes field-drift{to{transform:translateY(70px) scale(.88) rotate(-9deg);opacity:.3}}
+  }
 }

@@ -111,7 +111,7 @@ One family, Archivo, in two widths. Display text (page headings, role titles on 
 
 A sticky mast holds the wordmark, five destinations and two utility actions. Discover and Global remote open with a two-column hero on cobalt: heading, a one-sentence summary, review progress and the primary action on the left; the field on the right. Below, a paper sheet holds the sticky filter bar, the role rows and the footer. Saved, Profile and Sources use a single-column hero over the same sheet.
 
-Below 1080px the hero stacks. Below 860px the destinations move to a fixed bottom bar with labelled icons and counts, the mast becomes opaque (a filtered ancestor would trap the fixed bar), the sheet runs edge to edge, filters stop sticking and sort takes its own row, role rows stack their actions full width, and field labels grow so they stay legible at the smaller scale.
+Below 1080px the hero stacks. Below 860px the destinations move to a floating dock at the bottom: five equal cells, each an icon over a one-line label ("Global remote" shortens to "Global"), with counts as small badges on the icon. Only the icon carries the yellow marker, so every label sits on the same line and nothing looks offset. The mast becomes opaque (a filtered ancestor would trap the fixed dock), the sheet runs edge to edge, filters stop sticking and sort takes its own row, role rows stack their actions full width, and field labels grow so they stay legible at the smaller scale.
 
 ## The field
 
@@ -143,7 +143,17 @@ Decisions raise a paper toast with Undo for 6.5 seconds; the toast moves into wh
 
 ## Motion
 
-Everything is gated on `prefers-reduced-motion: no-preference`. The authored moment is the field's first arrival: marks travel out from mr.x to their places, staggered. Supporting motion is short and functional: rows leave when passed, the deck card exits toward its decision, the file slides in, and the completion check draws once when the last decision is made (never on load). Nothing loops.
+All motion lives in `site/motion.js`, uses the Web Animations API (no library, nothing inline), and is skipped when the visitor prefers reduced motion or the tab is hidden. Content is complete without it.
+
+- Focal moment, once per visit to a field: rings draw, the mr.x core lands, and a vermilion beam turns once, raising each employer mark as it passes.
+- Entering a view: the headline rises word by word, the counts run up, and the rows in view arrive in order. Later re-renders stay still.
+- Continuity: the navigation marker slides to the current destination; view changes cross-fade through the browser's view transition; a row's logo travels into its role file; score bars fill from the left.
+- Feedback: saving sends a mark from the row to the Saved destination, which takes it with a bump; a passed row folds away so the list closes over it; buttons compress slightly when pressed; the toast rises in.
+- Review deck: the card follows the hand. Drag right to save, left to pass; a Save or Pass stamp appears as it leans, and an early release returns it. Buttons and keys do the same thing.
+- Finishing a collection draws the check and releases a short burst, once.
+- Pointing at a row lights its mark on the field. On wide screens the field drifts back as the list scrolls up, where scroll-driven animation is supported.
+
+Nothing loops.
 
 ## Do's and Don'ts
 

@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-ALLOWED = {'index.html', 'styles.css', 'app.js', 'model.js', 'reader.js', 'map.js', 'favicon.svg', 'fonts/archivo.woff2', 'fonts/archivo-ext.woff2', 'fonts/Archivo-OFL.txt', 'data/jobs.json', 'data/companies.json'}
+ALLOWED = {'index.html', 'styles.css', 'app.js', 'model.js', 'reader.js', 'map.js', 'motion.js', 'favicon.svg', 'fonts/archivo.woff2', 'fonts/archivo-ext.woff2', 'fonts/Archivo-OFL.txt', 'data/jobs.json', 'data/companies.json'}
 LOGO = re.compile(r'logos/[a-z0-9-]+\.png')
 BLOCKED = {'email', 'phone', 'resume', 'master', 'contact', 'currentCtcLpa', 'employmentHistory', 'education', 'privateNotes'}
 
@@ -88,7 +88,7 @@ def build():
     shutil.copytree(source, target)
     # Imported modules also need stable content versions.
     app = (target / 'app.js').read_text()
-    for module in ['model.js','reader.js','map.js']:
+    for module in ['model.js','reader.js','map.js','motion.js']:
         version = hashlib.sha256((target / module).read_bytes()).hexdigest()[:12]
         app = app.replace(f"'./{module}'", f"'./{module}?v={version}'")
     (target / 'app.js').write_text(app)

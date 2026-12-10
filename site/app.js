@@ -1,6 +1,7 @@
 import {isFresh, visibleJobs, loadSaved, reliability, availabilityNotice, postedLabel, postedTime, newSinceLastVisit, loadPassed, triageProgress, decide} from './model.js';
 import {loadListing, safeDescription, clearReaderCache, ListingUnavailableError} from './reader.js';
 import {SECTORS, FIELD, radiusFor, layout, wedges} from './map.js';
+import {riseWords, countUp, sweepField, revealRows, foldAway, flyTo, bump, carry, fillBars, burst, placeMarker, changeView, dragCard} from './motion.js';
 
 const $ = selector => document.querySelector(selector);
 const escape = text => String(text ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
@@ -30,6 +31,8 @@ const readerStates = new Map();
 const viewFilters = new Map();
 let toastTimer;
 let readerGeneration = 0;
+// True when a view has just been entered: the headline, counts and list play their arrival once.
+let entrance = true;
 
 const deck = $('#deck');
 const file = $('#file');
@@ -215,17 +218,9 @@ function renderMap(pool, lane) {
   const first = !mapShown.has(lane) && motion();
   mapShown.add(lane);
   const elements = [...svg.querySelectorAll('.node')];
-  const settle = () => elements.forEach((node, index) => {
-    if (first) node.style.transitionDelay = `${index * 22}ms`;
-    node.style.transform = `translate(${node.dataset.x}px,${node.dataset.y}px)`;
-    node.style.opacity = '';
-  });
-  if (first) {
-    elements.forEach(node => {node.style.transform = `translate(${centre}px,${centre}px)`; node.style.opacity = '0';});
-    // A timer, not animation frames, so the roles still arrive when the tab starts in the background.
-    setTimeout(settle, 80);
-    setTimeout(() => elements.forEach(node => {node.style.transitionDelay = '';}), 1800);
-  } else settle();
+  elements.forEach(node => {node.style.transform = `translate(${node.dataset.x}px,${node.dataset.y}px)`;});
+  // Marks sit in their places from the start; the first arrival is a sweep that raises each one as it passes.
+  if (first) sweepField(svg, centre, FIELD.outer + 8, FIELD.start);
   $('#map-tip').hidden = true;
 }
 
@@ -236,7 +231,7 @@ function renderHero(progress, lane, undecided) {
   hero.classList.toggle('solo', !['jobs','international'].includes(view));
   const feeds = research.sources.length;
   const intro = {
-    jobs:`<strong>${plural(progress.total, 'current role')}</strong> in Chennai, Bengaluru and remote India, from <strong>${feeds}</strong> employer feeds, placed by how closely each matches your experience.`,
+    jobs:`<strong><span class="count">${progress.total}</span> current role${progress.total === 1 ? '' : 's'}</strong> in Chennai, Bengaluru and remote India, from <strong><span class="count">${feeds}</span></strong> employer feeds, placed by how closely each matches your experience.`,
     international:`<strong>${plural(progress.total, 'worldwide or APAC remote role')}</strong> whose published scope includes India. Confirm India engagement, working hours and location pay before pursuing any of them.`,
     saved:'Your shortlist stays on this device. Employer evidence still expires after 48 hours.',
     profile:'Only mr.x. Only evidence supported by the supplied CV.',
@@ -274,6 +269,17 @@ function renderJobs() {
   const hidden = progress.skipped && !showPassed && view !== 'saved';
   const empty = `<div class="empty"><h2>${view === 'saved' ? 'Your shortlist starts here.' : 'No roles match these filters.'}</h2><p>${view === 'saved' ? 'Save a role from Discover and it waits here with its evidence and employer listing.' : hidden ? `${plural(progress.skipped, 'passed role')} ${progress.skipped === 1 ? 'is' : 'are'} hidden and may match. Try a broader title, remove a filter or show passed roles.` : 'Try a broader title or remove the match filter. Only roles confirmed within the last 48 hours appear here.'}</p><div class="caught-up-actions">${hidden ? '<button class="quiet-button" data-show-passed aria-pressed="false">Show passed roles</button>' : ''}<button class="quiet-button" data-reset>${view === 'saved' ? 'Browse current roles' : 'Clear filters'}</button></div></div>`;
   $('#content').innerHTML = summary + (allDone ? donePanel(progress, lane, arriving) : jobs.length ? `<div class="roles">${jobs.map(row).join('')}</div>` : empty);
+  if (allDone && arriving) burst($('#content .done-mark'));
+  arrive();
+}
+
+// Plays once per entry into a view; later re-renders (filters, decisions) stay still.
+function arrive() {
+  if (!entrance) return;
+  entrance = false;
+  riseWords($('#heading'));
+  document.querySelectorAll('#intro .count').forEach(number => countUp(number));
+  revealRows($('#content .roles'));
 }
 
 /* The role file */
@@ -349,9 +355,12 @@ function openFile(id) {
   const job = jobById(id);
   if (!job) return;
   fileOpener = deck.open ? null : document.activeElement;
+  const source = deck.open ? deck.querySelector('.card .logo') : document.querySelector(`#role-${CSS.escape(id)} .logo`);
+  const opening = !file.open;
   fileId = id;
   file.innerHTML = fileContent(job);
   if (!file.open) file.showModal();
+  if (opening) {carry(source, file.querySelector('.file-head .logo')); fillBars(file); countUp(file.querySelector('.file-fit .score'));}
   file.querySelector('.file-body').scrollTop = 0;
   file.querySelector('.file-body').focus({preventScroll:true});
   ensureReader(job);
@@ -390,7 +399,8 @@ function renderDeck(arriving = false) {
   $('#deck-card').innerHTML = queue.length ? card(queue[0]) : progress.done
     ? donePanel(progress, deckLane, arriving).replace('<button class="quiet-button" data-show-passed aria-pressed="false">Show passed roles</button>', '<button class="quiet-button" data-close-deck>Back to the field</button>')
     : `<div class="caught-up"><h2>Nothing left in this view.</h2><p>Every role matching the current filters has a decision. Clear the filters to review the rest of ${placeName(deckLane)}.</p><div class="caught-up-actions"><button class="quiet-button" data-close-deck>Back to the field</button></div></div>`;
-  if (!queue.length) {const heading = deck.querySelector('.caught-up h2'); heading.tabIndex = -1; heading.focus({preventScroll:true});}
+  if (!queue.length) {const heading = deck.querySelector('.caught-up h2'); heading.tabIndex = -1; heading.focus({preventScroll:true}); if (arriving && progress.done) burst(deck.querySelector('.done-mark'));}
+  else {fillBars($('#deck-card')); countUp(deck.querySelector('.card .score'));}
 }
 
 function openDeck() {
@@ -409,7 +419,7 @@ function deckDecide(decision) {
   if (!commit(id, decision)) return;
   toast(decision === 'save' ? `Saved ${jobById(id).title}.` : `Passed on ${jobById(id).title}.`, true);
   const next = () => renderDeck(true);
-  if (motion()) {current.classList.add(decision === 'save' ? 'out-save' : 'out-pass'); setTimeout(next, 190);} else next();
+  if (motion()) {current.classList.add(decision === 'save' ? 'out-save' : 'out-pass'); setTimeout(next, 250);} else next();
 }
 
 let deckActive = false;
@@ -420,6 +430,7 @@ function afterDeckClose() {
   ($('[data-review]') || $('#heading')).focus({preventScroll:true});
 }
 deck.addEventListener('close', afterDeckClose);
+dragCard($('#deck-card'), decision => deckDecide(decision));
 function closeDeck() {if (deck.open) deck.close(); afterDeckClose();}
 
 /* Profile and sources */
@@ -449,9 +460,12 @@ function switchView(next) {
   view = next;
   const filters = viewFilters.get(view) || {query:'',location:'all',minimum:'0',sort:'match'};
   $('#search').value = filters.query; $('#location').value = filters.location; $('#minimum').value = filters.minimum; $('#sort').value = filters.sort;
-  render();
-  window.scrollTo({top:0,behavior:'instant'});
-  $('#heading').tabIndex = -1; $('#heading').focus({preventScroll:true});
+  entrance = true;
+  changeView(() => {
+    render();
+    window.scrollTo({top:0,behavior:'instant'});
+    $('#heading').tabIndex = -1; $('#heading').focus({preventScroll:true});
+  });
 }
 
 function render() {
@@ -464,9 +478,11 @@ function render() {
     if (button.dataset.view === view) button.setAttribute('aria-current','page'); else button.removeAttribute('aria-current');
   });
   updateCounts();
+  placeMarker($('nav'));
   if (LIST_VIEWS.includes(view)) return renderJobs();
   renderHero({total:0}, null, 0);
   if (view === 'profile') renderProfile(); else renderSources();
+  arrive();
 }
 
 async function load() {
@@ -535,7 +551,7 @@ function pass(id) {
   if (file.open) {closeFile(); toast(`Passed on ${title}.`, true); return;}
   const current = document.getElementById(`role-${id}`);
   const finish = () => {renderInPlace(id, true); toast(`Passed on ${title}.`, true);};
-  if (current && motion() && !showPassed) {current.classList.add('leaving'); setTimeout(finish, 170);} else finish();
+  if (current && motion() && !showPassed) foldAway(current, finish); else finish();
 }
 
 function restore(id) {
@@ -549,6 +565,10 @@ function toggleSave(id) {
   if (!commit(id, saving ? 'save' : 'clear')) return;
   if (file.open) {refreshFile(); file.querySelector('[data-save]')?.focus();}
   else renderInPlace(id, view === 'saved' && !saving, '[data-save]');
+  if (saving) {
+    const origin = file.open ? file.querySelector('[data-save]') : document.querySelector(`#role-${CSS.escape(id)} [data-save]`);
+    if (file.open) bump(origin); else flyTo(origin, $('.nav[data-view="saved"] svg'));
+  }
   toast(saving ? 'Saved on this device.' : 'Removed from saved.', true);
 }
 
@@ -673,6 +693,11 @@ map.addEventListener('pointerover', event => {
   tip.hidden = false;
 });
 map.addEventListener('pointerleave', () => {tip.hidden = true;});
+// Pointing at a role in the list lights its mark on the field.
+const light = (row, on) => map.querySelector(`[data-node="${CSS.escape(row.dataset.jobId)}"]`)?.classList.toggle('is-lit', on);
+$('#content').addEventListener('pointerover', event => {const row = event.target.closest('.row'); if (row && !row.contains(event.relatedTarget)) light(row, true);});
+$('#content').addEventListener('pointerout', event => {const row = event.target.closest('.row'); if (row && !row.contains(event.relatedTarget)) light(row, false);});
+window.addEventListener('resize', () => placeMarker($('nav')));
 
 $('.brand').addEventListener('click', event => {event.preventDefault(); if (research) switchView('jobs');});
 $('#reload').addEventListener('click', load);
