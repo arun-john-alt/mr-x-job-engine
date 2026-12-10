@@ -118,8 +118,13 @@ class MatchingTests(unittest.TestCase):
 
     def test_listing_quality_checks(self):
         base = dict(title='Growth Marketing Manager', location='Bengaluru')
-        fit = assess(dict(base, description=description('Experience with the US market is required. Hands-on experience with Marketo and HubSpot is required.'), posted='2025-08-04'), PROFILE)
-        self.assertTrue(any('US-market experience' in gap for gap in fit['gaps']))
+        posting = dict(base, description=description('Experience with the US market is required. Hands-on experience with Marketo and HubSpot is required.'), posted='2025-08-04')
+        fit = assess(posting, PROFILE)
+        # The user confirmed international and US market work, so the ask is overlap rather than a caution.
+        self.assertIn('US-market experience', fit['supported'])
+        self.assertFalse(any('US-market' in gap for gap in fit['gaps']))
+        unconfirmed = assess(posting, dict(PROFILE, marketsConfirmed=False))
+        self.assertTrue(any('US-market experience' in gap for gap in unconfirmed['gaps']))
         self.assertTrue(any('months ago' in gap for gap in fit['gaps']))
         self.assertEqual(sum('not established by the CV' in gap for gap in fit['gaps']), 1)
         plain = 'Own demand generation and the pipeline for a software platform. ' * 30

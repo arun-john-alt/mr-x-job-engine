@@ -221,8 +221,14 @@ def assess(posting, profile):
     if re.search(r'independent contractor|contractor engagement', description, re.I):
         requirements.append('Independent-contractor engagement is stated; employment terms and benefits need confirmation')
     market = re.search(r'(?i:experience (?:with|in|marketing to) (?:the )?|marketing to |demand generation for (?:the )?)(US|U\.S\.|United States|North America[n]?|European|EMEA|UK)\b[^.\n]{0,12}(?:market|buyers|audience|customers)?', description)
+    market_match = None
     if market:
-        requirements.append(f'Asks for {market.group(1).replace("U.S.", "US")}-market experience; confirm it against your own record')
+        region = market.group(1).replace('U.S.', 'US')
+        # International and US market work is confirmed by the user, so the ask counts as overlap, not a caution.
+        if profile.get('marketsConfirmed'):
+            market_match = f'{region}-market experience'
+        else:
+            requirements.append(f'Asks for {region}-market experience; confirm it against your own record')
     age = posting_age_days(posting.get('posted'))
     if age is not None and age > 180:
         requirements.append(f'Posted {round(age / 30)} months ago; confirm the role is still being filled')
@@ -240,7 +246,7 @@ def assess(posting, profile):
         dict(name='Industry', weight=10, points=10 if industry else 3, evidence='SaaS/software context in the description' if industry else 'Product/SaaS context needs confirmation'),
         dict(name='Location', weight=10, points=8 if international else 10, evidence=posting['location']),
     ]
-    return dict(total=sum(category['points'] for category in categories), categories=categories, supported=list(matched) + tools, gaps=list(dict.fromkeys(requirements)), salary='Not verified; target not set' if profile['minimumTotalCtcLpa'] is None else 'Annual total CTC not verified')
+    return dict(total=sum(category['points'] for category in categories), categories=categories, supported=list(matched) + tools + ([market_match] if market_match else []), gaps=list(dict.fromkeys(requirements)), salary='Not verified; target not set' if profile['minimumTotalCtcLpa'] is None else 'Annual total CTC not verified')
 
 
 def reconcile(previous, confirmed, now):
