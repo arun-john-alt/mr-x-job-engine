@@ -29,14 +29,14 @@
     <section class="hero" id="hero">
       <div class="hero-copy">
         <h1 id="heading">Your next move, <em>in view</em></h1>
-        <p id="intro">Reading employer research…</p>
-        <p id="freshness" class="freshness">Loading research</p>
+        <div id="intro"><p>Reading employer research…</p></div>
         <div id="hero-triage"></div>
+        <p id="freshness" class="freshness">Loading research</p>
       </div>
       <div class="field" id="field" aria-hidden="true">
-        <svg id="map" viewBox="0 0 600 600"></svg>
+        <canvas id="map" width="600" height="520"></canvas>
         <div id="map-tip" hidden></div>
-        <p class="field-key">Each mark is a role. Closer to the centre means a stronger evidence match.</p>
+        <p class="field-key">Closer and taller means a stronger match. Drag to turn.</p>
       </div>
     </section>
     <div class="sheet">

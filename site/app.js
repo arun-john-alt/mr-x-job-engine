@@ -1,7 +1,8 @@
 import {isFresh, visibleJobs, loadSaved, reliability, availabilityNotice, postedLabel, postedTime, newSinceLastVisit, loadPassed, triageProgress, decide} from './model.js';
 import {loadListing, safeDescription, clearReaderCache, ListingUnavailableError} from './reader.js';
 import {SECTORS, FIELD, radiusFor, layout, wedges} from './map.js';
-import {riseWords, countUp, sweepField, revealRows, foldAway, flyTo, bump, carry, fillBars, burst, placeMarker, changeView, dragCard} from './motion.js';
+import {createField} from './field3d.js';
+import {riseWords, countUp, revealRows, foldAway, flyTo, bump, carry, fillBars, burst, placeMarker, changeView, dragCard} from './motion.js';
 
 const $ = selector => document.querySelector(selector);
 const escape = text => String(text ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
@@ -186,41 +187,27 @@ function row(job) {
 
 /* The field */
 function renderMap(pool, lane) {
-  const svg = $('#map');
   const centre = FIELD.size / 2;
-  const polar = (radius, degrees) => [centre + radius * Math.cos(degrees * Math.PI / 180), centre + radius * Math.sin(degrees * Math.PI / 180)];
-  const rings = [90,70,50].map(fit => `<circle class="ring${fit === 90 ? ' best' : ''}" cx="${centre}" cy="${centre}" r="${radiusFor(fit)}"/><text class="ring-label" x="${centre + radiusFor(fit) - 4}" y="${centre - 5}" text-anchor="end">${fit}%</text>`).join('');
   const points = pool.map(job => ({id:job.id, title:job.title, fit:job.fit.total}));
   const spans = wedges(points);
-  const spokes = spans.map(({from}) => {
-    const [x1,y1] = polar(FIELD.inner - 26, from), [x2,y2] = polar(FIELD.outer + 8, from);
-    return `<line class="spoke" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
-  }).join('');
-  const labels = SECTORS.map((sector, index) => {
-    const [x,y] = polar(FIELD.outer + 30, (spans[index].from + spans[index].to) / 2);
-    return `<text class="sector-label" x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle">${escape(sector.label)}</text>`;
-  }).join('');
   // Marks shrink as the field fills so they keep their own space.
   const field = {...FIELD, node:pool.length > 44 ? 12 : pool.length > 30 ? 14 : FIELD.node};
-  const places = layout(points, field);
-  const radius = field.node;
-  const nodes = places.map(place => {
+  const radians = degrees => degrees * Math.PI / 180;
+  const nodes = layout(points, field).map(place => {
     const job = pool.find(item => item.id === place.id);
-    const name = logoFile(job.company);
-    const state = saved[job.id] ? ' is-saved' : passed[job.id] ? ' is-passed' : '';
-    const mark = name
-      ? `<image href="logos/${escape(name)}" x="${-radius + 2}" y="${-radius + 2}" width="${radius * 2 - 4}" height="${radius * 2 - 4}" clip-path="url(#node-clip)" preserveAspectRatio="xMidYMid meet"/>`
-      : `<text>${escape(monogram(job.company))}</text>`;
-    return `<g class="node${name ? '' : ' monogram'}${state}${newRoles.has(job.id) ? ' is-new' : ''}" data-node="${escape(job.id)}" data-x="${place.x}" data-y="${place.y}"><g class="node-body"><circle class="node-bg" r="${radius}"/>${mark}<circle class="node-ring" r="${radius}"/><circle class="node-flag" cx="${radius - 3}" cy="${-radius + 3}" r="4.5"/></g></g>`;
-  }).join('');
-  svg.innerHTML = `<defs><clipPath id="node-clip" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath></defs><circle class="zone" cx="${centre}" cy="${centre}" r="${FIELD.outer + 8}"/><circle class="zone mid" cx="${centre}" cy="${centre}" r="${radiusFor(70)}"/>${rings}${spokes}${labels}<circle class="you" cx="${centre}" cy="${centre}" r="30"/><circle class="you-halo" cx="${centre}" cy="${centre}" r="36"/><text class="you-label" x="${centre}" y="${centre}" text-anchor="middle" dominant-baseline="central">mr.x</text>${nodes}`;
-  // Positions are set through the CSSOM (allowed by the style-src policy) so the first arrival can animate.
-  const first = !mapShown.has(lane) && motion();
+    const x = place.x - centre, z = place.y - centre;
+    // Stronger matches stand taller as well as closer.
+    return {id:job.id, x, z, angle:Math.atan2(z, x), height:16 + Math.max(0, job.fit.total - 35) / 65 * 44, logo:logoFile(job.company), monogram:monogram(job.company),
+      saved:Boolean(saved[job.id]), passed:!saved[job.id] && Boolean(passed[job.id]), isNew:newRoles.has(job.id)};
+  });
+  const first = !mapShown.has(lane);
   mapShown.add(lane);
-  const elements = [...svg.querySelectorAll('.node')];
-  elements.forEach(node => {node.style.transform = `translate(${node.dataset.x}px,${node.dataset.y}px)`;});
-  // Marks sit in their places from the start; the first arrival is a sweep that raises each one as it passes.
-  if (first) sweepField(svg, centre, FIELD.outer + 8, FIELD.start);
+  field3d.set({
+    nodes, radius:field.node, outer:FIELD.outer + 8, mid:radiusFor(70), core:30,
+    rings:[90,70,50].map(fit => ({radius:radiusFor(fit), best:fit === 90, label:`${fit}%`})),
+    spokes:spans.map(({from}) => radians(from)),
+    labels:SECTORS.map((sector, index) => ({angle:radians((spans[index].from + spans[index].to) / 2), text:sector.label})),
+  }, first);
   $('#map-tip').hidden = true;
 }
 
@@ -230,16 +217,19 @@ function renderHero(progress, lane, undecided) {
   $('#heading').innerHTML = titles[view];
   hero.classList.toggle('solo', !['jobs','international'].includes(view));
   const feeds = research.sources.length;
+  const fresh = lane ? research.jobs.filter(job => isFresh(job) && (job.lane || 'primary') === lane && newRoles.has(job.id)).length : 0;
+  const stat = (number, label) => `<div><b class="count">${escape(number)}</b><span>${label}</span></div>`;
+  // Three numbers instead of a sentence; the detail lives in Profile and Sources.
   const intro = {
-    jobs:`<strong><span class="count">${progress.total}</span> current role${progress.total === 1 ? '' : 's'}</strong> in Chennai, Bengaluru and remote India, from <strong><span class="count">${feeds}</span></strong> employer feeds, placed by how closely each matches your experience.`,
-    international:`<strong>${plural(progress.total, 'worldwide or APAC remote role')}</strong> whose published scope includes India. Confirm India engagement, working hours and location pay before pursuing any of them.`,
-    saved:'Your shortlist stays on this device. Employer evidence still expires after 48 hours.',
-    profile:'Only mr.x. Only evidence supported by the supplied CV.',
-    sources:'Real employer feeds, actual check times and visible source failures.',
+    jobs:`<div class="stats">${stat(progress.total, 'roles in Chennai, Bengaluru and remote India')}${stat(feeds, 'employers checked')}${fresh ? stat(fresh, 'new since your last visit') : ''}</div>`,
+    international:`<div class="stats">${stat(progress.total, 'remote roles open worldwide or across APAC')}${stat(feeds, 'employers checked')}${fresh ? stat(fresh, 'new since your last visit') : ''}</div>`,
+    saved:'<p>Your shortlist, kept on this device</p>',
+    profile:'<p>Only what the supplied CV supports</p>',
+    sources:'<p>Every employer feed, when it was read and whether it failed</p>',
   };
   $('#intro').innerHTML = intro[view];
-  $('#freshness').textContent = `Employer evidence checked ${date(research.checkedAt)} IST`;
-  $('#hero-triage').innerHTML = !lane || !progress.total ? '' : `<div class="triage"><div class="triage-count"><strong>${progress.reviewed} of ${progress.total} reviewed</strong><span>${progress.kept} saved · ${progress.skipped} passed</span></div><progress max="${progress.total}" value="${progress.reviewed}" aria-label="Roles reviewed in ${placeName(lane)}">${progress.reviewed} of ${progress.total}</progress><div class="hero-cta">${undecided ? `<button class="cta" data-review>${progress.reviewed ? `Continue review · ${undecided} left` : `Review ${plural(undecided, 'role')}`} <kbd>R</kbd></button>` : progress.kept ? `<button class="cta" data-view="saved">Open ${plural(progress.kept, 'saved role')}</button>` : ''}${progress.skipped ? `<button class="text-button" data-show-passed aria-pressed="${showPassed}">${showPassed ? 'Hide passed roles' : `Show ${progress.skipped} passed`}</button>` : ''}</div></div>`;
+  $('#freshness').textContent = `Checked ${date(research.checkedAt)} IST`;
+  $('#hero-triage').innerHTML = !lane || !progress.total ? '' : `<div class="triage"><div class="hero-cta">${undecided ? `<button class="cta" data-review>${progress.reviewed ? `Continue review · ${undecided} left` : `Review ${plural(undecided, 'role')}`} <kbd>R</kbd></button>` : progress.kept ? `<button class="cta" data-view="saved">Open ${plural(progress.kept, 'saved role')}</button>` : ''}<div class="triage-count"><progress max="${progress.total}" value="${progress.reviewed}" aria-label="Roles reviewed in ${placeName(lane)}">${progress.reviewed} of ${progress.total}</progress><span><strong>${progress.reviewed} of ${progress.total}</strong> reviewed${progress.kept ? ` · ${progress.kept} saved` : ''}${progress.skipped ? ` · <button class="text-button" data-show-passed aria-pressed="${showPassed}">${showPassed ? 'hide passed' : `${progress.skipped} passed`}</button>` : ''}</span></div></div></div>`;
 }
 
 function currentFilters() {
@@ -676,27 +666,20 @@ document.addEventListener('click', event => {
 });
 
 /* Field interactions: a pointer convenience; the list below carries the same roles for keyboards and screen readers. */
-const map = $('#map');
 const tip = $('#map-tip');
-map.addEventListener('click', event => {
-  const node = event.target.closest('.node');
-  if (node) openFile(node.dataset.node);
+const field3d = createField($('#map'), {
+  onOpen:id => openFile(id),
+  onHover:info => {
+    const job = info && jobById(info.id);
+    if (!job) {tip.hidden = true; return;}
+    tip.innerHTML = `<strong>${escape(job.title)}</strong><span>${escape(job.company)} · ${escape(job.fit.total)}% match${saved[job.id] ? ' · saved' : passed[job.id] ? ' · passed' : ''}</span>`;
+    tip.style.left = `${info.x}px`; tip.style.top = `${info.y}px`;
+    tip.hidden = false;
+  },
 });
-map.addEventListener('pointerover', event => {
-  const node = event.target.closest('.node');
-  const job = node && jobById(node.dataset.node);
-  if (!job) {tip.hidden = true; return;}
-  const scale = map.getBoundingClientRect().width / FIELD.size;
-  tip.innerHTML = `<strong>${escape(job.title)}</strong><span>${escape(job.company)} · ${escape(job.fit.total)}% match${saved[job.id] ? ' · saved' : passed[job.id] ? ' · passed' : ''}</span>`;
-  tip.style.left = `${Number(node.dataset.x) * scale}px`;
-  tip.style.top = `${Number(node.dataset.y) * scale}px`;
-  tip.hidden = false;
-});
-map.addEventListener('pointerleave', () => {tip.hidden = true;});
 // Pointing at a role in the list lights its mark on the field.
-const light = (row, on) => map.querySelector(`[data-node="${CSS.escape(row.dataset.jobId)}"]`)?.classList.toggle('is-lit', on);
-$('#content').addEventListener('pointerover', event => {const row = event.target.closest('.row'); if (row && !row.contains(event.relatedTarget)) light(row, true);});
-$('#content').addEventListener('pointerout', event => {const row = event.target.closest('.row'); if (row && !row.contains(event.relatedTarget)) light(row, false);});
+$('#content').addEventListener('pointerover', event => {const row = event.target.closest('.row'); if (row && !row.contains(event.relatedTarget)) field3d.light(row.dataset.jobId);});
+$('#content').addEventListener('pointerout', event => {const row = event.target.closest('.row'); if (row && !row.contains(event.relatedTarget)) field3d.light(null);});
 window.addEventListener('resize', () => placeMarker($('nav')));
 
 $('.brand').addEventListener('click', event => {event.preventDefault(); if (research) switchView('jobs');});

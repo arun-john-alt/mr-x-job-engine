@@ -499,6 +499,30 @@ nav{position:relative}
 @supports (animation-timeline:scroll()){
   @media(prefers-reduced-motion:no-preference) and (min-width:1081px){
     .field{animation:field-drift linear both;animation-timeline:scroll(root);animation-range:0 640px}
-    @keyframes field-drift{to{transform:translateY(70px) scale(.88) rotate(-9deg);opacity:.3}}
+    @keyframes field-drift{to{transform:translateY(70px) scale(.9);opacity:.3}}
   }
+}
+
+/* The 3D field is a canvas; the flat SVG rules above no longer apply to it. */
+#map{display:block;width:100%;height:auto;aspect-ratio:600/520;touch-action:pan-y;cursor:grab}
+#map.pointing{cursor:pointer}
+#map:active{cursor:grabbing}
+
+/* Hero: a headline, three numbers, one action. */
+#intro{margin-top:28px;max-width:none;font-size:16px;line-height:1.5;color:var(--muted)}
+#intro p{font-size:18px;max-width:40ch}
+.stats{display:flex;flex-wrap:wrap;gap:20px 40px}
+.stats>div{display:grid;gap:4px;max-width:190px}
+.stats b{font-stretch:62%;font-weight:800;font-size:56px;line-height:.9;color:var(--ink);font-variant-numeric:tabular-nums}
+.stats span{font-size:14px;line-height:1.35;color:var(--muted)}
+.triage{margin-top:32px;max-width:none}
+.hero-cta{margin-top:0;gap:16px 24px}
+.triage-count{display:grid;gap:8px;min-width:180px;font-size:13px;color:var(--muted)}
+.triage-count progress{margin-top:0;width:180px}
+.triage-count .text-button{min-height:0;padding:0;font-size:13px}
+.freshness{margin-top:24px;font-size:12px}
+@media(max-width:860px){
+  .stats{gap:16px 28px}
+  .stats b{font-size:44px}
+  .stats>div{max-width:150px}
 }

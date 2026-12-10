@@ -1,0 +1,233 @@
+// The field in three dimensions: a tilted disc that keeps turning, a beam that keeps sweeping,
+// and every role standing on it as a logo on a stem. Drawn on a 2D canvas with its own projection,
+// so there is no library and nothing leaves the site. With reduced motion it holds still.
+
+const SIZE = {width:600, height:520, cx:300, cy:286, focal:900, reach:0.86};
+const TAU = Math.PI * 2;
+
+export function createField(canvas, {onOpen, onHover}) {
+  const context = canvas.getContext('2d');
+  const still = () => !window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  const images = new Map();
+  let data = {nodes:[], rings:[], spokes:[], labels:[], outer:240, mid:150, core:30};
+  let palette = {};
+  let spin = -0.5, beam = 0, elevation = 0.8, lean = 0, tilt = 0;
+  let velocity = 0, hoverId = null, litId = null, born = 0, last = 0, frame = 0, visible = true, dragging = null, scale = 1;
+
+  const readPalette = () => {
+    const style = getComputedStyle(document.documentElement);
+    const value = name => style.getPropertyValue(name).trim();
+    palette = {surface:value('--surface'), deep:value('--deep'), line:value('--line'), soft:value('--line-soft'), ink:value('--ink'), faint:value('--faint'),
+      signal:value('--signal'), hot:value('--hot'), hotInk:value('--hot-ink'), night:value('--night')};
+  };
+
+  // Disc space: x and z lie on the disc, y rises from it. Returns screen position, depth and scale.
+  const project = (x, y, z) => {
+    const turn = spin + lean, cos = Math.cos(turn), sin = Math.sin(turn);
+    const rx = (x * cos - z * sin) * SIZE.reach, rz = (x * sin + z * cos) * SIZE.reach;
+    const angle = elevation + tilt, up = Math.cos(angle), flat = Math.sin(angle);
+    const depth = rz * up - y * flat;
+    const size = SIZE.focal / (SIZE.focal + depth);
+    return {x:SIZE.cx + rx * size, y:SIZE.cy + (rz * flat - y * up) * size, depth, size};
+  };
+
+  const ring = radius => {
+    context.beginPath();
+    for (let step = 0; step <= 72; step++) {
+      const point = project(Math.cos(step / 72 * TAU) * radius, 0, Math.sin(step / 72 * TAU) * radius);
+      if (step) context.lineTo(point.x, point.y); else context.moveTo(point.x, point.y);
+    }
+    context.closePath();
+  };
+
+  const image = file => {
+    if (!file) return null;
+    if (!images.has(file)) {
+      const picture = new Image();
+      picture.onload = () => {if (still()) draw(performance.now());};
+      picture.src = `logos/${file}`;
+      images.set(file, picture);
+    }
+    const picture = images.get(file);
+    return picture.complete && picture.naturalWidth ? picture : null;
+  };
+
+  function draw(now) {
+    const width = canvas.clientWidth;
+    if (!width) return;
+    const ratio = Math.min(2, window.devicePixelRatio || 1);
+    scale = width / SIZE.width;
+    const pixelWidth = Math.round(width * ratio), pixelHeight = Math.round(width * SIZE.height / SIZE.width * ratio);
+    if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {canvas.width = pixelWidth; canvas.height = pixelHeight;}
+    context.setTransform(scale * ratio, 0, 0, scale * ratio, 0, 0);
+    context.clearRect(0, 0, SIZE.width, SIZE.height);
+    const age = (now - born) / 1000;
+    const grow = Math.min(1, age / 0.9), eased = 1 - Math.pow(1 - grow, 3);
+
+    // The disc: two flat tones, rings, spokes.
+    context.globalAlpha = eased;
+    ring(data.outer * eased); context.fillStyle = palette.surface; context.fill();
+    ring(data.mid * eased); context.fillStyle = palette.deep; context.fill();
+    context.lineWidth = 1;
+    for (const {radius, best} of data.rings) {
+      ring(radius * eased);
+      context.strokeStyle = best ? palette.hot : palette.line; context.lineWidth = best ? 2 : 1; context.stroke();
+    }
+    context.strokeStyle = palette.soft; context.lineWidth = 1;
+    for (const angle of data.spokes) {
+      const a = project(Math.cos(angle) * 48, 0, Math.sin(angle) * 48), b = project(Math.cos(angle) * data.outer * eased, 0, Math.sin(angle) * data.outer * eased);
+      context.beginPath(); context.moveTo(a.x, a.y); context.lineTo(b.x, b.y); context.stroke();
+    }
+
+    // The beam: a bright edge with a fading wake behind it.
+    if (!still()) {
+      for (let slice = 0; slice < 14; slice++) {
+        const from = beam - slice * 0.045, to = from - 0.045;
+        const a = project(Math.cos(from) * data.outer, 0, Math.sin(from) * data.outer), b = project(Math.cos(to) * data.outer, 0, Math.sin(to) * data.outer), c = project(0, 0, 0);
+        context.beginPath(); context.moveTo(c.x, c.y); context.lineTo(a.x, a.y); context.lineTo(b.x, b.y); context.closePath();
+        context.globalAlpha = eased * 0.34 * (1 - slice / 14); context.fillStyle = palette.hot; context.fill();
+      }
+      const edge = project(Math.cos(beam) * data.outer, 0, Math.sin(beam) * data.outer), centre = project(0, 0, 0);
+      context.globalAlpha = eased; context.strokeStyle = palette.hot; context.lineWidth = 2.5; context.lineCap = 'round';
+      context.beginPath(); context.moveTo(centre.x, centre.y); context.lineTo(edge.x, edge.y); context.stroke();
+    }
+
+    // Sector names ride the rim; the far side dims.
+    context.textAlign = 'center'; context.textBaseline = 'middle';
+    for (const {angle, text} of data.labels) {
+      const point = project(Math.cos(angle) * (data.outer + 30), 0, Math.sin(angle) * (data.outer + 30));
+      context.globalAlpha = eased * (point.depth > 0 ? 0.5 : 1);
+      context.font = `600 ${Math.round(13 * point.size)}px Archivo, sans-serif`;
+      context.fillStyle = palette.ink; context.fillText(text, point.x, point.y);
+    }
+    context.font = '500 11px Archivo, sans-serif'; context.fillStyle = palette.faint;
+    for (const {radius, label} of data.rings) {
+      const point = project(radius, 0, 0);
+      context.globalAlpha = eased * (point.depth > 0 ? 0.45 : 0.9); context.fillText(label, point.x, point.y - 9);
+    }
+
+    // Roles and the mr.x core share one depth order, far to near.
+    const things = data.nodes.map((node, index) => {
+      const rise = Math.min(1, Math.max(0, (age - 0.35 - index * 0.022) / 0.5));
+      const up = 1 - Math.pow(1 - rise, 3);
+      // A mark lifts for a moment as the beam passes over it.
+      const behind = ((beam - node.angle) % TAU + TAU) % TAU;
+      const pulse = still() ? 0 : Math.max(0, 1 - behind / 0.7);
+      const height = (node.height + pulse * 12) * up;
+      return {node, up, pulse, base:project(node.x, 0, node.z), top:project(node.x, height, node.z)};
+    });
+    things.push({core:true, base:project(0, 0, 0), top:project(0, 26 * eased, 0)});
+    things.sort((a, b) => b.top.depth - a.top.depth);
+    for (const thing of things) {
+      const {base, top} = thing;
+      if (thing.core) {
+        context.globalAlpha = eased;
+        const radius = data.core * top.size * eased;
+        context.strokeStyle = palette.signal; context.lineWidth = 2; ring(data.core + 8); context.stroke();
+        context.beginPath(); context.arc(top.x, top.y, radius, 0, TAU); context.fillStyle = palette.hot; context.fill();
+        context.font = `800 ${Math.round(17 * top.size)}px Archivo, sans-serif`; context.fillStyle = palette.hotInk;
+        context.save(); context.translate(top.x, top.y); context.scale(0.72, 1); context.fillText('mr.x', 0, 1); context.restore();
+        continue;
+      }
+      const {node, up, pulse} = thing;
+      if (!up) continue;
+      const active = node.id === hoverId || node.id === litId;
+      const radius = data.radius * 1.12 * top.size * (active ? 1.45 : 1 + pulse * 0.22) * up;
+      context.globalAlpha = (node.passed ? 0.3 : 1) * up;
+      context.strokeStyle = active || pulse > 0.2 ? palette.hot : palette.line; context.lineWidth = 1.5;
+      context.beginPath(); context.moveTo(base.x, base.y); context.lineTo(top.x, top.y); context.stroke();
+      context.beginPath(); context.ellipse(base.x, base.y, 4 * base.size, 2.4 * base.size, 0, 0, TAU); context.fillStyle = palette.night; context.fill();
+      context.beginPath(); context.arc(top.x, top.y, radius, 0, TAU); context.fillStyle = '#fff'; context.fill();
+      const picture = image(node.logo);
+      if (picture) {
+        context.save(); context.beginPath(); context.arc(top.x, top.y, radius - 1.5, 0, TAU); context.clip();
+        const fit = Math.min((radius * 2 - 3) / picture.naturalWidth, (radius * 2 - 3) / picture.naturalHeight);
+        context.drawImage(picture, top.x - picture.naturalWidth * fit / 2, top.y - picture.naturalHeight * fit / 2, picture.naturalWidth * fit, picture.naturalHeight * fit);
+        context.restore();
+      } else {
+        context.font = `700 ${Math.round(11 * top.size)}px Archivo, sans-serif`; context.fillStyle = palette.hotInk; context.fillText(node.monogram, top.x, top.y);
+      }
+      context.beginPath(); context.arc(top.x, top.y, radius, 0, TAU);
+      context.strokeStyle = node.saved ? palette.signal : active ? palette.hot : palette.deep; context.lineWidth = node.saved || active ? 3 : 1.5; context.stroke();
+      if (node.isNew) {context.beginPath(); context.arc(top.x + radius * 0.72, top.y - radius * 0.72, 4.5 * top.size, 0, TAU); context.fillStyle = palette.hot; context.fill(); context.strokeStyle = palette.night; context.lineWidth = 1.5; context.stroke();}
+      node.screen = {x:top.x, y:top.y, radius, depth:top.depth};
+    }
+    context.globalAlpha = 1;
+  }
+
+  function tick(now) {
+    frame = 0;
+    const elapsed = Math.min(0.05, (now - last) / 1000 || 0);
+    last = now;
+    if (!dragging) {spin += (0.085 + velocity) * elapsed; velocity *= Math.pow(0.08, elapsed);}
+    beam += 1.15 * elapsed;
+    draw(now);
+    schedule();
+  }
+  const running = () => visible && document.visibilityState === 'visible' && !still() && canvas.isConnected;
+  function schedule() {if (!frame && running()) frame = requestAnimationFrame(tick);}
+
+  const nearest = event => {
+    const box = canvas.getBoundingClientRect();
+    const x = (event.clientX - box.left) / scale, y = (event.clientY - box.top) / scale;
+    let found = null;
+    for (const node of data.nodes) {
+      if (!node.screen) continue;
+      const distance = Math.hypot(node.screen.x - x, node.screen.y - y);
+      if (distance <= node.screen.radius + 4 && (!found || node.screen.depth < found.screen.depth)) found = node;
+    }
+    return found;
+  };
+
+  canvas.addEventListener('pointermove', event => {
+    const box = canvas.getBoundingClientRect();
+    if (dragging) {
+      const moved = event.clientX - dragging.x;
+      if (Math.abs(event.clientX - dragging.start) > 6) dragging.moved = true;
+      spin -= moved / (160 * scale); velocity = -moved / (160 * scale) * 30; dragging.x = event.clientX;
+      if (still()) draw(performance.now());
+      return;
+    }
+    // The disc leans a little toward the pointer.
+    lean = ((event.clientX - box.left) / box.width - 0.5) * -0.22;
+    tilt = ((event.clientY - box.top) / box.height - 0.5) * 0.14;
+    const node = nearest(event);
+    if ((node?.id || null) !== hoverId) {
+      hoverId = node?.id || null;
+      canvas.classList.toggle('pointing', Boolean(node));
+      onHover(node ? {id:node.id, x:node.screen.x * scale, y:(node.screen.y - node.screen.radius) * scale} : null);
+    } else if (node) onHover({id:node.id, x:node.screen.x * scale, y:(node.screen.y - node.screen.radius) * scale});
+    if (still()) draw(performance.now());
+  });
+  canvas.addEventListener('pointerdown', event => {
+    if (event.button > 0) return;
+    dragging = {x:event.clientX, start:event.clientX, moved:false, target:nearest(event)};
+    canvas.setPointerCapture?.(event.pointerId);
+  });
+  const release = event => {
+    if (!dragging) return;
+    const {moved, target} = dragging;
+    dragging = null;
+    if (!moved && target && event.type === 'pointerup') onOpen(target.id);
+  };
+  canvas.addEventListener('pointerup', release);
+  canvas.addEventListener('pointercancel', release);
+  canvas.addEventListener('pointerleave', () => {if (!dragging) {hoverId = null; lean = 0; tilt = 0; canvas.classList.remove('pointing'); onHover(null); if (still()) draw(performance.now());}});
+
+  if ('IntersectionObserver' in window) new IntersectionObserver(entries => {visible = entries[0].isIntersecting; schedule();}).observe(canvas);
+  document.addEventListener('visibilitychange', schedule);
+  window.addEventListener('resize', () => draw(performance.now()));
+  document.fonts?.ready.then(() => draw(performance.now()));
+
+  return {
+    // Positions arrive in the flat field's 600-unit square; the centre becomes the origin of the disc.
+    set(next, arrive) {
+      readPalette();
+      data = next;
+      if (arrive || !born) born = still() ? -1e7 : performance.now();
+      draw(performance.now());
+      schedule();
+    },
+    light(id) {litId = id; if (still()) draw(performance.now());},
+  };
+}

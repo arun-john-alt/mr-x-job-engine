@@ -109,15 +109,17 @@ One family, Archivo, in two widths. Display text (page headings, role titles on 
 
 ## Layout
 
-A sticky mast holds the wordmark, five destinations and two utility actions. Discover and Global remote open with a two-column hero on cobalt: heading, a one-sentence summary, review progress and the primary action on the left; the field on the right. Below, a paper sheet holds the sticky filter bar, the role rows and the footer. Saved, Profile and Sources use a single-column hero over the same sheet.
+A sticky mast holds the wordmark, five destinations and two utility actions. Discover and Global remote open with a two-column hero on cobalt. On the left: the headline, then three large numbers with one-line labels (roles, employers checked, new since the last visit), then the primary action beside a small progress bar and count, then the check time in small type. There is no descriptive paragraph. On the right: the field. Below, a paper sheet holds the sticky filter bar, the role rows and the footer. Saved, Profile and Sources use a single-column hero with one short line under the headline.
 
 Below 1080px the hero stacks. Below 860px the destinations move to a floating dock at the bottom: five equal cells, each an icon over a one-line label ("Global remote" shortens to "Global"), with counts as small badges on the icon. Only the icon carries the yellow marker, so every label sits on the same line and nothing looks offset. The mast becomes opaque (a filtered ancestor would trap the fixed dock), the sheet runs edge to edge, filters stop sticking and sort takes its own row, role rows stack their actions full width, and field labels grow so they stay legible at the smaller scale.
 
 ## The field
 
-`site/map.js` places each fresh role: distance from the centre follows the evidence match (rings at 90, 70 and 50 percent; the 90 ring is vermilion) and the wedge follows the specialism named in the title. Two flat discs deepen the cobalt toward the centre. Wedges widen with the number of roles they hold, then a relaxation pass keeps marks from overlapping; marks shrink once the field holds more than 30 roles. A mark is the employer's logo in a white disc. A yellow ring means saved, a faded mark means passed, a vermilion dot means new since the last visit. Hover shows the title, company and score; a click opens the role file. The field is a pointer convenience and is hidden from assistive technology; the list below carries the same roles.
+A radar in three dimensions, drawn by `site/field3d.js` on a canvas with its own perspective projection (no library). `site/map.js` still decides where each role belongs: distance from the centre follows the evidence match (rings at 90, 70 and 50 percent; the 90 ring is vermilion) and the wedge follows the specialism named in the title. The field then stands those positions on a tilted disc: each employer logo sits on a stem, taller for a stronger match, with the vermilion mr.x core at the centre.
 
-Positions are applied through the CSSOM because the content security policy blocks inline style attributes.
+It is always moving. The disc turns slowly, a vermilion beam keeps sweeping with a fading wake, and each mark lifts for a moment as the beam passes. The disc leans toward the pointer and can be dragged to spin; on first arrival the disc grows and the marks rise in order. A yellow ring means saved, a faded mark means passed, a vermilion dot means new. Hover shows the title, company and score; a click opens the role file; pointing at a row in the list lights its mark.
+
+The loop pauses when the field is off screen or the tab is hidden, and with reduced motion the field is drawn once and holds still. It is a pointer convenience hidden from assistive technology; the list carries the same roles.
 
 ## Logos
 
@@ -145,7 +147,7 @@ Decisions raise a paper toast with Undo for 6.5 seconds; the toast moves into wh
 
 All motion lives in `site/motion.js`, uses the Web Animations API (no library, nothing inline), and is skipped when the visitor prefers reduced motion or the tab is hidden. Content is complete without it.
 
-- Focal moment, once per visit to a field: rings draw, the mr.x core lands, and a vermilion beam turns once, raising each employer mark as it passes.
+- Focal moment: the field itself, a 3D radar that keeps turning and sweeping (see The field).
 - Entering a view: the headline rises word by word, the counts run up, and the rows in view arrive in order. Later re-renders stay still.
 - Continuity: the navigation marker slides to the current destination; view changes cross-fade through the browser's view transition; a row's logo travels into its role file; score bars fill from the left.
 - Feedback: saving sends a mark from the row to the Saved destination, which takes it with a bump; a passed row folds away so the list closes over it; buttons compress slightly when pressed; the toast rises in.
@@ -153,7 +155,7 @@ All motion lives in `site/motion.js`, uses the Web Animations API (no library, n
 - Finishing a collection draws the check and releases a short burst, once.
 - Pointing at a row lights its mark on the field. On wide screens the field drifts back as the list scrolls up, where scroll-driven animation is supported.
 
-Nothing loops.
+The field is the only thing that moves continuously; everything else plays once and stops.
 
 ## Do's and Don'ts
 

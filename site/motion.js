@@ -48,31 +48,6 @@ export function countUp(element, duration = 900) {
   setTimeout(() => {if (element.isConnected) node.textContent = String(target);}, duration + 400);
 }
 
-/* The field's first arrival: rings draw, the core lands, and a sweep turns once, raising each mark as it passes. */
-export function sweepField(svg, centre, outer, start) {
-  if (!allowed()) return;
-  const total = 1500;
-  svg.querySelectorAll('.zone').forEach((zone, index) => play(zone, [{transform:'scale(.2)', opacity:0}, {transform:'scale(1)', opacity:1}], {duration:700, delay:index * 90}));
-  svg.querySelectorAll('.ring').forEach((ring, index) => {
-    const length = 2 * Math.PI * Number(ring.getAttribute('r'));
-    play(ring, [{strokeDasharray:`${length}`, strokeDashoffset:`${length}`}, {strokeDasharray:`${length}`, strokeDashoffset:'0'}], {duration:900, delay:120 + index * 110});
-  });
-  svg.querySelectorAll('.spoke, .sector-label, .ring-label').forEach(mark => play(mark, [{opacity:0}, {opacity:1}], {duration:500, delay:500}));
-  const core = svg.querySelectorAll('.you, .you-halo, .you-label');
-  core.forEach((part, index) => play(part, [{transform:'scale(0)'}, {transform:'scale(1.14)', offset:.7}, {transform:'scale(1)'}], {duration:620, delay:index * 60}));
-  const beam = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-  beam.setAttribute('class', 'beam');
-  beam.setAttribute('x1', centre); beam.setAttribute('y1', centre); beam.setAttribute('x2', centre + outer); beam.setAttribute('y2', centre);
-  svg.insertBefore(beam, svg.querySelector('.node'));
-  play(beam, [{transform:`rotate(${start}deg)`, opacity:0}, {opacity:1, offset:.08}, {opacity:1, offset:.9}, {transform:`rotate(${start + 360}deg)`, opacity:0}], {duration:total + 260, delay:260, easing:'cubic-bezier(.45,.05,.3,1)'}).finished.then(() => beam.remove(), () => beam.remove());
-  svg.querySelectorAll('.node').forEach(node => {
-    const angle = Math.atan2(Number(node.dataset.y) - centre, Number(node.dataset.x) - centre) * 180 / Math.PI;
-    const turn = ((angle - start) % 360 + 360) % 360 / 360;
-    const body = node.querySelector('.node-body');
-    play(body, [{transform:'scale(0)', opacity:0}, {transform:'scale(1.25)', opacity:1, offset:.6}, {transform:'scale(1)', opacity:1}], {duration:460, delay:300 + turn * total});
-  });
-}
-
 /* A list arrives as a list: the rows in view rise in order, the rest as they are reached. */
 let rowWatcher;
 export function revealRows(container) {
