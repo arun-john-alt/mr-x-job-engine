@@ -93,7 +93,7 @@ Direction, in five lines:
 - Character: discreet, direct, a little playful.
 - World: a case board and a printed target; flat ink on paper.
 - Moment: the field, where every employer logo sits at its distance from mr.x.
-- Signature: the vermilion mr.x core, repeated as the dot in the wordmark.
+- Signature: the vermilion mr.x core, repeated as the dot that circles the x in the wordmark.
 
 The candidate identity is always mr.x. Keep identifying candidate information out of interface examples and design assets.
 
@@ -102,6 +102,12 @@ The candidate identity is always mr.x. Keep identifying candidate information ou
 Cobalt owns the mast, hero, field and review deck. Text on cobalt is cream, with two lighter blue-tinted steps for secondary and small text. Yellow is reserved for the active view, the primary action, saved state and progress. Vermilion marks the centre of the field, the 90 percent ring, new roles and hovered marks; on paper a darker vermilion carries the "check" text. Paper surfaces use navy ink, a muted navy and warm hairlines, with cobalt for focus rings and score strips. No gradients, glows or coloured shadows.
 
 Vermilion on cobalt is below text contrast and is used for graphic marks only, never for text.
+
+## Wordmark and voice
+
+The wordmark is "mr." in condensed type followed by an x drawn as two crossing strokes, cream and yellow, with a small vermilion dot that keeps circling it the way the beam circles the field. The strokes draw in on load and the x turns a quarter when the wordmark is hovered. The favicon is the same x and dot on cobalt.
+
+Headlines are short and sideways, never naming jobs or roles: "X marks the spot", "Further afield", "Worth a second look", "The x factor", "Show your working". Supporting text is kept to labels: numbers carry a one- or two-word label, and no view has an explanatory paragraph under its headline. One line in the footer says that scores are research aids and that decisions stay on the device.
 
 ## Typography
 
@@ -137,7 +143,14 @@ A full-screen dialog on deep cobalt showing one undecided role at a time on a pa
 
 ### Role file
 
-A paper sheet from the right edge (full screen on phones), opened as a modal dialog. Top: employer link and collection. Body: logo, company, title, location; the score beside the per-component breakdown with evidence; what to confirm; compensation and equity; the complete employer listing; company research in a disclosure. Bottom bar: Close, Pass, Save. S and X act on the open file.
+A paper sheet from the right edge (full screen on phones), opened as a modal dialog by clicking anywhere on a row. Top bar: employer page link and Close. Header: logo, company, title and the same icon facts as the row. Then four tabs, one short panel at a time, switched by click, the 1 to 4 keys or the arrow keys:
+
+- Overview: the score with its strip, what matches as chips, what to check first, and two tiles for pay and equity.
+- Match: the six components with points and evidence.
+- Listing: the employer's own text.
+- Company: research facts, recent news and what to ask the recruiter.
+
+One line at the foot gives the time the role was last confirmed open. Bottom bar: Pass and Save. S and X act on the open file.
 
 ### Feedback
 

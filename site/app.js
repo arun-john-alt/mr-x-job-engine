@@ -1,4 +1,4 @@
-import {isFresh, visibleJobs, loadSaved, reliability, availabilityNotice, postedLabel, postedTime, newSinceLastVisit, loadPassed, triageProgress, decide} from './model.js';
+import {isFresh, visibleJobs, loadSaved, availabilityNotice, postedLabel, postedTime, newSinceLastVisit, loadPassed, triageProgress, decide} from './model.js';
 import {loadListing, safeDescription, clearReaderCache, ListingUnavailableError} from './reader.js';
 import {SECTORS, FIELD, radiusFor, layout, wedges} from './map.js';
 import {createField} from './field3d.js';
@@ -213,7 +213,7 @@ function renderMap(pool, lane) {
 
 function renderHero(progress, lane, undecided) {
   const hero = $('#hero');
-  const titles = {jobs:'Your next move, <em>in view</em>', international:'The wider <em>field</em>', saved:'The ones worth <em>a closer look</em>', profile:'The experience behind <em>the search</em>', sources:'Know what <em>was checked</em>'};
+  const titles = {jobs:'X marks <em>the spot</em>', international:'Further <em>afield</em>', saved:'Worth a <em>second look</em>', profile:'The x <em>factor</em>', sources:'Show your <em>working</em>'};
   $('#heading').innerHTML = titles[view];
   hero.classList.toggle('solo', !['jobs','international'].includes(view));
   const feeds = research.sources.length;
@@ -221,11 +221,9 @@ function renderHero(progress, lane, undecided) {
   const stat = (number, label) => `<div><b class="count">${escape(number)}</b><span>${label}</span></div>`;
   // Three numbers instead of a sentence; the detail lives in Profile and Sources.
   const intro = {
-    jobs:`<div class="stats">${stat(progress.total, 'roles in Chennai, Bengaluru and remote India')}${stat(feeds, 'employers checked')}${fresh ? stat(fresh, 'new since your last visit') : ''}</div>`,
-    international:`<div class="stats">${stat(progress.total, 'remote roles open worldwide or across APAC')}${stat(feeds, 'employers checked')}${fresh ? stat(fresh, 'new since your last visit') : ''}</div>`,
-    saved:'<p>Your shortlist, kept on this device</p>',
-    profile:'<p>Only what the supplied CV supports</p>',
-    sources:'<p>Every employer feed, when it was read and whether it failed</p>',
+    jobs:`<div class="stats">${stat(progress.total, 'roles')}${stat(feeds, 'employers')}${fresh ? stat(fresh, 'new') : ''}</div>`,
+    international:`<div class="stats">${stat(progress.total, 'remote, open to India')}${stat(feeds, 'employers')}${fresh ? stat(fresh, 'new') : ''}</div>`,
+    saved:'', profile:'', sources:'',
   };
   $('#intro').innerHTML = intro[view];
   $('#freshness').textContent = `Checked ${date(research.checkedAt)} IST`;
@@ -255,7 +253,7 @@ function renderJobs() {
   if (lane) renderMap(visibleJobs(research.jobs, {...filters, showPassed:true}, saved), lane);
   const fresh = jobs.filter(job => newRoles.has(job.id)).length;
   const allDone = !jobs.length && progress.done && !filtered && view !== 'saved';
-  const summary = `<div class="summary" role="status"><span><strong>${allDone ? `All ${plural(progress.total, 'role')} reviewed` : plural(jobs.length, view === 'saved' ? 'saved role' : 'role')}</strong>${fresh ? ` · ${fresh} new since your last visit` : ''}</span><span>Ordered by ${filters.sort === 'newest' ? 'newest posting' : 'best evidence match'}</span></div>`;
+  const summary = `<div class="summary" role="status"><strong>${allDone ? `All ${plural(progress.total, 'role')} reviewed` : plural(jobs.length, view === 'saved' ? 'saved role' : 'role')}</strong></div>`;
   const hidden = progress.skipped && !showPassed && view !== 'saved';
   const empty = `<div class="empty"><h2>${view === 'saved' ? 'Your shortlist starts here.' : 'No roles match these filters.'}</h2><p>${view === 'saved' ? 'Save a role from Discover and it waits here with its evidence and employer listing.' : hidden ? `${plural(progress.skipped, 'passed role')} ${progress.skipped === 1 ? 'is' : 'are'} hidden and may match. Try a broader title, remove a filter or show passed roles.` : 'Try a broader title or remove the match filter. Only roles confirmed within the last 48 hours appear here.'}</p><div class="caught-up-actions">${hidden ? '<button class="quiet-button" data-show-passed aria-pressed="false">Show passed roles</button>' : ''}<button class="quiet-button" data-reset>${view === 'saved' ? 'Browse current roles' : 'Clear filters'}</button></div></div>`;
   $('#content').innerHTML = summary + (allDone ? donePanel(progress, lane, arriving) : jobs.length ? `<div class="roles">${jobs.map(row).join('')}</div>` : empty);
@@ -278,7 +276,7 @@ function readerContent(job) {
   if (!state || state.status === 'loading') return '<p class="reader-status" role="status">Loading the complete employer listing…</p>';
   if (state.status === 'error') return `<p class="notice error">${state.unavailable ? 'This exact listing is missing from the current employer feed. Availability is unconfirmed; the vacancy is not marked closed.' : 'The employer listing could not be loaded here. Retry the request or check the employer page. A failed request does not establish closure.'} Your last verified match remains above.</p><button class="quiet-button" data-reader-retry="${escape(job.id)}">Retry employer listing</button>`;
   const details = state.content;
-  return `<dl class="listing-facts">${details.facts.map(([label,value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl><p class="reader-provenance">${job.employerDescription ? 'Complete employer description captured during the scheduled scan.' : 'Loaded directly from the employer.'} Published pay, benefits, working hours and hiring steps appear below when the employer states them; missing terms remain unconfirmed.</p><div class="employer-description">${safeDescription(details.html,details.plain)}</div>${job.employerDescription ? `<p class="evidence-date">Employer text checked ${escape(date(job.lastConfirmedOpenAt))} IST. Updated by the hourly scan.</p>` : `<p class="evidence-date">Employer text loaded ${escape(date(state.loadedAt))} IST. This does not update the scan's confirmation time.</p><button class="quiet-button" data-reader-retry="${escape(job.id)}">Refresh employer text</button>`}`;
+  return `<dl class="listing-facts">${details.facts.map(([label,value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl><div class="employer-description">${safeDescription(details.html,details.plain)}</div>${job.employerDescription ? `<p class="evidence-date">Employer text checked ${escape(date(job.lastConfirmedOpenAt))} IST</p>` : `<p class="evidence-date">Loaded from the employer ${escape(date(state.loadedAt))} IST</p><button class="quiet-button" data-reader-retry="${escape(job.id)}">Refresh employer text</button>`}`;
 }
 
 async function ensureReader(job, restoreFocus = false) {
@@ -317,27 +315,53 @@ function sourceLinks(sources) {
 
 function companyContext(job) {
   const company = companyResearch?.companies?.[job.company];
-  const open = companyExpanded.has(job.company) ? ' open' : '';
-  if (!company) return `<p>Company research ${companyResearch ? 'has not been prepared for this employer yet.' : 'could not be loaded. Choose Refresh to retry.'} Vacancy evidence remains available.</p>`;
+  if (!company) return `<p class="reader-status">${companyResearch ? 'No company research for this employer yet.' : 'Company research could not be loaded. Choose Refresh to retry.'}</p>`;
   const age = Date.now() - new Date(companyResearch.reviewedAt).getTime();
   const stale = !Number.isFinite(age) || age < 0 || age >= 7 * 86400000;
-  return `<details class="company-research" data-company-context="${escape(job.company)}"${open}><summary><span class="research-title">Revenue, funding, reviews and news</span><span class="research-summary">Reviewed ${escape(date(companyResearch.reviewedAt))} IST${stale ? ' · over 7 days old; recheck before relying on it' : ' · public-source snapshot'}</span></summary><div class="company-context"><p class="research-method">Company claims, financial estimates and anonymous reviews are labelled. Sources were checked separately from vacancy scans.</p><dl class="company-facts">${company.facts.map(fact => `<div><dt>${escape(fact.label)} <span>${escape(fact.status)}</span></dt><dd><p>${escape(fact.text)}</p>${fact.sources.length ? `<div class="research-sources">${sourceLinks(fact.sources)}</div>` : ''}</dd></div>`).join('')}</dl><h4>Recent news and dated context</h4>${company.news.length ? `<ul class="company-news">${company.news.map(item => `<li><time datetime="${escape(item.date)}">${escape(item.date)}</time><p>${escape(item.text)}</p>${sourceLinks([{label:item.source,url:item.url}])}</li>`).join('')}</ul>` : '<p>No independently matched material announcement from the 90-day news window was verified in this review. Older developments and review concerns appear above.</p>'}<details class="research-methodology"><summary>How this research was prepared</summary><p>${escape(companyResearch.methodology)}</p></details><h4>Questions for the recruiter</h4><p>Confirm the hiring entity, funded headcount, reporting line, team turnover and working hours. For equity, ask about the instrument, grant size, vesting, exercise cost and liquidity. A funding round does not establish an employee equity offer.</p></div></details>`;
+  return `<div class="company-context"><dl class="company-facts">${company.facts.map(fact => `<div><dt>${escape(fact.label)} <span>${escape(fact.status)}</span></dt><dd><p>${escape(fact.text)}</p>${fact.sources.length ? `<div class="research-sources">${sourceLinks(fact.sources)}</div>` : ''}</dd></div>`).join('')}</dl>${company.news.length ? `<h4>Recent news</h4><ul class="company-news">${company.news.map(item => `<li><time datetime="${escape(item.date)}">${escape(item.date)}</time><p>${escape(item.text)}</p>${sourceLinks([{label:item.source,url:item.url}])}</li>`).join('')}</ul>` : ''}<h4>Ask the recruiter</h4><ul class="ask"><li>Hiring entity and reporting line</li><li>Funded headcount and team turnover</li><li>Working hours</li><li>Equity: instrument, grant, vesting, exercise cost</li></ul><p class="evidence-date">Public sources, reviewed ${escape(date(companyResearch.reviewedAt))} IST${stale ? ' · over 7 days old' : ''}</p><details class="research-methodology"><summary>How this was researched</summary><p>${escape(companyResearch.methodology)}</p></details></div>`;
 }
 
 function compensationContent(job) {
   const terms = job.compensation;
-  return `<p>${terms?.pay?.length ? `Published pay: ${escape(terms.pay.join(' · '))}. Country, period, base versus total pay and applicability to this role must be confirmed.` : 'No numeric pay range was extracted from the employer listing. Total compensation is unconfirmed; unknown pay does not exclude this role.'}</p><p>${terms?.equity?.length ? terms.equity.map(item => `<strong>${escape(item.label)}</strong>: ${escape(item.evidence)}`).join('<br>') + '. Grant size, eligibility and terms need confirmation.' : 'No explicit ESOP, stock-option or RSU offer was identified in this vacancy. This means not stated, not that equity is unavailable.'}</p><p class="evidence-date">${terms?.checkedAt ? `Vacancy terms checked ${escape(date(terms.checkedAt))} IST. ` : ''}Tags describe published wording, not a verified offer.</p>`;
+  const tile = (label, value, stated) => `<div class="tile${stated ? ' stated' : ''}"><dt>${label}</dt><dd>${value}</dd></div>`;
+  return `<dl class="tiles">${tile('Pay', terms?.pay?.length ? escape(terms.pay.join(' · ')) : 'Not published', terms?.pay?.length)}${tile('Equity', terms?.equity?.length ? terms.equity.map(item => escape(item.label)).join(' · ') : 'Not stated', terms?.equity?.length)}</dl>`;
 }
 
 function fileActions(job) {
-  return `<button class="quiet-button" data-close-file>Close <kbd>Esc</kbd></button>${decisionButtons(job, true)}`;
+  return decisionButtons(job, true);
+}
+
+// The role file is four short panels behind tabs; only one is on screen at a time.
+const FILE_TABS = [['overview','Overview'],['match','Match'],['listing','Listing'],['company','Company']];
+let fileTab = 'overview';
+
+function showFileTab(name, focus = false) {
+  fileTab = FILE_TABS.some(([key]) => key === name) ? name : 'overview';
+  file.querySelectorAll('[data-file-tab]').forEach(tab => {
+    const on = tab.dataset.fileTab === fileTab;
+    tab.setAttribute('aria-selected', String(on)); tab.tabIndex = on ? 0 : -1;
+    if (on && focus) tab.focus({preventScroll:true});
+  });
+  file.querySelectorAll('[data-file-panel]').forEach(panel => {panel.hidden = panel.dataset.filePanel !== fileTab;});
+  const body = file.querySelector('.file-body');
+  if (body) body.scrollTop = 0;
+  if (fileTab === 'match') fillBars(file.querySelector('[data-file-panel="match"]'));
 }
 
 function fileContent(job) {
   const notice = availabilityNotice(job, readerStates.get(job.id)?.unavailable);
-  const breakdown = job.fit.categories.map(category => `<div><dt>${escape(category.name)}</dt><span class="points">${escape(category.points)} of ${escape(category.weight)}</span><svg class="bar" viewBox="0 0 100 5" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="5" rx="1"/><rect class="fill" width="${(100 * category.points / category.weight).toFixed(1)}" height="5" rx="1"/></svg><dd>${escape(category.evidence)}</dd></div>`).join('');
-  const gaps = job.fit.gaps.length ? job.fit.gaps : ['No additional named gaps were detected by these rules; independently review the full requirements.'];
-  return `<header class="file-top"><a class="quiet-button" href="${escape(job.url)}" target="_blank" rel="noopener noreferrer">Open employer page <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a><span class="evidence-date">${escape(job.lane === 'international' ? 'Global remote' : 'Primary search')}</span></header><div class="file-body" tabindex="-1"><div class="file-head">${logo(job.company)}<p class="file-company">${escape(job.company)}</p><h2 id="file-title">${escape(job.title)}</h2><p class="file-meta">${escape(job.location)} · ${escape(postedLabel(job))}</p><p class="availability-note" data-note="${escape(job.id)}" role="status"${notice ? '' : ' hidden'}>${escape(notice)}</p></div><section class="file-fit" aria-label="Evidence match"><span class="score">${escape(job.fit.total)}<small>% evidence match</small></span><dl class="breakdown">${breakdown}</dl></section><section><h3>Confirm before pursuing</h3><ul>${gaps.map(gap => `<li>${escape(gap)}</li>`).join('')}<li>Annual total compensation, working hours and team culture are not verified.</li>${job.lane === 'international' ? '<li>Global remote; confirm India engagement and working hours.</li>' : ''}</ul><p class="evidence-date">An automated comparison of the full description with CV-supported experience. A research aid, not a hiring probability.</p></section><section><h3>Compensation and equity</h3>${compensationContent(job)}</section><section><h3>Employer listing</h3><div id="reader-${escape(job.id)}" class="listing-reader">${readerContent(job)}</div></section><section><h3>About ${escape(job.company)}</h3>${companyContext(job)}</section><p class="evidence-date">Exact application evidence checked ${escape(date(job.lastConfirmedOpenAt))} IST. ${escape(job.refreshState)}. Confirmations expire after 48 hours.</p></div><footer class="file-actions">${fileActions(job)}</footer>`;
+  const breakdown = job.fit.categories.map(category => `<div><dt>${escape(category.name)}</dt><span class="points">${escape(category.points)}/${escape(category.weight)}</span><svg class="bar" viewBox="0 0 100 5" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="5" rx="1"/><rect class="fill" width="${(100 * category.points / category.weight).toFixed(1)}" height="5" rx="1"/></svg><dd>${escape(category.evidence)}</dd></div>`).join('');
+  const fact = (icon, text, label) => text ? `<li>${ICON[icon]}<span class="sr-only">${label}: </span>${escape(text)}</li>` : '';
+  const facts = fact('place', job.location, 'Location') + fact('age', shortAge(job), 'Posted') + fact('years', yearsAsked(job), 'Experience asked');
+  const matches = job.fit.supported.map(item => `<li>${escape(item)}</li>`).join('');
+  const checks = job.fit.gaps.map(gap => `<li>${ICON.check}<span>${escape(gap)}</span></li>`).join('');
+  const tabs = FILE_TABS.map(([key, label], index) => `<button role="tab" id="file-tab-${key}" data-file-tab="${key}" aria-controls="file-panel-${key}" aria-selected="${key === fileTab}" tabindex="${key === fileTab ? 0 : -1}">${label}<kbd>${index + 1}</kbd></button>`).join('');
+  const panel = (key, content) => `<section role="tabpanel" id="file-panel-${key}" data-file-panel="${key}" aria-labelledby="file-tab-${key}"${key === fileTab ? '' : ' hidden'}>${content}</section>`;
+  return `<header class="file-top"><a class="quiet-button" href="${escape(job.url)}" target="_blank" rel="noopener noreferrer">Employer page <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a><button class="quiet-button" data-close-file>Close <kbd>Esc</kbd></button></header><div class="file-body" tabindex="-1"><div class="file-head">${logo(job.company)}<p class="file-company">${escape(job.company)}${job.lane === 'international' ? '<span class="tag">Global remote</span>' : ''}</p><h2 id="file-title">${escape(job.title)}</h2><ul class="row-facts">${facts}</ul><p class="availability-note" data-note="${escape(job.id)}" role="status"${notice ? '' : ' hidden'}>${escape(notice)}</p></div><div class="file-tabs" role="tablist" aria-label="Role file sections">${tabs}</div>${
+    panel('overview', `<div class="file-fit"><span class="score">${escape(job.fit.total)}<small>% match</small></span>${strip(job)}</div>${matches ? `<h3>Matches</h3><ul class="chips">${matches}</ul>` : ''}${checks ? `<h3>Check first</h3><ul class="checks">${checks}</ul>` : ''}<h3>Pay and equity</h3>${compensationContent(job)}`)}${
+    panel('match', `<dl class="breakdown">${breakdown}</dl>`)}${
+    panel('listing', `<div id="reader-${escape(job.id)}" class="listing-reader">${readerContent(job)}</div>`)}${
+    panel('company', companyContext(job))}<p class="evidence-date file-stamp">Confirmed open ${escape(date(job.lastConfirmedOpenAt))} IST</p></div><footer class="file-actions">${fileActions(job)}</footer>`;
 }
 
 let fileOpener = null;
@@ -348,6 +372,7 @@ function openFile(id) {
   const source = deck.open ? deck.querySelector('.card .logo') : document.querySelector(`#role-${CSS.escape(id)} .logo`);
   const opening = !file.open;
   fileId = id;
+  if (opening) fileTab = 'overview';
   file.innerHTML = fileContent(job);
   if (!file.open) file.showModal();
   if (opening) {carry(source, file.querySelector('.file-head .logo')); fillBars(file); countUp(file.querySelector('.file-fit .score'));}
@@ -376,7 +401,7 @@ function deckQueue() {
 }
 
 function card(job) {
-  return `<article class="card" data-card="${escape(job.id)}"><div class="card-head">${logo(job.company)}<span>${escape(job.company)}</span>${newRoles.has(job.id) ? '<span class="tag new-tag">New</span>' : ''}</div><h3>${escape(job.title)}</h3><p class="card-meta">${escape(job.location)} · ${escape(postedLabel(job))}</p><div class="card-fit"><span class="score">${escape(job.fit.total)}<small>%</small></span><div><p>Evidence match across ${job.fit.categories.length} components</p>${strip(job)}</div></div><dl class="card-facts"><div><dt>Overlap</dt><dd>${escape(job.fit.supported.slice(0,4).join(' · ') || 'Review the match evidence')}</dd></div><div><dt>Pay</dt><dd>${escape(job.compensation?.pay?.join(' · ') || 'Range not stated')}</dd></div><div><dt>Check first</dt><dd>${escape(job.fit.gaps[0] || 'Team scope, working hours and compensation')}</dd></div></dl></article>`;
+  return `<article class="card" data-card="${escape(job.id)}"><div class="card-head">${logo(job.company)}<span>${escape(job.company)}</span>${newRoles.has(job.id) ? '<span class="tag new-tag">New</span>' : ''}</div><h3>${escape(job.title)}</h3><p class="card-meta">${escape(job.location)} · ${escape(postedLabel(job))}</p><div class="card-fit"><span class="score">${escape(job.fit.total)}<small>%</small></span><div>${strip(job)}</div></div><dl class="card-facts"><div><dt>Overlap</dt><dd>${escape(job.fit.supported.slice(0,4).join(' · ') || 'Review the match evidence')}</dd></div><div><dt>Pay</dt><dd>${escape(job.compensation?.pay?.join(' · ') || 'Range not stated')}</dd></div><div><dt>Check first</dt><dd>${escape(job.fit.gaps[0] || 'Team scope, working hours and compensation')}</dd></div></dl></article>`;
 }
 
 function renderDeck(arriving = false) {
@@ -433,16 +458,18 @@ function weightSummary() {
 
 function renderProfile() {
   const profile = research.profile;
-  $('#content').innerHTML = `<section class="document"><dl class="fact-list"><dt>Primary focus</dt><dd>Manager level and above: digital marketing, demand generation, growth, Head of Marketing and marketing director roles</dd><dt>Employer preference</dt><dd>${escape(profile.employerPreference)}</dd><dt>Locations</dt><dd>${escape(profile.locations.join(' · '))}${profile.locationPreferenceConfirmed ? '' : ' (provisional)'}</dd><dt>Pay target</dt><dd>${profile.minimumTotalCtcLpa === null ? 'Open. No salary threshold has been assumed.' : `₹${escape(profile.minimumTotalCtcLpa)}L annual total CTC`}</dd>${profile.marketExperience ? `<dt>Markets</dt><dd>${escape(profile.marketExperience)}</dd>` : ''}<dt>Documented experience</dt><dd>${escape(profile.experienceYears)} years through June 2026. Manager-level responsibility confirmed. Later experience needs confirmation.</dd></dl><h3>CV-supported capabilities</h3><p>${escape(Object.keys(profile.responsibilities).join(' · '))}</p><h3>Named tools</h3><p>${escape(Object.values(profile.tools).flat().join(' · '))}</p><h3>How matching works</h3><p>${escape(weightSummary())} Role alignment rewards titles naming the growth, demand, performance, paid or organic focus and downranks other specialisms such as product or field marketing without hiding them. Scores use full employer descriptions and the supplied CV evidence. Missing tools remain gaps; unknown salary never causes rejection. These are evidence heuristics, not interview probabilities or independent Career Ops ratings.</p><h3>Reading the field</h3><p>Each mark on the field is one current role. Distance from the centre follows the evidence match, and the wedge follows the specialism named in the title. A bright ring marks a saved role; a faded mark is one you passed.</p><h3>What stays out</h3><p>The source CV, real name, contact details, education history and identifying employment history are excluded from this app and its public build. No application, message or resume upload happens here. Saved and passed roles stay in this browser.</p></section>`;
+  const chips = items => `<ul class="chips">${items.map(item => `<li>${escape(item)}</li>`).join('')}</ul>`;
+  const weights = (research.jobs.find(job => job.fit?.categories?.length)?.fit.categories || []).map(category => `<li>${escape(category.name)} <b>${escape(category.weight)}</b></li>`).join('');
+  $('#content').innerHTML = `<section class="document"><dl class="fact-list"><dt>Level</dt><dd>Manager and above</dd><dt>Experience</dt><dd>${escape(profile.experienceYears)} years, through June 2026</dd><dt>Places</dt><dd>${escape(profile.locations.join(' · '))}</dd>${profile.marketExperience ? '<dt>Markets</dt><dd>International, mostly United States</dd>' : ''}<dt>Employers</dt><dd>${escape(profile.employerPreference)}</dd><dt>Pay</dt><dd>${profile.minimumTotalCtcLpa === null ? 'No floor set' : `₹${escape(profile.minimumTotalCtcLpa)}L total CTC`}</dd></dl><h3>Strengths</h3>${chips(Object.keys(profile.responsibilities))}<h3>Tools</h3>${chips(Object.keys(profile.tools))}<h3>Score, out of 100</h3><ul class="chips weights">${weights}</ul><p class="research-date">Built only from the supplied CV. Nothing identifying is stored here, and nothing is sent to employers.</p></section>`;
 }
 
 function renderSources() {
-  const observed = reliability(research.observations);
   const complete = source => ['Complete','Search complete'].includes(source.status);
   const failures = research.sources.filter(source => !complete(source)).length;
-  const careerChecks = (companyResearch?.careerChecks || []).map(check => `<li><h3>${escape(check.company)} <span>${escape(check.status)}</span></h3><p>${escape(check.note)}</p><p class="research-date">Manual review: ${escape(check.checkedAt)} · ${sourceLinks([{label:'Official career source',url:check.url}])}</p></li>`).join('');
+  const careerChecks = (companyResearch?.careerChecks || []).map(check => `<li><h3>${escape(check.company)} <span>${escape(check.status)}</span></h3><p>${escape(check.note)}</p><p class="research-date">${escape(check.checkedAt)} · ${sourceLinks([{label:'Career page',url:check.url}])}</p></li>`).join('');
   const sources = [...research.sources].sort((a, b) => b.relevant - a.relevant || a.company.localeCompare(b.company));
-  $('#content').innerHTML = `<section class="document"><p class="notice">${observed.days}/${observed.required} real IST days observed. ${failures} incomplete source${failures === 1 ? '' : 's'} in the latest scan. An unavailable source never establishes that a role is closed. Paid search calls: ${research.paidSearchCalls}.</p><h2>Hourly employer feeds</h2><p>A completed check can return zero eligible roles. Company reputation does not establish pay; only vacancy-specific published terms appear on roles.</p></section><div class="table-wrap"><table class="sources-table"><thead><tr><th scope="col">Employer</th><th scope="col">Latest check</th><th scope="col">Postings read</th><th scope="col">Eligible roles</th></tr></thead><tbody>${sources.map(source => `<tr><th scope="row"><span>${logo(source.company, true)}${escape(source.company)}</span></th><td class="${complete(source) ? '' : 'source-problem'}">${escape(source.status)}</td><td>${source.examined}</td><td>${source.relevant}</td></tr>`).join('')}</tbody></table></div><section class="document"><p class="research-date">Research checked ${escape(date(research.checkedAt))} IST. Seven calendar days cannot be certified on day one. Discovery status does not prove that a hosting deployment succeeded.</p><h2>Other major employers</h2><p>These career systems need separate checks. The notes below are dated manual observations, not hourly coverage or confirmed matches.</p><ul class="career-checks">${careerChecks || '<li>Manual career checks are unavailable. Choose Refresh to retry.</li>'}</ul></section>`;
+  const stat = (number, label) => `<div><b>${escape(number)}</b><span>${label}</span></div>`;
+  $('#content').innerHTML = `<section class="document"><div class="stats paper-stats">${stat(research.sources.length, 'feeds read hourly')}${stat(failures, failures === 1 ? 'failed' : 'failed')}${stat(research.sources.reduce((sum, source) => sum + source.examined, 0).toLocaleString('en-IN'), 'postings read')}</div></section><div class="table-wrap"><table class="sources-table"><thead><tr><th scope="col">Employer</th><th scope="col">Check</th><th scope="col">Read</th><th scope="col">Listed</th></tr></thead><tbody>${sources.map(source => `<tr><th scope="row"><span>${logo(source.company, true)}${escape(source.company)}</span></th><td class="${complete(source) ? '' : 'source-problem'}">${escape(source.status)}</td><td>${source.examined}</td><td>${source.relevant}</td></tr>`).join('')}</tbody></table></div>${careerChecks ? `<section class="document"><h2>Checked by hand</h2><ul class="career-checks">${careerChecks}</ul></section>` : ''}`;
 }
 
 function switchView(next) {
@@ -591,6 +618,9 @@ document.addEventListener('keydown', event => {
   const key = event.key.toLowerCase();
   if (key === 'u') {event.preventDefault(); undo(); return;}
   if (file.open) {
+    const tabIndex = FILE_TABS.findIndex(([name]) => name === fileTab);
+    if (/^[1-4]$/.test(key)) {event.preventDefault(); showFileTab(FILE_TABS[Number(key) - 1][0]);}
+    if (event.target.closest?.('[role="tab"]') && (event.key === 'ArrowRight' || event.key === 'ArrowLeft')) {event.preventDefault(); showFileTab(FILE_TABS[(tabIndex + (event.key === 'ArrowRight' ? 1 : FILE_TABS.length - 1)) % FILE_TABS.length][0], true);}
     if (key === 's') {event.preventDefault(); toggleSave(fileId);}
     if (key === 'x') {event.preventDefault(); if (passed[fileId] && !saved[fileId]) restore(fileId); else pass(fileId);}
     return;
@@ -647,6 +677,7 @@ document.addEventListener('click', event => {
   if ('review' in data) openDeck();
   if ('closeDeck' in data) closeDeck();
   if ('closeFile' in data) closeFile();
+  if (data.fileTab) showFileTab(data.fileTab);
   if (data.deck === 'open') {const current = deck.querySelector('[data-card]'); if (current) openFile(current.dataset.card);}
   if (data.deck === 'save' || data.deck === 'pass') deckDecide(data.deck);
   if ('showPassed' in data) {showPassed = !showPassed; renderJobs(); ($('.roles .role-open') || $('[data-show-passed]'))?.focus({preventScroll:true});}

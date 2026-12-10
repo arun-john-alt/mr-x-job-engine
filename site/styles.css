@@ -460,7 +460,6 @@ nav{position:relative}
 .nav{position:relative;z-index:1}
 .nav.active{background:none}
 .nav-pill{position:absolute;left:0;top:0;border-radius:12px;background:var(--signal);pointer-events:none}
-.nav-pill[hidden]~.nav.active{background:var(--signal)}
 
 @media(max-width:860px){
   /* A floating dock: every destination is an icon over a one-line label, the marker sits behind the icon only. */
@@ -525,4 +524,81 @@ nav{position:relative}
   .stats{gap:16px 28px}
   .stats b{font-size:44px}
   .stats>div{max-width:150px}
+}
+
+/* A pressed card must keep its full click area: scaling the title button would make it the containing block. */
+.role-open:active{scale:none}
+
+/* Wordmark: "mr." in type, the x drawn as two strokes, with a vermilion dot that keeps circling it. */
+.brand{gap:1px;align-items:center}
+.brand-x{width:26px;height:26px;stroke-width:6.5;stroke-linecap:butt;overflow:visible}
+.brand-a{stroke:var(--ink)}
+.brand-b{stroke:var(--signal)}
+.brand-dot{fill:var(--hot);stroke:none}
+.brand-cross,.brand-orbit{transform-box:view-box;transform-origin:14px 14px}
+
+/* Hero numbers and list count carry their own labels; nothing else explains them. */
+.stats span{font-size:13px}
+.summary{margin:20px 0 12px}
+.freshness{margin-top:20px}
+.paper-stats b{color:var(--ink);font-size:48px}
+.paper-stats{margin-bottom:8px}
+
+/* Role file: header, tabs, one short panel at a time. */
+.file-top{justify-content:space-between}
+.file-head .row-facts{grid-column:1/-1;color:var(--paper-muted);margin-top:10px}
+.file-head .row-facts svg{color:var(--paper-muted)}
+.file-company .tag{background:var(--paper-raised);color:var(--paper-muted)}
+.file-tabs{position:sticky;top:calc(-1 * clamp(22px,4vw,40px));z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:24px 0 0;padding:6px;border-radius:14px;background:var(--paper-raised)}
+.file-tabs button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;border-radius:10px;background:none;color:var(--paper-muted);font-size:14px;font-weight:600}
+.file-tabs button[aria-selected="true"]{background:var(--paper-ink);color:var(--paper)}
+.file-tabs kbd{border:0;padding:0;min-width:0;font-weight:500;opacity:.6;color:inherit}
+.file section{margin-top:24px;padding-top:0;border-top:0}
+.file section h3{margin:28px 0 12px;font-size:13px;font-weight:650;color:var(--paper-muted)}
+.file-fit{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:24px}
+.file-fit .score{font-size:72px}
+.file-fit .score small{display:inline;margin-left:6px;font-size:14px}
+.file-fit .strip{height:10px}
+.file-fit .strip .track{fill:var(--paper-line)}
+.file-fit .strip .fill{fill:var(--night)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{margin:0;padding:6px 12px;border-radius:8px;background:var(--raised,var(--paper-raised));font-size:14px;line-height:1.3;max-width:none}
+.file .chips li{background:var(--paper-raised);font-size:14px}
+.weights b{margin-left:6px;font-variant-numeric:tabular-nums}
+.checks{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.file .checks li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;margin:0;font-size:15px;line-height:1.5;color:var(--hot-text)}
+.checks svg{width:16px;height:16px;margin-top:3px;stroke-width:2}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.tile{padding:14px 16px;border-radius:12px;background:var(--paper-raised)}
+.tile dt{font-size:12px;color:var(--paper-muted)}
+.tile dd{margin:4px 0 0;font-size:16px;font-weight:600;color:var(--paper-muted);overflow-wrap:anywhere}
+.tile.stated dd{color:var(--paper-ink)}
+.ask{padding-left:20px}
+.file-stamp{margin-top:32px}
+.file .decision{flex:1;justify-content:stretch}
+.file .decision>button{flex:1}
+.company-context{padding-top:0}
+@media(max-width:860px){
+  .file-tabs{top:-22px}
+  .file-tabs kbd{display:none}
+  .file-fit{grid-template-columns:1fr;gap:12px}
+  .file-fit .score{font-size:64px}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  /* The dot circles the x like the beam circles the field; hovering the wordmark turns the x. */
+  .brand-orbit{animation:orbit 6s linear infinite}
+  @keyframes orbit{to{transform:rotate(360deg)}}
+  .brand-cross{transition:transform .5s var(--ease)}
+  .brand:hover .brand-cross{transform:rotate(90deg)}
+  .brand-a,.brand-b{stroke-dasharray:23;animation:stroke-in .5s var(--ease) backwards}
+  .brand-b{animation-delay:.14s}
+  @keyframes stroke-in{from{stroke-dashoffset:23}}
+  [data-file-panel]:not([hidden]){animation:panel-in .28s var(--ease)}
+  @keyframes panel-in{from{opacity:0;transform:translateY(8px)}}
+}
+.file .chips,.file .checks{padding:0}
+@media(max-width:860px){
+  /* The badge keeps its own dark text on every tab, including the active one. */
+  .nav .nav-count,.nav.active .nav-count{color:var(--signal-ink)}
 }

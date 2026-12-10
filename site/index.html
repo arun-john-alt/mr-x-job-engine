@@ -11,7 +11,7 @@
 <body>
   <a class="skip" href="#main">Skip to roles</a>
   <header class="mast">
-    <a class="brand" href="#main" aria-label="mr.x home">mr.x<span class="brand-dot"></span></a>
+    <a class="brand" href="#main" aria-label="mr.x home"><span>mr.</span><svg class="brand-x" viewBox="0 0 28 28" aria-hidden="true"><g class="brand-cross"><path class="brand-a" d="M6 6 22 22"/><path class="brand-b" d="M22 6 6 22"/></g><g class="brand-orbit"><circle class="brand-dot" cx="14" cy="1.5" r="2.5"/></g></svg></a>
     <nav aria-label="Workspace">
       <span class="nav-pill" aria-hidden="true" hidden></span>
       <button class="nav active" data-view="jobs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6"/></svg><span class="nav-label">Discover</span><span class="nav-count" id="nav-count"></span></button>
@@ -28,7 +28,7 @@
   <main id="main">
     <section class="hero" id="hero">
       <div class="hero-copy">
-        <h1 id="heading">Your next move, <em>in view</em></h1>
+        <h1 id="heading">X marks <em>the spot</em></h1>
         <div id="intro"><p>Reading employer research…</p></div>
         <div id="hero-triage"></div>
         <p id="freshness" class="freshness">Loading research</p>
@@ -36,7 +36,6 @@
       <div class="field" id="field" aria-hidden="true">
         <canvas id="map" width="600" height="520"></canvas>
         <div id="map-tip" hidden></div>
-        <p class="field-key">Closer and taller means a stronger match. Drag to turn.</p>
       </div>
     </section>
     <div class="sheet">
@@ -50,9 +49,9 @@
         <div><dt><kbd>X</kbd></dt><dd>Pass, or restore a passed role</dd></div>
         <div><dt><kbd>O</kbd></dt><dd>Open the role file</dd></div>
         <div><dt><kbd>U</kbd></dt><dd>Undo the last decision</dd></div>
+        <div><dt><kbd>1</kbd> <kbd>4</kbd></dt><dd>Switch sections in an open role</dd></div>
         <div><dt><kbd>?</kbd></dt><dd>Show or hide this panel</dd></div>
       </dl>
-      <p>Decisions stay in this browser. Passing only hides a role from your list; it says nothing to the employer.</p>
     </section>
     <section id="filters" class="filters" aria-label="Filter roles">
       <label class="search-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><span class="sr-only">Search title, company or skill</span><input id="search" type="search" placeholder="Search title, company or skill"></label>
@@ -61,7 +60,7 @@
       <label><span class="sr-only">Sort roles</span><select id="sort"><option value="match">Best match</option><option value="newest">Newest posted</option></select></label>
     </section>
     <div id="content"><p class="loading">Reading employer research…</p></div>
-    <footer><span>Only current employer evidence counts.</span><span>Match scores are research aids, not hiring probabilities.</span><span>The candidate is always mr.x. Decisions stay on this device.</span></footer>
+    <footer><span>Scores are research aids, not hiring odds. Your decisions stay on this device.</span></footer>
     </div>
   </main>
   <dialog id="deck" class="deck" aria-labelledby="deck-heading">
