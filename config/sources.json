@@ -613,6 +613,96 @@
       "slug": "Swiggy",
       "company": "Swiggy",
       "ownershipEvidence": "https://jobs.smartrecruiters.com/Swiggy"
+    },
+    {
+      "kind": "workable",
+      "slug": "2070health",
+      "company": "2070Health",
+      "ownershipEvidence": "https://apply.workable.com/2070health/"
+    },
+    {
+      "kind": "workable",
+      "slug": "apna",
+      "company": "Apna",
+      "ownershipEvidence": "https://apply.workable.com/apna/"
+    },
+    {
+      "kind": "workable",
+      "slug": "jove",
+      "company": "JoVE",
+      "ownershipEvidence": "https://apply.workable.com/jove/"
+    },
+    {
+      "kind": "workable",
+      "slug": "caxton",
+      "company": "Caxton Associates",
+      "ownershipEvidence": "https://apply.workable.com/caxton/"
+    },
+    {
+      "kind": "workable",
+      "slug": "a2mac1",
+      "company": "A2MAC1",
+      "ownershipEvidence": "https://apply.workable.com/a2mac1/"
+    },
+    {
+      "kind": "workable",
+      "slug": "gunnebo-entrance-control",
+      "company": "Gunnebo Entrance Control",
+      "ownershipEvidence": "https://apply.workable.com/gunnebo-entrance-control/"
+    },
+    {
+      "kind": "workable",
+      "slug": "rolling-arrays-consulting",
+      "company": "Rolling Arrays",
+      "ownershipEvidence": "https://apply.workable.com/rolling-arrays-consulting/"
+    },
+    {
+      "kind": "workable",
+      "slug": "innovaccer-analytics",
+      "company": "Innovaccer",
+      "ownershipEvidence": "https://apply.workable.com/innovaccer-analytics/"
+    },
+    {
+      "kind": "workable",
+      "slug": "vestd",
+      "company": "Vestd",
+      "ownershipEvidence": "https://apply.workable.com/vestd/"
+    },
+    {
+      "kind": "workable",
+      "slug": "virallens",
+      "company": "Virallens",
+      "ownershipEvidence": "https://apply.workable.com/virallens/"
+    },
+    {
+      "kind": "smart",
+      "slug": "Lokal",
+      "company": "Lokal",
+      "ownershipEvidence": "https://jobs.smartrecruiters.com/Lokal"
+    },
+    {
+      "kind": "smart",
+      "slug": "Adobe1",
+      "company": "Adobe",
+      "ownershipEvidence": "https://jobs.smartrecruiters.com/Adobe1"
+    },
+    {
+      "kind": "smart",
+      "slug": "KoiReaderTechnologies",
+      "company": "KoiReader Technologies",
+      "ownershipEvidence": "https://jobs.smartrecruiters.com/KoiReaderTechnologies"
+    },
+    {
+      "kind": "smart",
+      "slug": "Experian",
+      "company": "Experian",
+      "ownershipEvidence": "https://jobs.smartrecruiters.com/Experian"
+    },
+    {
+      "kind": "smart",
+      "slug": "NielsenIQ",
+      "company": "NielsenIQ",
+      "ownershipEvidence": "https://jobs.smartrecruiters.com/NielsenIQ"
     }
   ]
 }

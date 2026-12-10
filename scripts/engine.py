@@ -230,6 +230,9 @@ def assess(posting, profile):
         else:
             requirements.append(f'Asks for {region}-market experience; confirm it against your own record')
     age = posting_age_days(posting.get('posted'))
+    # A posting left up for more than two years is not a current opening.
+    if age is not None and age > 730:
+        return None
     if age is not None and age > 180:
         requirements.append(f'Posted {round(age / 30)} months ago; confirm the role is still being filled')
     if international:
@@ -276,7 +279,7 @@ def scan(root=ROOT):
     previous = json.loads(path.read_text()) if path.exists() else dict(jobs=[], observations=[])
     now = dt.datetime.now(dt.timezone.utc)
     stamp = now.isoformat(timespec='seconds')
-    configuration_hash = hashlib.sha256(json.dumps([profile, boards, 'listing-qa-v17'], sort_keys=True).encode()).hexdigest()
+    configuration_hash = hashlib.sha256(json.dumps([profile, boards, 'listing-qa-v18'], sort_keys=True).encode()).hexdigest()
     last = timestamp(previous.get('checkedAt'))
     if last and previous.get('configurationHash') == configuration_hash and 0 <= (now - last).total_seconds() < 25 * 60:
         print('Employer scan cooldown: existing evidence retained.')

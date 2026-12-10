@@ -1,5 +1,6 @@
 import json
 import unittest
+from unittest.mock import patch
 from scripts import connectors, network
 
 
@@ -32,3 +33,19 @@ class KulaTests(unittest.TestCase):
             result = self.collect(**options)
             self.assertEqual(result[2], [])
             self.assertTrue(result[3].startswith('Partial:'))
+
+
+class WorkableTests(unittest.TestCase):
+    def test_workable_feed_requires_matching_posting_and_apply_links(self):
+        from scripts import connectors, network
+        long_text = '<p>' + 'Lead paid media, SEO and demand generation for a software platform. ' * 30 + '</p>'
+        job = lambda code, **extra: dict(title='Growth Marketing Manager', shortcode=code, url=f'https://apply.workable.com/j/{code}', application_url=f'https://apply.workable.com/j/{code}/apply', published_on='2026-12-01', telecommuting=False, locations=[dict(city='Bengaluru', region='Karnataka', country='India', hidden=False)], description=long_text, **extra)
+        feed = dict(name='Example', jobs=[job('ABC123DEF4'), dict(job('ZZZ999YYY8'), application_url='https://example.com/apply')])
+        class Fetcher:
+            def request(self, url, headers=None):
+                return __import__('json').dumps(feed), 'HTTP 200'
+        with patch.object(connectors, 'relevant', lambda posting, scan: True):
+            board, raw, selected, status = connectors.collect_workable(dict(kind='workable', slug='example', company='Example'), Fetcher(), network)
+        self.assertEqual((status, len(raw), [item['url'] for item in selected]), ('Complete', 2, ['https://apply.workable.com/j/ABC123DEF4']))
+        self.assertEqual(selected[0]['location'], 'Bengaluru, Karnataka, India')
+        self.assertEqual(selected[0]['api'], selected[0]['url'])

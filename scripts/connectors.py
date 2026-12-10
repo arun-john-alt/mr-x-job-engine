@@ -14,12 +14,13 @@ except ModuleNotFoundError:
 import hashlib
 import json
 import re
+import time
 import urllib.parse
 from pathlib import Path
 
-API_HOSTS={'api.smartrecruiters.com','api.ashbyhq.com','api.lever.co','boards-api.greenhouse.io'}
+API_HOSTS={'api.smartrecruiters.com','api.ashbyhq.com','api.lever.co','boards-api.greenhouse.io','apply.workable.com'}
 CUSTOM_GREENHOUSE={'databricks.com':'databricks','www.mongodb.com':'mongodb','jobs.elastic.co':'elastic'}
-JOB_HOSTS={'jobs.smartrecruiters.com','jobs.ashbyhq.com','jobs.lever.co','job-boards.greenhouse.io','boards.greenhouse.io','careers.kula.ai'}
+JOB_HOSTS={'jobs.smartrecruiters.com','jobs.ashbyhq.com','jobs.lever.co','job-boards.greenhouse.io','boards.greenhouse.io','careers.kula.ai','apply.workable.com'}
 
 def norm(value):
     return re.sub(r'[^a-z0-9]+',' ',str(value).casefold()).strip()
@@ -176,9 +177,56 @@ def collect_kula(board, fetcher, scan):
     return board, links, selected, ('Partial: '+ '; '.join(sorted(set(failures))) if failures else 'Complete')
 
 
+def collect_workable(board, fetcher, scan):
+    """Workable's documented careers-widget feed: one request returns every published job for the account."""
+    slug = board['slug']
+    if not re.fullmatch(r'[A-Za-z0-9_-]+', slug):
+        return board, [], [], 'Invalid board identifier'
+    endpoint = f'https://apply.workable.com/api/v1/widget/accounts/{slug}?details=true'
+    text, status = fetcher.request(endpoint, headers={'Accept':'application/json'})
+    for pause in (6, 12):
+        # Workable limits bursts; wait and ask again rather than report a failure.
+        if status != 'HTTP 429':
+            break
+        time.sleep(pause)
+        text, status = fetcher.request(endpoint, headers={'Accept':'application/json'})
+    if not text:
+        return board, [], [], status
+    try:
+        rows = json.loads(text).get('jobs')
+    except (ValueError, AttributeError):
+        return board, [], [], 'Invalid API JSON'
+    if not isinstance(rows, list):
+        return board, [], [], 'Malformed job feed'
+    today = dt.datetime.now(dt.timezone.utc).date().isoformat()
+    selected = []
+    for row in rows:
+        code = str(row.get('shortcode', ''))
+        link = f'https://apply.workable.com/j/{code}'
+        # Exact application evidence: the feed's own posting and apply links must both carry this shortcode.
+        if not re.fullmatch(r'[A-Z0-9]{6,16}', code) or row.get('url') != link or not str(row.get('application_url', '')).startswith(link):
+            continue
+        places = [place for place in row.get('locations') or [] if isinstance(place, dict) and not place.get('hidden')]
+        location = '; '.join(', '.join(str(place[key]) for key in ('city','region','country') if place.get(key)) for place in places) or ', '.join(str(row[key]) for key in ('city','state','country') if row.get(key))
+        remote = row.get('telecommuting') is True
+        if remote and re.search(r'india', location, re.I): location += ' (fully remote India)'
+        elif remote and not re.search(r'remote', location, re.I): location += ' (remote)'
+        html = str(row.get('description') or '')
+        description = scan.plain(html)
+        posted = str(row.get('published_on') or row.get('created_at') or '')[:10]
+        posting = dict(id=code, title=str(row.get('title', '')).strip(), company=board['company'], location=location, remote=remote,
+                       description=description, url=link, api=link, requisition=code, posted=posted, kind='workable', slug=slug,
+                       department=str(row.get('department') or ''), compensation=compensation_terms(row, description),
+                       employerDescription=dict(html=html, plain=description, facts=[['Location', location], ['Employment', str(row.get('employment_type') or '')], ['Published', posted], ['Description checked', today]]))
+        if posting['title'] and description and relevant(posting, scan):
+            selected.append(posting)
+    return board, rows, selected, 'Complete'
+
+
 def collect_board(board,cfg,scan):
     fetcher=scan.Fetcher({**cfg,'allowedHosts':list(set(cfg['allowedHosts'])|API_HOSTS|JOB_HOSTS)})
     if board['kind']=='kula':return collect_kula(board,fetcher,scan)
+    if board['kind']=='workable':return collect_workable(board,fetcher,scan)
     raw,complete,status=read_board(board,fetcher,scan)
     selected=[]
     for row in raw:

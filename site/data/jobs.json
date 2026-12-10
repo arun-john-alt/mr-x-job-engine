@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "candidate": "mr.x",
-  "checkedAt": "2026-12-10T10:59:35+00:00",
-  "configurationHash": "1800905dff07833b48fe04f486fe29fe4d348aec10f976d025fa97b605b48356",
+  "checkedAt": "2026-12-10T11:59:48+00:00",
+  "configurationHash": "40e5fa2cde26ee2c64500029e5b642b88798c6a9417147584f4801b96bc40960",
   "profile": {
     "name": "mr.x",
     "profileAsOf": "2026-06",
@@ -212,9 +212,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-17",
       "availability": "confirmed"
@@ -288,11 +288,109 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-09-08",
+      "availability": "confirmed"
+    },
+    {
+      "id": "1496e88f3be4d6bb",
+      "company": "Virallens",
+      "lane": "primary",
+      "remote": false,
+      "title": "Senior Account Manager - Digital Marketing & Project Delivery",
+      "location": "Bengaluru, Karnataka, India",
+      "url": "https://apply.workable.com/j/B262D4686D",
+      "sourceUrl": "https://apply.workable.com/j/B262D4686D",
+      "descriptionHash": "c42ba79763a790924ca34ad23b1cf09aa734037a4fc1abd2723670010389574c",
+      "excerpt": "Senior Account Manager – Digital Marketing & Project Delivery Experience: 6–8 years Role Type: Full-time | Senior Individual Contributor / Team Management Role Overview We are looking for an experienced Senior Account Manager – Digital Marketing & Project Delivery who can independently manage multiple client accounts, lead client relationships, oversee campaign performance, and ensure timely, high-quality project delivery. The ideal candidate should have substantial experience working in a digital marketing agency, managing multiple clients and coordinating cross-functional teams across paid",
+      "fit": {
+        "total": 87,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 25,
+            "evidence": "Paid acquisition, Organic acquisition, Commercial strategy, Measurement, Leadership"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (digital marketing)"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 12,
+            "evidence": "Google Ads, LinkedIn Ads, Meta Ads"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 6 to 8 years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bengaluru, Karnataka, India"
+          }
+        ],
+        "supported": [
+          "Paid acquisition",
+          "Organic acquisition",
+          "Commercial strategy",
+          "Measurement",
+          "Leadership",
+          "Google Ads",
+          "LinkedIn Ads",
+          "Meta Ads"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T11:59:48+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-11-06",
+      "employerDescription": {
+        "html": "<h2>Senior Account Manager – Digital Marketing &amp; Project Delivery</h2><p>Experience: 6–8 years<br>Role Type: Full-time | Senior Individual Contributor / Team Management</p><h2>Role Overview</h2><p>We are looking for an experienced Senior Account Manager – Digital Marketing &amp; Project Delivery who can independently manage multiple client accounts, lead client relationships, oversee campaign performance, and ensure timely, high-quality project delivery.</p><p>The ideal candidate should have substantial experience working in a digital marketing agency, managing multiple clients and coordinating cross-functional teams across paid media, SEO, social media, content, design, and development.</p><p>We are not looking for someone who simply coordinates tasks or communicates updates. We need someone who understands how digital marketing works, can evaluate campaign performance, proactively recommend improvements, solve problems, and take complete ownership of client accounts.</p><h2>Key Responsibilities</h2><h3>1. Account Management&nbsp;</h3><ul><li>Act as the primary point of contact for assigned client accounts.</li><li>Build strong client relationships through proactive communication, strategic recommendations, and consistent delivery.</li><li>Independently lead client meetings, performance reviews, campaign discussions, and strategic planning sessions.</li><li>Translate client requirements into clear, actionable briefs for internal teams.</li><li>Review campaign performance and provide meaningful recommendations beyond routine reporting.</li><li>Confidently handle client questions, objections, escalations, and challenging conversations.</li><li>Identify opportunities to improve campaign performance, lead quality, conversion rates, and overall marketing effectiveness.</li><li>Manage client expectations regarding timelines, budgets, deliverables, and performance outcomes.</li><li>Identify opportunities for account growth, additional services, and strategic initiatives.</li></ul><h3>2. Project Management &amp; Delivery Ownership&nbsp;</h3><ul><li>Independently manage multiple client accounts and concurrent digital marketing projects.</li><li>Own project planning, execution timelines, deliverables, dependencies, and overall delivery quality.</li><li>Coordinate with performance marketing, SEO, social media, content, design, and development teams.</li><li>Convert client requirements into clearly defined tasks, responsibilities, and deadlines.</li><li>Ensure campaigns, landing pages, creatives, reports, and other deliverables are completed on schedule.</li><li>Track project progress, identify bottlenecks, and proactively resolve delays.</li><li>Prioritise competing client requirements and allocate internal resources effectively.</li><li>Conduct quality checks before deliverables are shared with clients or campaigns go live.</li><li>Maintain structured project trackers, meeting minutes, action items, and follow-up mechanisms.</li><li>Ensure accountability across internal teams and maintain consistent delivery standards.</li><li>Anticipate potential risks and take corrective action before they affect client relationships or project outcomes.</li></ul><h3>3. Team Management &amp; Execution Oversight</h3><ul><li>Guide and coordinate team members responsible for campaign execution and other digital marketing deliverables.</li><li>Assign tasks, establish priorities, and ensure accountability for outcomes.</li><li>Review campaign strategies, media plans, optimisation recommendations, and performance reports prepared by the team.</li><li>Provide constructive feedback to improve execution quality, problem-solving, and operational efficiency.</li><li>Support team members in resolving campaign-related and technical challenges.</li><li>Ensure effective collaboration between performance marketing, creative, content, and technical teams.</li><li>Monitor workload distribution, deadlines, and team productivity.</li><li>Step in when necessary to troubleshoot campaign issues, review account configurations, or support critical execution requirements.</li></ul><h3>4. Performance Marketing &amp; Technical Expertise</h3><p>The candidate must possess strong practical knowledge of paid advertising platforms and be capable of independently evaluating campaign performance and recommending improvements.</p><ul><li>Demonstrate advanced working knowledge of Google Ads, Meta Ads, and LinkedIn Ads.</li><li>Understand campaign structures, targeting, bidding strategies, budget allocation, audience segmentation, and optimisation techniques.</li><li>Have practical experience setting up, managing, or optimising paid advertising campaigns.</li><li>Understand conversion tracking, attribution, remarketing, and campaign measurement.</li><li>Possess working knowledge of Google Analytics 4, Google Tag Manager, Meta Pixel, and conversion tracking implementations.</li><li>Identify potential tracking issues, campaign inefficiencies, landing-page problems, and opportunities for optimisation.</li><li>Understand how CRM data, lead feedback, and offline conversions influence campaign decisions.</li><li>Provide technically sound recommendations to clients and execution teams.</li></ul><h3>5. Strategic Thinking &amp; Problem-Solving</h3><ul><li>Analyse client performance and identify areas requiring immediate attention or strategic improvement.</li><li>Recommend appropriate marketing channels, campaign approaches, budget changes, and optimisation priorities.</li><li>Connect campaign performance with business outcomes such as qualified leads, admissions, sales, and revenue.</li><li>Evaluate whether performance challenges originate from targeting, creatives, landing pages, tracking, lead handling, or other funnel stages.</li><li>Develop practical action plans to address performance gaps.</li><li>Make informed recommendations based on data rather than relying solely on execution-team inputs.</li><li>Stay updated on digital advertising developments, platform changes, automation, and emerging marketing practices.</li></ul><h2>Key Requirements</h2><ul><li>Minimum 6–8 years of experience in a digital marketing agency, with substantial client-facing responsibilities.</li><li>Proven experience independently managing multiple digital marketing client accounts.</li><li>Strong client servicing, relationship management, and stakeholder communication skills.</li><li>Demonstrated experience in project management, task coordination, resource planning, and delivery ownership.</li><li>Strong hands-on background in Google Ads and Meta Ads, with working knowledge of LinkedIn Ads.</li><li>Solid understanding of GA4, GTM, conversion tracking, attribution, and performance reporting.</li><li>Ability to interpret campaign data and confidently recommend optimisation strategies.</li><li>Experience coordinating cross-functional teams across performance marketing, SEO, social media, creative, content, and development.</li><li>Ability to manage competing priorities, tight deadlines, and multiple client expectations.</li><li>Excellent verbal and written communication skills, including the ability to lead client meetings independently.</li><li>Strong problem-solving skills, attention to detail, and ownership mindset.</li><li>Ability to guide team members, review their work, and ensure timely completion of deliverables.</li></ul><h2>What Success Looks Like</h2><ul><li>Clients receive proactive, knowledgeable communication and actionable marketing recommendations.</li><li>Projects and campaigns are delivered on time, with clear ownership and minimal follow-up.</li><li>Internal teams have well-defined priorities, responsibilities, and deadlines.</li><li>Campaign performance is actively reviewed, with improvement opportunities identified and acted upon.</li><li>Client escalations are handled independently and professionally.</li><li>Account performance, delivery quality, and client satisfaction improve consistently.</li></ul><h2>Who This Role Is Not Suited For</h2><ul><li>Client servicing professionals who primarily forward requests between clients and internal teams.</li><li>Project managers without a strong understanding of digital advertising and campaign performance.</li><li>Performance marketers who prefer campaign execution but have limited client-facing or project management experience.</li><li>Account coordinators who depend entirely on technical teams for campaign insights and recommendations.</li><li>Managers who focus on task allocation without taking ownership of delivery quality and client outcomes.</li></ul>",
+        "plain": "Senior Account Manager – Digital Marketing & Project Delivery Experience: 6–8 years Role Type: Full-time | Senior Individual Contributor / Team Management Role Overview We are looking for an experienced Senior Account Manager – Digital Marketing & Project Delivery who can independently manage multiple client accounts, lead client relationships, oversee campaign performance, and ensure timely, high-quality project delivery. The ideal candidate should have substantial experience working in a digital marketing agency, managing multiple clients and coordinating cross-functional teams across paid media, SEO, social media, content, design, and development. We are not looking for someone who simply coordinates tasks or communicates updates. We need someone who understands how digital marketing works, can evaluate campaign performance, proactively recommend improvements, solve problems, and take complete ownership of client accounts. Key Responsibilities 1. Account Management Act as the primary point of contact for assigned client accounts. Build strong client relationships through proactive communication, strategic recommendations, and consistent delivery. Independently lead client meetings, performance reviews, campaign discussions, and strategic planning sessions. Translate client requirements into clear, actionable briefs for internal teams. Review campaign performance and provide meaningful recommendations beyond routine reporting. Confidently handle client questions, objections, escalations, and challenging conversations. Identify opportunities to improve campaign performance, lead quality, conversion rates, and overall marketing effectiveness. Manage client expectations regarding timelines, budgets, deliverables, and performance outcomes. Identify opportunities for account growth, additional services, and strategic initiatives. 2. Project Management & Delivery Ownership Independently manage multiple client accounts and concurrent digital marketing projects. Own project planning, execution timelines, deliverables, dependencies, and overall delivery quality. Coordinate with performance marketing, SEO, social media, content, design, and development teams. Convert client requirements into clearly defined tasks, responsibilities, and deadlines. Ensure campaigns, landing pages, creatives, reports, and other deliverables are completed on schedule. Track project progress, identify bottlenecks, and proactively resolve delays. Prioritise competing client requirements and allocate internal resources effectively. Conduct quality checks before deliverables are shared with clients or campaigns go live. Maintain structured project trackers, meeting minutes, action items, and follow-up mechanisms. Ensure accountability across internal teams and maintain consistent delivery standards. Anticipate potential risks and take corrective action before they affect client relationships or project outcomes. 3. Team Management & Execution Oversight Guide and coordinate team members responsible for campaign execution and other digital marketing deliverables. Assign tasks, establish priorities, and ensure accountability for outcomes. Review campaign strategies, media plans, optimisation recommendations, and performance reports prepared by the team. Provide constructive feedback to improve execution quality, problem-solving, and operational efficiency. Support team members in resolving campaign-related and technical challenges. Ensure effective collaboration between performance marketing, creative, content, and technical teams. Monitor workload distribution, deadlines, and team productivity. Step in when necessary to troubleshoot campaign issues, review account configurations, or support critical execution requirements. 4. Performance Marketing & Technical Expertise The candidate must possess strong practical knowledge of paid advertising platforms and be capable of independently evaluating campaign performance and recommending improvements. Demonstrate advanced working knowledge of Google Ads, Meta Ads, and LinkedIn Ads. Understand campaign structures, targeting, bidding strategies, budget allocation, audience segmentation, and optimisation techniques. Have practical experience setting up, managing, or optimising paid advertising campaigns. Understand conversion tracking, attribution, remarketing, and campaign measurement. Possess working knowledge of Google Analytics 4, Google Tag Manager, Meta Pixel, and conversion tracking implementations. Identify potential tracking issues, campaign inefficiencies, landing-page problems, and opportunities for optimisation. Understand how CRM data, lead feedback, and offline conversions influence campaign decisions. Provide technically sound recommendations to clients and execution teams. 5. Strategic Thinking & Problem-Solving Analyse client performance and identify areas requiring immediate attention or strategic improvement. Recommend appropriate marketing channels, campaign approaches, budget changes, and optimisation priorities. Connect campaign performance with business outcomes such as qualified leads, admissions, sales, and revenue. Evaluate whether performance challenges originate from targeting, creatives, landing pages, tracking, lead handling, or other funnel stages. Develop practical action plans to address performance gaps. Make informed recommendations based on data rather than relying solely on execution-team inputs. Stay updated on digital advertising developments, platform changes, automation, and emerging marketing practices. Key Requirements Minimum 6–8 years of experience in a digital marketing agency, with substantial client-facing responsibilities. Proven experience independently managing multiple digital marketing client accounts. Strong client servicing, relationship management, and stakeholder communication skills. Demonstrated experience in project management, task coordination, resource planning, and delivery ownership. Strong hands-on background in Google Ads and Meta Ads, with working knowledge of LinkedIn Ads. Solid understanding of GA4, GTM, conversion tracking, attribution, and performance reporting. Ability to interpret campaign data and confidently recommend optimisation strategies. Experience coordinating cross-functional teams across performance marketing, SEO, social media, creative, content, and development. Ability to manage competing priorities, tight deadlines, and multiple client expectations. Excellent verbal and written communication skills, including the ability to lead client meetings independently. Strong problem-solving skills, attention to detail, and ownership mindset. Ability to guide team members, review their work, and ensure timely completion of deliverables. What Success Looks Like Clients receive proactive, knowledgeable communication and actionable marketing recommendations. Projects and campaigns are delivered on time, with clear ownership and minimal follow-up. Internal teams have well-defined priorities, responsibilities, and deadlines. Campaign performance is actively reviewed, with improvement opportunities identified and acted upon. Client escalations are handled independently and professionally. Account performance, delivery quality, and client satisfaction improve consistently. Who This Role Is Not Suited For Client servicing professionals who primarily forward requests between clients and internal teams. Project managers without a strong understanding of digital advertising and campaign performance. Performance marketers who prefer campaign execution but have limited client-facing or project management experience. Account coordinators who depend entirely on technical teams for campaign insights and recommendations. Managers who focus on task allocation without taking ownership of delivery quality and client outcomes.",
+        "facts": [
+          [
+            "Location",
+            "Bengaluru, Karnataka, India"
+          ],
+          [
+            "Employment",
+            ""
+          ],
+          [
+            "Published",
+            "2026-11-06"
+          ],
+          [
+            "Description checked",
+            "2026-12-10"
+          ]
+        ]
+      },
       "availability": "confirmed"
     },
     {
@@ -359,9 +457,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-08-19",
       "availability": "confirmed"
@@ -434,9 +532,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-10",
       "availability": "confirmed"
@@ -505,11 +603,204 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-07-06",
+      "availability": "confirmed"
+    },
+    {
+      "id": "435994f44751aa29",
+      "company": "A2MAC1",
+      "lane": "primary",
+      "remote": false,
+      "title": "Marketing Manager India",
+      "location": "Chennai, Tamil Nadu, India",
+      "url": "https://apply.workable.com/j/0F0D82C031",
+      "sourceUrl": "https://apply.workable.com/j/0F0D82C031",
+      "descriptionHash": "92a781151cc335b449ad43230cd7a320bb754eefa0996d02e84c0f644f680e36",
+      "excerpt": "Digital Marketing & Performance Marketing - Develop, execute, and optimize digital demand generation campaigns to drive awareness, engagement, lead generation, and pipeline growth for India - Manage and optimize digital marketing channels, including paid media, email marketing, marketing automation, and conversion-focused campaigns for India and support with your expertise the whole APAC region - Monitor campaign performance and identify opportunities to improve lead quality, conversion rates, customer acquisition, and marketing ROI across the APAC region - Support the APAC region",
+      "fit": {
+        "total": 80,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 25,
+            "evidence": "Paid acquisition, Organic acquisition, Demand and lifecycle, Measurement, Leadership"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 12,
+            "evidence": "General marketing leadership title; confirm the paid, growth or demand scope"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 8,
+            "evidence": "LinkedIn Ads, Zoho marketing tools"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 5+ years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Chennai, Tamil Nadu, India"
+          }
+        ],
+        "supported": [
+          "Paid acquisition",
+          "Organic acquisition",
+          "Demand and lifecycle",
+          "Measurement",
+          "Leadership",
+          "LinkedIn Ads",
+          "Zoho marketing tools"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T11:59:48+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-11-26",
+      "employerDescription": {
+        "html": "<p><strong>Digital Marketing &amp; Performance Marketing</strong></p><p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Develop, execute, and optimize digital demand generation campaigns to drive awareness, engagement, lead generation, and pipeline growth for India</p><p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Manage and optimize digital marketing channels, including paid media, email marketing, marketing automation, and conversion-focused campaigns for India and support with your expertise the whole APAC region</p><p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Monitor campaign performance and identify opportunities to improve lead quality, conversion rates, customer acquisition, and marketing ROI across the APAC region</p><p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Support the APAC region with Marketing CRM handling and lead journey optimization</p><p>&nbsp;</p><p><strong>Regional Marketing &amp; Localization</strong></p><p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Act as the marketing lead for India, ensuring global campaigns, messaging, and content are effectively adapted to local market requirements</p><p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Collaborate closely with regional sales teams and business stakeholders to align marketing activities with business priorities and growth objectives</p><p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Provide market insights, customer feedback, and competitive intelligence to support marketing planning and execution across APAC</p><p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Identify regional opportunities and recommend local marketing initiatives that support business growth and customer engagement </p><p>&nbsp;</p><p><strong>Events &amp; Customer Engagement</strong></p><p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Plan and execute local marketing events, trade shows, conferences, webinars, and customer engagement activities in India</p><p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Support regional event promotion through digital marketing activities and integrated campaign execution</p><p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Partner with Sales and business stakeholders to maximize lead generation, customer engagement, and event ROI</p><p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Coordinate pre-event, onsite, and post-event marketing activities to ensure effective follow-up and pipeline contribution</p><p>&nbsp;</p><p><strong>Reporting &amp; Performance Analysis</strong></p><p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Track, analyze, and report on digital marketing, campaign, and lead generation performance across assigned markets</p><p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Leverage CRM, marketing automation, and analytics platforms to support data-driven decision-making</p><p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Contribute to a culture of continuous improvement through testing, measurement, and performance-driven marketing execution</p><p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p><p><strong>Requirements</strong></p><p><strong>KEY MEASURES &amp; INDICATORS (main KPIs used in the role)</strong></p><p></p><p><strong>1.&nbsp;&nbsp;&nbsp; Demand Generation &amp; Lead Performance</strong></p><p>· &nbsp;Number of marketing-qualified leads (MQLs) generated for Indian market</p><p>· &nbsp;Cost per lead (CPL) and campaign ROI for local initiatives</p><p>· &nbsp;Performance of lead nurturing workflows (open rates, click rates, progression through funnel stages)</p><p>&nbsp;</p><h3>2.&nbsp;&nbsp;&nbsp; Campaign Effectiveness</h3><h3>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Performance of digital campaigns (CTR, engagement rate, conversion rate).</h3><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; On-time execution and optimization of local campaigns aligned with global initiatives.</p><h3>3.&nbsp;&nbsp;&nbsp; Brand Awareness &amp; Visibility</h3><h3>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Growth in brand awareness metrics in the region (e.g., reach, impressions, brand search volume).</h3><p>&nbsp;</p><h3>4.&nbsp;&nbsp;&nbsp; Events &amp; Customer Engagement</h3><h3>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Number of leads generated through local events.</h3><h3>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Post-event follow-up performance (lead conversion, engagement).</h3><p>&nbsp;</p><h3>5.&nbsp;&nbsp;&nbsp; Reporting &amp; Continuous Improvement</h3><h3>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Timely and accurate delivery of local marketing performance reports.</h3><h3>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Quality of insights and recommendations provided to improve future campaigns.</h3><h3>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Demonstrated improvements in campaign performance over time based on data-driven optimizations.</h3><p>&nbsp;</p><p>&nbsp;</p><p><strong>PROFILE REQUIRED</strong></p><p></p><p><strong>Professional Background</strong></p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>5+ years of marketing experience</strong> in B2B environments</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Strong background in digital marketing, <strong>demand generation &amp; lead nurturing</strong></p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Knowledge of event management is required</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Experience <strong>working in global organizations</strong> with regional responsibilities</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Familiarity with <strong>complex B2B sales cycles</strong> and multi-stakeholder decision-making processes</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Background in automotive and/or SaaS is a plus</p><p></p><p><strong>Skills &amp; Abilities</strong></p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Proficient in working with a Marketing CRM (Hubspot or Zoho Marketing Automation)</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Strong analytical skills to measure campaign performance, evaluate KPIs, and optimize marketing initiatives</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Knowledge of LinkedIn Ads, SEO and SEA</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Deep understanding of <strong>demand generation, lead nurturing, and digital marketing channels along the whole sales funnel</strong></p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Skilled in <strong>content creation and localization with a talent for storytelling</strong></p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Strong stakeholder management skills to align cross-functional teams on regional priorities</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Comfort working in <strong>fast-paced, global environments</strong></p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; English level C1 or higher</p><p>&nbsp;</p>",
+        "plain": "Digital Marketing & Performance Marketing -          Develop, execute, and optimize digital demand generation campaigns to drive awareness, engagement, lead generation, and pipeline growth for India -          Manage and optimize digital marketing channels, including paid media, email marketing, marketing automation, and conversion-focused campaigns for India and support with your expertise the whole APAC region -          Monitor campaign performance and identify opportunities to improve lead quality, conversion rates, customer acquisition, and marketing ROI across the APAC region -          Support the APAC region with Marketing CRM handling and lead journey optimization Regional Marketing & Localization -          Act as the marketing lead for India, ensuring global campaigns, messaging, and content are effectively adapted to local market requirements -          Collaborate closely with regional sales teams and business stakeholders to align marketing activities with business priorities and growth objectives -          Provide market insights, customer feedback, and competitive intelligence to support marketing planning and execution across APAC -          Identify regional opportunities and recommend local marketing initiatives that support business growth and customer engagement Events & Customer Engagement -          Plan and execute local marketing events, trade shows, conferences, webinars, and customer engagement activities in India -          Support regional event promotion through digital marketing activities and integrated campaign execution -          Partner with Sales and business stakeholders to maximize lead generation, customer engagement, and event ROI -          Coordinate pre-event, onsite, and post-event marketing activities to ensure effective follow-up and pipeline contribution Reporting & Performance Analysis -          Track, analyze, and report on digital marketing, campaign, and lead generation performance across assigned markets -       Leverage CRM, marketing automation, and analytics platforms to support data-driven decision-making -       Contribute to a culture of continuous improvement through testing, measurement, and performance-driven marketing execution Requirements KEY MEASURES & INDICATORS (main KPIs used in the role) 1.    Demand Generation & Lead Performance ·  Number of marketing-qualified leads (MQLs) generated for Indian market ·  Cost per lead (CPL) and campaign ROI for local initiatives ·  Performance of lead nurturing workflows (open rates, click rates, progression through funnel stages) 2.    Campaign Effectiveness ·       Performance of digital campaigns (CTR, engagement rate, conversion rate). ·       On-time execution and optimization of local campaigns aligned with global initiatives. 3.    Brand Awareness & Visibility ·       Growth in brand awareness metrics in the region (e.g., reach, impressions, brand search volume). 4.    Events & Customer Engagement ·       Number of leads generated through local events. ·       Post-event follow-up performance (lead conversion, engagement). 5.    Reporting & Continuous Improvement ·       Timely and accurate delivery of local marketing performance reports. ·       Quality of insights and recommendations provided to improve future campaigns. ·       Demonstrated improvements in campaign performance over time based on data-driven optimizations. PROFILE REQUIRED Professional Background · 5+ years of marketing experience in B2B environments ·       Strong background in digital marketing, demand generation & lead nurturing ·       Knowledge of event management is required ·       Experience working in global organizations with regional responsibilities ·       Familiarity with complex B2B sales cycles and multi-stakeholder decision-making processes ·       Background in automotive and/or SaaS is a plus Skills & Abilities ·       Proficient in working with a Marketing CRM (Hubspot or Zoho Marketing Automation) ·       Strong analytical skills to measure campaign performance, evaluate KPIs, and optimize marketing initiatives ·       Knowledge of LinkedIn Ads, SEO and SEA ·       Deep understanding of demand generation, lead nurturing, and digital marketing channels along the whole sales funnel ·       Skilled in content creation and localization with a talent for storytelling ·       Strong stakeholder management skills to align cross-functional teams on regional priorities ·       Comfort working in fast-paced, global environments ·       English level C1 or higher",
+        "facts": [
+          [
+            "Location",
+            "Chennai, Tamil Nadu, India"
+          ],
+          [
+            "Employment",
+            "Full-time"
+          ],
+          [
+            "Published",
+            "2026-11-26"
+          ],
+          [
+            "Description checked",
+            "2026-12-10"
+          ]
+        ]
+      },
+      "availability": "confirmed"
+    },
+    {
+      "id": "d204df38634ea4e9",
+      "company": "2070Health",
+      "lane": "primary",
+      "remote": false,
+      "title": "Performance Marketing Manager - 2070Health",
+      "location": "Bengaluru, Karnataka, India",
+      "url": "https://apply.workable.com/j/E78C00A81E",
+      "sourceUrl": "https://apply.workable.com/j/E78C00A81E",
+      "descriptionHash": "2b5376d3a283c548d632a3def7379d0bf1a65f73b6d9787b28bdb52fceeee4f5",
+      "excerpt": "About 2070Health: W Health has set up India’s first healthcare focused Venture Studio called 2070 Health - an innovation platform that builds transformative healthcare companies from scratch by discovering disruptive opportunities in whitespaces. Distinct from the accelerator approach, our venture studio is closely involved in idea generation, day-to-day operations, and strategic decisions of growing the new business. Companies incubated in the last 15 months include Elevate Now, Nivaan Care, Reveal Healthtech and BabyMD. Job Overview: Are you a growth-obsessed marketing",
+      "fit": {
+        "total": 78,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 20,
+            "evidence": "Paid acquisition, Organic acquisition, Measurement, Leadership"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (performance marketing)"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 8,
+            "evidence": "Google Ads, Meta Ads"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 3 to 6 years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bengaluru, Karnataka, India"
+          }
+        ],
+        "supported": [
+          "Paid acquisition",
+          "Organic acquisition",
+          "Measurement",
+          "Leadership",
+          "Google Ads",
+          "Meta Ads"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T11:59:48+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-12-02",
+      "employerDescription": {
+        "html": "<p>About 2070Health:&nbsp;<br>W Health has set up India’s first healthcare focused Venture Studio called 2070 Health - an innovation platform that builds transformative healthcare companies from scratch by discovering disruptive opportunities in whitespaces. Distinct from the accelerator approach, our venture studio is closely involved in idea generation, day-to-day operations, and strategic decisions of growing the new business. Companies incubated in the last 15 months include Elevate Now, Nivaan Care, Reveal Healthtech and BabyMD.&nbsp;<br>&nbsp;<br>Job Overview:&nbsp;<br>Are you a growth-obsessed marketing specialist with expertise in building digital infrastructure for performance marketing and scalable growth? At 2070Health, India’s first healthcare-focused venture studio, we are creating 0-to-1 startups that are redefining healthcare through technology and innovation - and we’re looking for someone to help power their growth journeys.&nbsp;S/he will manage and facilitate Performance Marketing for our portfolio companies. The role will entail coordination with business stakeholders from portfolio companies and agencies to ensure high momentum digital growth. A key part of the role would entail coordination with Technical and Product teams to ensure performance optimized digital assets and set up for proper digital infra required for growth.&nbsp;</p><p>&nbsp;<br>If you thrive in a high-ownership, fast-paced startup environment, this is your chance to make an impact on a scale. <br>This is a full-time work from office role.<br><br>Key Responsibilities:&nbsp;</p><ul><li>Set up of digital infra including website, landing pages, CRM, Whatsapp tools, etc required for digital growth&nbsp;</li></ul><ul><li>Ability to implement proper tracking systems for unified view of source attribution&nbsp;&nbsp;</li></ul><ul><li>Data-Driven Growth enabled with set up of proper tools (A/B Testing, Heatmaps, etc) - Define and drive the entire digital marketing strategy - performance marketing &amp; SEO. Build and manage attribution models, A/B testing, and campaign optimizations for maximum ROI&nbsp;</li></ul><ul><li>Channels - Advertise / Direct Agencies on various digital platforms – primarily develop an in-depth understanding of Meta &amp; Google and explore other channels like Linkedin, Youtube etc&nbsp;</li></ul><ul><li>Technical - Operate digital channels / Audit agency performance in terms of campaign design, execution &amp; overall output metrics&nbsp;</li></ul><ul><li>Tracking &amp; Monitoring - Track &amp; optimize marketing metrics on a day-to-day basis. Make recommendations based on numbers &amp; findings&nbsp;</li></ul><ul><li>Google Analytics - Identify marketing performance issues and generate insights&nbsp;</li></ul><ul> <li>SEO Strategy &amp; Execution - Develop and implement an SEO strategy to increase organic visibility &amp; rankings. Collaborate with product team on technical seo, on-page &amp; off-page SEO&nbsp;</li> <li>Collaboration - Closely work with product and technical team to optimize LPs, Whatsapp chat bots &amp; content team for statics, videos, LPs etc.&nbsp;&nbsp;</li> </ul><p><strong>Requirements</strong></p><ul><li>3-6 years of demonstrated experience of working in a high-growth startup (Mandatory)&nbsp;</li></ul><ul><li>Demonstrated experience in managing growth/digital marketing/business analytics (Mandatory) with focus on technical set up of platforms&nbsp;</li></ul><ul><li>Knowledge of technical set up of CRM, Whatsapp Business Tools, A/B Testing tools, etc&nbsp;</li></ul><ul><li>Knowledge on getting Landing Pages, Web Pages, Website created and nuances of source attribution tracking&nbsp;</li></ul><ul><li>Education from top-tier colleges IITs/BITs/NITs or MBA from IIM/ISB (Preferred)&nbsp;</li></ul><ul><li>Exceptional analytical skills &amp; critical thinking to identify opportunities&nbsp;</li></ul><ul><li>Strong business acumen to derive actionable insights from data&nbsp;</li></ul><ul><li>In-platform execution experience setting up campaigns in Facebook ads manager, Google Ads, and Google AdWords&nbsp;</li></ul><ul><li>Aptitude for cross-functional execution and problem-solving&nbsp;</li></ul>",
+        "plain": "About 2070Health: W Health has set up India’s first healthcare focused Venture Studio called 2070 Health - an innovation platform that builds transformative healthcare companies from scratch by discovering disruptive opportunities in whitespaces. Distinct from the accelerator approach, our venture studio is closely involved in idea generation, day-to-day operations, and strategic decisions of growing the new business. Companies incubated in the last 15 months include Elevate Now, Nivaan Care, Reveal Healthtech and BabyMD. Job Overview: Are you a growth-obsessed marketing specialist with expertise in building digital infrastructure for performance marketing and scalable growth? At 2070Health, India’s first healthcare-focused venture studio, we are creating 0-to-1 startups that are redefining healthcare through technology and innovation - and we’re looking for someone to help power their growth journeys. S/he will manage and facilitate Performance Marketing for our portfolio companies. The role will entail coordination with business stakeholders from portfolio companies and agencies to ensure high momentum digital growth. A key part of the role would entail coordination with Technical and Product teams to ensure performance optimized digital assets and set up for proper digital infra required for growth. If you thrive in a high-ownership, fast-paced startup environment, this is your chance to make an impact on a scale. This is a full-time work from office role. Key Responsibilities: Set up of digital infra including website, landing pages, CRM, Whatsapp tools, etc required for digital growth Ability to implement proper tracking systems for unified view of source attribution Data-Driven Growth enabled with set up of proper tools (A/B Testing, Heatmaps, etc) - Define and drive the entire digital marketing strategy - performance marketing & SEO. Build and manage attribution models, A/B testing, and campaign optimizations for maximum ROI Channels - Advertise / Direct Agencies on various digital platforms – primarily develop an in-depth understanding of Meta & Google and explore other channels like Linkedin, Youtube etc Technical - Operate digital channels / Audit agency performance in terms of campaign design, execution & overall output metrics Tracking & Monitoring - Track & optimize marketing metrics on a day-to-day basis. Make recommendations based on numbers & findings Google Analytics - Identify marketing performance issues and generate insights SEO Strategy & Execution - Develop and implement an SEO strategy to increase organic visibility & rankings. Collaborate with product team on technical seo, on-page & off-page SEO Collaboration - Closely work with product and technical team to optimize LPs, Whatsapp chat bots & content team for statics, videos, LPs etc. Requirements 3-6 years of demonstrated experience of working in a high-growth startup (Mandatory) Demonstrated experience in managing growth/digital marketing/business analytics (Mandatory) with focus on technical set up of platforms Knowledge of technical set up of CRM, Whatsapp Business Tools, A/B Testing tools, etc Knowledge on getting Landing Pages, Web Pages, Website created and nuances of source attribution tracking Education from top-tier colleges IITs/BITs/NITs or MBA from IIM/ISB (Preferred) Exceptional analytical skills & critical thinking to identify opportunities Strong business acumen to derive actionable insights from data In-platform execution experience setting up campaigns in Facebook ads manager, Google Ads, and Google AdWords Aptitude for cross-functional execution and problem-solving",
+        "facts": [
+          [
+            "Location",
+            "Bengaluru, Karnataka, India"
+          ],
+          [
+            "Employment",
+            "Full-time"
+          ],
+          [
+            "Published",
+            "2026-12-02"
+          ],
+          [
+            "Description checked",
+            "2026-12-10"
+          ]
+        ]
+      },
       "availability": "confirmed"
     },
     {
@@ -578,9 +869,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2025-08-04",
       "employerDescription": {
@@ -666,9 +957,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-09",
       "availability": "confirmed"
@@ -739,9 +1030,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-09-24",
       "availability": "confirmed"
@@ -812,9 +1103,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-09",
       "availability": "confirmed"
@@ -885,9 +1176,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-09-25",
       "availability": "confirmed"
@@ -958,9 +1249,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-01",
       "availability": "confirmed"
@@ -1033,9 +1324,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-06-23",
       "availability": "confirmed"
@@ -1106,9 +1397,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-09",
       "availability": "confirmed"
@@ -1177,9 +1468,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-02",
       "availability": "confirmed"
@@ -1250,9 +1541,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-07",
       "availability": "confirmed"
@@ -1323,9 +1614,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-03",
       "availability": "confirmed"
@@ -1399,9 +1690,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-07",
       "availability": "confirmed"
@@ -1471,9 +1762,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-10",
       "availability": "confirmed"
@@ -1541,9 +1832,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-14",
       "availability": "confirmed"
@@ -1613,9 +1904,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-03",
       "availability": "confirmed"
@@ -1685,9 +1976,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-30",
       "availability": "confirmed"
@@ -1757,9 +2048,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-26",
       "availability": "confirmed"
@@ -1829,11 +2120,117 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-18",
+      "availability": "confirmed"
+    },
+    {
+      "id": "4c86bd72016520fd",
+      "company": "Vestd",
+      "lane": "primary",
+      "remote": true,
+      "title": "Marketing Lead - India",
+      "location": "India (fully remote India)",
+      "url": "https://apply.workable.com/j/500374BDD0",
+      "sourceUrl": "https://apply.workable.com/j/500374BDD0",
+      "descriptionHash": "8e691a26397c5b76a1bc929c948dce1df611ec30ae63a6005d4ed4e92f3a532c",
+      "excerpt": "Role: Marketing Lead - India Reports to: India BU Team Lead Location: Remote working (India-based). We are currently a remote-first organisation, but hybrid working may be an option in the future. Salary: Up to INR 40,00,000 depending on experience, plus equity Hours: Full-Time, IST 9:30am-6.30pm Please note All communication regarding your application should go through the official application channels or our company careers page. Contacting Vestd employees via email, personal social media, or other informal routes is not appropriate. We",
+      "fit": {
+        "total": 68,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 25,
+            "evidence": "Paid acquisition, Organic acquisition, Demand and lifecycle, Commercial strategy, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 12,
+            "evidence": "General marketing leadership title; confirm the paid, growth or demand scope"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 8,
+            "evidence": "Google Ads, LinkedIn Ads"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 3,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 12+ years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "India (fully remote India)"
+          }
+        ],
+        "supported": [
+          "Paid acquisition",
+          "Organic acquisition",
+          "Demand and lifecycle",
+          "Commercial strategy",
+          "Measurement",
+          "Google Ads",
+          "LinkedIn Ads"
+        ],
+        "gaps": [
+          "Advertised 12+ years exceeds the 7 years documented through 2026-06; later experience needs confirmation"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [
+          {
+            "label": "ESOP",
+            "evidence": "mes or equity compensation such as ESOPs, or a genuine curiosity to learn it fast."
+          },
+          {
+            "label": "Equity mentioned",
+            "evidence": "wledge of shares, share schemes or equity compensation such as ESOPs, or a genuine curiosity to learn it fast."
+          }
+        ],
+        "checkedAt": "2026-12-10T11:59:48+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-12-04",
+      "employerDescription": {
+        "html": "<p><strong>Role: </strong>Marketing Lead - India</p><p><strong>Reports to: </strong>India BU Team Lead</p><p><strong>Location:</strong> Remote working (India-based).</p><p><em>We are currently a remote-first organisation, but hybrid working may be an option in the future. </em></p><p><strong>Salary: </strong>Up to INR 40,00,000 depending on experience, plus equity</p><p><strong>Hours: </strong>Full-Time, IST 9:30am-6.30pm</p><p></p><p><strong>Please note</strong></p><p>All communication regarding your application should go through the official application channels or our company careers page. Contacting Vestd employees via email, personal social media, or other informal routes is not appropriate. We also have a zero-tolerance approach to any form of harassment or abuse directed at our team. Candidates who do not respect these boundaries may be disqualified from the recruitment process and, in serious cases, barred from applying in future.&nbsp;</p><p></p><h3>About Vestd</h3><p><a href=\"https://www.vestd.com/\" rel=\"nofollow noreferrer noopener\" class=\"external\">Vestd</a> is a leading sharetech platform for equity management - shares schemes, fund raising, company secretarial and much more.</p><p>Our regulated platform makes light work of all of the most popular and tax-efficient share scheme types, empowering businesses to attract and retain their talent. Our powerful software also helps investors, and founders seeking investment.</p><p>Vestd was founded by Ifty Nasir, who lives and breathes our mission. Vestd’s big moonshot aim is to see one billion people worldwide invested in the companies they work hard to grow by 2030. We are all about inclusion and fairness for our customers and our team.</p><p>Vestd is also a <a href=\"https://www.bcorporation.net/en-us/find-a-b-corp/company/vestd/\" rel=\"nofollow noreferrer noopener\" class=\"external\">B Corp-certified</a> company, which means we’re committed to balancing profit with purpose. We care about our people, our customers, and the wider world – and we hold ourselves to the highest social and environmental standards.</p><p>If you’d like to learn more about Vestd, check out <a href=\"https://youtu.be/v7iEO_3SeX0\" rel=\"nofollow noreferrer noopener\" class=\"external\">this</a> short video from our founder, Ifty.</p><p><strong>Requirements</strong></p><p></p><h3>The role</h3><p>Vestd is the UK's leading equity management platform, and we're building in India.&nbsp;</p><p>We need a senior marketer to make Vestd the name Indian founders and finance leaders think of when they think about equity.</p><p>You'll lead and scale our marketing in India. You'll set the go-to-market strategy and then roll up your sleeves to deliver it: campaigns, content, the website, partnerships, events and the pipeline numbers that come out of all of it. There's a brand and a playbook from the UK to start from, but adapting them for India is yours to shape.</p><p>You'll work closely with sales, product and leadership in India and the UK. You'll have real autonomy and a budget to match, and we'll expect you to tell us plainly what's working and what isn't.</p><p>This is a remote-first role based in India. You'll join a few events and in-person get-togethers each year.</p><p></p><h3>What success looks like in year one</h3><p>We’re looking for someone who is dynamic and can deliver a consistent pipeline of qualified leads, while successfully executing the wider India go-to-market strategy.&nbsp;</p><p>You will have excellent commercial judgement, be expected to improve brand awareness, website performance, and campaign ROI, build meaningful partnerships and community engagement, implement effective marketing automation and reporting. AI tooling should be part of your processes to accelerate production.</p><p></p><p><strong>By the end of your first year, you'll have:</strong></p><ul><li>A pipeline you can count on. Sales get a steady flow of qualified leads, and everyone agrees on what \"qualified\" means.</li><li>A brand people recognise. Founders, CFOs and investors in India know who Vestd is and why we matter, and the India brand transition is complete across every touchpoint.</li><li>Numbers that tell the story. You can show leadership in India and the UK which campaigns drive pipeline, what each one costs and where the next rupee should go.</li><li>A website that converts. Traffic, search visibility (including AI search) and conversion are all clearly higher than when you started.</li><li>An ecosystem that knows us. Partnerships, roundtables and community events bring us into rooms we couldn't get into before.</li><li>AI that does the heavy lifting. AI tools are built into how the team produces content, runs campaigns and reports, so you move faster without losing quality.</li></ul><p></p><h3>What you’ll own</h3><ul><li><strong>India go-to-market and brand:</strong> set India's GTM strategy in step with our global marketing goals. Lead the move to the Vestd India brand across messaging, digital assets, campaigns and every customer touchpoint.</li><li><strong>Demand generation and digital marketing: </strong>own the website, SEO, the content roadmap and conversion. Plan and run joined-up campaigns across paid, organic, email, social and partner channels that build a steady, qualified pipeline.</li><li><strong>Product marketing:</strong> shape how we position and talk about our equity management platform. Give sales the materials they need to win, and lead launch campaigns for new products and features.</li><li><strong>Marketing operations and reporting: </strong>own HubSpot, from workflows and lead scoring to lifecycle stages and attribution. Report on pipeline, campaign performance and ROI to India and UK leadership.</li><li><strong>Partnerships, community, and budget:</strong> build partnerships with ecosystem players, industry bodies and investors. Lead PR, media and analyst relations, executive thought leadership, speaking slots, and flagship events such as CXO roundtables and webinars. Own the marketing budget and make every rupee count.</li><li><strong>Strategic Planning:</strong> lead the annual marketing plan and quarterly reviews. Decide where to invest and where to stop, so marketing spend backs the business's long-term goals.</li></ul><p></p><h3>What we’re looking for</h3><h3>Essential elements of this role</h3><p>We cannot provide an exhaustive list of duties; additional duties may arise, but these will be core elements of this role.</p><ul><li><strong>12+ years of full-time marketing experience, including at least 5 years leading a marketing function or team. </strong>Internships and roles held during full-time study don't count towards this, though we'd still love to hear about them.</li><li><strong>Clear career progression. </strong>Your CV should show how you've grown into a leadership role, with increasing scope, budget or team size over time.</li><li><strong>B2B marketing experience, </strong>ideally in SaaS, fintech or professional services, selling to business decision-makers.</li><li><strong>The full marketing mix:</strong> brand, demand generation, content, paid media and marketing operations. You've led all of these, not just one specialism.</li><li><strong>A track record of building a marketing engine</strong> that consistently drives awareness, engagement and qualified pipeline, with numbers to show for it.</li><li><strong>Hands-on with HubSpot</strong> (or a similar automation platform), Google Ads and LinkedIn Ads, including managing budgets and reporting on performance.</li><li><strong>Owning a budget and reporting pipeline and ROI</strong> directly to senior leadership.</li><li><strong>Visibility in AI search: </strong>you've built programmes that get a brand found on AI search and generative discovery platforms, not only traditional SEO.</li><li><strong>AI in your everyday work:</strong> you use AI tools for things like content drafting, campaign production and automated reporting.</li><li><strong>Impeccable attention to detail</strong> and a high degree of accuracy.</li><li><strong>Clear, direct communication</strong> in writing and in person, and comfortable working across UK and India teams and time zones.</li><li><strong>You thrive in a remote-first, distributed team </strong>and are happy to travel to occasional events and get-togethers.</li></ul><p></p><h3>Nice to have</h3><p>These will help you stand out from the pack:</p><ul><li>Startup or scale-up experience, especially building or launching a marketing function in a new market.</li><li>Knowledge of shares, share schemes or equity compensation such as ESOPs, or a genuine curiosity to learn it fast.</li><li>Experience hiring and leading a marketing team, or managing agencies and freelancers.</li><li>Marketing to SME founders, CFOs, finance leaders or similar B2B audiences.</li><li>A network in India's startup and investor ecosystem that could open doors for partnerships and events.<br></li></ul><p></p><h3><strong>Culture fit</strong></h3><p>What makes Vestd folk collaborative, adaptable, and eager to grow?</p><ul><li>Thrives in a startup environment, ready to tackle diverse challenges with enthusiasm</li><li>Adaptable - open to taking on responsibilities beyond the defined role as needed</li><li>Passionate about contributing to a culture of innovation, collaboration, and continuous improvement</li><li>Embraces technology to improve processes and drive efficiency</li></ul><p></p><p><em><strong>While the above describes the core responsibilities, this role may from time to time involve tasks beyond this list — as needed to respond to evolving business needs.</strong></em></p><p><strong>Benefits</strong></p><h3>What you can expect</h3><p>Our culture is our backbone (BreatheHR named us one of the ‘Top 3 Companies in the UK for Company Culture’), and we take team happiness seriously.</p><p>Vestd strives to be as principled as possible. We’re all about Goal 8 of the United Nations <a href=\"https://sdgs.un.org/goals\" rel=\"nofollow noreferrer noopener\" class=\"external\">‘Sustainable Development Goals</a>. This goal is about ‘Decent work and economic growth,’ and we consider it both with our external activities and internal workings.</p><p>We’ll do everything we can to help you grow in your role. In return, you’ll want to learn all about our industry and do all you can to help us continue leading it.</p><p>Vestd is remote-first, so in return for your commitment, diligence, and productivity, you’ll have a lot of autonomy during your working day. Some roles demand office hours (to fit our customers’ schedules), but we are committed to offering flexibility where possible.</p><p>Happy employees make for happy customers, as demonstrated in our <a href=\"https://www.capterra.co.uk/software/207791/vestd\" rel=\"nofollow noreferrer noopener\" class=\"external\">five-star reviews</a>. Vestd’s excellence has also been recognised by The Europas, The Fintech Awards London, The Hustle Awards, TechRound, and BusinessCloud’s Fintech50. See more about our awards <a href=\"https://www.vestd.com/vestd-press-page?hs_preview=dehxWFHR-172638141099\" rel=\"nofollow noreferrer noopener\" class=\"external\">here</a>.</p><p>This could be the perfect opportunity if you’re an autonomous, self-driven individual passionate about contributing to a meaningful mission and value being part of a supportive, close-knit team.</p><p></p><p></p><h3>Why work at Vestd?</h3><p>Vestd is a great place to work. There are a range of benefits that you can look forward to as one of our folk (benefits vary depending on location):</p><ul><li>This job is remote-first, although attendance is required twice yearly at our in-person get-togethers</li><li>A flexible environment to help you achieve the best work/life balance</li><li>An Employee Stock Ownership Plan (ESOP), of course! (After the qualifying period)</li><li>Monthly recognition scheme, where we celebrate our folk</li><li>Support with home working equipment*</li><li>A personal training and development budget to keep your career and professional growth on track</li><li>Private medical insurance (after the qualifying period)</li><li>Team retreats are held twice a year. They can include an overnight stay and focus on fun and team cohesion</li><li>Great team ethos, connect through regular team and company socials</li><li>25 days annual leave plus one extra day per year of service (up to five days)</li></ul><p></p><p>We’re looking for somebody with initiative who can focus on the business and their personal growth path. This is a great time to join our team, and it would be a superb role for the right person.</p><p><em>*At Vestd we provide our folk with the hardware and software required to support them in their role. As a remote-first business, we expect anyone applying for a job to have a suitable, quiet working space. You must have an appropriate desk/table and chair, with a reliable internet connection. </em></p><h3> Equality, diversity and inclusion (EDI) at Vestd&nbsp;</h3><p>At Vestd, we’re committed to building a respectful, inclusive, and diverse team. Trust is one of our core values; with that comes a commitment to fairness and transparency. We want to be open about our EDI efforts.</p><p>We wish to recruit people who are passionate about working in a diverse environment and who will support us to ensure that all colleagues are supported and included while working with us.</p><p><a href=\"https://hbr.org/2014/08/why-women-dont-apply-for-jobs-unless-theyre-100-qualified\" rel=\"nofollow noreferrer noopener\" class=\"external\">Research</a> shows that while men are likely to apply when they meet 60% of a job’s requirements, women and individuals from underrepresented groups often apply only when they meet every criterion.&nbsp;</p><p>We understand the value of transferable skills and the unique perspectives that diversity brings. That’s why we encourage applications from candidates with unique strengths and experiences.</p><h3><br>Our application process</h3><p>We are accepting rolling applications for this role with no fixed end date - if you are interested in joining the Vestd folk, please apply when you can. We will respond to every applicant, but we may only screen some candidates depending on the number of applications received. </p><p>Our recruitment pipeline has a few stages, giving you plenty of opportunities to learn about Vestd as we take the time to find someone who is the best fit for the role. We aim to complete the selection process as efficiently as possible, and we are committed to making our candidate experience as inclusive as we can, so please get in touch with us if you require any information or support during the application process or need to ask for any adjustments.&nbsp;</p><p>A typical selection process might be:</p><ul><li>Apply online</li><li>20-minute screening call</li><li>45-minute interview with the hiring manager and team member</li><li>Task-based assignment</li><li>45-minute team cultural interview</li><li>30-minute interview with the CEO</li></ul><p></p><p><em><strong>Please note that we record our interviews. These recordings are only viewed by the hiring team and once a role is filled, all recordings are deleted. We do not share any candidate information with anyone outside of Vestd at any time.</strong></em></p><p></p><p><strong>If you need any adjustments or support with your application, please let us know.</strong></p><p>We are excited to receive your application.</p><p>When a role is filled, we will contact all other applicants to let them know.</p><p><strong>This job is remote-first within India. You must be primarily India-based and eligible to work in the country.</strong></p><p><strong>Internal job ref. ML-IN-12-2026</strong></p>",
+        "plain": "Role: Marketing Lead - India Reports to: India BU Team Lead Location: Remote working (India-based). We are currently a remote-first organisation, but hybrid working may be an option in the future. Salary: Up to INR 40,00,000 depending on experience, plus equity Hours: Full-Time, IST 9:30am-6.30pm Please note All communication regarding your application should go through the official application channels or our company careers page. Contacting Vestd employees via email, personal social media, or other informal routes is not appropriate. We also have a zero-tolerance approach to any form of harassment or abuse directed at our team. Candidates who do not respect these boundaries may be disqualified from the recruitment process and, in serious cases, barred from applying in future. About Vestd Vestd is a leading sharetech platform for equity management - shares schemes, fund raising, company secretarial and much more. Our regulated platform makes light work of all of the most popular and tax-efficient share scheme types, empowering businesses to attract and retain their talent. Our powerful software also helps investors, and founders seeking investment. Vestd was founded by Ifty Nasir, who lives and breathes our mission. Vestd’s big moonshot aim is to see one billion people worldwide invested in the companies they work hard to grow by 2030. We are all about inclusion and fairness for our customers and our team. Vestd is also a B Corp-certified company, which means we’re committed to balancing profit with purpose. We care about our people, our customers, and the wider world – and we hold ourselves to the highest social and environmental standards. If you’d like to learn more about Vestd, check out this short video from our founder, Ifty. Requirements The role Vestd is the UK's leading equity management platform, and we're building in India. We need a senior marketer to make Vestd the name Indian founders and finance leaders think of when they think about equity. You'll lead and scale our marketing in India. You'll set the go-to-market strategy and then roll up your sleeves to deliver it: campaigns, content, the website, partnerships, events and the pipeline numbers that come out of all of it. There's a brand and a playbook from the UK to start from, but adapting them for India is yours to shape. You'll work closely with sales, product and leadership in India and the UK. You'll have real autonomy and a budget to match, and we'll expect you to tell us plainly what's working and what isn't. This is a remote-first role based in India. You'll join a few events and in-person get-togethers each year. What success looks like in year one We’re looking for someone who is dynamic and can deliver a consistent pipeline of qualified leads, while successfully executing the wider India go-to-market strategy. You will have excellent commercial judgement, be expected to improve brand awareness, website performance, and campaign ROI, build meaningful partnerships and community engagement, implement effective marketing automation and reporting. AI tooling should be part of your processes to accelerate production. By the end of your first year, you'll have: A pipeline you can count on. Sales get a steady flow of qualified leads, and everyone agrees on what \"qualified\" means. A brand people recognise. Founders, CFOs and investors in India know who Vestd is and why we matter, and the India brand transition is complete across every touchpoint. Numbers that tell the story. You can show leadership in India and the UK which campaigns drive pipeline, what each one costs and where the next rupee should go. A website that converts. Traffic, search visibility (including AI search) and conversion are all clearly higher than when you started. An ecosystem that knows us. Partnerships, roundtables and community events bring us into rooms we couldn't get into before. AI that does the heavy lifting. AI tools are built into how the team produces content, runs campaigns and reports, so you move faster without losing quality. What you’ll own India go-to-market and brand: set India's GTM strategy in step with our global marketing goals. Lead the move to the Vestd India brand across messaging, digital assets, campaigns and every customer touchpoint. Demand generation and digital marketing: own the website, SEO, the content roadmap and conversion. Plan and run joined-up campaigns across paid, organic, email, social and partner channels that build a steady, qualified pipeline. Product marketing: shape how we position and talk about our equity management platform. Give sales the materials they need to win, and lead launch campaigns for new products and features. Marketing operations and reporting: own HubSpot, from workflows and lead scoring to lifecycle stages and attribution. Report on pipeline, campaign performance and ROI to India and UK leadership. Partnerships, community, and budget: build partnerships with ecosystem players, industry bodies and investors. Lead PR, media and analyst relations, executive thought leadership, speaking slots, and flagship events such as CXO roundtables and webinars. Own the marketing budget and make every rupee count. Strategic Planning: lead the annual marketing plan and quarterly reviews. Decide where to invest and where to stop, so marketing spend backs the business's long-term goals. What we’re looking for Essential elements of this role We cannot provide an exhaustive list of duties; additional duties may arise, but these will be core elements of this role. 12+ years of full-time marketing experience, including at least 5 years leading a marketing function or team. Internships and roles held during full-time study don't count towards this, though we'd still love to hear about them. Clear career progression. Your CV should show how you've grown into a leadership role, with increasing scope, budget or team size over time. B2B marketing experience, ideally in SaaS, fintech or professional services, selling to business decision-makers. The full marketing mix: brand, demand generation, content, paid media and marketing operations. You've led all of these, not just one specialism. A track record of building a marketing engine that consistently drives awareness, engagement and qualified pipeline, with numbers to show for it. Hands-on with HubSpot (or a similar automation platform), Google Ads and LinkedIn Ads, including managing budgets and reporting on performance. Owning a budget and reporting pipeline and ROI directly to senior leadership. Visibility in AI search: you've built programmes that get a brand found on AI search and generative discovery platforms, not only traditional SEO. AI in your everyday work: you use AI tools for things like content drafting, campaign production and automated reporting. Impeccable attention to detail and a high degree of accuracy. Clear, direct communication in writing and in person, and comfortable working across UK and India teams and time zones. You thrive in a remote-first, distributed team and are happy to travel to occasional events and get-togethers. Nice to have These will help you stand out from the pack: Startup or scale-up experience, especially building or launching a marketing function in a new market. Knowledge of shares, share schemes or equity compensation such as ESOPs, or a genuine curiosity to learn it fast. Experience hiring and leading a marketing team, or managing agencies and freelancers. Marketing to SME founders, CFOs, finance leaders or similar B2B audiences. A network in India's startup and investor ecosystem that could open doors for partnerships and events. Culture fit What makes Vestd folk collaborative, adaptable, and eager to grow? Thrives in a startup environment, ready to tackle diverse challenges with enthusiasm Adaptable - open to taking on responsibilities beyond the defined role as needed Passionate about contributing to a culture of innovation, collaboration, and continuous improvement Embraces technology to improve processes and drive efficiency While the above describes the core responsibilities, this role may from time to time involve tasks beyond this list — as needed to respond to evolving business needs. Benefits What you can expect Our culture is our backbone (BreatheHR named us one of the ‘Top 3 Companies in the UK for Company Culture’), and we take team happiness seriously. Vestd strives to be as principled as possible. We’re all about Goal 8 of the United Nations ‘Sustainable Development Goals . This goal is about ‘Decent work and economic growth,’ and we consider it both with our external activities and internal workings. We’ll do everything we can to help you grow in your role. In return, you’ll want to learn all about our industry and do all you can to help us continue leading it. Vestd is remote-first, so in return for your commitment, diligence, and productivity, you’ll have a lot of autonomy during your working day. Some roles demand office hours (to fit our customers’ schedules), but we are committed to offering flexibility where possible. Happy employees make for happy customers, as demonstrated in our five-star reviews . Vestd’s excellence has also been recognised by The Europas, The Fintech Awards London, The Hustle Awards, TechRound, and BusinessCloud’s Fintech50. See more about our awards here . This could be the perfect opportunity if you’re an autonomous, self-driven individual passionate about contributing to a meaningful mission and value being part of a supportive, close-knit team. Why work at Vestd? Vestd is a great place to work. There are a range of benefits that you can look forward to as one of our folk (benefits vary depending on location): This job is remote-first, although attendance is required twice yearly at our in-person get-togethers A flexible environment to help you achieve the best work/life balance An Employee Stock Ownership Plan (ESOP), of course! (After the qualifying period) Monthly recognition scheme, where we celebrate our folk Support with home working equipment* A personal training and development budget to keep your career and professional growth on track Private medical insurance (after the qualifying period) Team retreats are held twice a year. They can include an overnight stay and focus on fun and team cohesion Great team ethos, connect through regular team and company socials 25 days annual leave plus one extra day per year of service (up to five days) We’re looking for somebody with initiative who can focus on the business and their personal growth path. This is a great time to join our team, and it would be a superb role for the right person. *At Vestd we provide our folk with the hardware and software required to support them in their role. As a remote-first business, we expect anyone applying for a job to have a suitable, quiet working space. You must have an appropriate desk/table and chair, with a reliable internet connection. Equality, diversity and inclusion (EDI) at Vestd At Vestd, we’re committed to building a respectful, inclusive, and diverse team. Trust is one of our core values; with that comes a commitment to fairness and transparency. We want to be open about our EDI efforts. We wish to recruit people who are passionate about working in a diverse environment and who will support us to ensure that all colleagues are supported and included while working with us. Research shows that while men are likely to apply when they meet 60% of a job’s requirements, women and individuals from underrepresented groups often apply only when they meet every criterion. We understand the value of transferable skills and the unique perspectives that diversity brings. That’s why we encourage applications from candidates with unique strengths and experiences. Our application process We are accepting rolling applications for this role with no fixed end date - if you are interested in joining the Vestd folk, please apply when you can. We will respond to every applicant, but we may only screen some candidates depending on the number of applications received. Our recruitment pipeline has a few stages, giving you plenty of opportunities to learn about Vestd as we take the time to find someone who is the best fit for the role. We aim to complete the selection process as efficiently as possible, and we are committed to making our candidate experience as inclusive as we can, so please get in touch with us if you require any information or support during the application process or need to ask for any adjustments. A typical selection process might be: Apply online 20-minute screening call 45-minute interview with the hiring manager and team member Task-based assignment 45-minute team cultural interview 30-minute interview with the CEO Please note that we record our interviews. These recordings are only viewed by the hiring team and once a role is filled, all recordings are deleted. We do not share any candidate information with anyone outside of Vestd at any time. If you need any adjustments or support with your application, please let us know. We are excited to receive your application. When a role is filled, we will contact all other applicants to let them know. This job is remote-first within India. You must be primarily India-based and eligible to work in the country. Internal job ref. ML-IN-12-2026",
+        "facts": [
+          [
+            "Location",
+            "India (fully remote India)"
+          ],
+          [
+            "Employment",
+            "Full-time"
+          ],
+          [
+            "Published",
+            "2026-12-04"
+          ],
+          [
+            "Description checked",
+            "2026-12-10"
+          ]
+        ]
+      },
       "availability": "confirmed"
     },
     {
@@ -1902,9 +2299,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-20",
       "availability": "confirmed"
@@ -1979,9 +2376,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-13",
       "availability": "confirmed"
@@ -2054,9 +2451,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-19",
       "availability": "confirmed"
@@ -2128,9 +2525,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-05-20",
       "availability": "confirmed"
@@ -2200,9 +2597,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-01",
       "availability": "confirmed"
@@ -2273,11 +2670,84 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-07-13",
+      "availability": "confirmed"
+    },
+    {
+      "id": "f914574f810863df",
+      "company": "Lokal",
+      "lane": "primary",
+      "remote": false,
+      "title": "Performance Marketing -Lead",
+      "location": "Bengaluru, KA, India",
+      "url": "https://jobs.smartrecruiters.com/Lokal/744000164255944",
+      "sourceUrl": "https://api.smartrecruiters.com/v1/companies/Lokal/postings/744000164255944",
+      "descriptionHash": "644c1d67e464c88891b47d2a0320af6c064b685b0af698ad3f16a30d70800a48",
+      "excerpt": "Lokal - India's largest hyperlocal platform in Indian languages is focussed on building a world-class product for non-english speakers in India by providing them local information, classifieds and evolving with more meaningful use cases every day. We are operational in Andhra Pradesh, Telangana, Tamil Nadu, Kerala, Karnataka, Maharashtra, Gujarat, Punjab and West Bengal with 10M+ downloads as on today. AstroLokal: An astrology platform that connects users with trusted astrologers through chat and voice consultations, providing personalized guidance and accessible astrological",
+      "fit": {
+        "total": 65,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 10,
+            "evidence": "Paid acquisition, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 15,
+            "evidence": "Title names a core focus area (performance marketing)"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 8,
+            "evidence": "Google Ads, Meta Ads"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 12,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 3 to 5 years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bengaluru, KA, India"
+          }
+        ],
+        "supported": [
+          "Paid acquisition",
+          "Measurement",
+          "Google Ads",
+          "Meta Ads"
+        ],
+        "gaps": [
+          "Advertised range tops out at 5 years; the role may sit below the confirmed manager-level scope",
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T11:59:48+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-11-30",
       "availability": "confirmed"
     },
     {
@@ -2342,9 +2812,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-07-27",
       "availability": "confirmed"
@@ -2415,9 +2885,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-07",
       "availability": "confirmed"
@@ -2487,9 +2957,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-17",
       "availability": "confirmed"
@@ -2555,9 +3025,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-08",
       "availability": "confirmed"
@@ -2624,9 +3094,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-11",
       "availability": "confirmed"
@@ -2699,11 +3169,105 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-03",
+      "availability": "confirmed"
+    },
+    {
+      "id": "ffae961c64a98fd8",
+      "company": "Apna",
+      "lane": "primary",
+      "remote": false,
+      "title": "Senior Brand Manager B2B Marketing",
+      "location": "Bengaluru, Karnataka, India",
+      "url": "https://apply.workable.com/j/DD46E4CA87",
+      "sourceUrl": "https://apply.workable.com/j/DD46E4CA87",
+      "descriptionHash": "03df736ec17b39acc2495f48831ae244e136584efd026a277fc44f839ac49b40",
+      "excerpt": "Job Title: Senior Brand Manager B2B Marketing Location: Bengaluru, India Experience: 5–7 years Department: Brand and Marketing About apna.co Founded in 2019, apna.co is India’s leading jobs and professional networking platform, focused on enabling livelihoods for 100 crore Indians. With 59+ million users across 900+ cities and over 700,000 employers, apna.co connects businesses with the right talent across 200+ job categories. As apna scales its employer ecosystem, building a strong, trusted, and differentiated B2B brand is central to our growth.",
+      "fit": {
+        "total": 61,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 15,
+            "evidence": "Commercial strategy, Measurement, Leadership"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 6,
+            "evidence": "The listing names no specific tools; neutral"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 5 to 7 years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 10,
+            "evidence": "SaaS/software context in the description"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bengaluru, Karnataka, India"
+          }
+        ],
+        "supported": [
+          "Commercial strategy",
+          "Measurement",
+          "Leadership"
+        ],
+        "gaps": [
+          "People-management responsibility is not established in this description",
+          "Posted 11 months ago; confirm the role is still being filled"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T11:59:48+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-01-20",
+      "employerDescription": {
+        "html": "<p>Job Title: Senior Brand Manager B2B Marketing</p><p>Location: Bengaluru, India</p><p>Experience: 5–7 years</p><p>Department: Brand and Marketing</p><p></p><p>About apna.co</p><p>Founded in 2019, apna.co is India’s leading jobs and professional networking platform, focused on enabling livelihoods for 100 crore Indians. With 59+ million users across 900+ cities and over 700,000 employers, apna.co connects businesses with the right talent across 200+ job categories.</p><p>As apna scales its employer ecosystem, building a strong, trusted, and differentiated B2B brand is central to our growth.</p><p></p><p>Job Summary</p><p>As the Senior Brand Manager B2B Marketing, you will own and shape apna’s employer-facing brand strategy. You will lead the development of a compelling B2B narrative that resonates with SMBs, enterprises, HR leaders, recruiters, and business owners across India.</p><p>This role requires strategic thinking, strong storytelling, and execution excellence across campaigns, content, partnerships, and employer brand touchpoints. You will work closely with leadership, product marketing, sales, PR, and growth teams to drive awareness, consideration, and trust for apna as the hiring partner of choice.</p><p></p><p><strong>Requirements</strong></p><p>Key Responsibilities</p><p>B2B Brand Strategy</p><p>Define and evolve apna’s employer brand positioning, messaging, and value proposition across SMB, mid-market, and enterprise segments</p><p>Build a clear, differentiated B2B brand narrative aligned with apna’s business goals and growth priorities</p><p>Integrated Campaign Leadership</p><p>Conceptualize and lead high-impact B2B brand campaigns across digital, content, social, PR, events, and offline channels</p><p>Own end-to-end campaign execution from insight and creative brief to launch, optimization, and post-campaign analysis</p><p>Creative and Content Excellence</p><p>Partner with internal creative teams and external agencies to deliver sharp, insight-led, and culturally relevant B2B creatives</p><p>Oversee employer-focused content such as case studies, thought leadership, reports, brand films, and sales enablement assets</p><p>Employer Marketing and Partnerships</p><p>Build and scale strategic partnerships with industry bodies, communities, media platforms, and influencers relevant to HRs and business owners</p><p>Support employer-focused initiatives such as podcasts, webinars, roundtables, and industry events to strengthen brand credibility</p><p>Research and Brand Health</p><p>Lead brand health tracking, employer NPS, and market research to understand perception, usage drivers, and gaps</p><p>Translate insights into actionable brand and communication strategies</p><p>Cross-functional Collaboration</p><p>Work closely with product marketing, sales, PR, growth, and analytics teams to ensure a consistent brand experience across all employer touchpoints</p><p>Support go-to-market strategies for new employer products and offerings</p><p>Measurement and Impact</p><p>Define and track B2B brand KPIs including awareness, consideration, trust, and preference</p><p>Use data and insights to continuously refine messaging, channels, and investments</p><p></p><p></p><p><strong>Requirements</strong></p><p>Experience</p><p>5–7 years of experience in brand marketing or B2B marketing, preferably in tech, SaaS, marketplaces, or high-growth startups</p><p>Prior experience working on employer, SMB, or enterprise-focused brands is a strong plus</p><p>Education</p><p>Bachelor’s degree in Marketing, Business, Communications, or a related field</p><p>MBA preferred</p><p>Strategic and Creative Strength</p><p>Strong brand storytelling skills with the ability to simplify complex offerings into compelling narratives</p><p>Proven experience leading integrated campaigns and creative processes</p><p>Analytical and Insight-driven</p><p>Comfortable working with brand metrics, research, and performance data to guide decisions</p><p>Execution and Leadership</p><p>Excellent project management skills with the ability to manage multiple stakeholders and initiatives simultaneously</p><p>Communication</p><p>Exceptional written and verbal communication skills with an understanding of India’s diverse business and cultural landscape</p><p></p><p></p><p></p><p></p><p>What We Offer</p><p>High-impact role: Shape the employer brand of one of India’s fastest-growing platforms</p><p>Ownership and visibility: Work closely with senior leadership on strategic brand initiatives</p><p>Learning and growth: Exposure to large-scale B2B marketing, research, and category-building</p><p>Collaborative culture: A fast-paced, high-ownership environment with strong cross-functional collaboration</p><p></p><p>At apna.co, you will not just market a product. You will help build trust with millions of businesses powering India’s workforce.</p><p></p>",
+        "plain": "Job Title: Senior Brand Manager B2B Marketing Location: Bengaluru, India Experience: 5–7 years Department: Brand and Marketing About apna.co Founded in 2019, apna.co is India’s leading jobs and professional networking platform, focused on enabling livelihoods for 100 crore Indians. With 59+ million users across 900+ cities and over 700,000 employers, apna.co connects businesses with the right talent across 200+ job categories. As apna scales its employer ecosystem, building a strong, trusted, and differentiated B2B brand is central to our growth. Job Summary As the Senior Brand Manager B2B Marketing, you will own and shape apna’s employer-facing brand strategy. You will lead the development of a compelling B2B narrative that resonates with SMBs, enterprises, HR leaders, recruiters, and business owners across India. This role requires strategic thinking, strong storytelling, and execution excellence across campaigns, content, partnerships, and employer brand touchpoints. You will work closely with leadership, product marketing, sales, PR, and growth teams to drive awareness, consideration, and trust for apna as the hiring partner of choice. Requirements Key Responsibilities B2B Brand Strategy Define and evolve apna’s employer brand positioning, messaging, and value proposition across SMB, mid-market, and enterprise segments Build a clear, differentiated B2B brand narrative aligned with apna’s business goals and growth priorities Integrated Campaign Leadership Conceptualize and lead high-impact B2B brand campaigns across digital, content, social, PR, events, and offline channels Own end-to-end campaign execution from insight and creative brief to launch, optimization, and post-campaign analysis Creative and Content Excellence Partner with internal creative teams and external agencies to deliver sharp, insight-led, and culturally relevant B2B creatives Oversee employer-focused content such as case studies, thought leadership, reports, brand films, and sales enablement assets Employer Marketing and Partnerships Build and scale strategic partnerships with industry bodies, communities, media platforms, and influencers relevant to HRs and business owners Support employer-focused initiatives such as podcasts, webinars, roundtables, and industry events to strengthen brand credibility Research and Brand Health Lead brand health tracking, employer NPS, and market research to understand perception, usage drivers, and gaps Translate insights into actionable brand and communication strategies Cross-functional Collaboration Work closely with product marketing, sales, PR, growth, and analytics teams to ensure a consistent brand experience across all employer touchpoints Support go-to-market strategies for new employer products and offerings Measurement and Impact Define and track B2B brand KPIs including awareness, consideration, trust, and preference Use data and insights to continuously refine messaging, channels, and investments Requirements Experience 5–7 years of experience in brand marketing or B2B marketing, preferably in tech, SaaS, marketplaces, or high-growth startups Prior experience working on employer, SMB, or enterprise-focused brands is a strong plus Education Bachelor’s degree in Marketing, Business, Communications, or a related field MBA preferred Strategic and Creative Strength Strong brand storytelling skills with the ability to simplify complex offerings into compelling narratives Proven experience leading integrated campaigns and creative processes Analytical and Insight-driven Comfortable working with brand metrics, research, and performance data to guide decisions Execution and Leadership Excellent project management skills with the ability to manage multiple stakeholders and initiatives simultaneously Communication Exceptional written and verbal communication skills with an understanding of India’s diverse business and cultural landscape What We Offer High-impact role: Shape the employer brand of one of India’s fastest-growing platforms Ownership and visibility: Work closely with senior leadership on strategic brand initiatives Learning and growth: Exposure to large-scale B2B marketing, research, and category-building Collaborative culture: A fast-paced, high-ownership environment with strong cross-functional collaboration At apna.co, you will not just market a product. You will help build trust with millions of businesses powering India’s workforce.",
+        "facts": [
+          [
+            "Location",
+            "Bengaluru, Karnataka, India"
+          ],
+          [
+            "Employment",
+            ""
+          ],
+          [
+            "Published",
+            "2026-01-20"
+          ],
+          [
+            "Description checked",
+            "2026-12-10"
+          ]
+        ]
+      },
       "availability": "confirmed"
     },
     {
@@ -2770,9 +3334,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-30",
       "availability": "confirmed"
@@ -2842,9 +3406,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2025-10-24",
       "availability": "confirmed"
@@ -2913,9 +3477,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-09-07",
       "availability": "confirmed"
@@ -2984,9 +3548,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-17",
       "availability": "confirmed"
@@ -3056,9 +3620,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-16",
       "availability": "confirmed"
@@ -3129,9 +3693,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-10",
       "availability": "confirmed"
@@ -3201,9 +3765,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-28",
       "availability": "confirmed"
@@ -3274,9 +3838,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-26",
       "availability": "confirmed"
@@ -3345,9 +3909,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-02",
       "availability": "confirmed"
@@ -3416,9 +3980,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-17",
       "availability": "confirmed"
@@ -3487,9 +4051,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-06-03",
       "availability": "confirmed"
@@ -3559,9 +4123,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-06-05",
       "availability": "confirmed"
@@ -3626,9 +4190,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-30",
       "availability": "confirmed"
@@ -3697,9 +4261,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-03",
       "availability": "confirmed"
@@ -3768,9 +4332,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-03",
       "availability": "confirmed"
@@ -3839,9 +4403,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-20",
       "availability": "confirmed"
@@ -3910,9 +4474,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-07-05",
       "availability": "confirmed"
@@ -3980,9 +4544,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-10-19",
       "availability": "confirmed"
@@ -4055,9 +4619,9 @@
             "evidence": "opportunity to participate in our equity incentive plan."
           }
         ],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-03",
       "availability": "confirmed"
@@ -4125,9 +4689,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-07",
       "employerDescription": {
@@ -4215,11 +4779,104 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-12-07",
+      "availability": "confirmed"
+    },
+    {
+      "id": "50694d251a73ed34",
+      "company": "JoVE",
+      "lane": "primary",
+      "remote": true,
+      "title": "Senior Marketing Operations Manager",
+      "location": "Bengaluru, Karnataka, India (fully remote India)",
+      "url": "https://apply.workable.com/j/C5FC699F25",
+      "sourceUrl": "https://apply.workable.com/j/C5FC699F25",
+      "descriptionHash": "f87f7f8555e3edecb3030054b66e47e61237c0c2740b58ad4103d1300abe5d8d",
+      "excerpt": "JoVE is the world- leading producer and provider of video solutions with the mission to improve scientific research and education. Millions of scientists, educators and students use JoVE for their research, teaching and learning. Our institutional clients comprise over 1,000 universities, colleges, and biopharma companies, including such leaders as Harvard, MIT, Yale, and Stanford. As a rapidly growing company, with offices in the USA, UK, Australia, and India servicing clients in over 60 countries, we are seeking talented and ambitious",
+      "fit": {
+        "total": 43,
+        "categories": [
+          {
+            "name": "Responsibilities",
+            "weight": 30,
+            "points": 10,
+            "evidence": "Demand and lifecycle, Measurement"
+          },
+          {
+            "name": "Role alignment",
+            "weight": 15,
+            "points": 5,
+            "evidence": "Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus"
+          },
+          {
+            "name": "Tools and analysis",
+            "weight": 15,
+            "points": 0,
+            "evidence": "Named tools are not established by the CV"
+          },
+          {
+            "name": "Experience and scope",
+            "weight": 20,
+            "points": 15,
+            "evidence": "7 documented years through 2026-06; manager-equivalent scope confirmed; employer asks for: 5+ years"
+          },
+          {
+            "name": "Industry",
+            "weight": 10,
+            "points": 3,
+            "evidence": "Product/SaaS context needs confirmation"
+          },
+          {
+            "name": "Location",
+            "weight": 10,
+            "points": 10,
+            "evidence": "Bengaluru, Karnataka, India (fully remote India)"
+          }
+        ],
+        "supported": [
+          "Demand and lifecycle",
+          "Measurement"
+        ],
+        "gaps": [
+          "Asks for hubspot, salesforce, ga4, google analytics 4; not established by the CV",
+          "People-management responsibility is not established in this description"
+        ],
+        "salary": "Not verified; target not set"
+      },
+      "compensation": {
+        "pay": [],
+        "equity": [],
+        "checkedAt": "2026-12-10T11:59:48+00:00"
+      },
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
+      "refreshState": "Exact employer application evidence checked",
+      "publishedAt": "2026-09-15",
+      "employerDescription": {
+        "html": "<p>JoVE is the world- leading producer and provider of video solutions with the mission to improve scientific research and education. Millions of scientists, educators and students use JoVE for their research, teaching and learning. Our institutional clients comprise over 1,000 universities, colleges, and biopharma companies, including such leaders as Harvard, MIT, Yale, and Stanford. As a rapidly growing company, with offices in the USA, UK, Australia, and India servicing clients in over 60 countries, we are seeking talented and ambitious individuals to join our company.</p><p></p><p></p><p><strong>The Role</strong></p><p></p><p></p><p><strong>JoVE is seeking a detail-oriented and analytical Senior Marketing Operations Specialist with advanced, hands-on HubSpot expertise to own and improve our marketing operations</strong>. This role combines email marketing, marketing automation, CRM/database management, and marketing analytics to ensure our campaigns are delivered efficiently, reach the right audiences, and generate measurable business results.</p><p>The ideal candidate has hands-on experience with HubSpot, Salesforce, and Google Analytics and can translate marketing objectives into reliable segmentation, automated journeys, and actionable reporting. They independently identify root causes, recommend practical solutions, and implement improvements that deliver measurable results.</p><p></p><p></p><p></p><p><strong>Responsibilities</strong></p><p></p><p></p><ul><li>Build and maintain automated lifecycle journeys, including entry and exit criteria, behavioral triggers, sales handoffs and return-to-nurture rules. Support campaign execution through reusable workflows and templates.</li><li>Perform quality assurance (QA) to ensure campaigns are error-free and delivered successfully.</li><li>Diagnose and improve email delivery, inbox placement and engagement. Monitor sender reputation, bounces, complaints and audience health, coordinating technical fixes with RevOps.</li><li>Design and evaluate campaign A/B tests using clear hypotheses and success metrics, including downstream conversion.</li><li>Maintain and improve the marketing database through enrichment, validation, duplicate controls and documented data-quality checks.</li><li>Own marketing data-quality monitoring and audience usability. Partner with RevOps, Sales, and Product on shared CRM definitions, field mappings, and data integrity.</li><li>Build and maintain dashboards across Salesforce, HubSpot, and Google Analytics 4 (GA4).</li><li>Track marketing KPIs, campaign performance, lead generation, funnel conversion, pipeline contribution, and ROI.</li><li>Analyze marketing performance and provide actionable insights to optimize campaigns and support strategic decision-making.</li><li>Develop and validate lead and account scoring using profile and behavioral signals. Agree handoff thresholds with Sales and refine scoring based on progression and feedback.</li><li>Evaluate and introduce tools, including AI, that expand marketing capabilities, and enable the team to use them effectively through enablement and practical guidance.</li></ul><p></p><p><strong>Requirements</strong></p><ul><li>5+ years of relevant experience, including independent ownership of Marketing Operations improvements beyond campaign execution.</li></ul><ul><li>Advanced HubSpot experience in workflows, dynamic segmentation and data management.</li><li>Ability to evaluate behavioral signals, explain performance and deliver measurable improvements.</li><li>Knowledge of email deliverability best practices and marketing automation.</li><li>Experience with marketing attribution and funnel analysis.</li><li>Experience with Salesforce reporting, CRM management and Google Analytics 4 (GA4).</li><li>Experience managing marketing databases, segmentation, and data hygiene.</li><li>Proficiency with Excel or Google Sheets.</li></ul><p></p><p></p><p><strong>Success Measures</strong></p><p></p><p></p><ul><li>Accurate and timely execution of global email campaigns, with reduced turnaround time and manual effort.</li><li>A reliable marketing database with effective audience segmentation and fewer recurring data errors.</li><li>Reliable dashboards and reporting that support business decisions.</li><li>Improved lead qualification, funnel progression and Sales handoff quality.</li><li>Adoption of reusable processes, automation and tools that improve team productivity and reduce workflow errors.</li><li>Measurable improvements in campaign performance and contribution to pipeline generation. </li></ul><p><strong>Benefits</strong></p><ul><li>A competitive compensation package</li></ul><ul><li>You will make a direct impact in accelerating science research and education.</li><li>Opportunity to work with global teams and in an environment that promotes innovation and collaboration.</li><li>Our strong promotion from within culture draws a clear path to advance your career with us.</li></ul><p></p>",
+        "plain": "JoVE is the world- leading producer and provider of video solutions with the mission to improve scientific research and education. Millions of scientists, educators and students use JoVE for their research, teaching and learning. Our institutional clients comprise over 1,000 universities, colleges, and biopharma companies, including such leaders as Harvard, MIT, Yale, and Stanford. As a rapidly growing company, with offices in the USA, UK, Australia, and India servicing clients in over 60 countries, we are seeking talented and ambitious individuals to join our company. The Role JoVE is seeking a detail-oriented and analytical Senior Marketing Operations Specialist with advanced, hands-on HubSpot expertise to own and improve our marketing operations . This role combines email marketing, marketing automation, CRM/database management, and marketing analytics to ensure our campaigns are delivered efficiently, reach the right audiences, and generate measurable business results. The ideal candidate has hands-on experience with HubSpot, Salesforce, and Google Analytics and can translate marketing objectives into reliable segmentation, automated journeys, and actionable reporting. They independently identify root causes, recommend practical solutions, and implement improvements that deliver measurable results. Responsibilities Build and maintain automated lifecycle journeys, including entry and exit criteria, behavioral triggers, sales handoffs and return-to-nurture rules. Support campaign execution through reusable workflows and templates. Perform quality assurance (QA) to ensure campaigns are error-free and delivered successfully. Diagnose and improve email delivery, inbox placement and engagement. Monitor sender reputation, bounces, complaints and audience health, coordinating technical fixes with RevOps. Design and evaluate campaign A/B tests using clear hypotheses and success metrics, including downstream conversion. Maintain and improve the marketing database through enrichment, validation, duplicate controls and documented data-quality checks. Own marketing data-quality monitoring and audience usability. Partner with RevOps, Sales, and Product on shared CRM definitions, field mappings, and data integrity. Build and maintain dashboards across Salesforce, HubSpot, and Google Analytics 4 (GA4). Track marketing KPIs, campaign performance, lead generation, funnel conversion, pipeline contribution, and ROI. Analyze marketing performance and provide actionable insights to optimize campaigns and support strategic decision-making. Develop and validate lead and account scoring using profile and behavioral signals. Agree handoff thresholds with Sales and refine scoring based on progression and feedback. Evaluate and introduce tools, including AI, that expand marketing capabilities, and enable the team to use them effectively through enablement and practical guidance. Requirements 5+ years of relevant experience, including independent ownership of Marketing Operations improvements beyond campaign execution. Advanced HubSpot experience in workflows, dynamic segmentation and data management. Ability to evaluate behavioral signals, explain performance and deliver measurable improvements. Knowledge of email deliverability best practices and marketing automation. Experience with marketing attribution and funnel analysis. Experience with Salesforce reporting, CRM management and Google Analytics 4 (GA4). Experience managing marketing databases, segmentation, and data hygiene. Proficiency with Excel or Google Sheets. Success Measures Accurate and timely execution of global email campaigns, with reduced turnaround time and manual effort. A reliable marketing database with effective audience segmentation and fewer recurring data errors. Reliable dashboards and reporting that support business decisions. Improved lead qualification, funnel progression and Sales handoff quality. Adoption of reusable processes, automation and tools that improve team productivity and reduce workflow errors. Measurable improvements in campaign performance and contribution to pipeline generation. Benefits A competitive compensation package You will make a direct impact in accelerating science research and education. Opportunity to work with global teams and in an environment that promotes innovation and collaboration. Our strong promotion from within culture draws a clear path to advance your career with us.",
+        "facts": [
+          [
+            "Location",
+            "Bengaluru, Karnataka, India (fully remote India)"
+          ],
+          [
+            "Employment",
+            "Full-time"
+          ],
+          [
+            "Published",
+            "2026-09-15"
+          ],
+          [
+            "Description checked",
+            "2026-12-10"
+          ]
+        ]
+      },
       "availability": "confirmed"
     },
     {
@@ -4282,9 +4939,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-17",
       "availability": "confirmed"
@@ -4353,9 +5010,9 @@
       "compensation": {
         "pay": [],
         "equity": [],
-        "checkedAt": "2026-12-10T10:59:35+00:00"
+        "checkedAt": "2026-12-10T11:59:48+00:00"
       },
-      "lastConfirmedOpenAt": "2026-12-10T10:59:35+00:00",
+      "lastConfirmedOpenAt": "2026-12-10T11:59:48+00:00",
       "refreshState": "Exact employer application evidence checked",
       "publishedAt": "2026-11-17",
       "availability": "confirmed"
@@ -4369,7 +5026,7 @@
       "status": "Complete",
       "examined": 23,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "MicroStrategy",
@@ -4378,7 +5035,7 @@
       "status": "Complete",
       "examined": 9,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "OpenObserve",
@@ -4387,7 +5044,7 @@
       "status": "Complete",
       "examined": 8,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "YipitData",
@@ -4396,7 +5053,7 @@
       "status": "Complete",
       "examined": 42,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Plane",
@@ -4405,7 +5062,7 @@
       "status": "Complete",
       "examined": 36,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "PostHog",
@@ -4414,7 +5071,7 @@
       "status": "Complete",
       "examined": 11,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Supabase",
@@ -4423,7 +5080,7 @@
       "status": "Complete",
       "examined": 81,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "n8n",
@@ -4432,7 +5089,7 @@
       "status": "Complete",
       "examined": 82,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Zapier",
@@ -4441,7 +5098,7 @@
       "status": "Complete",
       "examined": 6,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Zuora",
@@ -4450,7 +5107,7 @@
       "status": "Complete",
       "examined": 44,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Zscaler",
@@ -4459,7 +5116,7 @@
       "status": "Complete",
       "examined": 354,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Rubrik",
@@ -4468,7 +5125,7 @@
       "status": "Complete",
       "examined": 233,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Netskope",
@@ -4477,7 +5134,7 @@
       "status": "Complete",
       "examined": 139,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Canonical",
@@ -4486,7 +5143,7 @@
       "status": "Complete",
       "examined": 319,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Samsara",
@@ -4495,7 +5152,7 @@
       "status": "Complete",
       "examined": 313,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "ImagineArt",
@@ -4504,7 +5161,7 @@
       "status": "Complete",
       "examined": 27,
       "relevant": 2,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Weave",
@@ -4513,7 +5170,7 @@
       "status": "Complete",
       "examined": 25,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Kantiv",
@@ -4522,7 +5179,7 @@
       "status": "Complete",
       "examined": 4,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Spector.ai",
@@ -4531,7 +5188,7 @@
       "status": "Complete",
       "examined": 7,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "UiPath",
@@ -4540,7 +5197,7 @@
       "status": "Complete",
       "examined": 103,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Xsolla",
@@ -4549,7 +5206,7 @@
       "status": "Complete",
       "examined": 179,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Interview Kickstart",
@@ -4558,7 +5215,7 @@
       "status": "Complete",
       "examined": 11,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Bolna AI",
@@ -4567,7 +5224,7 @@
       "status": "Complete",
       "examined": 10,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Freehand",
@@ -4576,7 +5233,7 @@
       "status": "Complete",
       "examined": 14,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Glomopay",
@@ -4585,7 +5242,7 @@
       "status": "Complete",
       "examined": 9,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Konovo",
@@ -4594,7 +5251,7 @@
       "status": "Complete",
       "examined": 26,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Plotline",
@@ -4603,7 +5260,7 @@
       "status": "Complete",
       "examined": 16,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Sprinto",
@@ -4612,7 +5269,7 @@
       "status": "Complete",
       "examined": 23,
       "relevant": 3,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Sarvam",
@@ -4621,7 +5278,7 @@
       "status": "Complete",
       "examined": 48,
       "relevant": 5,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Portcast",
@@ -4630,7 +5287,7 @@
       "status": "Complete",
       "examined": 5,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Almabase",
@@ -4639,7 +5296,7 @@
       "status": "Complete",
       "examined": 2,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "JumpCloud",
@@ -4648,7 +5305,7 @@
       "status": "Complete",
       "examined": 30,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Whippy",
@@ -4657,7 +5314,7 @@
       "status": "Complete",
       "examined": 25,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Rwazi",
@@ -4666,7 +5323,7 @@
       "status": "Complete",
       "examined": 23,
       "relevant": 2,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "RevenueCat",
@@ -4675,7 +5332,7 @@
       "status": "Complete",
       "examined": 9,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Future Media",
@@ -4684,16 +5341,16 @@
       "status": "Complete",
       "examined": 5,
       "relevant": 4,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Percona",
       "kind": "ashby",
       "slug": "percona",
       "status": "Complete",
-      "examined": 14,
+      "examined": 15,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Drivetrain",
@@ -4702,16 +5359,16 @@
       "status": "Complete",
       "examined": 37,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "HighLevel",
       "kind": "lever",
       "slug": "gohighlevel",
       "status": "Complete",
-      "examined": 84,
+      "examined": 85,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Chapters",
@@ -4720,7 +5377,7 @@
       "status": "Complete",
       "examined": 6,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Moxie",
@@ -4729,7 +5386,7 @@
       "status": "Complete",
       "examined": 6,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "OpenAI",
@@ -4738,25 +5395,25 @@
       "status": "Complete",
       "examined": 883,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Anthropic",
       "kind": "greenhouse",
       "slug": "anthropic",
       "status": "Complete",
-      "examined": 690,
+      "examined": 691,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Cloudflare",
       "kind": "greenhouse",
       "slug": "cloudflare",
       "status": "Complete",
-      "examined": 548,
+      "examined": 546,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Notion",
@@ -4765,7 +5422,7 @@
       "status": "Complete",
       "examined": 170,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Vercel",
@@ -4774,7 +5431,7 @@
       "status": "Complete",
       "examined": 79,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Figma",
@@ -4783,7 +5440,7 @@
       "status": "Complete",
       "examined": 147,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Databricks",
@@ -4792,25 +5449,25 @@
       "status": "Complete",
       "examined": 821,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "MongoDB",
       "kind": "greenhouse",
       "slug": "mongodb",
       "status": "Complete",
-      "examined": 442,
+      "examined": 441,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "GitLab",
       "kind": "greenhouse",
       "slug": "gitlab",
       "status": "Complete",
-      "examined": 231,
+      "examined": 232,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Grafana Labs",
@@ -4819,16 +5476,16 @@
       "status": "Complete",
       "examined": 127,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Elastic",
       "kind": "greenhouse",
       "slug": "elastic",
       "status": "Complete",
-      "examined": 352,
+      "examined": 354,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Rocketlane",
@@ -4837,16 +5494,16 @@
       "status": "Complete",
       "examined": 37,
       "relevant": 2,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "InMobi",
       "kind": "greenhouse",
       "slug": "inmobi",
       "status": "Complete",
-      "examined": 68,
+      "examined": 69,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Datadog",
@@ -4855,7 +5512,7 @@
       "status": "Complete",
       "examined": 388,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "HighRadius",
@@ -4864,16 +5521,16 @@
       "status": "Complete",
       "examined": 63,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Okta",
       "kind": "greenhouse",
       "slug": "okta",
       "status": "Complete",
-      "examined": 349,
+      "examined": 347,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Groww",
@@ -4882,7 +5539,7 @@
       "status": "Complete",
       "examined": 11,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Celonis",
@@ -4891,7 +5548,7 @@
       "status": "Complete",
       "examined": 244,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "6sense",
@@ -4900,25 +5557,25 @@
       "status": "Complete",
       "examined": 38,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "ZoomInfo",
       "kind": "greenhouse",
       "slug": "zoominfo",
       "status": "Complete",
-      "examined": 89,
+      "examined": 90,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Twilio",
       "kind": "greenhouse",
       "slug": "twilio",
       "status": "Complete",
-      "examined": 109,
+      "examined": 108,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Truecaller",
@@ -4927,7 +5584,7 @@
       "status": "Complete",
       "examined": 35,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Glance",
@@ -4936,7 +5593,7 @@
       "status": "Complete",
       "examined": 23,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Observe.AI",
@@ -4945,7 +5602,7 @@
       "status": "Complete",
       "examined": 9,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Toast",
@@ -4954,7 +5611,7 @@
       "status": "Complete",
       "examined": 275,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Stripe",
@@ -4963,7 +5620,7 @@
       "status": "Complete",
       "examined": 738,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Coinbase",
@@ -4972,7 +5629,7 @@
       "status": "Complete",
       "examined": 254,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "New Relic",
@@ -4981,7 +5638,7 @@
       "status": "Complete",
       "examined": 40,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Razorpay",
@@ -4990,7 +5647,7 @@
       "status": "Complete",
       "examined": 22,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Harness",
@@ -4999,7 +5656,7 @@
       "status": "Complete",
       "examined": 61,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Druva",
@@ -5008,7 +5665,7 @@
       "status": "Complete",
       "examined": 16,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Sumo Logic",
@@ -5017,7 +5674,7 @@
       "status": "Complete",
       "examined": 28,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Meesho",
@@ -5026,7 +5683,7 @@
       "status": "Complete",
       "examined": 62,
       "relevant": 2,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Hevo Data",
@@ -5035,7 +5692,7 @@
       "status": "Complete",
       "examined": 41,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Zeta",
@@ -5044,7 +5701,7 @@
       "status": "Complete",
       "examined": 36,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "CRED",
@@ -5053,7 +5710,7 @@
       "status": "Complete",
       "examined": 7,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Mindtickle",
@@ -5062,7 +5719,7 @@
       "status": "Complete",
       "examined": 17,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Paytm",
@@ -5071,7 +5728,7 @@
       "status": "Complete",
       "examined": 189,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "FamPay",
@@ -5080,7 +5737,7 @@
       "status": "Complete",
       "examined": 8,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Tekion",
@@ -5089,7 +5746,7 @@
       "status": "Complete",
       "examined": 81,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Atlan",
@@ -5098,7 +5755,7 @@
       "status": "Complete",
       "examined": 9,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "SpotDraft",
@@ -5107,7 +5764,7 @@
       "status": "Complete",
       "examined": 11,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "G2",
@@ -5116,7 +5773,7 @@
       "status": "Complete",
       "examined": 43,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Airwallex",
@@ -5125,7 +5782,7 @@
       "status": "Complete",
       "examined": 527,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Bureau",
@@ -5134,7 +5791,7 @@
       "status": "Complete",
       "examined": 18,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Reo.Dev",
@@ -5143,7 +5800,7 @@
       "status": "Complete",
       "examined": 10,
       "relevant": 3,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "CertifyOS",
@@ -5152,7 +5809,7 @@
       "status": "Complete",
       "examined": 23,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Riveron",
@@ -5161,7 +5818,7 @@
       "status": "Complete",
       "examined": 60,
       "relevant": 4,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Meraki Labs",
@@ -5170,7 +5827,7 @@
       "status": "Complete",
       "examined": 16,
       "relevant": 2,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Axelera AI",
@@ -5179,7 +5836,7 @@
       "status": "Complete",
       "examined": 18,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Omniscient Digital",
@@ -5188,7 +5845,7 @@
       "status": "Complete",
       "examined": 7,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Oyster",
@@ -5197,7 +5854,7 @@
       "status": "Complete",
       "examined": 15,
       "relevant": 0,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Kenko AI",
@@ -5206,7 +5863,7 @@
       "status": "Complete",
       "examined": 5,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Gushwork",
@@ -5215,7 +5872,7 @@
       "status": "Complete",
       "examined": 12,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Findem",
@@ -5224,7 +5881,7 @@
       "status": "Complete",
       "examined": 6,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Brillio",
@@ -5233,7 +5890,7 @@
       "status": "Complete",
       "examined": 197,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Blood",
@@ -5242,7 +5899,7 @@
       "status": "Complete",
       "examined": 8,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Mitsogo",
@@ -5251,7 +5908,7 @@
       "status": "Complete",
       "examined": 39,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Emergent Labs",
@@ -5260,34 +5917,34 @@
       "status": "Complete",
       "examined": 25,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Ethos Life",
       "kind": "greenhouse",
       "slug": "ethoslife",
       "status": "Complete",
-      "examined": 70,
+      "examined": 71,
       "relevant": 1,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "PhonePe",
       "kind": "smart",
       "slug": "PHONEPELIMITED",
       "status": "Complete",
-      "examined": 178,
+      "examined": 177,
       "relevant": 3,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Bosch Group",
       "kind": "smart",
       "slug": "BoschGroup",
       "status": "Complete",
-      "examined": 660,
+      "examined": 663,
       "relevant": 2,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     },
     {
       "company": "Swiggy",
@@ -5296,7 +5953,142 @@
       "status": "Complete",
       "examined": 131,
       "relevant": 2,
-      "checkedAt": "2026-12-10T10:59:35+00:00"
+      "checkedAt": "2026-12-10T11:59:48+00:00"
+    },
+    {
+      "company": "2070Health",
+      "kind": "workable",
+      "slug": "2070health",
+      "status": "Complete",
+      "examined": 62,
+      "relevant": 1,
+      "checkedAt": "2026-12-10T11:59:48+00:00"
+    },
+    {
+      "company": "Apna",
+      "kind": "workable",
+      "slug": "apna",
+      "status": "Complete",
+      "examined": 160,
+      "relevant": 1,
+      "checkedAt": "2026-12-10T11:59:48+00:00"
+    },
+    {
+      "company": "JoVE",
+      "kind": "workable",
+      "slug": "jove",
+      "status": "Complete",
+      "examined": 154,
+      "relevant": 4,
+      "checkedAt": "2026-12-10T11:59:48+00:00"
+    },
+    {
+      "company": "Caxton Associates",
+      "kind": "workable",
+      "slug": "caxton",
+      "status": "Complete",
+      "examined": 27,
+      "relevant": 0,
+      "checkedAt": "2026-12-10T11:59:48+00:00"
+    },
+    {
+      "company": "A2MAC1",
+      "kind": "workable",
+      "slug": "a2mac1",
+      "status": "Complete",
+      "examined": 33,
+      "relevant": 1,
+      "checkedAt": "2026-12-10T11:59:48+00:00"
+    },
+    {
+      "company": "Gunnebo Entrance Control",
+      "kind": "workable",
+      "slug": "gunnebo-entrance-control",
+      "status": "Complete",
+      "examined": 24,
+      "relevant": 0,
+      "checkedAt": "2026-12-10T11:59:48+00:00"
+    },
+    {
+      "company": "Rolling Arrays",
+      "kind": "workable",
+      "slug": "rolling-arrays-consulting",
+      "status": "Complete",
+      "examined": 90,
+      "relevant": 0,
+      "checkedAt": "2026-12-10T11:59:48+00:00"
+    },
+    {
+      "company": "Innovaccer",
+      "kind": "workable",
+      "slug": "innovaccer-analytics",
+      "status": "Complete",
+      "examined": 81,
+      "relevant": 0,
+      "checkedAt": "2026-12-10T11:59:48+00:00"
+    },
+    {
+      "company": "Vestd",
+      "kind": "workable",
+      "slug": "vestd",
+      "status": "Complete",
+      "examined": 3,
+      "relevant": 1,
+      "checkedAt": "2026-12-10T11:59:48+00:00"
+    },
+    {
+      "company": "Virallens",
+      "kind": "workable",
+      "slug": "virallens",
+      "status": "Complete",
+      "examined": 5,
+      "relevant": 1,
+      "checkedAt": "2026-12-10T11:59:48+00:00"
+    },
+    {
+      "company": "Lokal",
+      "kind": "smart",
+      "slug": "Lokal",
+      "status": "Complete",
+      "examined": 10,
+      "relevant": 1,
+      "checkedAt": "2026-12-10T11:59:48+00:00"
+    },
+    {
+      "company": "Adobe",
+      "kind": "smart",
+      "slug": "Adobe1",
+      "status": "Complete",
+      "examined": 5,
+      "relevant": 1,
+      "checkedAt": "2026-12-10T11:59:48+00:00"
+    },
+    {
+      "company": "KoiReader Technologies",
+      "kind": "smart",
+      "slug": "KoiReaderTechnologies",
+      "status": "Complete",
+      "examined": 8,
+      "relevant": 1,
+      "checkedAt": "2026-12-10T11:59:48+00:00"
+    },
+    {
+      "company": "Experian",
+      "kind": "smart",
+      "slug": "Experian",
+      "status": "Complete",
+      "examined": 44,
+      "relevant": 0,
+      "checkedAt": "2026-12-10T11:59:48+00:00"
+    },
+    {
+      "company": "NielsenIQ",
+      "kind": "smart",
+      "slug": "NielsenIQ",
+      "status": "Complete",
+      "examined": 84,
+      "relevant": 0,
+      "checkedAt": "2026-12-10T11:59:48+00:00"
     }
   ],
   "observations": [
@@ -5479,9 +6271,21 @@
       "confirmed": 49,
       "internationalConfirmed": 9,
       "sourceFailures": 0
+    },
+    {
+      "checkedAt": "2026-12-10T11:48:58+00:00",
+      "confirmed": 52,
+      "internationalConfirmed": 9,
+      "sourceFailures": 10
+    },
+    {
+      "checkedAt": "2026-12-10T11:59:48+00:00",
+      "confirmed": 56,
+      "internationalConfirmed": 9,
+      "sourceFailures": 0
     }
   ],
-  "confirmedCount": 49,
+  "confirmedCount": 56,
   "internationalConfirmedCount": 9,
   "paidSearchCalls": 0,
   "scanDateIst": "2026-12-10"
