@@ -235,7 +235,7 @@ function currentFilters() {
 }
 
 function donePanel(progress, lane, arriving) {
-  return `<div class="caught-up${arriving ? ' arrive' : ''}"><svg class="done-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="m15 25 6 6 12-13"/></svg><h2>That’s every role in ${placeName(lane)}.</h2><p>${progress.kept} saved for a closer look, ${progress.skipped} passed. Employers are checked every hour; anything new comes back here marked New.</p><div class="caught-up-actions">${progress.kept ? `<button class="quiet-button" data-view="saved">Open ${plural(progress.kept, 'saved role')}</button>` : ''}<button class="quiet-button" data-show-passed aria-pressed="false">Show passed roles</button></div></div>`;
+  return `<div class="caught-up${arriving ? ' arrive' : ''}"><svg class="done-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="m15 25 6 6 12-13"/></svg><h2>That’s every one in ${placeName(lane)}</h2><p>${progress.kept} saved for a closer look, ${progress.skipped} passed. Employers are checked every hour; anything new comes back here marked New.</p><div class="caught-up-actions">${progress.kept ? `<button class="quiet-button" data-view="saved">Open ${plural(progress.kept, 'saved role')}</button>` : ''}<button class="quiet-button" data-show-passed aria-pressed="false">Show passed roles</button></div></div>`;
 }
 
 function renderJobs() {
@@ -255,7 +255,7 @@ function renderJobs() {
   const allDone = !jobs.length && progress.done && !filtered && view !== 'saved';
   const summary = `<div class="summary" role="status"><strong>${allDone ? `All ${plural(progress.total, 'role')} reviewed` : plural(jobs.length, view === 'saved' ? 'saved role' : 'role')}</strong></div>`;
   const hidden = progress.skipped && !showPassed && view !== 'saved';
-  const empty = `<div class="empty"><h2>${view === 'saved' ? 'Your shortlist starts here.' : 'No roles match these filters.'}</h2><p>${view === 'saved' ? 'Save a role from Discover and it waits here with its evidence and employer listing.' : hidden ? `${plural(progress.skipped, 'passed role')} ${progress.skipped === 1 ? 'is' : 'are'} hidden and may match. Try a broader title, remove a filter or show passed roles.` : 'Try a broader title or remove the match filter. Only roles confirmed within the last 48 hours appear here.'}</p><div class="caught-up-actions">${hidden ? '<button class="quiet-button" data-show-passed aria-pressed="false">Show passed roles</button>' : ''}<button class="quiet-button" data-reset>${view === 'saved' ? 'Browse current roles' : 'Clear filters'}</button></div></div>`;
+  const empty = `<div class="empty"><h2>${view === 'saved' ? 'Your shortlist starts here' : 'Nothing matches these filters'}</h2><p>${view === 'saved' ? 'Save a role from Discover and it waits here with its evidence and employer listing.' : hidden ? `${plural(progress.skipped, 'passed role')} ${progress.skipped === 1 ? 'is' : 'are'} hidden and may match. Try a broader title, remove a filter or show passed roles.` : 'Try a broader title or remove the match filter. Only roles confirmed within the last 48 hours appear here.'}</p><div class="caught-up-actions">${hidden ? '<button class="quiet-button" data-show-passed aria-pressed="false">Show passed roles</button>' : ''}<button class="quiet-button" data-reset>${view === 'saved' ? 'Browse current roles' : 'Clear filters'}</button></div></div>`;
   $('#content').innerHTML = summary + (allDone ? donePanel(progress, lane, arriving) : jobs.length ? `<div class="roles">${jobs.map(row).join('')}</div>` : empty);
   if (allDone && arriving) burst($('#content .done-mark'));
   arrive();
@@ -401,7 +401,7 @@ function deckQueue() {
 }
 
 function card(job) {
-  return `<article class="card" data-card="${escape(job.id)}"><div class="card-head">${logo(job.company)}<span>${escape(job.company)}</span>${newRoles.has(job.id) ? '<span class="tag new-tag">New</span>' : ''}</div><h3>${escape(job.title)}</h3><p class="card-meta">${escape(job.location)} · ${escape(postedLabel(job))}</p><div class="card-fit"><span class="score">${escape(job.fit.total)}<small>%</small></span><div>${strip(job)}</div></div><dl class="card-facts"><div><dt>Overlap</dt><dd>${escape(job.fit.supported.slice(0,4).join(' · ') || 'Review the match evidence')}</dd></div><div><dt>Pay</dt><dd>${escape(job.compensation?.pay?.join(' · ') || 'Range not stated')}</dd></div><div><dt>Check first</dt><dd>${escape(job.fit.gaps[0] || 'Team scope, working hours and compensation')}</dd></div></dl></article>`;
+  return `<article class="card" data-card="${escape(job.id)}"><div class="card-head">${logo(job.company)}<span>${escape(job.company)}</span>${newRoles.has(job.id) ? '<span class="tag new-tag">New</span>' : ''}</div><h3>${escape(job.title)}</h3><p class="card-meta">${escape([shortPlace(job.location), shortAge(job), yearsAsked(job)].filter(Boolean).join(' · '))}</p><div class="card-fit"><span class="score">${escape(job.fit.total)}<small>%</small></span><div>${strip(job)}</div></div><dl class="card-facts">${job.fit.supported.length ? `<div><dt>Matches</dt><dd>${escape(job.fit.supported.slice(0,4).join(' · '))}</dd></div>` : ''}${job.compensation?.pay?.length ? `<div><dt>Pay</dt><dd>${escape(job.compensation.pay.join(' · '))}</dd></div>` : ''}${job.fit.gaps[0] ? `<div><dt>Check first</dt><dd>${escape(job.fit.gaps[0])}</dd></div>` : ''}</dl></article>`;
 }
 
 function renderDeck(arriving = false) {
@@ -413,7 +413,7 @@ function renderDeck(arriving = false) {
   $('#deck-actions').hidden = !queue.length;
   $('#deck-card').innerHTML = queue.length ? card(queue[0]) : progress.done
     ? donePanel(progress, deckLane, arriving).replace('<button class="quiet-button" data-show-passed aria-pressed="false">Show passed roles</button>', '<button class="quiet-button" data-close-deck>Back to the field</button>')
-    : `<div class="caught-up"><h2>Nothing left in this view.</h2><p>Every role matching the current filters has a decision. Clear the filters to review the rest of ${placeName(deckLane)}.</p><div class="caught-up-actions"><button class="quiet-button" data-close-deck>Back to the field</button></div></div>`;
+    : `<div class="caught-up"><h2>Nothing left in this view</h2><p>Every role matching the current filters has a decision. Clear the filters to review the rest of ${placeName(deckLane)}.</p><div class="caught-up-actions"><button class="quiet-button" data-close-deck>Back to the field</button></div></div>`;
   if (!queue.length) {const heading = deck.querySelector('.caught-up h2'); heading.tabIndex = -1; heading.focus({preventScroll:true}); if (arriving && progress.done) burst(deck.querySelector('.done-mark'));}
   else {fillBars($('#deck-card')); countUp(deck.querySelector('.card .score'));}
 }
