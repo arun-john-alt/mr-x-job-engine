@@ -413,25 +413,25 @@ html:has(dialog[open]){overflow:hidden}
   .you-label{font-size:22px}
 }
 
-/* Listing rows: employer, title, one line of facts, at most one caution. Everything else is in the role file. */
-.row{grid-template-columns:48px minmax(0,1fr) auto auto;gap:4px 20px;padding:18px 14px}
-.row-company{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted)}
-.row-company .tag{margin-left:0;vertical-align:0}
-.row h3{margin-top:2px;font-size:19px;line-height:1.25}
-.row-meta{margin-top:4px;font-size:14px;line-height:1.45;color:var(--muted)}
-.row-check{display:flex;align-items:center;gap:6px;margin-top:8px;max-width:64ch;font-size:13px;line-height:1.4;color:var(--amber)}
-.row-check svg{width:14px;height:14px;stroke-width:2}
-.row-check span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.row-check b{flex-shrink:0;font-weight:500;color:var(--faint)}
-.row-fit{min-width:72px}
+/* Listing rows, after the pattern job boards share: title, employer, a line of icon facts, then two short signals. */
+.row{grid-template-columns:48px minmax(0,1fr) auto auto;gap:4px 24px;padding:20px 14px;align-items:center}
+.row h3{font-size:19px;line-height:1.25}
+.row h3 .tag{margin-left:8px;vertical-align:2px}
+.row-company{margin-top:2px;font-size:15px;font-weight:500;color:var(--ink)}
+.row-facts,.row-signals{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin:8px 0 0;padding:0;list-style:none;font-size:14px;line-height:1.4;color:var(--muted)}
+.row-facts li,.row-signals span{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.row-facts svg,.row-signals svg{width:15px;height:15px;stroke-width:1.8;color:var(--faint)}
+.row-signals{margin-top:10px;font-size:13px}
+.fit-yes svg{color:var(--mark)}
+.fit-check,.fit-check svg{color:var(--amber)}
+.row-fit{display:grid;justify-items:end;min-width:72px}
 .row-fit .score{font-size:40px}
 .row-fit .score small{margin-left:2px;font-size:14px}
+.score-label{font-size:12px;color:var(--faint)}
 @media(max-width:860px){
-  .row{grid-template-columns:44px minmax(0,1fr) auto;gap:10px 14px;padding:18px 12px}
+  .row{grid-template-columns:44px minmax(0,1fr) auto;gap:10px 14px;padding:18px 12px;align-items:start}
   .row-fit{min-width:0}
   .row-fit .score{font-size:32px}
   .row h3{font-size:18px}
-  .row-check{align-items:flex-start}
-  .row-check svg{margin-top:2px}
-  .row-check span{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+  .row-facts,.row-signals{gap:4px 14px}
 }

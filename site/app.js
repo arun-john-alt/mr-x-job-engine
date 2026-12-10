@@ -129,19 +129,56 @@ function shortAge(job) {
   return days === 0 ? 'Today' : days < 60 ? `${days}d ago` : `${Math.round(days / 30)}mo ago`;
 }
 
+const ICON = {
+  place:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  age:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  years:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>',
+  pay:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>',
+  yes:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  check:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 3 20h18zM12 10v5M12 17.5v.5"/></svg>',
+};
+const TOOL_NAMES = {hubspot:'HubSpot', ga4:'GA4', 'google analytics 4':'GA4', 'google tag manager':'GTM', sql:'SQL', capi:'CAPI', 'conversions api':'Conversions API', 'genai saas':'GenAI SaaS', 'consumer saas':'Consumer SaaS'};
+const SHORT_MATCH = {'Paid acquisition':'paid', 'Organic acquisition':'organic', 'Demand and lifecycle':'demand', 'Commercial strategy':'strategy', 'Measurement':'measurement', 'Leadership':'leadership'};
+
+// What the employer asks for in years, read from the match evidence: "4–7 yrs", "8+ yrs".
+function yearsAsked(job) {
+  const evidence = job.fit.categories.find(category => category.name === 'Experience and scope')?.evidence || '';
+  const asked = /employer asks for: (\d+)(?: to (\d+)|\+)? years/.exec(evidence);
+  return asked ? `${asked[1]}${asked[2] ? `–${asked[2]}` : '+'} yrs` : '';
+}
+
+// A caution in a few words; the role file carries the full sentence.
+function shortCheck(gap) {
+  const tools = /^Asks for (.+?); not established/.exec(gap);
+  if (tools) return `${tools[1].split(', ').slice(0, 2).map(tool => TOOL_NAMES[tool] || tool.replace(/\b[a-z]/, letter => letter.toUpperCase())).join(', ')}${tools[1].split(', ').length > 2 ? '…' : ''} not on CV`;
+  const years = /^Advertised (\d+)\+ years/.exec(gap);
+  if (years) return `Asks ${years[1]}+ years`;
+  const old = /^Posted (\d+) months ago/.exec(gap);
+  if (old) return `Open ${old[1]} months`;
+  if (/tops out at|below the confirmed/.test(gap)) return 'May be below your level';
+  if (/People-management/.test(gap)) return 'Team scope not stated';
+  if (/Worldwide\/APAC/.test(gap)) return 'Confirm India terms';
+  if (/contractor/i.test(gap)) return 'Contractor terms';
+  const market = /^Asks for (.+?-market) experience/.exec(gap);
+  if (market) return `${market[1]} experience`;
+  return gap.split(/[;,.]/)[0].split(' ').slice(0, 5).join(' ');
+}
+
 function row(job) {
   const isSaved = Boolean(saved[job.id]);
   const isPassed = !isSaved && Boolean(passed[job.id]);
   const notice = availabilityNotice(job, readerStates.get(job.id)?.unavailable);
   const tag = isPassed ? '<span class="tag">Passed</span>' : newRoles.has(job.id) ? '<span class="tag new-tag">New</span>' : '';
-  const scope = view === 'saved' && job.lane === 'international' ? 'Global remote' : '';
+  const scope = view === 'saved' && job.lane === 'international' ? ' · Global remote' : '';
   const pay = job.compensation?.pay?.length ? job.compensation.pay.join(' · ') : '';
-  const meta = [shortPlace(job.location), scope, shortAge(job), pay].filter(Boolean).map(escape).join(' · ');
-  const check = job.fit.gaps[0];
-  const more = job.fit.gaps.length - 1;
-  // One line of caution at most; overlap, the breakdown and the rest of the checks live in the role file.
-  const note = check ? `<p class="row-check" title="${escape(check)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 3 20h18zM12 10v5M12 17.5v.5"/></svg><span>${escape(check)}</span>${more > 0 ? `<b>+${more}</b>` : ''}</p>` : '';
-  return `<article class="row${isPassed ? ' is-passed' : ''}" id="role-${escape(job.id)}" data-job-id="${escape(job.id)}">${logo(job.company)}<div class="row-main"><p class="availability-note" role="status"${notice ? '' : ' hidden'}>${escape(notice)}</p><p class="row-company">${escape(job.company)}${tag}</p><h3><button class="role-open" data-open="${escape(job.id)}" aria-haspopup="dialog" aria-label="Open ${escape(job.title)} at ${escape(job.company)}">${escape(job.title)}</button></h3><p class="row-meta">${meta}</p>${note}</div><div class="row-fit"><span class="score" aria-label="${escape(job.fit.total)} percent evidence match">${escape(job.fit.total)}<small>%</small></span></div>${decisionButtons(job, view !== 'saved')}</article>`;
+  const fact = (icon, text, label) => text ? `<li>${ICON[icon]}<span class="sr-only">${label}: </span>${escape(text)}</li>` : '';
+  const facts = fact('place', shortPlace(job.location) + scope, 'Location') + fact('age', shortAge(job), 'Posted') + fact('years', yearsAsked(job), 'Experience asked') + fact('pay', pay, 'Pay');
+  const matches = job.fit.supported;
+  const shown = matches.slice(0, 3).map(item => SHORT_MATCH[item] || item).join(', ');
+  const gaps = job.fit.gaps;
+  // Two short signals at most: what lines up and the first thing to check. The role file has the rest.
+  const signals = `${shown ? `<span class="fit-yes">${ICON.yes}Matches ${escape(shown)}${matches.length > 3 ? ` +${matches.length - 3}` : ''}</span>` : ''}${gaps[0] ? `<span class="fit-check" title="${escape(gaps.join(' · '))}">${ICON.check}${escape(shortCheck(gaps[0]))}${gaps.length > 1 ? ` +${gaps.length - 1}` : ''}</span>` : ''}`;
+  return `<article class="row${isPassed ? ' is-passed' : ''}" id="role-${escape(job.id)}" data-job-id="${escape(job.id)}">${logo(job.company)}<div class="row-main"><p class="availability-note" role="status"${notice ? '' : ' hidden'}>${escape(notice)}</p><h3><button class="role-open" data-open="${escape(job.id)}" aria-haspopup="dialog" aria-label="Open ${escape(job.title)} at ${escape(job.company)}">${escape(job.title)}</button>${tag}</h3><p class="row-company">${escape(job.company)}</p><ul class="row-facts">${facts}</ul>${signals ? `<p class="row-signals">${signals}</p>` : ''}</div><div class="row-fit"><span class="score" aria-label="${escape(job.fit.total)} percent evidence match">${escape(job.fit.total)}<small>%</small></span><span class="score-label">match</span></div>${decisionButtons(job, view !== 'saved')}</article>`;
 }
 
 /* The field */
