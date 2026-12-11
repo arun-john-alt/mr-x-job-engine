@@ -2,7 +2,12 @@
 // and every role standing on it as a logo on a stem. Drawn on a 2D canvas with its own projection,
 // so there is no library and nothing leaves the site. With reduced motion it holds still.
 
-const SIZE = {width:600, height:520, cx:300, cy:286, focal:900, reach:0.86};
+// Two geometries share one drawing: a wide stage beside the headline, and a tall one for phones,
+// where the disc is seen from higher up, fills the screen edge to edge and carries larger marks.
+const WIDE = {width:600, height:520, cx:300, cy:286, focal:900, reach:0.86, elevation:0.8, mark:1.12, text:1, slack:4};
+const TALL = {width:400, height:452, cx:200, cy:232, focal:900, reach:0.79, elevation:1.06, mark:1.28, text:1.12, slack:9};
+const phone = window.matchMedia('(max-width: 560px)');
+let SIZE = phone.matches ? TALL : WIDE;
 const TAU = Math.PI * 2;
 
 export function createField(canvas, {onOpen, onHover}) {
@@ -11,7 +16,7 @@ export function createField(canvas, {onOpen, onHover}) {
   const images = new Map();
   let data = {nodes:[], rings:[], spokes:[], labels:[], outer:240, mid:150, core:30};
   let palette = {};
-  let spin = -0.5, beam = 0, elevation = 0.8, lean = 0, tilt = 0;
+  let spin = -0.5, beam = 0, lean = 0, tilt = 0;
   let velocity = 0, hoverId = null, litId = null, born = 0, last = 0, frame = 0, visible = true, dragging = null, scale = 1;
 
   const readPalette = () => {
@@ -25,7 +30,7 @@ export function createField(canvas, {onOpen, onHover}) {
   const project = (x, y, z) => {
     const turn = spin + lean, cos = Math.cos(turn), sin = Math.sin(turn);
     const rx = (x * cos - z * sin) * SIZE.reach, rz = (x * sin + z * cos) * SIZE.reach;
-    const angle = elevation + tilt, up = Math.cos(angle), flat = Math.sin(angle);
+    const angle = SIZE.elevation + tilt, up = Math.cos(angle), flat = Math.sin(angle);
     const depth = rz * up - y * flat;
     const size = SIZE.focal / (SIZE.focal + depth);
     return {x:SIZE.cx + rx * size, y:SIZE.cy + (rz * flat - y * up) * size, depth, size};
@@ -55,6 +60,7 @@ export function createField(canvas, {onOpen, onHover}) {
   function draw(now) {
     const width = canvas.clientWidth;
     if (!width) return;
+    SIZE = phone.matches ? TALL : WIDE;
     const ratio = Math.min(2, window.devicePixelRatio || 1);
     scale = width / SIZE.width;
     const pixelWidth = Math.round(width * ratio), pixelHeight = Math.round(width * SIZE.height / SIZE.width * ratio);
@@ -95,12 +101,15 @@ export function createField(canvas, {onOpen, onHover}) {
     // Sector names ride the rim; the far side dims.
     context.textAlign = 'center'; context.textBaseline = 'middle';
     for (const {angle, text} of data.labels) {
-      const point = project(Math.cos(angle) * (data.outer + 30), 0, Math.sin(angle) * (data.outer + 30));
-      context.globalAlpha = eased * (point.depth > 0 ? 0.5 : 1);
-      context.font = `600 ${Math.round(13 * point.size)}px Archivo, sans-serif`;
+      const rim = data.outer + (SIZE === TALL ? 22 : 30);
+      const point = project(Math.cos(angle) * rim, 0, Math.sin(angle) * rim);
+      context.font = `600 ${Math.round(13 * SIZE.text * point.size)}px Archivo, sans-serif`;
+      // A name that would run off the side fades out until the turn brings it back.
+      const room = Math.min(point.x, SIZE.width - point.x) - context.measureText(text).width / 2;
+      context.globalAlpha = eased * (point.depth > 0 ? 0.5 : 1) * Math.max(0, Math.min(1, (room - 2) / 14));
       context.fillStyle = palette.ink; context.fillText(text, point.x, point.y);
     }
-    context.font = '500 11px Archivo, sans-serif'; context.fillStyle = palette.faint;
+    context.font = `500 ${Math.round(11 * SIZE.text)}px Archivo, sans-serif`; context.fillStyle = palette.faint;
     for (const {radius, label} of data.rings) {
       const point = project(radius, 0, 0);
       context.globalAlpha = eased * (point.depth > 0 ? 0.45 : 0.9); context.fillText(label, point.x, point.y - 9);
@@ -132,7 +141,7 @@ export function createField(canvas, {onOpen, onHover}) {
       const {node, up, pulse} = thing;
       if (!up) continue;
       const active = node.id === hoverId || node.id === litId;
-      const radius = data.radius * 1.12 * top.size * (active ? 1.45 : 1 + pulse * 0.22) * up;
+      const radius = data.radius * SIZE.mark * top.size * (active ? 1.45 : 1 + pulse * 0.22) * up;
       context.globalAlpha = (node.passed ? 0.3 : 1) * up;
       context.strokeStyle = active || pulse > 0.2 ? palette.hot : palette.line; context.lineWidth = 1.5;
       context.beginPath(); context.moveTo(base.x, base.y); context.lineTo(top.x, top.y); context.stroke();
@@ -174,7 +183,7 @@ export function createField(canvas, {onOpen, onHover}) {
     for (const node of data.nodes) {
       if (!node.screen) continue;
       const distance = Math.hypot(node.screen.x - x, node.screen.y - y);
-      if (distance <= node.screen.radius + 4 && (!found || node.screen.depth < found.screen.depth)) found = node;
+      if (distance <= node.screen.radius + SIZE.slack && (!found || node.screen.depth < found.screen.depth)) found = node;
     }
     return found;
   };

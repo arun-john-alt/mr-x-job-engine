@@ -46,6 +46,12 @@ def exact_key(url):
         return ('greenhouse',parts[0].lower(),parts[2])
     return None
 
+INDIANA=re.compile(r'indianapolis|fort wayne|carmel|bloomington|south bend|evansville|fishers|lafayette|noblesville|muncie|united states|\busa?\b',re.I)
+
+def india_code(location):
+    """Spell out the country code IN as India, one place at a time; Indiana and the word "in" are left alone."""
+    return '; '.join(part.strip() if INDIANA.search(part) else re.sub(r'(?<=[,(/\-] )IN\b|(?<=,)IN\b|^IN$','India',part.strip()) for part in location.split(';'))
+
 def api_url(kind,slug,ident=None,offset=0):
     if not re.fullmatch(r'[A-Za-z0-9_-]+',slug):raise ValueError('Invalid board identifier')
     if ident and not re.fullmatch(r'[A-Za-z0-9_-]+',str(ident)):raise ValueError('Invalid posting identifier')
@@ -96,18 +102,18 @@ def normalize(board,row,scan):
         desc=scan.plain(row.get('content',''));url=row.get('absolute_url','');req=ident;posted=row.get('first_published') or row.get('updated_at','');company=board['company']
         if urllib.parse.urlsplit(url).hostname in CUSTOM_GREENHOUSE and exact_key(url)==('greenhouse',slug.lower(),ident):
             url=f'https://job-boards.greenhouse.io/{slug}/jobs/{ident}'
-    loc=re.sub(r'\bin\b','India',loc,flags=re.I)
-    if remote and re.search(r'india',loc,re.I):loc+=' (fully remote India)'
+    loc=india_code(loc)
+    if remote and re.search(r'\bindia\b',loc,re.I):loc+=' (fully remote India)'
     elif remote and not re.search(r'remote',loc,re.I):loc+=' (remote)'
     if not ident or not title or not scan.valid_url(url,JOB_HOSTS):return None
     return dict(id=ident,title=title.strip(),company=company,location=loc,remote=remote,description=desc,url=url,requisition=str(req),posted=posted[:10],api=api_url(kind,slug,ident),kind=kind,slug=slug,department=('; '.join(x.get('name','') for x in (row.get('departments') or []) if isinstance(x,dict)) if kind=='greenhouse' else row.get('department') if kind=='ashby' else row.get('categories',{}).get('department')) or '',compensation=compensation_terms(row,desc))
 
 def relevant(row,scan):
     if not scan.ROLE.search(row['title']):return False
-    location='Remote India' if row['remote'] and re.search(r'india',row['location'],re.I) else row['location']
+    location='Remote India' if row['remote'] and re.search(r'\bindia\b',row['location'],re.I) else row['location']
     if not scan.is_relevant(row['title'],location,row['description']):return False
     if not re.search(r'chennai|sriperumbudur|oragadam|chengalpattu|thiruvallur|tiruvallur|pallavaram',row['location'],re.I):
-        if not row['remote'] or not re.search(r'india',row['location'],re.I):return False
+        if not row['remote'] or not re.search(r'\bindia\b',row['location'],re.I):return False
         if re.search(r'(?:must|only|based|reside|located).{0,60}(?:bangalore|bengaluru|pune|mumbai|gujarat|maharashtra)|(?:hybrid|onsite)\s+(?:role|position)|relocat',row['description'],re.I):return False
     return True
 
@@ -209,7 +215,7 @@ def collect_workable(board, fetcher, scan):
         places = [place for place in row.get('locations') or [] if isinstance(place, dict) and not place.get('hidden')]
         location = '; '.join(', '.join(str(place[key]) for key in ('city','region','country') if place.get(key)) for place in places) or ', '.join(str(row[key]) for key in ('city','state','country') if row.get(key))
         remote = row.get('telecommuting') is True
-        if remote and re.search(r'india', location, re.I): location += ' (fully remote India)'
+        if remote and re.search(r'\bindia\b', location, re.I): location += ' (fully remote India)'
         elif remote and not re.search(r'remote', location, re.I): location += ' (remote)'
         html = str(row.get('description') or '')
         description = scan.plain(html)

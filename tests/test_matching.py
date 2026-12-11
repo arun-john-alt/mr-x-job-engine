@@ -44,7 +44,10 @@ class MatchingTests(unittest.TestCase):
     def test_international_remote_is_separate_and_not_us_only(self):
         for location in ['Worldwide (remote)', 'Global (Remote)', 'APAC (remote)']:
             self.assertTrue(international_eligible('Head of Marketing',location,description(),True,PROFILE))
-        for location in ['United States - Remote','Europe (remote)','Singapore (remote)','Worldwide Hybrid']:
+        self.assertTrue(international_eligible('Head of Marketing','Anywhere in the world (remote)',description(),True,PROFILE))
+        # A city that merely contains "India" is not India.
+        self.assertFalse(eligible('Growth Marketing Manager', 'Remote - United States; Indianapolis, IN', description(), PROFILE))
+        for location in ['United States - Remote','Europe (remote)','Singapore (remote)','Worldwide Hybrid','Anywhere in France (remote)']:
             self.assertFalse(international_eligible('Head of Marketing',location,description(),True,PROFILE))
         self.assertFalse(international_eligible('Head of Marketing','Global (remote)','Must reside in the United States.',True,PROFILE))
         self.assertFalse(international_eligible('Head of Marketing','Global (remote)','Role is not open to India.',True,PROFILE))

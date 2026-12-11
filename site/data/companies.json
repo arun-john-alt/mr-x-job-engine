@@ -3558,6 +3558,524 @@
           "url": "https://www.webull.com/news/15814655143366656"
         }
       ]
+    },
+    "WPP Media": {
+      "reviewedAt": "2026-12-11T03:34:58+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "WPP Media is the media-buying and planning arm of WPP, renamed from GroupM in mid-2025. It runs the agencies Mindshare, Wavemaker and EssenceMediacom, plus Choreograph and The Goat Agency, and was reported at the rebrand to manage more than US$60 billion of media.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "WPP Media website",
+              "url": "https://www.wppmedia.com/"
+            },
+            {
+              "label": "Marketing Dive, 2 June 2025",
+              "url": "https://www.marketingdive.com/news/groupm-becomes-wpp-media-as-holding-company-prepares-for-future/749462/"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "WPP Media does not report standalone revenue. Its parent WPP plc reported third-quarter 2026 revenue of GBP 3.27 billion, up 0.5%, with WPP Media making up about 45% of the group's revenue less pass-through costs; the pound figures are for the whole group.",
+          "status": "Reported, unaudited",
+          "sources": [
+            {
+              "label": "MediaNews4U on WPP Q3 trading update, 29 October 2026",
+              "url": "https://www.medianews4u.com/wpp-reports-0-5-q3fy26-revenue-growth-as-underlying-business-remains-under-pressure/"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Not separately funded: WPP Media is a division of WPP plc, the listed advertising group, and has no investors of its own.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Marketing Dive, 2 June 2025",
+              "url": "https://www.marketingdive.com/news/groupm-becomes-wpp-media-as-holding-company-prepares-for-future/749462/"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "WPP Media's like-for-like revenue less pass-through costs grew 0.3% in the third quarter of 2026, after a 2.8% fall in the second quarter. In November 2026 it was reported to have won Amazon MGM Studios' media planning and buying in Asia-Pacific and EMEA.",
+          "status": "Reported, unaudited",
+          "sources": [
+            {
+              "label": "MediaNews4U on WPP Q3 trading update, 29 October 2026",
+              "url": "https://www.medianews4u.com/wpp-reports-0-5-q3fy26-revenue-growth-as-underlying-business-remains-under-pressure/"
+            },
+            {
+              "label": "B&T, 26 November 2026",
+              "url": "https://www.bandt.com.au/amazon-mgm-studios-hands-its-aussie-account-to-wpp-media/"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 3.5 out of 5 from roughly 3,100 to 3,600 reviews (a search-result snapshot; former GroupM reviews sit on the same page), with 67% recommending it. Reviewers praise colleagues, benefits and time off; the main concerns are workload, pay and slow promotions.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor WPP Media reviews",
+              "url": "https://static.glassdoor.co.uk/Reviews/WPP-Media-Reviews-E318409.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "The June 2025 rebrand that created WPP Media was reported to come with layoffs and restructuring, with no count given. On 1 September 2026 Reuters, citing the Financial Times, said parent WPP planned up to 1,000 more job cuts by year-end after about 11,000 since early 2025; this is group-wide, not WPP Media-specific, and Reuters could not verify it.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Marketing Dive, 2 June 2025",
+              "url": "https://www.marketingdive.com/news/groupm-becomes-wpp-media-as-holding-company-prepares-for-future/749462/"
+            },
+            {
+              "label": "New Straits Times (Reuters), 1 September 2026",
+              "url": "https://www.nst.com.my/amp/business/corporate/2026/09/1523440/wpp-cutting-1000-more-jobs-year-end"
+            }
+          ]
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-11-26",
+          "text": "Amazon MGM Studios was reported to have handed its media planning and buying in Asia-Pacific and EMEA to WPP Media, run by WPP's dedicated Amazon team; WPP Media declined to comment.",
+          "source": "B&T",
+          "url": "https://www.bandt.com.au/amazon-mgm-studios-hands-its-aussie-account-to-wpp-media/"
+        },
+        {
+          "date": "2026-10-29",
+          "text": "WPP's third-quarter trading update showed WPP Media returning to like-for-like growth of 0.3%, while group revenue less pass-through costs fell 2.1%.",
+          "source": "MediaNews4U",
+          "url": "https://www.medianews4u.com/wpp-reports-0-5-q3fy26-revenue-growth-as-underlying-business-remains-under-pressure/"
+        }
+      ]
+    },
+    "iSpeedToLead": {
+      "reviewedAt": "2026-12-11T03:34:58+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "iSpeedToLead describes itself as a real-estate lead marketplace: investors buy motivated home-seller leads one at a time, with AI lead scoring, call summaries, auto-buy filters and a built-in CRM.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "iSpeedToLead website",
+              "url": "https://www.ispeedtolead.com/"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "The company is private and publishes no revenue. GoFractional models it at US$1 million to US$2.5 million a year and ZoomInfo lists under US$5 million; both are third-party estimates, not company figures.",
+          "status": "Provider estimate",
+          "sources": [
+            {
+              "label": "GoFractional estimate",
+              "url": "https://www.gofractional.com/companies/ispeedtolead"
+            },
+            {
+              "label": "ZoomInfo profile",
+              "url": "https://www.zoominfo.com/c/ispeedtolead/561388793"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "No disclosed funding round or outside investor for iSpeedToLead was found in this review.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Business growth",
+          "text": "Its website claims more than 750 verified leads a day and coverage of 35 US states; these are the company's own unaudited figures. Built In lists 47 employees and a 2021 founding year.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "iSpeedToLead website",
+              "url": "https://www.ispeedtolead.com/"
+            },
+            {
+              "label": "Built In profile",
+              "url": "https://builtin.com/company/ispeedtolead"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 3.8 out of 5 from only 13 to 16 reviews (a search-result snapshot), so it is a weak signal. Reviewers praise pay, remote work and learning; one critical review alleges constant hiring and firing, near round-the-clock work and monitoring software.",
+          "status": "Sparse anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor iSpeedToLead reviews",
+              "url": "https://www.glassdoor.com/Reviews/iSpeedToLead-Reviews-E5885148.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": []
+    },
+    "Fresh Prints": {
+      "reviewedAt": "2026-12-11T03:34:58+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Fresh Prints sells custom apparel and merchandise, mainly to US college fraternities, sororities and campus clubs, through student campus managers. A 2022 profile said it had also moved into its own clothing line and corporate merchandise.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Fresh Prints website",
+              "url": "https://www.freshprints.com/"
+            },
+            {
+              "label": "Entrepreneur, 6 July 2022",
+              "url": "https://www.entrepreneur.com/growing-a-business/these-college-kids-bought-a-custom-t-shirt-company-with/429522"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "The only sourced figure is old: annual revenue of US$40 million, reported by Entrepreneur in July 2022. Growjo's third-party estimate is lower, about US$21.9 million; no current company figure was found.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "Entrepreneur, 6 July 2022",
+              "url": "https://www.entrepreneur.com/growing-a-business/these-college-kids-bought-a-custom-t-shirt-company-with/429522"
+            },
+            {
+              "label": "Growjo estimate",
+              "url": "https://growjo.com/company/FreshPrints"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "No venture or private-equity round for Fresh Prints was found in this review. For context, Entrepreneur reported in 2022 that the current owners bought the business as students for US$16,000.",
+          "status": "Not verified",
+          "sources": [
+            {
+              "label": "Entrepreneur, 6 July 2022",
+              "url": "https://www.entrepreneur.com/growing-a-business/these-college-kids-bought-a-custom-t-shirt-company-with/429522"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "In July 2022 the company was reported to have 290 full-time employees and 625 student campus managers. No newer growth or headcount figure was found.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "Entrepreneur, 6 July 2022",
+              "url": "https://www.entrepreneur.com/growing-a-business/these-college-kids-bought-a-custom-t-shirt-company-with/429522"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 3.6 out of 5 from roughly 590 to 690 reviews, and AmbitionBox (India) also shows 3.6 from about 76 reviews; both are search-result snapshots. On AmbitionBox, salary is the best-rated area (3.9) and job security the weakest (3.4).",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor Fresh Prints reviews",
+              "url": "https://www.glassdoor.ie/Reviews/Fresh-Prints-Reviews-E1086482.htm"
+            },
+            {
+              "label": "AmbitionBox Fresh Prints overview",
+              "url": "https://ambitionbox.com/overview/fresh-prints-overview"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": []
+    },
+    "Scopely": {
+      "reviewedAt": "2026-12-11T03:34:58+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Scopely makes and publishes mobile games, including Monopoly GO!, Pokemon GO, Stumble Guys, Star Trek Fleet Command and Marvel Strike Force. It says it has more than 3,000 staff in over 30 countries.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Outlook Respawn, 11 March 2026",
+              "url": "https://respawn.outlookindia.com/amp/story/gaming/gaming-news/scopely-reaches-15-billion-lifetime-revenue-as-it-marks-15-years"
+            },
+            {
+              "label": "Naavik (Sensor Tower data), 31 May 2026",
+              "url": "https://naavik.co/digest/dissecting-scopelys-mobile-empire/"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Scopely is privately held and does not publish annual revenue; in March 2026 it said lifetime revenue had passed US$15 billion. Sensor Tower estimates cited by Naavik put Monopoly GO! at about US$90 million a month in April 2026, down 52% year on year.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "Outlook Respawn, 11 March 2026",
+              "url": "https://respawn.outlookindia.com/amp/story/gaming/gaming-news/scopely-reaches-15-billion-lifetime-revenue-as-it-marks-15-years"
+            },
+            {
+              "label": "Naavik (Sensor Tower data), 31 May 2026",
+              "url": "https://naavik.co/digest/dissecting-scopelys-mobile-empire/"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Not venture funded today: Savvy Games Group, owned by Saudi Arabia's Public Investment Fund, completed its US$4.9 billion acquisition of Scopely in July 2023.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "PIF newswire on the Savvy deal, 2023",
+              "url": "https://pif.gov.sa/en/news-and-insights/newswire/2023/savvy-games-group-completes-acquisition-of-scopely-for-fourty-nine-billion"
+            },
+            {
+              "label": "PocketGamer.biz on the Savvy deal closing",
+              "url": "https://www.pocketgamer.biz/savvy-games-group-closes-acquisition-of-scopely"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "Scopely bought Niantic's games business, including Pokemon GO, for US$3.5 billion and in 2026 took a majority stake in Loom Games, maker of Pixel Flow. Third-party Sensor Tower estimates show in-app revenue for its older titles falling year on year through April 2026.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "PocketGamer.biz on the Niantic games sale",
+              "url": "https://www.pocketgamer.biz/niantic-lays-off-68-staff-after-35bn-games-business-sale-to-scopely"
+            },
+            {
+              "label": "PocketGamer.biz on Loom Games",
+              "url": "https://www.pocketgamer.biz/scopely-acquires-majority-stake-in-istanbuls-pixel-flow-developer-loom-games"
+            },
+            {
+              "label": "Naavik (Sensor Tower data), 31 May 2026",
+              "url": "https://naavik.co/digest/dissecting-scopelys-mobile-empire/"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 3.7 out of 5 from roughly 350 reviews (a search-result snapshot), with 69% recommending it. Reviewers praise colleagues, pay and benefits; concerns include uneven experience between teams, leadership and layoff worries.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor Scopely reviews",
+              "url": "https://www.glassdoor.com/Reviews/Scopely-Reviews-E714070.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "In July 2026 Scopely reorganised the Stumble Guys team; it said a small number of roles were affected, with some staff moved to other teams and others leaving the company. No company-wide layoff was found in this review.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Game Developer, 16 July 2026",
+              "url": "https://www.gamedeveloper.com/business/pokemon-go-owner-scopely-reorganizes-stumble-guys-team"
+            }
+          ]
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-11-23",
+          "text": "Scopely and Marvel announced a Monopoly GO! season tied to the film Avengers: Doomsday, running from 25 November to 27 January.",
+          "source": "PocketGamer.biz",
+          "url": "https://www.pocketgamer.biz/scopely-partners-with-marvel-for-monopoly-go-and-avengers-doomsday-crossover/"
+        }
+      ]
+    },
+    "Xometry": {
+      "reviewedAt": "2026-12-11T03:34:58+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Xometry runs an AI-driven marketplace that connects buyers of custom-manufactured parts with a network of suppliers. It also operates the Thomasnet industrial sourcing platform and cloud-based services for suppliers.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Xometry Q3 2026 results release (SEC 8-K exhibit), 3 November 2026",
+              "url": "https://www.sec.gov/Archives/edgar/data/0001657573/000119312526444354/xmtr-ex99_1.htm"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Third-quarter 2026 revenue was US$252.4 million, up 40% year on year, with net income of US$1.9 million. Full-year 2025 revenue was about US$687 million, with a net loss of US$61.7 million.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Xometry Q3 2026 results release (SEC 8-K exhibit), 3 November 2026",
+              "url": "https://www.sec.gov/Archives/edgar/data/0001657573/000119312526444354/xmtr-ex99_1.htm"
+            },
+            {
+              "label": "VoxelMatters on FY2025 results, 24 February 2026",
+              "url": "https://www.voxelmatters.com/xometry-reports-record-q4-and-strong-fy-2025-results/"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Publicly listed on Nasdaq as XMTR since its June 2021 IPO, which raised about US$300 million. The company reported about US$505 million of cash and marketable securities at 30 September 2026.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Wikipedia, Xometry",
+              "url": "https://en.wikipedia.org/wiki/Xometry"
+            },
+            {
+              "label": "Xometry Q3 2026 results release (SEC 8-K exhibit), 3 November 2026",
+              "url": "https://www.sec.gov/Archives/edgar/data/0001657573/000119312526444354/xmtr-ex99_1.htm"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "Marketplace revenue grew 43% in the third quarter of 2026 and active buyers rose 20% to 93,812. The company raised its full-year 2026 revenue growth outlook to at least 37%; quarterly figures are unaudited.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Xometry Q3 2026 results release (SEC 8-K exhibit), 3 November 2026",
+              "url": "https://www.sec.gov/Archives/edgar/data/0001657573/000119312526444354/xmtr-ex99_1.htm"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 3.2 out of 5 from roughly 250 reviews (a search-result snapshot), with 45% recommending it. Reviewers praise flexible time off and remote work; the main concerns are management and career growth.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor Xometry reviews",
+              "url": "https://www.glassdoor.com/Reviews/Xometry-Reviews-E1401575.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-12-02",
+          "text": "Xometry said Arizona manufacturers in its partner network earned over 50% more through the marketplace in the first ten months of 2026 than a year earlier.",
+          "source": "Xometry (GlobeNewswire release via Finviz)",
+          "url": "https://finviz.com/news/429200/arizona-manufacturers-in-xometrys-partner-network-earn-over-50-more-as-certified-work-grows"
+        },
+        {
+          "date": "2026-11-17",
+          "text": "Xometry announced a collaboration with HP to connect HP's Multi Jet Fusion build-planning software to Xometry's partner platform, expected in US partner accounts in early 2027.",
+          "source": "Xometry (release via Finviz)",
+          "url": "https://finviz.com/news/424073/xometry-and-hp-collaboration-brings-xometry-intelligence-into-hp-multi-jet-fusion-parts"
+        },
+        {
+          "date": "2026-11-03",
+          "text": "Xometry reported record third-quarter revenue of US$252.4 million, up 40%, and raised its full-year growth outlook to at least 37%.",
+          "source": "Xometry (SEC filing)",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001657573/000119312526444354/xmtr-ex99_1.htm"
+        }
+      ]
+    },
+    "OLIVER": {
+      "reviewedAt": "2026-12-11T03:34:58+00:00",
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "OLIVER builds and runs in-house marketing and creative teams inside large brands, now pitched as AI-powered. It says it works across more than 50 markets; The Brandtech Group holds a controlling stake.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "OLIVER website",
+              "url": "https://oliverinside.ai/"
+            },
+            {
+              "label": "Marketing.ie on Brandtech's valuation",
+              "url": "https://marketing.ie/oliver-parent-brandtech-worth-4bn/"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "The only sourced figure found is old: when Brandtech (then You & Mr Jones) took a majority stake, OLIVER and Inside Ideas Group together were reported to have annual revenues of more than US$150 million. No current revenue figure for OLIVER was found.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "LBB Online on the 2018 majority-stake deal",
+              "url": "https://lbbonline.com/news/brandtech-group-you-mr-jones-acquires-majority-stake-in-oliver"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Not separately funded: The Brandtech Group has held a majority stake in OLIVER since 2018. Brandtech itself was reported to be valued at US$4 billion after raising US$115 million; that is the parent's funding, not OLIVER's.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "LBB Online on the 2018 majority-stake deal",
+              "url": "https://lbbonline.com/news/brandtech-group-you-mr-jones-acquires-majority-stake-in-oliver"
+            },
+            {
+              "label": "Marketing.ie on Brandtech's valuation",
+              "url": "https://marketing.ie/oliver-parent-brandtech-worth-4bn/"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "OLIVER's website claims more than 300 brands served and work for 8 of the top 10 advertisers. These are the company's own claims; it publishes no revenue or headcount figures.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "OLIVER website",
+              "url": "https://oliverinside.ai/"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 3.2 out of 5 from roughly 900 reviews (a search-result snapshot; another page counts about 1,500), with 57% recommending it. Reviewers praise the variety of clients and work; concerns are management, pay and career growth, and several reviews mention layoffs (AmbitionBox India shows 2.7 from only 10 reviews).",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor OLIVER Agency reviews",
+              "url": "https://www.glassdoor.co.in/Reviews/OLIVER-Agency-Reviews-E969326.htm"
+            },
+            {
+              "label": "AmbitionBox OLIVER Agency reviews",
+              "url": "https://ambitionbox.com/reviews/oliver-agency-reviews"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": []
     }
   },
   "careerChecks": [

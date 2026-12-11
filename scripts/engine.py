@@ -53,7 +53,7 @@ def eligible(title, location, description, profile):
         return True
     if 'Fully remote India' not in profile['locations']:
         return False
-    if not re.search(r'india', location, re.I) or not re.search(r'remote', location, re.I):
+    if not re.search(r'\bindia\b', location, re.I) or not re.search(r'remote', location, re.I):
         return False
     if re.search(r'\bhybrid\b|\bon.?site\b|\brelocat', location, re.I):
         return False
@@ -67,7 +67,7 @@ def international_eligible(title, location, description, remote, profile):
         return False
     if re.search(r'\bhybrid\b|\bon.?site\b', location, re.I):
         return False
-    scope = bool(re.search(r'worldwide|\bglobal\b|anywhere|\bAPAC\b|Asia.Pacific', location, re.I))
+    scope = bool(re.search(r'worldwide|\bglobal\b|anywhere(?! in (?!the world|india|asia|apac))|\bAPAC\b|Asia.Pacific', location, re.I))
     if not scope:
         return False
     # A global company or a regional remit does not override a residency restriction.
@@ -279,13 +279,13 @@ def scan(root=ROOT):
     previous = json.loads(path.read_text()) if path.exists() else dict(jobs=[], observations=[])
     now = dt.datetime.now(dt.timezone.utc)
     stamp = now.isoformat(timespec='seconds')
-    configuration_hash = hashlib.sha256(json.dumps([profile, boards, 'listing-qa-v18'], sort_keys=True).encode()).hexdigest()
+    configuration_hash = hashlib.sha256(json.dumps([profile, boards, 'listing-qa-v21'], sort_keys=True).encode()).hexdigest()
     last = timestamp(previous.get('checkedAt'))
     if last and previous.get('configurationHash') == configuration_hash and 0 <= (now - last).total_seconds() < 25 * 60:
         print('Employer scan cooldown: existing evidence retained.')
         return previous
     confirmed, sources = [], []
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=8) as pool:
         batches = list(pool.map(lambda board: collect(board, profile), boards))
     for board, raw, selected, status in batches:
         sources.append(dict(company=board['company'], kind=board['kind'], slug=board['slug'], status=status, examined=len(raw), relevant=len(selected), checkedAt=stamp))

@@ -625,3 +625,12 @@ nav{position:relative}
   .sources-table tbody th span{gap:8px}
   .paper-stats b{font-size:40px}
 }
+
+/* Phones: the field is the screen. It runs edge to edge on a taller stage (see TALL in field3d.js). */
+@media(max-width:560px){
+  .field{max-width:none;width:auto;margin:-4px -16px 0;justify-self:stretch}
+  #map{aspect-ratio:400/452;margin-bottom:-22px}
+}
+.more-sources{margin:14px 0 0;text-align:center}
+.more-sources button{min-height:44px;padding:10px 18px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--ink);font:inherit;font-weight:550}
+.more-sources button:hover{background:var(--surface)}

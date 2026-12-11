@@ -216,7 +216,8 @@ function renderHero(progress, lane, undecided) {
   const titles = {jobs:'X marks <em>the spot</em>', international:'Further <em>afield</em>', saved:'Worth a <em>second look</em>', profile:'The x <em>factor</em>', sources:'Show your <em>working</em>'};
   $('#heading').innerHTML = titles[view];
   hero.classList.toggle('solo', !['jobs','international'].includes(view));
-  const feeds = research.sources.length;
+  // Only feeds that were read to the end count as checked.
+  const feeds = research.sources.filter(source => ['Complete','Search complete'].includes(source.status)).length;
   const fresh = lane ? research.jobs.filter(job => isFresh(job) && (job.lane || 'primary') === lane && newRoles.has(job.id)).length : 0;
   const stat = (number, label) => `<div><b class="count">${escape(number)}</b><span>${label}</span></div>`;
   // Three numbers instead of a sentence; the detail lives in Profile and Sources.
@@ -471,8 +472,10 @@ function renderSources() {
   const careerChecks = (companyResearch?.careerChecks || []).map(check => `<li><h3>${escape(check.company)} <span>${escape(check.status)}</span></h3><p>${escape(check.note)}</p><p class="research-date">${escape(check.checkedAt)} · ${sourceLinks([{label:'Career page',url:check.url}])}</p></li>`).join('');
   const sources = [...research.sources].sort((a, b) => b.relevant - a.relevant || a.company.localeCompare(b.company));
   const stat = (number, label) => `<div><b>${escape(number)}</b><span>${label}</span></div>`;
+  // Employers with a role listed, or a failed check, come first; the rest open on request.
+  const quiet = sources.filter(source => !source.relevant && complete(source)).length;
   const listed = [...new Set(research.jobs.filter(job => isFresh(job)).map(job => job.company))];
-  $('#content').innerHTML = `<section class="document"><div class="stats paper-stats">${stat(research.sources.length, 'feeds read hourly')}${stat(failures, failures === 1 ? 'failed' : 'failed')}${stat(research.sources.reduce((sum, source) => sum + source.examined, 0).toLocaleString('en-IN'), 'postings read')}${companyResearch ? stat(`${listed.filter(name => companyResearch.companies[name]).length}/${listed.length}`, 'listed employers researched') : ''}</div></section><div class="table-wrap"><table class="sources-table"><thead><tr><th scope="col">Employer</th><th scope="col">Check</th><th scope="col">Read</th><th scope="col">Listed</th></tr></thead><tbody>${sources.map(source => `<tr><th scope="row"><span>${logo(source.company, true)}${escape(source.company)}</span></th><td class="${complete(source) ? '' : 'source-problem'}">${escape(source.status)}</td><td>${source.examined}</td><td>${source.relevant}</td></tr>`).join('')}</tbody></table></div>${careerChecks ? `<section class="document"><h2>Checked by hand</h2><ul class="career-checks">${careerChecks}</ul></section>` : ''}`;
+  $('#content').innerHTML = `<section class="document"><div class="stats paper-stats">${stat(research.sources.length, 'feeds read hourly')}${stat(failures, failures === 1 ? 'failed' : 'failed')}${stat(research.sources.reduce((sum, source) => sum + source.examined, 0).toLocaleString('en-IN'), 'postings read')}${companyResearch ? stat(`${listed.filter(name => companyResearch.companies[name]).length}/${listed.length}`, 'listed employers researched') : ''}</div></section><div class="table-wrap"><table class="sources-table"><thead><tr><th scope="col">Employer</th><th scope="col">Check</th><th scope="col">Read</th><th scope="col">Listed</th></tr></thead><tbody>${sources.map(source => `<tr${source.relevant || !complete(source) ? '' : ' class="quiet-source" hidden'}><th scope="row"><span>${logo(source.company, true)}${escape(source.company)}</span></th><td class="${complete(source) ? '' : 'source-problem'}">${escape(source.status)}</td><td>${source.examined}</td><td>${source.relevant}</td></tr>`).join('')}</tbody></table></div>${quiet ? `<p class="more-sources"><button type="button" class="quiet" id="all-sources" aria-expanded="false">Show ${quiet} more with nothing listed</button></p>` : ''}${careerChecks ? `<section class="document"><h2>Checked by hand</h2><ul class="career-checks">${careerChecks}</ul></section>` : ''}`;
 }
 
 function switchView(next) {
@@ -677,6 +680,7 @@ document.addEventListener('click', event => {
   if (data.view) {closeDeck(); switchView(data.view);}
   if ('reset' in data) {if (view === 'saved') view = 'jobs'; $('#search').value = ''; $('#minimum').value = '0'; $('#location').value = 'all'; $('#sort').value = 'match'; showPassed = false; render();}
   if ('undo' in data) undo();
+  if (button.id === 'all-sources') {document.querySelectorAll('.quiet-source').forEach(row => {row.hidden = false;}); button.parentElement.remove();}
   if ('review' in data) openDeck();
   if ('closeDeck' in data) closeDeck();
   if ('closeFile' in data) closeFile();

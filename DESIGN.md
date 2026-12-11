@@ -115,7 +115,7 @@ One family, Archivo, in two widths. Display text (page headings, role titles on 
 
 ## Layout
 
-A sticky mast holds the wordmark, five destinations and two utility actions. Discover and Global remote open with a two-column hero on cobalt. On the left: the headline, then three large numbers with one-line labels (roles, employers checked, new since the last visit), then the primary action beside a small progress bar and count, then the check time in small type. There is no descriptive paragraph. On the right: the field. Below, a paper sheet holds the sticky filter bar, the role rows and the footer. Saved, Profile and Sources use a single-column hero with one short line under the headline.
+A sticky mast holds the wordmark, five destinations and two utility actions. Discover and Global remote open with a two-column hero on cobalt. On the left: the headline, then three large numbers with one-line labels (roles, employers whose feed was read to the end, new since the last visit), then the primary action beside a small progress bar and count, then the check time in small type. There is no descriptive paragraph. On the right: the field. Below, a paper sheet holds the sticky filter bar, the role rows and the footer. Saved, Profile and Sources use a single-column hero with one short line under the headline.
 
 Below 1080px the hero stacks. Below 860px the destinations move to a floating dock at the bottom: five equal cells, each an icon over a one-line label ("Global remote" shortens to "Global"), with counts as small badges on the icon. Only the icon carries the yellow marker, so every label sits on the same line and nothing looks offset. The mast becomes opaque (a filtered ancestor would trap the fixed dock), the sheet runs edge to edge, filters stop sticking and sort takes its own row, role rows stack their actions full width, and field labels grow so they stay legible at the smaller scale.
 
@@ -124,6 +124,8 @@ Below 1080px the hero stacks. Below 860px the destinations move to a floating do
 A radar in three dimensions, drawn by `site/field3d.js` on a canvas with its own perspective projection (no library). `site/map.js` still decides where each role belongs: distance from the centre follows the evidence match (rings at 90, 70 and 50 percent; the 90 ring is vermilion) and the wedge follows the specialism named in the title. The field then stands those positions on a tilted disc: each employer logo sits on a stem, taller for a stronger match, with the vermilion mr.x core at the centre.
 
 It is always moving. The disc turns slowly, a vermilion beam keeps sweeping with a fading wake, and each mark lifts for a moment as the beam passes. The disc leans toward the pointer and can be dragged to spin; on first arrival the disc grows and the marks rise in order. A yellow ring means saved, a faded mark means passed, a vermilion dot means new. Hover shows the title, company and score; a click opens the role file; pointing at a row in the list lights its mark.
+
+On phones (560px and below) the field takes the screen: the canvas runs edge to edge on a taller stage, the disc is seen from higher up so it fills the width, and logos and labels are drawn larger. A sector name that would run off the side fades out until the turn brings it back.
 
 The loop pauses when the field is off screen or the tab is hidden, and with reduced motion the field is drawn once and holds still. It is a pointer convenience hidden from assistive technology; the list carries the same roles.
 
@@ -151,6 +153,10 @@ A paper sheet from the right edge (full screen on phones), opened as a modal dia
 - Company: research facts, recent news and what to ask the recruiter.
 
 One line at the foot gives the time the role was last confirmed open. Bottom bar: Pass and Save. S and X act on the open file.
+
+### Sources
+
+Four numbers, then a table of employers. Employers with a role listed, or a failed check, are shown; the rest sit behind one "Show N more with nothing listed" button so the page stays short with hundreds of employers.
 
 ### Feedback
 

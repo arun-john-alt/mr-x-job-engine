@@ -49,3 +49,11 @@ class WorkableTests(unittest.TestCase):
         self.assertEqual((status, len(raw), [item['url'] for item in selected]), ('Complete', 2, ['https://apply.workable.com/j/ABC123DEF4']))
         self.assertEqual(selected[0]['location'], 'Bengaluru, Karnataka, India')
         self.assertEqual(selected[0]['api'], selected[0]['url'])
+
+class IndiaCodeTests(unittest.TestCase):
+    def test_country_code_is_india_but_indiana_and_the_word_in_are_not(self):
+        self.assertEqual(connectors.india_code('Bengaluru, IN'), 'Bengaluru, India')
+        self.assertEqual(connectors.india_code('Chennai, TN, IN'), 'Chennai, TN, India')
+        self.assertEqual(connectors.india_code('Detroit, MI; Indianapolis, IN; Chicago, IL'), 'Detroit, MI; Indianapolis, IN; Chicago, IL')
+        self.assertEqual(connectors.india_code('Anywhere in France'), 'Anywhere in France')
+
