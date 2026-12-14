@@ -51,6 +51,11 @@ class WorkableTests(unittest.TestCase):
         self.assertEqual(selected[0]['api'], selected[0]['url'])
 
 class IndiaCodeTests(unittest.TestCase):
+    def test_a_posting_without_a_location_does_not_break_the_feed(self):
+        row = {'id': 7, 'title': 'Marketing Manager', 'location': None, 'content': 'Lead campaigns.', 'absolute_url': 'https://job-boards.greenhouse.io/acme/jobs/7'}
+        item = connectors.normalize({'kind': 'greenhouse', 'slug': 'acme', 'company': 'Acme'}, row, network)
+        self.assertTrue(item is None or item['location'] is not None)
+
     def test_country_code_is_india_but_indiana_and_the_word_in_are_not(self):
         self.assertEqual(connectors.india_code('Bengaluru, IN'), 'Bengaluru, India')
         self.assertEqual(connectors.india_code('Chennai, TN, IN'), 'Chennai, TN, India')

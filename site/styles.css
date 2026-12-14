@@ -634,3 +634,29 @@ nav{position:relative}
 .more-sources{margin:14px 0 0;text-align:center}
 .more-sources button{min-height:44px;padding:10px 18px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--ink);font:inherit;font-weight:550}
 .more-sources button:hover{background:var(--surface)}
+
+/* Loading: a flat radar that keeps sweeping until the roles and their logos are ready.
+   It lives in the page markup so it is on screen before any script runs, and it lets go by itself
+   after twelve seconds so a failed script can never leave the page covered. */
+#loader{position:fixed;inset:0;z-index:200;display:grid;place-content:center;justify-items:center;gap:22px;background:var(--night);color:var(--ink);animation:loader-release .4s linear 12s forwards}
+#loader svg{width:min(52vw,220px);height:auto;overflow:visible}
+#loader p{margin:0;font-stretch:62%;font-weight:800;font-size:26px;line-height:1;letter-spacing:.01em}
+.loader-ring{fill:none;stroke:var(--line);stroke-width:1.5}
+.loader-ring.best{stroke:var(--hot);stroke-width:2.5}
+.loader-sweep{transform-origin:100px 100px;animation:loader-turn 1.6s linear infinite}
+.loader-wake{fill:var(--hot);opacity:.28}
+.loader-beam{fill:none;stroke:var(--hot);stroke-width:3;stroke-linecap:round}
+.loader-core{fill:var(--hot)}
+.loader-dot{fill:var(--signal);animation:loader-blip 1.6s linear infinite}
+.loader-dot.one{animation-delay:.23s}
+.loader-dot.two{animation-delay:1.07s}
+.loader-dot.three{animation-delay:.66s}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease-out,visibility 0s .35s;animation:none}
+@keyframes loader-turn{to{transform:rotate(360deg)}}
+@keyframes loader-blip{0%{opacity:1;transform:scale(1.5)}35%,100%{opacity:.35;transform:scale(1)}}
+@keyframes loader-release{to{opacity:0;visibility:hidden}}
+.loader-dot{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:reduce){
+  .loader-sweep,.loader-dot{animation:none}
+  #loader.done{transition:none}
+}

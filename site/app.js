@@ -508,30 +508,41 @@ function render() {
   arrive();
 }
 
+let loading = true;
 async function load() {
   $('#reload').disabled = true;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15000);
   try {
-    const response = await fetch(`data/jobs.json?refresh=${Date.now()}`, {signal:controller.signal,cache:'no-store'});
+    // The three files are independent, so they are requested together.
+    const stamp = Date.now();
+    const contextRequest = fetch(`data/companies.json?refresh=${stamp}`, {signal:controller.signal,cache:'no-store'}).catch(() => null);
+    const logoRequest = fetch('logos/index.json', {signal:controller.signal}).catch(() => null);
+    const response = await fetch(`data/jobs.json?refresh=${stamp}`, {signal:controller.signal,cache:'no-store'});
     if (!response.ok) throw new Error('Employer research could not be loaded');
     const incoming = await response.json();
     try {
-      const context = await fetch(`data/companies.json?refresh=${Date.now()}`, {signal:controller.signal,cache:'no-store'});
-      if (!context.ok) throw new Error('Company research unavailable');
+      const context = await contextRequest;
+      if (!context?.ok) throw new Error('Company research unavailable');
       const incomingContext = await context.json();
       if (incomingContext.schemaVersion !== 1 || !incomingContext.companies) throw new Error('Unexpected company research');
       companyResearch = incomingContext;
     } catch {companyResearch = null;}
     if (incoming.candidate !== 'mr.x' || !Array.isArray(incoming.jobs)) throw new Error('Unexpected research dataset');
     try {
-      const index = await (await fetch('logos/index.json', {signal:controller.signal})).json();
+      const index = await (await logoRequest).json();
       if (index && typeof index === 'object' && !Array.isArray(index)) logos = index;
     } catch {logos = {};}
     if (research && research.checkedAt !== incoming.checkedAt) {readerGeneration++;readerStates.clear();clearReaderCache();}
     research = incoming;
     newRoles = new Set([...newRoles, ...newSinceLastVisit(storage, incoming.jobs.filter(job => isFresh(job)).map(job => job.id))]);
     $('#status').innerHTML = '';
+    if (loading) {
+      // The first view waits briefly for the logos on the field, so the radar arrives whole.
+      const files = [...new Set(incoming.jobs.filter(job => isFresh(job)).map(job => logoFile(job.company)).filter(Boolean))];
+      const fetched = file => new Promise(done => {const picture = new Image(); picture.onload = picture.onerror = done; picture.src = `logos/${file}`;});
+      await Promise.race([Promise.all(files.map(fetched)), new Promise(done => setTimeout(done, 2500))]);
+    }
     render();
   } catch {
     $('#status').innerHTML = '<p class="notice error">The published research could not be loaded. Check your connection and choose Refresh to retry.</p>';
@@ -539,6 +550,7 @@ async function load() {
   } finally {
     clearTimeout(timeout);
     $('#reload').disabled = false;
+    if (loading) {loading = false; const loader = $('#loader'); if (loader) {loader.classList.add('done'); setTimeout(() => loader.remove(), 600);}}
     for (const control of document.querySelectorAll('.nav, #filters input, #filters select')) control.disabled = !research;
   }
 }

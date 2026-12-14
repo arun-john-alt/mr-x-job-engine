@@ -158,6 +158,10 @@ One line at the foot gives the time the role was last confirmed open. Bottom bar
 
 Four numbers, then a table of employers. Employers with a role listed, or a failed check, are shown; the rest sit behind one "Show N more with nothing listed" button so the page stays short with hundreds of employers.
 
+### Loading
+
+The page opens on a full cobalt screen with a flat radar: three rings (the inner one vermilion), a beam that keeps sweeping, three yellow blips and the line "Sweeping the field". It is plain markup and CSS, so it shows before any script runs. It stays until the roles are read and the logos on the field have arrived (at most 2.5 seconds for logos), so the radar appears whole, then fades. If scripts fail it releases by itself after twelve seconds. With reduced motion the radar holds still.
+
 ### Feedback
 
 Decisions raise a paper toast with Undo for 6.5 seconds; the toast moves into whichever dialog is open. Hero progress counts the whole collection regardless of filters. Show passed reveals passed roles with Restore. Empty and failed states name the problem and offer the recovery.
