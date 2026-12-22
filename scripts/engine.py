@@ -16,9 +16,9 @@ except ModuleNotFoundError:
 ROOT = Path(__file__).resolve().parents[1]
 IST = ZoneInfo('Asia/Kolkata')
 WORKDAY_BUDGET_SECONDS = 300
-ROLE = re.compile(r'\bmarketing\b|\bgrowth\b|\bdemand generation\b|\bpaid (?:media|social|acquisition)\b|\bacquisition\b|\bseo\b|\bsem\b|\bppc\b|\blifecycle\b|\bcmo\b|\bbrand(?:ing)?\b', re.I)
+ROLE = re.compile(r'\bmarketing\b|\bgrowth\b|\bdemand generation\b|\bpaid (?:media|social|search|acquisition)\b|\bacquisition\b|\bseo\b|\bsem\b|\bppc\b|\blifecycle\b|\bcmo\b|\bbrand(?:ing)?\b', re.I)
 # 'Lead' counts as manager level (confirmed by the user); 'lead generation' is a function, not a level.
-SENIORITY = re.compile(r'\bmanager\b|\bdirector\b|\bhead\b|\bvp\b|vice president|chief marketing|\bcmo\b|\blead\b(?!\s*gen)', re.I)
+SENIORITY = re.compile(r'\bmanager\b|\bdirector\b|\bhead\b|\b[ase]?vp\b|vice president|chief marketing|\bcmo\b|\blead\b(?!\s*gen)|\bleader\b', re.I)
 NOT_MARKETING = re.compile(r'\b(?:sales|engineering|engineer|developer|software|tech(?:nical)? lead|recruitment|recruiting|talent|customer success|client|account (?:manager|management|executive|director)|business development|partnerships?|community|employer brand(?:ing)?|designer|program manager)\b', re.I)
 MARKETING_TITLE = re.compile(r'marketing|demand|paid media|\bppc\b|\bseo\b|\bsem\b', re.I)
 JUNIOR = re.compile(r'\bfreelance\b|\btranslat|\blinguist|\bintern(?:ship)?\b|\btrainee\b|\bjunior\b|\bentry.level|\bgraduate\b', re.I)
@@ -32,7 +32,7 @@ TITLE_PHRASES = [(re.compile(pattern, re.I), token) for pattern, token in [
     (r'talent acquisition', 'recruiting'), (r'customer (?:success|support|experience|service|care)', 'customersuccess'), (r'business development', 'bizdev'),
     (r'account[- ]based', 'abm'), (r'pre-?sales', 'presales'), (r'human resources', 'hr'), (r'vice president', 'vp'), (r'tech(?:nical)? lead', 'techlead'),
     (r'data cent(?:er|re)', 'datacenter'), (r'real estate', 'realestate'), (r'supply chain', 'supply'), (r'product[- ]led growth', 'growth')]]
-LEVEL_TOKENS = {'manager', 'director', 'head', 'vp', 'lead', 'chief', 'officer', 'cmo', 'president', 'svp', 'avp', 'evp', 'gm'}
+LEVEL_TOKENS = {'manager', 'director', 'head', 'vp', 'lead', 'leader', 'chief', 'officer', 'cmo', 'president', 'svp', 'avp', 'evp', 'gm'}
 CORE_TOKENS = {'marketing', 'marketer', 'demandgen', 'paidmedia', 'useracquisition', 'seo', 'sem', 'ppc', 'lifecycle', 'cmo', 'brand', 'branding', 'abm'}
 WEAK_TOKENS = {'growth', 'acquisition'}
 # These decide wherever they stand, unless they directly qualify a marketing word ("Developer Marketing Manager").
@@ -83,18 +83,23 @@ QUALIFIERS = {'of', 'the', 'for', 'senior', 'sr', 'associate', 'staff', 'princip
 
 def title_function(title):
     """'marketing', 'weak' (growth or acquisition only), 'other', or None when the title does not say."""
-    parts = [title_tokens(part) for part in TITLE_SPLIT.split(PRODUCT_NAMES.sub(' ', title)) if part and part.strip()]
+    parts = [title_tokens(part) for part in TITLE_SPLIT.split(PRODUCT_NAMES.sub(' ', clean_title(title))) if part and part.strip()]
     position = next((index for index, part in enumerate(parts) if any(token in LEVEL_TOKENS for token in part)), None)
     if position is None:
         return phrase_function([token for part in parts for token in part])
     later = [[token for token in part if token not in LEVEL_TOKENS] for part in parts[position + 1:]]
+    earlier = [part for part in reversed(parts[:position])]
     phrase = [token for token in parts[position] if token not in LEVEL_TOKENS and token not in QUALIFIERS]
     found = phrase_function(phrase)
+    general = any(token in INHERITING_TOKENS for token in phrase)
     if found is None and all(token in OPEN_TOKENS or token in JOINERS for token in phrase):
         # A bare level word, or one qualified only by a general word, takes its function from the parts that follow.
         while later and found is None:
             found = phrase_function(later.pop(0))
-    elif found is None and any(token in INHERITING_TOKENS for token in phrase):
+    # "Field Marketing - Campaign, Programs and Events Manager": the function was named before the level part.
+    while earlier and found is None:
+        found = phrase_function(earlier.pop(0))
+    if found is None and general:
         found = 'other'
     # "Manager, Growth - Online Sales": growth alone does not outweigh another function named later in the title.
     if found == 'weak' and any(token in VETO_TOKENS for part in later for token in part):
@@ -119,10 +124,27 @@ def contains(text, phrase):
     return bool(re.search(r'(?<!\w)' + re.escape(phrase) + r'(?!\w)', text, re.I))
 
 
-def eligible(title, location, description, profile):
+NAMED_ROLE = re.compile(r"(?:looking for|hiring|seeking|searching for|in search of)\s+(?:an?|our(?:\s+(?:first|next))?|the)\s+([^.;:!?\n]{3,110}?)(?=\s+(?:to|who|that|with|for|in|at|will|based)\b|\s*[.,;:!?\n(]|$)|\bas\s+(?:an?|the|our)\s+([^.;:!?\n]{3,110}?),\s*you(?:'ll|\u2019ll|\s+will|\s+are)\b", re.I)
+IC_TITLE = re.compile(r'\b(?:specialist|associate|analyst|executive|coordinator|representative|designer|artist|engineer|developer|editor|writer|strategist|partners?|buyer|recruiter|trainer|contractor|consultant|moderator|grader|agent)\b', re.I)
+# "The scope of this role is specialist or manager": the employer states that the opening extends to manager level.
+DUAL_LEVEL = re.compile(r'\b(?:scope|level|title|designation|grade|role|position)\b[^.\n]{0,80}\b(?:specialist|executive|associate|analyst|strategist)\s*(?:or|/|to)\s*(?:senior\s+|sr\.?\s+)?(?:manager|lead)\b', re.I)
+
+
+# A notice inviting applications for roles that may open later is not a vacancy.
+FUTURE = re.compile(r'future opening|talent (?:pool|community|network)|general application|expression of interest|evergreen', re.I)
+
+
+def clean_title(title):
+    # Requisition formats such as "Deputy Manager_Marketing" hide whole words from a word-boundary match.
+    return re.sub(r'_+', ' ', title)
+
+
+def title_eligible(title):
+    """Manager level or above, in a marketing function, by the title alone."""
+    title = clean_title(title)
     # 'Assistant Manager / Manager' advertises both levels; a lone assistant-manager title stays out.
     level = re.sub(r'\bassistant\s+manager\b', ' ', title, flags=re.I)
-    if (not ROLE.search(title) or not SENIORITY.search(level) or JUNIOR.search(title)
+    if (not ROLE.search(title) or not SENIORITY.search(level) or JUNIOR.search(title) or FUTURE.search(title)
             or re.search(r'\bassistant\b', level, re.I) or re.search(r'\bproduct\s+(?:manager|management)\b', title, re.I)):
         return False
     function = title_function(title)
@@ -130,6 +152,46 @@ def eligible(title, location, description, profile):
         return False
     # Growth or acquisition alone, or a title that names no function, still yields to another function's word.
     if function in (None, 'weak') and NOT_MARKETING.search(title) and not MARKETING_TITLE.search(title):
+        return False
+    return True
+
+
+def near_miss(title):
+    """A title that fails only for want of a level word or a marketing word; the employer's text may supply it."""
+    title = clean_title(title)
+    level = re.sub(r'\bassistant\s+manager\b', ' ', title, flags=re.I)
+    if JUNIOR.search(title) or re.search(r'\bassistant\b', level, re.I) or re.search(r'\bproduct\s+(?:manager|management)\b', title, re.I):
+        return False
+    if re.search(r'employer brand|talent|recruit', title, re.I) or FUTURE.search(title):
+        return False
+    has_role, has_level = bool(ROLE.search(title)), bool(SENIORITY.search(level))
+    # A marketing word under another function's head ("Marketing Account Manager") is not a near miss.
+    if has_role and title_function(title) == 'other':
+        return False
+    return has_role != has_level
+
+
+def named_role(title, description):
+    """The role the employer names in its own hiring sentence, when the posting title alone falls just short."""
+    if not description or title_eligible(title) or not near_miss(title):
+        return None
+    title = clean_title(title)
+    if not IC_TITLE.search(title):
+        for match in NAMED_ROLE.finditer(description):
+            name = ' '.join((match.group(1) or match.group(2) or '').split())
+            if not name or not title_eligible(name) or re.search(r'\b(?:regional|enterprise|account|commercial)\b', name, re.I) and not MARKETING_TITLE.search(name):
+                continue
+            # A word for another function in the posting title stays binding unless the named role is plainly marketing.
+            if NOT_MARKETING.search(title) and not MARKETING_TITLE.search(name):
+                continue
+            return name
+    if ROLE.search(title) and DUAL_LEVEL.search(description):
+        return title + ' (manager scope stated)'
+    return None
+
+
+def eligible(title, location, description, profile):
+    if not title_eligible(title) and not named_role(title, description):
         return False
     local_cities = [city for city in profile['locations'] if city != 'Fully remote India']
     if any(contains(location, city) or city == 'Bengaluru' and contains(location, 'Bangalore') for city in local_cities):
@@ -176,6 +238,7 @@ def international_eligible(title, location, description, remote, profile):
 
 
 def search_lane(posting, profile):
+    posting = dict(posting, title=clean_title(posting['title']))
     if re.search(r'\b(?:sales|engineering|recruiting|talent|human resources|people|product|business|design)\b',posting.get('department',''),re.I) and not re.search(r'marketing|demand generation|paid media|ppc|seo',posting['title'],re.I):
         return None
     if re.search(r'\b(?:regional|enterprise|account|commercial)\b',posting['title'],re.I) and not re.search(r'marketing|demand generation|paid media|ppc|seo',posting['title'],re.I):
@@ -314,7 +377,7 @@ def assess(posting, profile):
     # An ask such as "0-2 years" is an entry-level role whatever the title says.
     if minimum <= 2 and ENTRY_LEVEL.search(description):
         return None
-    if not marketing_work(posting['title'], description):
+    if not marketing_work(named_role(posting['title'], description) or clean_title(posting['title']), description):
         return None
     if minimum > profile['experienceYears']:
         requirements.append(f'Advertised {minimum}+ years exceeds the {profile["experienceYears"]} years documented through {profile["profileAsOf"]}; later experience needs confirmation')
@@ -327,7 +390,8 @@ def assess(posting, profile):
         requirements.append('The employer describes an individual-contributor role; no team to manage')
     elif not has_leadership:
         requirements.append('People-management responsibility is not established in this description')
-    is_adjacent_level = not bool(SENIORITY.search(posting['title']))
+    role_name = named_role(posting['title'], description)
+    is_adjacent_level = not bool(SENIORITY.search(role_name or clean_title(posting['title'])))
     if is_adjacent_level:
         requirements.append('Analyst/associate title may be below the confirmed manager-level scope')
     named_lower = LOWER_LEVEL.search(description)
@@ -357,7 +421,9 @@ def assess(posting, profile):
         requirements.append('Worldwide/APAC remote scope is stated; confirm India engagement, working hours and location-specific pay before pursuing')
     names_tools = bool(tools or missing or re.search(r'\b(?:hubspot|marketo|salesforce|ga4|google analytics|semrush|ahrefs|google ads|meta ads|linkedin ads|tableau|looker|sql)\b', description, re.I))
     industry = bool(re.search(r'\bsaas\b|\bsoftware\b|\b(?:our|the company.s|an?|its) (?:[\w-]+ ){0,3}platform\b|\bplatform (?:company|that|for|to)\b|\bapis?\b|\bcloud\b|\bfintech\b|\bAI.(?:powered|native|driven|platform|company)|technology company|tech company|product company', description, re.I))
-    alignment, alignment_evidence = role_alignment(posting['title'], profile)
+    alignment, alignment_evidence = role_alignment(role_name or clean_title(posting['title']), profile)
+    if role_name:
+        alignment_evidence += f'; the employer\'s text names the role: {role_name}'
     categories = [
         dict(name='Responsibilities', weight=30, points=round(30 * len(matched) / len(profile['responsibilities'])), evidence=', '.join(matched)),
         dict(name='Role alignment', weight=15, points=alignment, evidence=alignment_evidence),
@@ -396,6 +462,7 @@ def scan(root=ROOT):
     network.is_relevant = lambda title, location, description: eligible(title, location, description, profile) or international_eligible(title, location, description, bool(re.search(r'remote',location,re.I)), profile)
     connectors.relevant = lambda posting, _: search_lane(posting, profile) is not None
     network.ROLE = ROLE
+    network.worth_reading = lambda posting: near_miss(posting['title']) and (ROLE.search(clean_title(posting['title'])) or re.search(r'marketing', posting.get('department', ''), re.I)) and eligible('Marketing Manager', posting['location'], '', profile)
     path = root / 'site/data/jobs.json'
     previous = json.loads(path.read_text()) if path.exists() else dict(jobs=[], observations=[])
     now = dt.datetime.now(dt.timezone.utc)

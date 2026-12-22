@@ -108,7 +108,7 @@ def normalize(board,row,scan):
     if remote and re.search(r'\bindia\b',loc,re.I):loc+=' (fully remote India)'
     elif remote and not re.search(r'remote',loc,re.I):loc+=' (remote)'
     if not ident or not title or not scan.valid_url(url,JOB_HOSTS):return None
-    return dict(id=ident,title=title.strip(),company=company,location=loc,remote=remote,description=desc,url=url,requisition=str(req),posted=posted[:10],api=api_url(kind,slug,ident),kind=kind,slug=slug,department=('; '.join(x.get('name','') for x in (row.get('departments') or []) if isinstance(x,dict)) if kind=='greenhouse' else row.get('department') if kind=='ashby' else row.get('categories',{}).get('department')) or '',compensation=compensation_terms(row,desc))
+    return dict(id=ident,title=title.strip(),company=company,location=loc,remote=remote,description=desc,url=url,requisition=str(req),posted=posted[:10],api=api_url(kind,slug,ident),kind=kind,slug=slug,department=('; '.join(x.get('name','') for x in (row.get('departments') or []) if isinstance(x,dict)) if kind=='greenhouse' else row.get('department') if kind=='ashby' else (row.get('function') or {}).get('label') if kind=='smart' else row.get('categories',{}).get('department')) or '',compensation=compensation_terms(row,desc))
 
 def relevant(row,scan):
     if not scan.ROLE.search(row['title']):return False
@@ -239,7 +239,8 @@ def collect_board(board,cfg,scan):
     selected=[]
     for row in raw:
         item=normalize(board,row,scan)
-        if not item or not relevant(item,scan):continue
+        # These two feeds list roles without their text; a title that falls just short is read in full before it is judged.
+        if not item or not (relevant(item,scan) or board['kind'] in ('smart','greenhouse') and getattr(scan,'worth_reading',lambda posting:False)(item)):continue
         if board['kind'] in ('smart','greenhouse'):
             detail,detail_status=get_json(fetcher,item['api'])
             if not detail:continue

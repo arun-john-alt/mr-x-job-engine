@@ -233,6 +233,38 @@ class TitleFunctionTests(unittest.TestCase):
             self.assertTrue(eligible(title, 'Bengaluru, India', description(), PROFILE), title)
 
 
+class EmployerNamedRoleTests(unittest.TestCase):
+    def test_the_employers_own_role_name_can_supply_a_missing_level_or_marketing_word(self):
+        from scripts.engine import named_role, title_eligible
+        admitted = [
+            ('Growth Management - Growth PML | Experience : 5 -12 yrs', 'We are looking for a Senior Growth Lead to own growth for wealth products.'),
+            ('Organic Marketing', 'We are hiring an Organic Marketing Lead to own SEO and content.'),
+            ('Campaign, Programs and Events Manager - GCC Programs', 'As the Field Marketing - Campaign, Programs and Events manager, you will plan regional programs.'),
+            ('Media Planning Manager - Content & Creator Partnership', 'We are looking for an Influencer Marketing Manager to lead creator programs.'),
+            ('Performance Marketing Specialist (Fully Remote)', 'The scope of this role is specialist or manager depending on experience.'),
+        ]
+        for title, text in admitted:
+            self.assertFalse(title_eligible(title), title)
+            self.assertTrue(named_role(title, text), title)
+            self.assertTrue(eligible(title, 'Bengaluru, India', text, PROFILE), title)
+        refused = [
+            ('Performance Marketing Specialist', 'We are hiring a Performance Marketing Specialist to run campaigns.'),
+            ('Financial Content Manager', 'We are looking for a chartered accountant to write market commentary.'),
+            ('GTM Systems Manager', 'We are looking for a Salesforce administrator to manage systems.'),
+            ('Senior Customer Support Agent - Social Media', 'We are hiring a Marketing Manager for another team.'),
+            ('Marketing Account Manager', 'We are looking for a Marketing Manager to run client accounts.'),
+        ]
+        for title, text in refused:
+            self.assertFalse(eligible(title, 'Bengaluru, India', text, PROFILE), title)
+
+    def test_requisition_underscores_titles_above_vp_and_future_opening_notices(self):
+        from scripts.engine import title_eligible
+        for title in ['IN_Bosch Rexroth India_Assistant Manager / Deputy Manager_Marketing', 'SVP, Marketing', 'Regional Growth Marketing Leader, EMEA', 'Senior Paid Search Manager', 'Field Marketing - Campaign, Programs and Events Manager', 'Performance Marketing - Senior Manager']:
+            self.assertTrue(title_eligible(title), title)
+        for title in ['Paid Search & Social Manager (Remote Canada)- Future Opening', 'Join our Marketing Talent Community - Manager', 'Analytics Lead- User Growth', 'Data Director, Growth and Marketing']:
+            self.assertFalse(title_eligible(title), title)
+
+
 class ReadingTheDescriptionTests(unittest.TestCase):
     def assess(self, text, title='Growth Marketing Manager'):
         return assess(dict(description=description(text), title=title, location='Bengaluru'), PROFILE)
