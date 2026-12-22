@@ -67,7 +67,8 @@ export function createField(canvas, {onOpen, onHover}) {
     if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {canvas.width = pixelWidth; canvas.height = pixelHeight;}
     context.setTransform(scale * ratio, 0, 0, scale * ratio, 0, 0);
     context.clearRect(0, 0, SIZE.width, SIZE.height);
-    const age = (now - born) / 1000;
+    // A frame's timestamp can precede the moment the data arrived; a negative age would draw negative sizes.
+    const age = Math.max(0, (now - born) / 1000);
     const grow = Math.min(1, age / 0.9), eased = 1 - Math.pow(1 - grow, 3);
 
     // The disc: two flat tones, rings, spokes.
@@ -148,12 +149,12 @@ export function createField(canvas, {onOpen, onHover}) {
       context.beginPath(); context.ellipse(base.x, base.y, 4 * base.size, 2.4 * base.size, 0, 0, TAU); context.fillStyle = palette.night; context.fill();
       context.beginPath(); context.arc(top.x, top.y, radius, 0, TAU); context.fillStyle = '#fff'; context.fill();
       const picture = image(node.logo);
-      if (picture) {
-        context.save(); context.beginPath(); context.arc(top.x, top.y, radius - 1.5, 0, TAU); context.clip();
+      if (picture && radius > 2) {
+        context.save(); context.beginPath(); context.arc(top.x, top.y, Math.max(0, radius - 1.5), 0, TAU); context.clip();
         const fit = Math.min((radius * 2 - 3) / picture.naturalWidth, (radius * 2 - 3) / picture.naturalHeight);
         context.drawImage(picture, top.x - picture.naturalWidth * fit / 2, top.y - picture.naturalHeight * fit / 2, picture.naturalWidth * fit, picture.naturalHeight * fit);
         context.restore();
-      } else {
+      } else if (!picture) {
         context.font = `700 ${Math.round(11 * top.size)}px Archivo, sans-serif`; context.fillStyle = palette.hotInk; context.fillText(node.monogram, top.x, top.y);
       }
       context.beginPath(); context.arc(top.x, top.y, radius, 0, TAU);
@@ -170,8 +171,8 @@ export function createField(canvas, {onOpen, onHover}) {
     last = now;
     if (!dragging) {spin += (0.085 + velocity) * elapsed; velocity *= Math.pow(0.08, elapsed);}
     beam += 1.15 * elapsed;
-    draw(now);
-    schedule();
+    // One bad frame must never stop the field: the loop is scheduled again whatever the draw does.
+    try {draw(now);} finally {schedule();}
   }
   const running = () => visible && document.visibilityState === 'visible' && !still() && canvas.isConnected;
   function schedule() {if (!frame && running()) frame = requestAnimationFrame(tick);}
