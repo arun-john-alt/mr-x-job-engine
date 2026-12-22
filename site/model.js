@@ -69,6 +69,18 @@ export function loadSaved(storage, key = 'mr.x.saved') {
   }
 }
 
+// A saved list that cannot be read is not an empty one: the records, which carry everything needed, stand in for it.
+export function recoverSaved(storage, tracker = {}) {
+  let raw = null;
+  try {raw = storage.getItem('mr.x.saved');} catch {return {};}
+  if (raw === null) return {};
+  try {
+    const saved = JSON.parse(raw);
+    if (saved && typeof saved === 'object' && !Array.isArray(saved)) return saved;
+  } catch {}
+  return Object.fromEntries(Object.keys(tracker).map(id => [id, true]));
+}
+
 export function reliability(observations, now = new Date()) {
   const days = new Set(observations.filter(sample => {
     const age = now - new Date(sample.checkedAt);
@@ -137,11 +149,22 @@ export function ago(stamp, now = new Date()) {
 
 /* The last payload shown on this device, so a repeat visit can draw before the network answers. */
 const SNAPSHOT = 'mr.x.snapshot';
+// A payload the page can draw: every role and feed has the fields the views read without checking.
+export function drawable(research) {
+  const plain = value => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+  const strings = (...values) => values.every(value => typeof value === 'string');
+  return plain(research) && research.candidate === 'mr.x' && typeof research.checkedAt === 'string' && Number.isFinite(Date.parse(research.checkedAt))
+    && plain(research.profile) && Array.isArray(research.jobs) && Array.isArray(research.sources)
+    && research.jobs.every(job => plain(job) && strings(job.id, job.title, job.company, job.location, job.url) && plain(job.fit) && Number.isFinite(job.fit.total)
+      && Array.isArray(job.fit.supported) && Array.isArray(job.fit.gaps) && Array.isArray(job.fit.categories) && job.fit.categories.every(plain))
+    && research.sources.every(source => plain(source) && strings(source.company, source.status));
+}
+
 export function readSnapshot(storage) {
   try {
     const stored = JSON.parse(storage.getItem(SNAPSHOT) || 'null');
     const research = stored?.research;
-    if (stored?.v !== 1 || research?.candidate !== 'mr.x' || !Array.isArray(research.jobs) || !Array.isArray(research.sources) || !research.profile || !research.checkedAt) return null;
+    if (stored?.v !== 1 || !drawable(research)) return null;
     const logos = stored.logos && typeof stored.logos === 'object' && !Array.isArray(stored.logos) ? stored.logos : {};
     return {research, logos};
   } catch {

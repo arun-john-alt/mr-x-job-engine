@@ -115,6 +115,11 @@ test('employer HTML keeps its structure and loses every attribute the page would
   assert.doesNotMatch(clean,/style|class|onclick|span|div/);
   assert.equal(safeDescription('<p>One<p>Two<h3>Three</h3>'),'<p>One</p><p>Two</p><h4>Three</h4>');
   assert.equal(safeDescription('<P STYLE="x">Upper</P>'),'<p>Upper</p>');
+  // Containers that are dropped still separate their text, without a stray break at either end or beside real blocks.
+  assert.equal(safeDescription('<div>First sentence.</div><div>Second sentence.</div><div><span>Third</span></div>'),'First sentence.<br>Second sentence.<br>Third');
+  assert.equal(safeDescription('<section>One</section><strong>Two</strong><div><p>Three</p></div><div>Four</div>'),'One<br><strong>Two</strong><p>Three</p>Four');
+  assert.equal(safeDescription('<div><div>Nested</div></div><ul><li><div>Item</div></li></ul><div>After</div>'),'Nested<ul><li>Item</li></ul>After');
+  assert.equal(safeDescription('<p>Para<div>inside</div>more</p>'),'<p>Para<br>inside<br>more</p>');
   assert.equal(safeDescription('<p><span style="font-size:11pt">Rocketlane is a <u>fast-growing</u> company.</span></p><p>&nbsp;</p><h3><strong>What you will do</strong></h3><ul><li><span style="x">Lead launches</span></li></ul>'),'<p>Rocketlane is a fast-growing company.</p><p>&nbsp;</p><h4><strong>What you will do</strong></h4><ul><li>Lead launches</li></ul>');
   assert.equal(safeDescription('<p>AT&amp;T &nbsp; 3 < 4 > 2</p>'),'<p>AT&amp;T &nbsp; 3 &lt; 4 &gt; 2</p>');
 });

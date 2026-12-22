@@ -105,9 +105,31 @@ test('triage progress counts every fresh role in the lane and a decision replace
 });
 
 import {sourceState, ago, readSnapshot, writeSnapshot, STATUSES, loadTracker, track, untrack, syncTracker, unlisted, statusCounts, setStatus, setNote, copyList, parseRoute, routeHash, pageTitle} from '../site/model.js';
+import {drawable, recoverSaved} from '../site/model.js';
 const memory = (initial = {}) => {const data = new Map(Object.entries(initial)); return {getItem:key => data.has(key) ? data.get(key) : null, setItem:(key, value) => {data.set(key, String(value));}, removeItem:key => {data.delete(key);}};};
 const listedRole = {...role, url:'https://jobs.ashbyhq.com/employer/1', lane:'primary'};
 
+const drawn = {...listedRole,fit:{total:75,supported:['Paid acquisition'],gaps:[],categories:[{name:'Location',weight:10,points:10}]}};
+test('a kept copy that the page could not draw is refused',()=>{
+  const good = {candidate:'mr.x',checkedAt:now.toISOString(),profile:{},sources:[{company:'Employer',status:'Complete'}],jobs:[drawn]};
+  assert.equal(drawable(good),true);
+  const {fit,...unscored} = drawn;
+  for (const bad of [{...good,jobs:[null]},{...good,jobs:[unscored]},{...good,jobs:[{id:'x',lastConfirmedOpenAt:now.toISOString()}]},{...good,sources:[null]},{...good,jobs:[{...drawn,fit:{...drawn.fit,categories:[null]}}]},{...good,checkedAt:'soon'},{...good,candidate:'someone'},null,[]]) {
+    assert.equal(drawable(bad),false);
+    assert.equal(readSnapshot(memory({'mr.x.snapshot':JSON.stringify({v:1,research:bad,logos:{}})})),null);
+  }
+});
+test('an unreadable saved list is rebuilt from the records instead of being taken as empty',()=>{
+  const tracker = setNote(setStatus(track({},listedRole,now),'a','Offer'),'a','important');
+  for (const broken of ['{bad','[1]','null','7']) {
+    const saved = recoverSaved(memory({'mr.x.saved':broken}),tracker);
+    assert.deepEqual(saved,{a:true});
+    assert.deepEqual(syncTracker(tracker,saved,[],now),tracker);
+  }
+  assert.deepEqual(recoverSaved(memory({'mr.x.saved':'{"b":true}'}),tracker),{b:true});
+  assert.deepEqual(recoverSaved(memory(),tracker),{});
+  assert.deepEqual(recoverSaved({getItem(){throw new Error('blocked');}},tracker),{});
+});
 test('only a feed read to the end counts as read; a queued feed is neither read nor failed',()=>{
   assert.equal(sourceState('Complete'),'read');
   assert.equal(sourceState('Search complete'),'read');
@@ -129,7 +151,7 @@ test('last-read times are short and never invented',()=>{
 });
 test('the snapshot round-trips, refuses foreign or oversized payloads and survives blocked storage',()=>{
   const storage = memory();
-  const research = {candidate:'mr.x',checkedAt:now.toISOString(),jobs:[listedRole],sources:[],profile:{name:'mr.x'}};
+  const research = {candidate:'mr.x',checkedAt:now.toISOString(),jobs:[drawn],sources:[{company:'Employer',status:'Complete'}],profile:{name:'mr.x'}};
   assert.equal(writeSnapshot(storage,research,{Employer:'employer.png'}),true);
   assert.deepEqual(readSnapshot(storage),{research,logos:{Employer:'employer.png'}});
   assert.equal(writeSnapshot(storage,research,{},10),false);

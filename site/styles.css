@@ -693,7 +693,8 @@ nav{position:relative}
 /* Role file: Previous and Next in the top bar, the employer page as the action that leaves. */
 .file-steps{display:flex;align-items:center;gap:8px}
 .step{min-width:44px;justify-content:center;padding:8px 10px}
-.step:disabled{cursor:default;opacity:.35}
+.step[aria-disabled="true"]{cursor:default;opacity:.35}
+.step[aria-disabled="true"]:hover{background:transparent;border-color:var(--paper-line)}
 .step svg{width:18px;height:18px}
 .file-position{margin-left:6px;font-size:13px;color:var(--paper-muted);font-variant-numeric:tabular-nums}
 .file-track{grid-column:1/-1}

@@ -97,6 +97,9 @@ const dropped = new Set(['object','form','button','select','datalist','svg','mat
 const droppedVoid = new Set(['img','input','embed','link','meta','source','track','base','param','area','frame','option','optgroup']);
 const kept = new Set(['p','ul','ol','li','strong','b','em','i','br','h4','a','blockquote','table','thead','tbody','tr','th','td','hr']);
 const blocks = new Set(['p','h4','ul','ol','table','blockquote','hr']);
+// Containers that are not kept as tags but still end a line in the employer's page.
+const boundaries = new Set(['div','section','article','header','footer','main','aside','pre','address','figure','figcaption','dl','dt','dd']);
+const inline = new Set(['strong','b','em','i','a']);
 const tagPattern = /<(\/?)([a-z][a-z0-9:-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>/iy;
 const linkAttributes = ' target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer"';
 
@@ -117,15 +120,23 @@ function safeLink(attributes) {
 function rebuild(html) {
   const open = [];
   let out = '', text = false, tags = 0, index = 0, skip = null, depth = 0;
+  // `pending`: text has been written since the last tag that breaks the line. `gap`: a dropped container ended after
+  // such text, so the next text starts on a new line (written only when more text follows, never at the end).
+  let pending = false, gap = false;
   const closeTo = name => {
     const at = open.lastIndexOf(name);
     if (at < 0) return;
-    while (open.length > at) out += `</${open.pop()}>`;
+    while (open.length > at) {const closed = open.pop(); out += `</${closed}>`; if (!inline.has(closed)) pending = gap = false;}
   };
   while (index < html.length) {
     const next = html.indexOf('<',index);
     const chunk = html.slice(index,next < 0 ? html.length : next);
-    if (chunk && !skip) {out += chunk.replace(/</g,'&lt;').replace(/>/g,'&gt;'); if (/\S/.test(chunk.replace(/&nbsp;?/gi,''))) text = true;}
+    if (chunk && !skip) {
+      const solid = /\S/.test(chunk.replace(/&nbsp;?/gi,''));
+      if (solid && gap) {out += '<br>'; gap = false;}
+      out += chunk.replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      if (solid) text = pending = true;
+    }
     if (next < 0) break;
     index = next;
     if (html.startsWith('<!--',index)) {const end = html.indexOf('-->',index + 4); index = end < 0 ? html.length : end + 3; continue;}
@@ -156,10 +167,12 @@ function rebuild(html) {
     }
     if (droppedVoid.has(name)) continue;
     if (/^h[1-6]$/.test(name)) name = 'h4';
-    if (!kept.has(name)) continue;
+    if (!kept.has(name)) {if (boundaries.has(name) && pending) {gap = true; pending = false;} continue;}
     if (closing) {if (name !== 'br' && name !== 'hr') closeTo(name); continue;}
     // A block start ends an open paragraph, as a browser would, unless a list item or cell sits between them.
     if (blocks.has(name) && open.lastIndexOf('p') > Math.max(...['li','td','th','blockquote'].map(inner => open.lastIndexOf(inner)))) closeTo('p');
+    if (!inline.has(name)) pending = gap = false;
+    else if (gap) {out += '<br>'; gap = false;}
     if (name === 'br' || name === 'hr') {out += `<${name}>`; continue;}
     if (name === 'a') {
       closeTo('a');

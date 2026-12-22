@@ -1,4 +1,4 @@
-import {isFresh, visibleJobs, loadSaved, availabilityNotice, postedTime, newSinceLastVisit, loadPassed, triageProgress, decide, sourceState, ago, readSnapshot, writeSnapshot, STATUSES, loadTracker, track, untrack, syncTracker, unlisted, statusCounts, setStatus, setNote, copyList, parseRoute, routeHash, pageTitle} from './model.js';
+import {isFresh, visibleJobs, loadSaved, availabilityNotice, postedTime, newSinceLastVisit, loadPassed, triageProgress, decide, sourceState, ago, readSnapshot, writeSnapshot, drawable, recoverSaved, STATUSES, loadTracker, track, untrack, syncTracker, unlisted, statusCounts, setStatus, setNote, copyList, parseRoute, routeHash, pageTitle} from './model.js';
 import {loadListing, safeDescription, clearReaderCache, ListingUnavailableError} from './reader.js';
 import {SECTORS, FIELD, radiusFor, layout, wedges} from './map.js';
 import {createField} from './field3d.js';
@@ -20,10 +20,11 @@ let fileJob = null;
 let view = 'jobs';
 let storage;
 try {storage = window.localStorage;} catch {storage = null;}
-let saved = storage ? loadSaved(storage) : {};
 let passed = loadPassed(storage);
 // One record per saved role, so a role that leaves the feed stays on the shortlist with its status and note.
 let tracker = storage ? loadTracker(storage) : {};
+// An unreadable saved list is rebuilt from the records, never taken as "nothing saved".
+let saved = storage ? recoverSaved(storage, tracker) : {};
 let showPassed = false;
 let logos = {};
 let lastDecision = null;
@@ -407,7 +408,7 @@ function fileActions(job) {
 function fileSteps(id) {
   const ids = fileList.filter(item => known(item));
   const index = ids.indexOf(id);
-  const step = (delta, label, icon, key) => `<button class="quiet-button step" data-file-step="${delta}" aria-label="${label}"${ids[index + delta] ? '' : ' disabled'}>${ICON[icon]}<kbd>${key}</kbd></button>`;
+  const step = (delta, label, icon, key) => `<button class="quiet-button step" data-file-step="${delta}" aria-label="${label}"${ids[index + delta] ? '' : ' aria-disabled="true"'}>${ICON[icon]}<kbd>${key}</kbd></button>`;
   if (ids.length < 2) return '<span></span>';
   return `<div class="file-steps">${step(-1, 'Previous', 'prev', 'K')}${step(1, 'Next', 'next', 'J')}<span class="file-position">${index + 1} of ${ids.length}</span></div>`;
 }
@@ -417,7 +418,8 @@ function stepFile(delta, viaButton = false) {
   const next = ids[ids.indexOf(fileId) + delta];
   if (!next) return;
   openFile(next);
-  if (viaButton) (file.querySelector(`[data-file-step="${delta}"]:not(:disabled)`) || file.querySelector('[data-file-step]:not(:disabled)'))?.focus({preventScroll:true});
+  // Focus stays on the button that was pressed, even at the end of the list, so repeating Enter never turns back.
+  if (viaButton) file.querySelector(`[data-file-step="${delta}"]`)?.focus({preventScroll:true});
 }
 
 // The role file is four short panels behind tabs; only one is on screen at a time.
@@ -460,7 +462,8 @@ function openFile(id, record = true) {
   const opening = !file.open;
   if (opening) {
     fileOpener = deck.open ? null : document.activeElement;
-    const ids = deck.open ? deckQueue().map(item => item.id) : [...document.querySelectorAll('#content .row[data-job-id]')].map(item => item.dataset.jobId);
+    // Read from the data, not the page: the rows of a view that is still arriving belong to the one being left.
+    const ids = (deck.open ? deckQueue() : LIST_VIEWS.includes(view) ? visibleJobs(research.jobs, currentFilters(), saved) : []).map(item => item.id);
     fileList = ids.includes(id) ? ids : [id];
     fileTab = 'overview';
   }
@@ -625,9 +628,10 @@ function follow(run) {
 // Back, Forward or an edited address: bring the page to what the address says.
 function applyRoute() {
   const state = history.state, parsed = parseRoute(location.hash);
-  if (!research || (!state?.view && !parsed)) return;
-  const want = state?.view ? state : parsed.role ? {view, role:parsed.role} : parsed;
-  // A typed address arrives without a state; give it one, marked as having nothing of ours beneath it.
+  if (!research) return;
+  // An address without a state was typed, or is an in-page anchor such as the skip link. A typed role sits on top of
+  // the entry it was typed over, so closing it goes back; anything unknown is the current view with nothing open.
+  const want = state?.view ? state : parsed?.role ? {view, role:parsed.role, pushed:true} : parsed?.view ? {view:parsed.view} : {view};
   if (!state?.view) try {history.replaceState(want, '');} catch {}
   follow(() => {
     if (file.open && want.role !== fileId) closeFile();
@@ -649,6 +653,8 @@ window.addEventListener('popstate', () => {
 
 // A link straight to a role opens its file over the list it belongs to, once there is data to find it in.
 let landingRole = null;
+// True when the page was reloaded on a role file this session opened: its list's entry is still beneath it.
+let landingPushed = false;
 function resolveLanding(final) {
   if (!landingRole || !research) return;
   const job = jobById(landingRole);
@@ -657,7 +663,7 @@ function resolveLanding(final) {
     landingRole = null;
     if (view !== home) {view = home; render();}
     follow(() => openFile(id, false));
-    try {history.replaceState({view, role:id}, '', routeHash(view, id));} catch {}
+    try {history.replaceState(landingPushed ? {view, role:id, pushed:true} : {view, role:id}, '', routeHash(view, id));} catch {}
   } else if (final) {
     landingRole = null;
     try {history.replaceState({view}, '', routeHash(view));} catch {}
@@ -674,11 +680,13 @@ function switchView(next, record = true) {
   const filters = viewFilters.get(view) || {query:'',location:'all',minimum:'0',sort:'match'};
   $('#search').value = filters.query; $('#location').value = filters.location; $('#minimum').value = filters.minimum; $('#sort').value = filters.sort;
   entrance = true;
-  changeView(() => {
+  const arrive = () => {
     render();
     window.scrollTo({top:0,behavior:'instant'});
     $('#heading').tabIndex = -1; $('#heading').focus({preventScroll:true});
-  });
+  };
+  // Following the address draws at once, so a role file opened in the same step finds its own list on the page.
+  if (record) changeView(arrive); else arrive();
   // A view change adds an entry, unless it replaces a dialog's entry or goes nowhere.
   if (record) settled(() => {
     const state = history.state;
@@ -723,12 +731,21 @@ function renderQuietly() {
   const top = anchor?.getBoundingClientRect().top, y = window.scrollY;
   const active = document.activeElement;
   const focused = active?.closest?.('#content .row')?.id;
-  const control = active?.matches?.('[data-save]') ? '[data-save]' : active?.matches?.('[data-pass], [data-restore]') ? '[data-pass], [data-restore]' : '.role-open';
+  const control = active?.matches?.('[data-save]') ? '[data-save]' : active?.matches?.('[data-pass], [data-restore]') ? '[data-pass], [data-restore]' : '.role-open, [data-save]';
+  // A note or status being edited keeps its focus, its text and its caret: typing must never fall through to the shortcuts.
+  const editing = active?.matches?.('[data-note-for], select[data-status]') && !file.contains(active)
+    ? {selector:active.dataset.noteFor !== undefined ? `[data-note-for="${CSS.escape(active.dataset.noteFor)}"]` : `select[data-status="${CSS.escape(active.dataset.status)}"]`, value:active.value, start:active.selectionStart, end:active.selectionEnd}
+    : null;
   entrance = false;
   render();
   const again = anchor && document.getElementById(anchor.id);
   if (again) window.scrollBy({top:again.getBoundingClientRect().top - top, behavior:'instant'}); else window.scrollTo({top:y, behavior:'instant'});
-  if (focused) document.getElementById(focused)?.querySelector(control)?.focus({preventScroll:true});
+  const field = editing && $('#content').querySelector(editing.selector);
+  if (field) {
+    field.value = editing.value;
+    field.focus({preventScroll:true});
+    if (typeof editing.start === 'number') try {field.setSelectionRange(editing.start, editing.end);} catch {}
+  } else if (focused) document.getElementById(focused)?.querySelector(control)?.focus({preventScroll:true});
   if (file.open && fileJob) {refreshFile(); ensureReader(known(fileId));}
 }
 
@@ -756,20 +773,29 @@ async function load(event) {
     const response = await fetch('data/jobs.json', {signal:controller.signal, cache:'no-cache'});
     if (!response.ok) throw new Error('Employer research could not be loaded');
     const incoming = await response.json();
-    if (incoming.candidate !== 'mr.x' || !Array.isArray(incoming.jobs) || !Array.isArray(incoming.sources) || !incoming.profile) throw new Error('Unexpected research dataset');
+    if (!drawable(incoming)) throw new Error('Unexpected research dataset');
     const index = await logoRequest;
     const nextLogos = index && typeof index === 'object' && !Array.isArray(index) ? index : logos;
     const first = !research;
     const newer = first || research.checkedAt !== incoming.checkedAt;
     const changed = newer || JSON.stringify(nextLogos) !== JSON.stringify(logos);
     if (!first && newer) {readerGeneration++; readerStates.clear(); clearReaderCache();}
+    const earlier = {research, logos};
     research = incoming; logos = nextLogos;
-    adoptTracker();
-    newRoles = new Set([...newRoles, ...newSinceLastVisit(storage, incoming.jobs.filter(job => isFresh(job)).map(job => job.id))]);
+    try {
+      adoptTracker();
+      newRoles = new Set([...newRoles, ...newSinceLastVisit(storage, incoming.jobs.filter(job => isFresh(job)).map(job => job.id))]);
+      $('#status').innerHTML = '';
+      // The copy kept on this device is already on screen; redraw only when the employer check is a newer one.
+      if (first) render(); else if (changed) renderQuietly();
+    } catch (error) {
+      // A payload that cannot be drawn is not what is on screen, and is never kept for the next visit.
+      research = earlier.research; logos = earlier.logos;
+      if (research) try {render();} catch {}
+      throw error;
+    }
+    // Kept only once it has been drawn.
     if (storage) writeSnapshot(storage, research, logos);
-    $('#status').innerHTML = '';
-    // The copy kept on this device is already on screen; redraw only when the employer check is a newer one.
-    if (first) render(); else if (changed) renderQuietly();
     if (event) toast(newer ? `Updated. Checked ${date(research.checkedAt)} IST.` : 'Nothing new since the last check.');
     resolveLanding(true);
   } catch {
@@ -792,12 +818,21 @@ function start() {
   const landing = parseRoute(location.hash);
   if (landing?.view) view = landing.view;
   landingRole = landing?.role || null;
+  let earlier = null;
+  try {earlier = history.state;} catch {}
+  landingPushed = Boolean(landingRole && earlier?.pushed && earlier.role === landingRole);
   try {if (landing) history.replaceState({view}, '', landingRole ? location.hash : routeHash(view)); else history.replaceState({view}, '');} catch {}
   syncTitle();
-  const kept = storage && readSnapshot(storage);
-  if (kept && kept.research.jobs.some(job => isFresh(job))) {
-    research = kept.research; logos = kept.logos;
-    adoptTracker(); render(); releaseLoader(); enableControls(); resolveLanding(false);
+  // A kept copy that cannot be drawn is thrown away; nothing here may stop the fresh load below.
+  try {
+    const kept = storage && readSnapshot(storage);
+    if (kept && kept.research.jobs.some(job => isFresh(job))) {
+      research = kept.research; logos = kept.logos;
+      adoptTracker(); render(); releaseLoader(); enableControls(); resolveLanding(false);
+    }
+  } catch {
+    research = undefined; logos = {};
+    try {storage.removeItem('mr.x.snapshot');} catch {}
   }
   load();
 }
@@ -825,8 +860,15 @@ function renderInPlace(id, focusNext = false, control = '.role-open') {
 function refreshFile() {
   const job = known(fileId);
   if (!job || !file.open) return;
-  file.querySelector('.file-actions').innerHTML = fileActions(job);
-  file.querySelector('.file-track').innerHTML = trackControls(job.id);
+  // Neither block is rewritten while it holds focus: a field being typed in, or a button about to be pressed, stays put.
+  const [actions, track] = [file.querySelector('.file-actions'), file.querySelector('.file-track')];
+  if (!track.contains(document.activeElement)) track.innerHTML = trackControls(job.id);
+  if (!actions.contains(document.activeElement)) actions.innerHTML = fileActions(job);
+  else {
+    const held = document.activeElement.matches('[data-save]') ? '[data-save]' : document.activeElement.matches('[data-pass], [data-restore]') ? '[data-pass], [data-restore]' : '.apply';
+    actions.innerHTML = fileActions(job);
+    actions.querySelector(held)?.focus({preventScroll:true});
+  }
 }
 
 async function copySaved() {
@@ -984,7 +1026,9 @@ document.addEventListener('click', event => {
 // Status and note are kept as they change. Nothing is redrawn under the field being typed in.
 document.addEventListener('change', event => {
   const id = event.target.dataset?.status;
-  if (!id || !keepTracker(setStatus(tracker, id, event.target.value))) return;
+  if (!id) return;
+  // A status that could not be kept is not shown as if it had been.
+  if (!keepTracker(setStatus(tracker, id, event.target.value))) {if (tracker[id]) event.target.value = tracker[id].status; return;}
   for (const other of document.querySelectorAll(`select[data-status="${CSS.escape(id)}"]`)) other.value = tracker[id].status;
   if (view === 'saved') $('#intro').innerHTML = savedIntro();
 });
