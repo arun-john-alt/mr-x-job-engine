@@ -863,7 +863,7 @@
     {
       "kind": "greenhouse",
       "slug": "mariadbplc",
-      "company": "MariaDB plc",
+      "company": "MariaDB",
       "ownershipEvidence": "https://job-boards.eu.greenhouse.io/mariadbplc/jobs/5036269101"
     },
     {
@@ -875,7 +875,7 @@
     {
       "kind": "greenhouse",
       "slug": "vmlenterprisesolutions",
-      "company": "VML/WPP Enterprise Solutions",
+      "company": "VML Enterprise Solutions",
       "ownershipEvidence": "https://job-boards.greenhouse.io/vmlenterprisesolutions/jobs/8926555002"
     },
     {
@@ -935,7 +935,7 @@
     {
       "kind": "greenhouse",
       "slug": "doordashindia",
-      "company": "DoorDash India",
+      "company": "DoorDash",
       "ownershipEvidence": "https://job-boards.greenhouse.io/doordashindia/jobs/8385445"
     },
     {
@@ -1013,7 +1013,7 @@
     {
       "kind": "ashby",
       "slug": "grvt",
-      "company": "GRVT TECHNOLOGIES",
+      "company": "GRVT",
       "ownershipEvidence": "https://jobs.ashbyhq.com/grvt/8bf09ec0-58fd-4f63-8eb8-6769bac0d12a"
     },
     {
@@ -1313,7 +1313,7 @@
     {
       "kind": "greenhouse",
       "slug": "veeamsoftware",
-      "company": "Veeam Software",
+      "company": "Veeam",
       "ownershipEvidence": "https://job-boards.eu.greenhouse.io/veeamsoftware/jobs/5042332101"
     },
     {
@@ -1421,7 +1421,7 @@
     {
       "kind": "greenhouse",
       "slug": "backblaze",
-      "company": "Backblaze External Website",
+      "company": "Backblaze",
       "ownershipEvidence": "https://job-boards.greenhouse.io/backblaze/jobs/5465052008"
     },
     {
@@ -1661,7 +1661,7 @@
     {
       "kind": "greenhouse",
       "slug": "gravitonresearchcapital",
-      "company": "Graviton Research Capital LLP",
+      "company": "Graviton Research Capital",
       "ownershipEvidence": "https://job-boards.greenhouse.io/gravitonresearchcapital/jobs/8781321002"
     },
     {
@@ -1841,7 +1841,7 @@
     {
       "kind": "greenhouse",
       "slug": "blackduck",
-      "company": "Black Duck Software",
+      "company": "Black Duck",
       "ownershipEvidence": "https://job-boards.greenhouse.io/blackduck/jobs/5384254008"
     },
     {
@@ -1877,7 +1877,7 @@
     {
       "kind": "greenhouse",
       "slug": "preciselyinternationaljobs",
-      "company": "Precisely International",
+      "company": "Precisely",
       "ownershipEvidence": "https://www.precisely.com/careers-and-culture/international-jobs/job/4746529005?gh_jid=4746529005"
     },
     {
@@ -1897,12 +1897,6 @@
       "slug": "togetherai",
       "company": "Together AI",
       "ownershipEvidence": "https://job-boards.greenhouse.io/togetherai/jobs/5180155007"
-    },
-    {
-      "kind": "greenhouse",
-      "slug": "yipitdatajobs",
-      "company": "YipitData (Alternative)",
-      "ownershipEvidence": "https://job-boards.greenhouse.io/yipitdatajobs/jobs/7457270"
     },
     {
       "kind": "greenhouse",
@@ -1975,12 +1969,6 @@
       "slug": "yext",
       "company": "Yext",
       "ownershipEvidence": "https://job-boards.greenhouse.io/yext/jobs/8434274"
-    },
-    {
-      "kind": "greenhouse",
-      "slug": "zyngaearlycareers",
-      "company": "Zynga Early",
-      "ownershipEvidence": "https://job-boards.greenhouse.io/zyngaearlycareers/jobs/6277217004"
     },
     {
       "kind": "greenhouse",
@@ -2071,12 +2059,6 @@
       "slug": "shipbobinc",
       "company": "ShipBob",
       "ownershipEvidence": "https://job-boards.greenhouse.io/shipbobinc/jobs/4753399005"
-    },
-    {
-      "kind": "greenhouse",
-      "slug": "singlestore-linkedin",
-      "company": "SingleStore-LinkedIn",
-      "ownershipEvidence": "https://job-boards.greenhouse.io/singlestore-linkedin/jobs/8259110"
     },
     {
       "kind": "greenhouse",
@@ -2189,7 +2171,7 @@
     {
       "kind": "greenhouse",
       "slug": "taketwo",
-      "company": "Take-Two Interactive Software",
+      "company": "Take-Two Interactive",
       "ownershipEvidence": "https://job-boards.greenhouse.io/taketwo/jobs/8075058"
     },
     {
@@ -2261,7 +2243,7 @@
     {
       "kind": "greenhouse",
       "slug": "bluevineindia",
-      "company": "Bluevine - India",
+      "company": "Bluevine",
       "ownershipEvidence": "https://job-boards.greenhouse.io/bluevineindia/jobs/8204042003"
     },
     {
@@ -2381,13 +2363,13 @@
     {
       "kind": "greenhouse",
       "slug": "dept",
-      "company": "DEPT®",
+      "company": "DEPT",
       "ownershipEvidence": "https://job-boards.greenhouse.io/dept/jobs/5681531"
     },
     {
       "kind": "greenhouse",
       "slug": "feverup",
-      "company": "FeverUp",
+      "company": "Fever",
       "ownershipEvidence": "https://job-boards.eu.greenhouse.io/feverup/jobs/5059070101"
     },
     {
@@ -2681,14 +2663,8 @@
     {
       "kind": "greenhouse",
       "slug": "vynamic",
-      "company": "Inizio Ignite | Vynamic",
+      "company": "Vynamic",
       "ownershipEvidence": "https://job-boards.greenhouse.io/vynamic/jobs/8302690"
-    },
-    {
-      "kind": "greenhouse",
-      "slug": "xometryeurope",
-      "company": "Xometry Europe",
-      "ownershipEvidence": "https://job-boards.greenhouse.io/xometryeurope/jobs/5247935007"
     },
     {
       "kind": "greenhouse",
@@ -2975,7 +2951,7 @@
     {
       "kind": "ashby",
       "slug": "pennylane",
-      "company": "Pennylane SAS",
+      "company": "Pennylane",
       "ownershipEvidence": "https://jobs.ashbyhq.com/pennylane/6a95e89d-901b-4fa3-813b-05b759243b26"
     },
     {
@@ -3347,7 +3323,7 @@
     {
       "kind": "lever",
       "slug": "bpmcpa",
-      "company": "BPM LLP",
+      "company": "BPM",
       "ownershipEvidence": "https://jobs.lever.co/bpmcpa/513ac3c5-5292-4f83-99ea-08ebbd04c017"
     },
     {
@@ -3365,7 +3341,7 @@
     {
       "kind": "lever",
       "slug": "coupa",
-      "company": "Coupa Software",
+      "company": "Coupa",
       "ownershipEvidence": "https://jobs.lever.co/coupa/762f5959-ff1f-4115-8598-1015904fe85c"
     },
     {

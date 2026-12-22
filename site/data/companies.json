@@ -4165,102 +4165,6 @@
       ],
       "reviewedAt": "2026-12-22"
     },
-    "MariaDB plc": {
-      "facts": [
-        {
-          "label": "Product scope",
-          "text": "MariaDB plc sells the MariaDB Enterprise Platform, a commercial database platform built on the open source MariaDB server, plus the MariaDB Cloud managed service. It says the platform runs transactions, analytics and AI workloads on premises or in any cloud.",
-          "status": "Employer description",
-          "sources": [
-            {
-              "label": "MariaDB press release on Enterprise Platform 2027, 4 November 2026",
-              "url": "https://mariadb.com/newsroom/press-releases/mariadb-launches-into-the-agentic-era-with-an-agent-ready-platform-and-a-bold-new-brand/"
-            },
-            {
-              "label": "Wikipedia, MariaDB Corporation",
-              "url": "https://en.wikipedia.org/wiki/MariaDB_Corporation"
-            }
-          ]
-        },
-        {
-          "label": "Revenue",
-          "text": "MariaDB plc has been privately held since 2024 and no current revenue figure was found in this review. Older figures from its time as a listed company are not used here because they predate the change of ownership.",
-          "status": "Not verified",
-          "sources": []
-        },
-        {
-          "label": "Funding",
-          "text": "Not venture funded today: K1 Investment Management took full ownership in 2024 at US$0.55 a share, a deal reported at around US$37 million, and the shares were delisted from the New York Stock Exchange in August 2024. No external funding round since then was found.",
-          "status": "Historical report",
-          "sources": [
-            {
-              "label": "TechCrunch on K1 closing the MariaDB acquisition, 10 September 2024",
-              "url": "https://techcrunch.com/2024/09/10/mariadb-goes-private-with-new-ceo-as-k1-closes-acquisition"
-            },
-            {
-              "label": "Wikipedia, MariaDB Corporation",
-              "url": "https://en.wikipedia.org/wiki/MariaDB_Corporation"
-            }
-          ]
-        },
-        {
-          "label": "Business growth",
-          "text": "MariaDB completed its acquisition of GridGain Systems in March 2026 (terms not disclosed), after buying Codership and reacquiring SkySQL in 2025, and released Enterprise Platform 2027 in November 2026. It has not published revenue or customer growth figures.",
-          "status": "Employer announcement",
-          "sources": [
-            {
-              "label": "MariaDB press release on completing the GridGain acquisition, 24 March 2026",
-              "url": "https://mariadb.com/newsroom/press-releases/mariadb-completes-gridgain-acquisition-to-power-the-next-generation-of-agentic-ai/"
-            },
-            {
-              "label": "MariaDB press release on Enterprise Platform 2027, 4 November 2026",
-              "url": "https://mariadb.com/newsroom/press-releases/mariadb-launches-into-the-agentic-era-with-an-agent-ready-platform-and-a-bold-new-brand/"
-            },
-            {
-              "label": "Wikipedia, MariaDB Corporation",
-              "url": "https://en.wikipedia.org/wiki/MariaDB_Corporation"
-            }
-          ]
-        },
-        {
-          "label": "Employee sentiment",
-          "text": "Glassdoor shows about 3.8 out of 5 from roughly 50 to 60 reviews (a search-result snapshot), with 65% recommending it. Reviewers praise colleagues, flexibility and remote work; the main concerns are leadership turnover and uncertainty about the company's finances.",
-          "status": "Anonymous reviews",
-          "sources": [
-            {
-              "label": "Glassdoor MariaDB reviews",
-              "url": "https://www.glassdoor.com/Reviews/MariaDB-Reviews-E1172907.htm"
-            }
-          ]
-        },
-        {
-          "label": "Layoffs",
-          "text": "The last layoffs found were in October 2023, when MariaDB plc restructured and cut staff before the K1 buyout; the number is not given in the source. No layoff report from 2025 or 2026 was found, which does not establish that none occurred.",
-          "status": "Historical report",
-          "sources": [
-            {
-              "label": "Wikipedia, MariaDB Corporation",
-              "url": "https://en.wikipedia.org/wiki/MariaDB_Corporation"
-            }
-          ]
-        }
-      ],
-      "news": [
-        {
-          "date": "2026-11-11",
-          "text": "MariaDB said it was named a Leader in the first IDC MarketScape assessment of worldwide operational databases.",
-          "source": "MariaDB (press release)",
-          "url": "https://mariadb.com/newsroom/press-releases/mariadb-named-a-leader-in-inaugural-idc-marketscape-for-worldwide-operational-databases-2026/"
-        },
-        {
-          "date": "2026-11-04",
-          "text": "MariaDB released Enterprise Platform 2027, which bundles Enterprise Server 12.3 with AI agent tooling, and introduced a new brand identity.",
-          "source": "MariaDB (press release)",
-          "url": "https://mariadb.com/newsroom/press-releases/mariadb-launches-into-the-agentic-era-with-an-agent-ready-platform-and-a-bold-new-brand/"
-        }
-      ],
-      "reviewedAt": "2026-12-22"
-    },
     "Payoneer": {
       "facts": [
         {
@@ -4789,6 +4693,102 @@
           "text": "At AWS re:Invent, Wiz made its Green Agent for automated remediation generally available and put its Workstation Sensor into public preview.",
           "source": "Wiz (blog)",
           "url": "https://www.wiz.io/blog/wiz-at-reinvent-2026"
+        }
+      ],
+      "reviewedAt": "2026-12-22"
+    },
+    "MariaDB": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "MariaDB plc sells the MariaDB Enterprise Platform, a commercial database platform built on the open source MariaDB server, plus the MariaDB Cloud managed service. It says the platform runs transactions, analytics and AI workloads on premises or in any cloud.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "MariaDB press release on Enterprise Platform 2027, 4 November 2026",
+              "url": "https://mariadb.com/newsroom/press-releases/mariadb-launches-into-the-agentic-era-with-an-agent-ready-platform-and-a-bold-new-brand/"
+            },
+            {
+              "label": "Wikipedia, MariaDB Corporation",
+              "url": "https://en.wikipedia.org/wiki/MariaDB_Corporation"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "MariaDB plc has been privately held since 2024 and no current revenue figure was found in this review. Older figures from its time as a listed company are not used here because they predate the change of ownership.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "Not venture funded today: K1 Investment Management took full ownership in 2024 at US$0.55 a share, a deal reported at around US$37 million, and the shares were delisted from the New York Stock Exchange in August 2024. No external funding round since then was found.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "TechCrunch on K1 closing the MariaDB acquisition, 10 September 2024",
+              "url": "https://techcrunch.com/2024/09/10/mariadb-goes-private-with-new-ceo-as-k1-closes-acquisition"
+            },
+            {
+              "label": "Wikipedia, MariaDB Corporation",
+              "url": "https://en.wikipedia.org/wiki/MariaDB_Corporation"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "MariaDB completed its acquisition of GridGain Systems in March 2026 (terms not disclosed), after buying Codership and reacquiring SkySQL in 2025, and released Enterprise Platform 2027 in November 2026. It has not published revenue or customer growth figures.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "MariaDB press release on completing the GridGain acquisition, 24 March 2026",
+              "url": "https://mariadb.com/newsroom/press-releases/mariadb-completes-gridgain-acquisition-to-power-the-next-generation-of-agentic-ai/"
+            },
+            {
+              "label": "MariaDB press release on Enterprise Platform 2027, 4 November 2026",
+              "url": "https://mariadb.com/newsroom/press-releases/mariadb-launches-into-the-agentic-era-with-an-agent-ready-platform-and-a-bold-new-brand/"
+            },
+            {
+              "label": "Wikipedia, MariaDB Corporation",
+              "url": "https://en.wikipedia.org/wiki/MariaDB_Corporation"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 3.8 out of 5 from roughly 50 to 60 reviews (a search-result snapshot), with 65% recommending it. Reviewers praise colleagues, flexibility and remote work; the main concerns are leadership turnover and uncertainty about the company's finances.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor MariaDB reviews",
+              "url": "https://www.glassdoor.com/Reviews/MariaDB-Reviews-E1172907.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "The last layoffs found were in October 2023, when MariaDB plc restructured and cut staff before the K1 buyout; the number is not given in the source. No layoff report from 2025 or 2026 was found, which does not establish that none occurred.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "Wikipedia, MariaDB Corporation",
+              "url": "https://en.wikipedia.org/wiki/MariaDB_Corporation"
+            }
+          ]
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-11-11",
+          "text": "MariaDB said it was named a Leader in the first IDC MarketScape assessment of worldwide operational databases.",
+          "source": "MariaDB (press release)",
+          "url": "https://mariadb.com/newsroom/press-releases/mariadb-named-a-leader-in-inaugural-idc-marketscape-for-worldwide-operational-databases-2026/"
+        },
+        {
+          "date": "2026-11-04",
+          "text": "MariaDB released Enterprise Platform 2027, which bundles Enterprise Server 12.3 with AI agent tooling, and introduced a new brand identity.",
+          "source": "MariaDB (press release)",
+          "url": "https://mariadb.com/newsroom/press-releases/mariadb-launches-into-the-agentic-era-with-an-agent-ready-platform-and-a-bold-new-brand/"
         }
       ],
       "reviewedAt": "2026-12-22"
