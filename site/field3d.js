@@ -70,16 +70,19 @@ export function createField(canvas, {onOpen, onHover}) {
   };
 
   // A logo is fetched once. The moment it loads is kept so the mark can fade it in over its monogram.
-  const image = file => {
+  const image = (file, now) => {
     if (!file) return null;
     if (!images.has(file)) {
       const entry = {picture:new Image(), loadedAt:null};
-      entry.picture.onload = () => {entry.loadedAt = performance.now(); if (still()) draw(entry.loadedAt);};
+      entry.picture.onload = () => {entry.loadedAt ??= performance.now(); if (still()) draw(performance.now());};
       entry.picture.src = `logos/${file}`;
       images.set(file, entry);
     }
     const entry = images.get(file);
-    return entry.picture.complete && entry.picture.naturalWidth && entry.picture.naturalHeight ? entry : null;
+    if (!(entry.picture.complete && entry.picture.naturalWidth && entry.picture.naturalHeight)) return null;
+    // Ready before its load event was heard: the fade starts now and is never restarted.
+    entry.loadedAt ??= now;
+    return entry;
   };
   // How far a logo has faded in, 0 to 1. With reduced motion, or with no load time on record, it is simply there.
   const shown = (entry, now) => still() || entry.loadedAt == null ? 1 : Math.max(0, Math.min(1, (now - entry.loadedAt) / FADE));
@@ -177,7 +180,7 @@ export function createField(canvas, {onOpen, onHover}) {
       context.beginPath(); context.ellipse(base.x, base.y, Math.max(0, 4 * base.size), Math.max(0, 2.4 * base.size), 0, 0, TAU); context.fillStyle = palette.night; context.fill();
       context.beginPath(); context.arc(top.x, top.y, radius, 0, TAU); context.fillStyle = '#fff'; context.fill();
       // The monogram holds the disc until the logo has loaded, then the logo fades in over it.
-      const entry = image(node.logo), fade = entry ? shown(entry, now) : 0;
+      const entry = image(node.logo, now), fade = entry ? shown(entry, now) : 0;
       if (fade < 1) {
         context.globalAlpha = alpha * (1 - fade);
         context.font = `700 ${Math.max(1, Math.round(11 * top.size))}px Archivo, sans-serif`; context.fillStyle = palette.hotInk; context.fillText(node.monogram, top.x, top.y);
