@@ -6,24 +6,48 @@
 // where the disc is seen from higher up, fills the screen edge to edge and carries larger marks.
 const WIDE = {width:600, height:520, cx:300, cy:286, focal:900, reach:0.86, elevation:0.8, mark:1.12, text:1, slack:4};
 const TALL = {width:400, height:452, cx:200, cy:232, focal:900, reach:0.79, elevation:1.06, mark:1.28, text:1.12, slack:9};
-const phone = window.matchMedia('(max-width: 560px)');
+// The module is also imported by tests, where there is no window.
+const phone = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(max-width: 560px)') : {matches:false};
 let SIZE = phone.matches ? TALL : WIDE;
 const TAU = Math.PI * 2;
+const FADE = 250, BADGE = 7.5;
+const number = value => Number.isFinite(Number(value)) ? Number(value) : 0;
+
+// One mark per employer. It stands where the employer's best match stands and carries the state of all
+// its roles: saved if any is saved, passed only if every one is, new if any is. Opening it opens the best
+// role that has not been passed. Roles without an employer name keep a mark each.
+export function mergeMarks(nodes) {
+  const groups = new Map();
+  for (const node of Array.isArray(nodes) ? nodes : []) {
+    if (!node || node.id == null) continue;
+    const key = node.company ? `company:${node.company}` : `role:${node.id}`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(node);
+  }
+  return [...groups].map(([key, roles]) => {
+    const best = list => list.reduce((lead, node) => number(node.fit) > number(lead.fit) ? node : lead, list[0]);
+    const lead = best(roles), open = roles.filter(node => !node.passed);
+    return {key, id:(open.length ? best(open) : lead).id, ids:new Set(roles.map(node => node.id)), count:roles.length, company:lead.company, fit:number(lead.fit),
+      x:number(lead.x), z:number(lead.z), angle:number(lead.angle), height:Math.max(0, number(lead.height)), logo:lead.logo || null, monogram:String(lead.monogram ?? ''),
+      saved:roles.some(node => node.saved), passed:roles.every(node => node.passed), isNew:roles.some(node => node.isNew)};
+  });
+}
 
 export function createField(canvas, {onOpen, onHover}) {
   const context = canvas.getContext('2d');
   const still = () => !window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
   const images = new Map();
   let data = {nodes:[], rings:[], spokes:[], labels:[], outer:240, mid:150, core:30};
+  let marks = [];
   let palette = {};
   let spin = -0.5, beam = 0, lean = 0, tilt = 0;
-  let velocity = 0, hoverId = null, litId = null, born = 0, last = 0, frame = 0, visible = true, dragging = null, scale = 1;
+  let velocity = 0, hoverKey = null, litId = null, born = 0, last = 0, frame = 0, visible = true, dragging = null, scale = 1;
 
   const readPalette = () => {
     const style = getComputedStyle(document.documentElement);
     const value = name => style.getPropertyValue(name).trim();
     palette = {surface:value('--surface'), deep:value('--deep'), line:value('--line'), soft:value('--line-soft'), ink:value('--ink'), faint:value('--faint'),
-      signal:value('--signal'), hot:value('--hot'), hotInk:value('--hot-ink'), night:value('--night')};
+      signal:value('--signal'), signalInk:value('--signal-ink') || '#14165a', hot:value('--hot'), hotInk:value('--hot-ink'), night:value('--night')};
   };
 
   // Disc space: x and z lie on the disc, y rises from it. Returns screen position, depth and scale.
@@ -45,17 +69,20 @@ export function createField(canvas, {onOpen, onHover}) {
     context.closePath();
   };
 
+  // A logo is fetched once. The moment it loads is kept so the mark can fade it in over its monogram.
   const image = file => {
     if (!file) return null;
     if (!images.has(file)) {
-      const picture = new Image();
-      picture.onload = () => {if (still()) draw(performance.now());};
-      picture.src = `logos/${file}`;
-      images.set(file, picture);
+      const entry = {picture:new Image(), loadedAt:null};
+      entry.picture.onload = () => {entry.loadedAt = performance.now(); if (still()) draw(entry.loadedAt);};
+      entry.picture.src = `logos/${file}`;
+      images.set(file, entry);
     }
-    const picture = images.get(file);
-    return picture.complete && picture.naturalWidth ? picture : null;
+    const entry = images.get(file);
+    return entry.picture.complete && entry.picture.naturalWidth && entry.picture.naturalHeight ? entry : null;
   };
+  // How far a logo has faded in, 0 to 1. With reduced motion, or with no load time on record, it is simply there.
+  const shown = (entry, now) => still() || entry.loadedAt == null ? 1 : Math.max(0, Math.min(1, (now - entry.loadedAt) / FADE));
 
   function draw(now) {
     const width = canvas.clientWidth;
@@ -116,8 +143,8 @@ export function createField(canvas, {onOpen, onHover}) {
       context.globalAlpha = eased * (point.depth > 0 ? 0.45 : 0.9); context.fillText(label, point.x, point.y - 9);
     }
 
-    // Roles and the mr.x core share one depth order, far to near.
-    const things = data.nodes.map((node, index) => {
+    // Employers and the mr.x core share one depth order, far to near.
+    const things = marks.map((node, index) => {
       const rise = Math.min(1, Math.max(0, (age - 0.35 - index * 0.022) / 0.5));
       const up = 1 - Math.pow(1 - rise, 3);
       // A mark lifts for a moment as the beam passes over it.
@@ -141,25 +168,44 @@ export function createField(canvas, {onOpen, onHover}) {
       }
       const {node, up, pulse} = thing;
       if (!up) continue;
-      const active = node.id === hoverId || node.id === litId;
-      const radius = data.radius * SIZE.mark * top.size * (active ? 1.45 : 1 + pulse * 0.22) * up;
-      context.globalAlpha = (node.passed ? 0.3 : 1) * up;
+      const active = node.key === hoverKey || node.ids.has(litId);
+      const radius = Math.max(0, data.radius * SIZE.mark * top.size * (active ? 1.45 : 1 + pulse * 0.22) * up) || 0;
+      const alpha = (node.passed ? 0.3 : 1) * up;
+      context.globalAlpha = alpha;
       context.strokeStyle = active || pulse > 0.2 ? palette.hot : palette.line; context.lineWidth = 1.5;
       context.beginPath(); context.moveTo(base.x, base.y); context.lineTo(top.x, top.y); context.stroke();
-      context.beginPath(); context.ellipse(base.x, base.y, 4 * base.size, 2.4 * base.size, 0, 0, TAU); context.fillStyle = palette.night; context.fill();
+      context.beginPath(); context.ellipse(base.x, base.y, Math.max(0, 4 * base.size), Math.max(0, 2.4 * base.size), 0, 0, TAU); context.fillStyle = palette.night; context.fill();
       context.beginPath(); context.arc(top.x, top.y, radius, 0, TAU); context.fillStyle = '#fff'; context.fill();
-      const picture = image(node.logo);
-      if (picture && radius > 2) {
+      // The monogram holds the disc until the logo has loaded, then the logo fades in over it.
+      const entry = image(node.logo), fade = entry ? shown(entry, now) : 0;
+      if (fade < 1) {
+        context.globalAlpha = alpha * (1 - fade);
+        context.font = `700 ${Math.max(1, Math.round(11 * top.size))}px Archivo, sans-serif`; context.fillStyle = palette.hotInk; context.fillText(node.monogram, top.x, top.y);
+      }
+      if (entry && fade > 0 && radius > 2) {
+        const picture = entry.picture;
+        context.globalAlpha = alpha * fade;
         context.save(); context.beginPath(); context.arc(top.x, top.y, Math.max(0, radius - 1.5), 0, TAU); context.clip();
         const fit = Math.min((radius * 2 - 3) / picture.naturalWidth, (radius * 2 - 3) / picture.naturalHeight);
-        context.drawImage(picture, top.x - picture.naturalWidth * fit / 2, top.y - picture.naturalHeight * fit / 2, picture.naturalWidth * fit, picture.naturalHeight * fit);
+        if (fit > 0) context.drawImage(picture, top.x - picture.naturalWidth * fit / 2, top.y - picture.naturalHeight * fit / 2, picture.naturalWidth * fit, picture.naturalHeight * fit);
         context.restore();
-      } else if (!picture) {
-        context.font = `700 ${Math.round(11 * top.size)}px Archivo, sans-serif`; context.fillStyle = palette.hotInk; context.fillText(node.monogram, top.x, top.y);
       }
+      context.globalAlpha = alpha;
       context.beginPath(); context.arc(top.x, top.y, radius, 0, TAU);
       context.strokeStyle = node.saved ? palette.signal : active ? palette.hot : palette.deep; context.lineWidth = node.saved || active ? 3 : 1.5; context.stroke();
-      if (node.isNew) {context.beginPath(); context.arc(top.x + radius * 0.72, top.y - radius * 0.72, 4.5 * top.size, 0, TAU); context.fillStyle = palette.hot; context.fill(); context.strokeStyle = palette.night; context.lineWidth = 1.5; context.stroke();}
+      if (node.isNew) {context.beginPath(); context.arc(top.x + radius * 0.72, top.y - radius * 0.72, Math.max(0, 4.5 * top.size), 0, TAU); context.fillStyle = palette.hot; context.fill(); context.strokeStyle = palette.night; context.lineWidth = 1.5; context.stroke();}
+      // More than one role here: the count sits at the lower right. It keeps a readable size however far away the mark is and however small the stage is drawn.
+      if (node.count > 1) {
+        const text = node.count > 99 ? '99+' : String(node.count);
+        const disc = Math.max(0, BADGE * SIZE.text * Math.min(1.6, Math.max(1, 1 / (scale || 1))) * (active ? 1.15 : 1) * up) || 0, wide = text.length > 1;
+        const x = top.x + radius * 0.74, y = top.y + radius * 0.74;
+        context.beginPath(); context.arc(x, y, disc, 0, TAU); context.fillStyle = palette.signal; context.fill();
+        context.strokeStyle = palette.signalInk; context.lineWidth = 1.25; context.stroke();
+        if (disc > 3) {
+          context.font = `800 ${Math.max(1, Math.round(disc * (wide ? 1.1 : 1.4)))}px Archivo, sans-serif`; context.fillStyle = palette.signalInk;
+          context.fillText(text, x, y + 0.5);
+        }
+      }
       node.screen = {x:top.x, y:top.y, radius, depth:top.depth};
     }
     context.globalAlpha = 1;
@@ -181,7 +227,7 @@ export function createField(canvas, {onOpen, onHover}) {
     const box = canvas.getBoundingClientRect();
     const x = (event.clientX - box.left) / scale, y = (event.clientY - box.top) / scale;
     let found = null;
-    for (const node of data.nodes) {
+    for (const node of marks) {
       if (!node.screen) continue;
       const distance = Math.hypot(node.screen.x - x, node.screen.y - y);
       if (distance <= node.screen.radius + SIZE.slack && (!found || node.screen.depth < found.screen.depth)) found = node;
@@ -202,11 +248,12 @@ export function createField(canvas, {onOpen, onHover}) {
     lean = ((event.clientX - box.left) / box.width - 0.5) * -0.22;
     tilt = ((event.clientY - box.top) / box.height - 0.5) * 0.14;
     const node = nearest(event);
-    if ((node?.id || null) !== hoverId) {
-      hoverId = node?.id || null;
-      canvas.classList.toggle('pointing', Boolean(node));
-      onHover(node ? {id:node.id, x:node.screen.x * scale, y:(node.screen.y - node.screen.radius) * scale} : null);
-    } else if (node) onHover({id:node.id, x:node.screen.x * scale, y:(node.screen.y - node.screen.radius) * scale});
+    // Hover reports the role a tap would open.
+    const changed = (node?.key || null) !== hoverKey;
+    hoverKey = node?.key || null;
+    if (changed) canvas.classList.toggle('pointing', Boolean(node));
+    if (node) onHover({id:node.id, x:node.screen.x * scale, y:(node.screen.y - node.screen.radius) * scale});
+    else if (changed) onHover(null);
     if (still()) draw(performance.now());
   });
   canvas.addEventListener('pointerdown', event => {
@@ -222,7 +269,7 @@ export function createField(canvas, {onOpen, onHover}) {
   };
   canvas.addEventListener('pointerup', release);
   canvas.addEventListener('pointercancel', release);
-  canvas.addEventListener('pointerleave', () => {if (!dragging) {hoverId = null; lean = 0; tilt = 0; canvas.classList.remove('pointing'); onHover(null); if (still()) draw(performance.now());}});
+  canvas.addEventListener('pointerleave', () => {if (!dragging) {hoverKey = null; lean = 0; tilt = 0; canvas.classList.remove('pointing'); onHover(null); if (still()) draw(performance.now());}});
 
   if ('IntersectionObserver' in window) new IntersectionObserver(entries => {visible = entries[0].isIntersecting; schedule();}).observe(canvas);
   document.addEventListener('visibilitychange', schedule);
@@ -234,10 +281,12 @@ export function createField(canvas, {onOpen, onHover}) {
     set(next, arrive) {
       readPalette();
       data = next;
+      marks = mergeMarks(next.nodes);
+      if (!marks.some(mark => mark.key === hoverKey)) hoverKey = null;
       if (arrive || !born) born = still() ? -1e7 : performance.now();
       draw(performance.now());
       schedule();
     },
-    light(id) {litId = id; if (still()) draw(performance.now());},
+    light(id) {litId = id ?? null; if (still()) draw(performance.now());},
   };
 }
