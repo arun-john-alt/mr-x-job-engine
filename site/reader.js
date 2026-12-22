@@ -29,6 +29,20 @@ function identity(value) {
   return `${url.hostname}${url.pathname.replace(/\/application\/?$/, '').replace(/\/$/, '')}`.toLowerCase();
 }
 
+// A Greenhouse posting shown on the employer's own careers page: the role, its API route and the API's answer
+// must all name the same board and posting, and the employer's address must carry exactly that posting id.
+function ownPagePosting(job, row) {
+  try {
+    const page = new URL(job.url), api = new URL(job.sourceUrl), own = new URL(row.absolute_url);
+    const hosted = page.pathname.match(/^\/([\w-]+)\/jobs\/(\d+)\/?$/), route = api.pathname.match(/^\/v1\/boards\/([\w-]+)\/jobs\/(\d+)$/);
+    if (page.protocol !== 'https:' || page.username || page.password || page.port || !['job-boards.greenhouse.io','job-boards.eu.greenhouse.io','boards.greenhouse.io'].includes(page.hostname) || !hosted || !route) return false;
+    if (hosted[1].toLowerCase() !== route[1].toLowerCase() || hosted[2] !== route[2]) return false;
+    if (!['number','string'].includes(typeof row.id) || String(row.id) !== hosted[2]) return false;
+    const ids = own.searchParams.getAll('gh_jid');
+    return own.protocol === 'https:' && !!own.hostname && !own.username && !own.password && ids.length === 1 && ids[0] === hosted[2];
+  } catch {return false;}
+}
+
 export function listingFromBlob(job, blob) {
   const host = new URL(sourceEndpoint(job.sourceUrl)).hostname;
   let row, html, plain = '', facts = [];
@@ -48,7 +62,7 @@ export function listingFromBlob(job, blob) {
     facts = [['Location', row.categories?.location], ['Arrangement', row.workplaceType], ['Employment', row.categories?.commitment], ['Department', row.categories?.department || row.categories?.team], ['Published pay', pay && [pay.currency,pay.min && Number(pay.min).toLocaleString('en-IN'),pay.max && '– '+Number(pay.max).toLocaleString('en-IN'),pay.interval].filter(Boolean).join(' ')]];
   } else if (host === 'boards-api.greenhouse.io') {
     row = blob;
-    if (!row.absolute_url || identity(row.absolute_url) !== identity(job.url)) throw new Error('Employer identity changed');
+    if (!row.absolute_url || (identity(row.absolute_url) !== identity(job.url) && !ownPagePosting(job,row))) throw new Error('Employer identity changed');
     html = row.content;
     facts = [['Location', row.location?.name], ['Department', row.departments?.map(item => item.name).join(' · ')], ['Updated', row.updated_at?.slice(0,10)], ['Published pay', row.pay_input_ranges?.map(pay => [pay.currency_type,pay.min_cents / 100,'–',pay.max_cents / 100,pay.title].filter(Boolean).join(' ')).join(' · ')]];
   } else {

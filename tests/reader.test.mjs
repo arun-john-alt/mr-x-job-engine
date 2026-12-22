@@ -161,3 +161,14 @@ test('every captured description on the site is cleaned to the permitted tags',a
     assert.ok(clean.replace(/<[^>]*>/g,'').trim().length>200,id);
   }
 });
+
+test('a Greenhouse posting on the employer own careers page is accepted only for the exact board and posting',()=>{
+  const role={url:'https://job-boards.greenhouse.io/datadog/jobs/8139190',sourceUrl:'https://boards-api.greenhouse.io/v1/boards/datadog/jobs/8139190'};
+  const own='https://careers.datadoghq.com/detail/8139190/?gh_jid=8139190';
+  const answer={id:8139190,absolute_url:own,content:'Own page content'};
+  assert.equal(listingFromBlob(role,answer).html,'Own page content');
+  assert.equal(listingFromBlob(role,{...answer,id:'8139190',absolute_url:'https://www.wiz.io/careers/job/8139190/:title?utm=x&gh_jid=8139190'}).html,'Own page content');
+  assert.equal(listingFromBlob({...role,url:'https://job-boards.eu.greenhouse.io/datadog/jobs/8139190'},answer).html,'Own page content');
+  for(const change of [{id:8139191},{id:undefined},{id:[8139190]},{absolute_url:own.replace('gh_jid=8139190','gh_jid=8139191')},{absolute_url:own+'&gh_jid=8139190'},{absolute_url:own+'&gh_jid=8139191'},{absolute_url:own.replace('https:','http:')},{absolute_url:own.replace('careers.','user:secret@careers.')},{absolute_url:own.replace('careers.','user@careers.')},{absolute_url:'https://careers.datadoghq.com/detail/8139190/'},{absolute_url:own.replace('gh_jid=8139190','gh_jid=8139190x')},{absolute_url:'/detail/?gh_jid=8139190'},{absolute_url:''}]) assert.throws(()=>listingFromBlob(role,{...answer,...change}),/identity changed|Invalid URL/,JSON.stringify(change));
+  for(const change of [{url:'https://job-boards.greenhouse.io/datadog/jobs/8139191'},{url:'https://job-boards.greenhouse.io/other/jobs/8139190'},{url:'http://job-boards.greenhouse.io/datadog/jobs/8139190'},{url:'https://user:secret@job-boards.greenhouse.io/datadog/jobs/8139190'},{url:'https://job-boards.greenhouse.io.evil.example/datadog/jobs/8139190'},{url:'https://evil.example/datadog/jobs/8139190'},{sourceUrl:'https://boards-api.greenhouse.io/v1/boards/other/jobs/8139190'},{sourceUrl:'https://boards-api.greenhouse.io/v1/boards/datadog/jobs/8139191'}]) assert.throws(()=>listingFromBlob({...role,...change},answer),/identity changed/,JSON.stringify(change));
+});
