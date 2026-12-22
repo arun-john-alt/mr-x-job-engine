@@ -116,11 +116,11 @@ export function decide(saved, passed, id, decision) {
 }
 
 /* Employer feeds */
-// 'read' is a feed read to the end; 'waiting' was not attempted this scan (neither read nor failed); anything else failed.
+// 'read' is a feed read to the end; 'waiting' is queued and not attempted yet (neither read nor failed); anything else failed.
 export function sourceState(status) {
   const text = String(status || '');
   if (text === 'Complete' || text === 'Search complete') return 'read';
-  if (/^(Queued|Deferred)\b/.test(text)) return 'waiting';
+  if (/^Queued\b/.test(text)) return 'waiting';
   return 'failed';
 }
 
@@ -208,14 +208,15 @@ export function untrack(tracker, id) {
   return next;
 }
 
-// Brings the records in line with the saved ids and the fresh data: ids saved before records existed gain one,
-// listed roles refresh their snapshot and last-seen time, and a record whose role is no longer saved goes.
+// Brings the records in line with the saved ids and the data: ids saved before records existed gain one from any
+// role still in the data (fresh or not), listed roles refresh their snapshot and last-seen time, and a record whose
+// role is no longer saved goes.
 export function syncTracker(tracker, saved, jobs, now = new Date()) {
   const next = {};
-  const listed = new Map(jobs.filter(job => isFresh(job, now)).map(job => [job.id, job]));
+  const known = new Map(jobs.map(job => [job.id, job]));
   for (const id of Object.keys(saved)) {
-    const job = listed.get(id);
-    if (job) next[id] = track(tracker, job, now)[id];
+    const job = known.get(id);
+    if (job && (isFresh(job, now) || !tracker[id])) next[id] = track(tracker, job, now)[id];
     else if (tracker[id]) next[id] = tracker[id];
   }
   return next;

@@ -462,8 +462,12 @@ function openFile(id, record = true) {
   }
   const source = !opening ? null : deck.open ? deck.querySelector('.card .logo') : document.querySelector(`#role-${CSS.escape(id)} .logo`);
   fileId = id; fileJob = job;
+  // The toast may be sitting inside this dialog from an earlier decision; rewriting the dialog must not take it along.
+  const note = $('#toast');
+  if (file.contains(note)) document.body.append(note);
   file.innerHTML = fileContent(job);
   if (!file.open) file.showModal();
+  if (note.classList.contains('visible')) file.append(note);
   if (opening) {carry(source, file.querySelector('.file-head .logo')); countUp(file.querySelector('.file-fit .score'));}
   fillBars(file);
   file.querySelector('.file-body').scrollTop = 0;
@@ -482,6 +486,7 @@ function afterFileClose() {
   if (fileId === null) return;
   const id = fileId;
   fileId = null; fileJob = null;
+  if (file.contains($('#toast'))) (deck.open ? deck : document.body).append($('#toast'));
   leave('role');
   if (deck.open) {renderDeck(); return;}
   if (LIST_VIEWS.includes(view)) renderJobs();
@@ -618,6 +623,8 @@ function applyRoute() {
   const state = history.state, parsed = parseRoute(location.hash);
   if (!research || (!state?.view && !parsed)) return;
   const want = state?.view ? state : parsed.role ? {view, role:parsed.role} : parsed;
+  // A typed address arrives without a state; give it one, marked as having nothing of ours beneath it.
+  if (!state?.view) try {history.replaceState(want, '');} catch {}
   follow(() => {
     if (file.open && want.role !== fileId) closeFile();
     if (deck.open && !want.deck) closeDeck();

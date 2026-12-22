@@ -108,11 +108,11 @@ import {sourceState, ago, readSnapshot, writeSnapshot, STATUSES, loadTracker, tr
 const memory = (initial = {}) => {const data = new Map(Object.entries(initial)); return {getItem:key => data.has(key) ? data.get(key) : null, setItem:(key, value) => {data.set(key, String(value));}, removeItem:key => {data.delete(key);}};};
 const listedRole = {...role, url:'https://jobs.ashbyhq.com/employer/1', lane:'primary'};
 
-test('only a feed read to the end counts as read; queued and deferred are neither read nor failed',()=>{
+test('only a feed read to the end counts as read; a queued feed is neither read nor failed',()=>{
   assert.equal(sourceState('Complete'),'read');
   assert.equal(sourceState('Search complete'),'read');
   assert.equal(sourceState('Queued; not read yet'),'waiting');
-  assert.equal(sourceState('Deferred to the next scan; absence is not closure'),'waiting');
+  assert.equal(sourceState('Deferred to the next scan; absence is not closure'),'failed');
   assert.equal(sourceState('Rate limited; absence is not closure'),'failed');
   assert.equal(sourceState('Partial career search; absence is not closure'),'failed');
   assert.equal(sourceState('HTTP 500'),'failed');
@@ -161,6 +161,12 @@ test('existing saved ids gain records and a role that leaves the feed stays on t
   assert.deepEqual(unlisted(kept,[],now).map(item => item.id),['a']);
   assert.deepEqual(unlisted(kept,[listedRole],now),[]);
   assert.deepEqual(syncTracker(kept,{},[listedRole],now),{});
+  // Saved before records existed and already past 48 hours: it still gains a record, and lands under "No longer listed".
+  const stale = syncTracker({},{a:true},[listedRole],later);
+  assert.equal(stale.a.snapshot.title,listedRole.title);
+  assert.deepEqual(unlisted(stale,[listedRole],later).map(item => item.id),['a']);
+  // A stale copy never overwrites what an existing record remembers.
+  assert.equal(syncTracker(kept,{a:true},[{...listedRole,title:'Changed'}],later).a.snapshot.title,listedRole.title);
 });
 test('tracker records from storage are validated, and a damaged one is dropped',()=>{
   const stored = {good:{savedAt:now.toISOString(),status:'Offer',note:'x',lastSeenAt:'bad',snapshot:{title:'T',company:'C',location:'L',url:'javascript:alert(1)',fit:'61',lane:'elsewhere'}},bad:{status:'Saved'},worse:'text'};
