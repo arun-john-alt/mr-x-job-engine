@@ -7,7 +7,10 @@ from scripts.engine import eligible, assess, reconcile, is_fresh, international_
 from scripts.build import validate
 from scripts.watchdog import decide
 
-PROFILE = json.loads((Path(__file__).resolve().parents[1] / 'config/profile.json').read_text())
+CURRENT = json.loads((Path(__file__).resolve().parents[1] / 'config/profile.json').read_text())
+# The rule tests run against the manager-only profile they were written for; the contributor tests use the current one.
+PROFILE = dict(CURRENT, includeIndividualContributors=False, experienceYears=7, profileAsOf='2026-06', unconfirmedTools=CURRENT['unconfirmedTools'] + ['sql', 'python'],
+               tools={name: terms for name, terms in CURRENT['tools'].items() if name not in ('SQL and BigQuery', 'Search Console', 'AI tools and agents', 'Python (AI-assisted)', 'Spreadsheet modelling', 'GitHub')})
 NOW = dt.datetime(2026, 12, 7, 10, tzinfo=dt.timezone.utc)
 
 
@@ -305,6 +308,31 @@ class ReadingTheDescriptionTests(unittest.TestCase):
         self.assertFalse(marketing_work('Growth Manager', 'Own expansion revenue with the product team. Marketing is a partner team. Marketing reviews prompts.'))
         agency = 'We are a marketing group. Our marketing platform leads. Marketing matters. ' * 2 + 'Own business development, new business pitches, RFP responses, consultative selling and revenue targets.'
         self.assertFalse(marketing_work('Vice President, Growth, India', agency))
+
+
+class ContributorTests(unittest.TestCase):
+    def test_senior_individual_contributor_roles_are_listed_when_the_user_is_open_to_them(self):
+        from scripts.engine import contributor_title, contributor_level
+        for title in ['Senior Growth Marketer', 'Performance Marketing Specialist', 'SEO Specialist', 'Growth Strategist (Retention)', 'Staff Product Marketer']:
+            self.assertTrue(contributor_title(title), title)
+            self.assertTrue(eligible(title, 'Bengaluru, India', description(), CURRENT), title)
+            self.assertFalse(eligible(title, 'Bengaluru, India', description(), PROFILE), title)
+        for title in ['Assistant Manager - Performance Marketing', 'Marketing Executive', 'Marketing Associate', 'Marketing Intern', 'Marketing Designer', 'Senior Marketing Analyst', 'Talent Acquisition Specialist', 'Growth Marketing Manager']:
+            self.assertFalse(contributor_title(title), title)
+        self.assertTrue(contributor_level('Performance Marketing Specialist', 5))
+        self.assertTrue(contributor_level('Senior Growth Marketer', 0))
+        self.assertFalse(contributor_level('Performance Marketing Specialist', 2))
+        self.assertFalse(contributor_level('Performance Marketing Specialist', 0))
+        self.assertFalse(contributor_level('Senior Marketing Executive', 2))
+
+    def test_a_contributor_role_is_scored_with_its_own_caution_and_whole_points(self):
+        fit = assess(dict(description=description('5+ years in performance marketing.'), title='Performance Marketing Specialist', location='Bengaluru'), CURRENT)
+        self.assertIn('Individual-contributor title, below manager level', fit['gaps'])
+        self.assertTrue(all(isinstance(category['points'], int) for category in fit['categories']))
+        self.assertEqual(sum(category['points'] for category in fit['categories']), fit['total'])
+        self.assertIsNone(assess(dict(description=description('1-2 years of experience.'), title='Performance Marketing Specialist', location='Bengaluru'), CURRENT))
+        eight = assess(dict(description=description('8+ years in growth marketing.'), title='Growth Marketing Manager', location='Bengaluru'), CURRENT)
+        self.assertTrue(all(isinstance(category['points'], int) for category in eight['categories']))
 
 
 class RecoveryTests(unittest.TestCase):

@@ -2,7 +2,7 @@
 
 Use only the alias `mr.x` for the candidate in code, public output, filenames and commits. Never copy the source CV, contact details, personal links, education history or identifying employment history into this repository. Detailed evidence stays in the separate local private workspace. Never put paid-search credentials or private candidate facts in browser code.
 
-The documented profile supports seven years through June 2026, when the user confirmed a manager-equivalent promotion. Keep the internal title and identifying employment details private. Do not invent later experience. Salary target is unset. The user confirmed Chennai, Bengaluru and fully remote India. Unknown pay is not rejection. Employer errors, blocked robots, missing feed entries and failed requests are not proof of vacancy closure.
+The user confirmed in December 2026: seven and a half years of experience, a manager-equivalent promotion in June 2026, AI-assisted building and analysis skills, and openness to senior individual-contributor roles. Keep the internal title and identifying employment details private. Do not invent later experience. Salary target is unset. The user confirmed Chennai, Bengaluru and fully remote India. Unknown pay is not rejection. Employer errors, blocked robots, missing feed entries and failed requests are not proof of vacancy closure.
 
 Match only complete employer descriptions with exact application evidence. Keep actual tool gaps and original source timestamps. Hide confirmations older than 48 hours. Never imply the heuristic percentage is an ATS score or interview probability. Do not apply, send messages or upload resumes.
 

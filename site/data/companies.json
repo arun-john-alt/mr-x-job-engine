@@ -4995,6 +4995,721 @@
         }
       ],
       "reviewedAt": "2026-12-22"
+    },
+    "Arrive": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Arrive is the parking and urban-mobility technology group formerly called EasyPark Group, whose brands include EasyPark, Flowbird, RingGo, ParkMobile and Parkopedia; its job board describes it this way and lists a Bengaluru role. It took the Arrive name in June 2025 (Parking Today reports the name rights came from the US firm Flash), so this profile is not about Flash or Arrive Logistics.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Arrive job board (Ashby)",
+              "url": "https://jobs.ashbyhq.com/arrive"
+            },
+            {
+              "label": "Parking Network, Arrive expands into New Zealand (Arrive release), 18 December 2026",
+              "url": "https://www.parking.net/parking-news/arrive/expands-into-new-zealand"
+            },
+            {
+              "label": "Arrive press release on the EasyPark Group rebrand (PR Newswire), 12 June 2025",
+              "url": "https://www.prnewswire.com/news-releases/easypark-group-unifies-under-arrive-to-build-the-worlds-leading-global-mobility-platform-302480387.html"
+            },
+            {
+              "label": "Parking Today on EasyPark Group becoming Arrive",
+              "url": "https://parkingtoday.com/suppliers/parking-giant-easypark-becomes-arrive-after-acquiring-rights-from-flash/"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Arrive is privately held and no company-published revenue figure was found. Third-party estimates seen in this review conflict widely and are not used.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "When the group closed its Flowbird acquisition in January 2025 it named Vitruvian Partners, Verdane and Searchlight Capital Partners as the investment firms that would own the combined company; terms were not disclosed. The same three investors were named as supporting the Passport acquisition completed on 1 October 2026, also with no price disclosed.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Arrive (then EasyPark Group) release on closing the Flowbird acquisition, 15 January 2025",
+              "url": "https://news.cision.com/arrive/r/easypark-group-closes-acquisition-of-flowbird-group-to-become-a-leading-global-mobility-platform-pro,c4091707"
+            },
+            {
+              "label": "Arrive release on completing the Passport acquisition (Passport site), 1 October 2026",
+              "url": "https://www.passportinc.com/blog/arrive-completes-acquisition-of-passport-delivering-the-city-os-needed-for-autonomous-mobility/"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "Arrive says it is present in more than 20,000 cities across 90 countries, and it completed the purchase of Passport, a platform it says is used by more than 800 North American cities and parking operators, in October 2026. In August 2026 it opened a 20,000 sq ft innovation centre in Bengaluru that it expects to reach a few hundred employees by early 2027.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "Arrive release on completing the Passport acquisition (Passport site), 1 October 2026",
+              "url": "https://www.passportinc.com/blog/arrive-completes-acquisition-of-passport-delivering-the-city-os-needed-for-autonomous-mobility/"
+            },
+            {
+              "label": "ANI press release on Arrive's Bengaluru innovation centre, 19 August 2026",
+              "url": "https://www.aninews.in/news/business/arrive-expands-global-footprint-with-new-innovation-center-in-bengaluru-india20260819165929/"
+            },
+            {
+              "label": "CRN Asia on Arrive's Bengaluru innovation centre",
+              "url": "https://www.crnasia.com/india/news/2026/arrive-builds-bengaluru-engineering-and-ai-hub-with-new-innovation-centre"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor lists the company as EasyPark Group, covering the whole group and not Bengaluru specifically, at about 3.9 out of 5 from roughly 130 reviews (a search-result snapshot; another showed 3.8 from about 107). Reviewers praise colleagues and work-life balance; recurring concerns are pay and frequent reorganisation after acquisitions.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor EasyPark Group reviews",
+              "url": "https://www.glassdoor.com/Reviews/EasyPark-Group-Reviews-E1821677.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review, including a search for reports through December 2026. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-12-18",
+          "text": "Arrive said it won its first major municipal contract in New Zealand, with Tasman District Council, bringing the EasyPark app and paystations to that market.",
+          "source": "Parking Network (Arrive release)",
+          "url": "https://www.parking.net/parking-news/arrive/expands-into-new-zealand"
+        },
+        {
+          "date": "2026-10-01",
+          "text": "Arrive announced it had completed its acquisition of Passport, a North American parking compliance and payment platform; financial terms were not disclosed.",
+          "source": "Arrive (release republished by Passport)",
+          "url": "https://www.passportinc.com/blog/arrive-completes-acquisition-of-passport-delivering-the-city-os-needed-for-autonomous-mobility/"
+        }
+      ],
+      "reviewedAt": "2026-12-23"
+    },
+    "Dozee": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Dozee makes a contactless remote patient monitoring and early-warning system for hospitals: sensors and AI software that track vital signs such as heart rate, respiratory rate, oxygen saturation and blood pressure. Trade press reports it holds US FDA 510(k) clearance and, since July 2025, an EU CE mark as a Class IIb medical device.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Digital Health News on Dozee's CE mark, July 2025",
+              "url": "https://www.digitalhealthnews.com/dozee-secures-ce-mark-for-remote-monitoring-tech-expands-to-over-30-countries"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "No audited or company-confirmed figure was found, and the published figures are for different years and hard to reconcile. Inc42 reported operating revenue of Rs 2.1 crore and a loss of Rs 84.4 crore for FY23, while Tracxn places the legal entity, Turtle Shell Technologies Private Limited, in a Rs 10 crore to Rs 50 crore revenue band for FY25.",
+          "status": "Conflicting reports",
+          "sources": [
+            {
+              "label": "Inc42 on Dozee layoffs, 2 September 2024",
+              "url": "https://inc42.com/buzz/dozee-lays-off-around-40-employees/"
+            },
+            {
+              "label": "Tracxn, Dozee company profile",
+              "url": "https://tracxn.com/d/companies/dozee/__b-sfuD00XlcE4T7YxCdP5f23mN9xVOiY0no1WseX1Ts"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Dozee raised Rs 71.5 crore (about US$8.3 million) in March 2025, mostly debt from Stockhausen International with a small equity investment from Temasek Trust's C3H, and Entrackr reported in 2025 that it was set to raise a further US$10 million (Rs 86 crore) of debt from Stockhausen. Data aggregators list smaller rounds in 2026, but no news report or company statement confirming them was found.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "IndiaMedToday on Dozee's Rs 71.5 crore raise, 27 March 2025",
+              "url": "https://indiamedtoday.com/dozee-raises-rs-71-5-cr-to-drive-global-expansion/"
+            },
+            {
+              "label": "Entrackr on Dozee's planned US$10 million debt raise, 2025",
+              "url": "https://entrackr.com/exclusive/exclusive-healthtech-startup-dozee-to-raise-10-mn-in-debt-9656670"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "The July 2025 CE mark allows Dozee to sell in more than 30 European Economic Area countries, and the March 2025 raise was described as funding expansion in the US, the UAE and Africa. No verified revenue or headcount growth figures were found.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Digital Health News on Dozee's CE mark, July 2025",
+              "url": "https://www.digitalhealthnews.com/dozee-secures-ce-mark-for-remote-monitoring-tech-expands-to-over-30-countries"
+            },
+            {
+              "label": "IndiaMedToday on Dozee's Rs 71.5 crore raise, 27 March 2025",
+              "url": "https://indiamedtoday.com/dozee-raises-rs-71-5-cr-to-drive-global-expansion/"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 3.9 out of 5 from roughly 70 reviews (a search-result snapshot), with about 70% recommending it. Some reviewers praise flexibility and collaboration, others criticise management and workload; pay is the lowest-rated category.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor Dozee reviews",
+              "url": "https://www.glassdoor.com/Reviews/Dozee-Reviews-E1643826.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "Inc42 reported in September 2024, citing unnamed sources, that Dozee laid off around 40 to 50 employees; Dozee told Inc42 there was no overall reduction in manpower, only a reallocation affecting a very small number of staff. No newer layoff report was found in a search through December 2026.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "Inc42 on Dozee layoffs, 2 September 2024",
+              "url": "https://inc42.com/buzz/dozee-lays-off-around-40-employees/"
+            }
+          ]
+        }
+      ],
+      "news": [],
+      "reviewedAt": "2026-12-23"
+    },
+    "ElevenLabs": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "ElevenLabs builds AI voice and audio technology. It describes three product lines: ElevenAgents for building conversational voice agents, ElevenCreative for producing and localising audio in more than seventy languages, and ElevenAPI for developers.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "ElevenLabs blog on its Series D, 4 February 2026",
+              "url": "https://elevenlabs.io/blog/series-d"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "ElevenLabs is private and does not publish audited revenue. The company said it closed 2025 with more than US$330 million of annual recurring revenue; in late November 2026 Bloomberg reported, citing a person familiar, that the figure was about US$700 million, which the company has not confirmed.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "ElevenLabs blog on its Series D, 4 February 2026",
+              "url": "https://elevenlabs.io/blog/series-d"
+            },
+            {
+              "label": "Yahoo Finance on Bloomberg's report of ElevenLabs funding talks, November 2026",
+              "url": "https://finance.yahoo.com/technology/ai/articles/elevenlabs-targets-33b-valuation-early-203609169.html"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "The last primary round confirmed in this review was a US$500 million Series D in February 2026 led by Sequoia at an US$11 billion valuation, taking total funding to US$781 million by the company's count. A US$300 million employee share sale announced on 30 September 2026 valued it at US$22 billion; Bloomberg has since reported early talks about a round at US$33 billion, which had not closed.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "ElevenLabs blog on its Series D, 4 February 2026",
+              "url": "https://elevenlabs.io/blog/series-d"
+            },
+            {
+              "label": "ElevenLabs blog on its employee tender offer, 30 September 2026",
+              "url": "https://elevenlabs.io/blog/tender-22bn"
+            },
+            {
+              "label": "Yahoo Finance on Bloomberg's report of ElevenLabs funding talks, November 2026",
+              "url": "https://finance.yahoo.com/technology/ai/articles/elevenlabs-targets-33b-valuation-early-203609169.html"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "In its September 2026 update the company said it had more than 800 employees and that its voice agents handle more than 15 million conversations a week, three times the February level. It said enterprise customers account for 55% of revenue.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "ElevenLabs blog on its employee tender offer, 30 September 2026",
+              "url": "https://elevenlabs.io/blog/tender-22bn"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 4.1 out of 5 from roughly 47 reviews (a search-result snapshot), with about 72% recommending it; other country pages showed 3.9 to 4.3. Reviewers praise the team, product and career growth; work-life balance is the lowest-rated category.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor ElevenLabs reviews",
+              "url": "https://www.glassdoor.com/Reviews/ElevenLabs-Reviews-E9081894.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review, including a search for reports through December 2026. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-12-10",
+          "text": "ElevenLabs launched ElevenAI, a desktop app in early access that records meetings and lets users dictate in any app.",
+          "source": "TestingCatalog",
+          "url": "https://www.testingcatalog.com/elevenlabs-launches-elevenai-for-meeting-notes-and-dictation/"
+        },
+        {
+          "date": "2026-11-25",
+          "text": "Bloomberg reported that ElevenLabs was in early talks to raise money at a US$33 billion valuation, with the process expected to start in early 2027; no deal has been announced.",
+          "source": "Yahoo Finance (citing Bloomberg)",
+          "url": "https://finance.yahoo.com/technology/ai/articles/elevenlabs-targets-33b-valuation-early-203609169.html"
+        },
+        {
+          "date": "2026-09-30",
+          "text": "ElevenLabs announced a US$300 million employee tender offer led by Wellington and T. Rowe Price that valued the company at US$22 billion.",
+          "source": "ElevenLabs (company blog)",
+          "url": "https://elevenlabs.io/blog/tender-22bn"
+        }
+      ],
+      "reviewedAt": "2026-12-23"
+    },
+    "G2": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "G2 runs an online marketplace and review platform where buyers research and compare business software, and sells listing, advertising and buyer-data products to software vendors. Since 2026 it also owns the Capterra, Software Advice and GetApp sites, which it bought from Gartner.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "G2 announcement of its unified platform, 10 November 2026",
+              "url": "https://company.g2.com/news/the-new-g2-innovation-drop"
+            },
+            {
+              "label": "Wikipedia, G2 (company)",
+              "url": "https://en.wikipedia.org/wiki/G2_(company)"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "G2 is privately held and no company-published or independently reported revenue figure was found in this review.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "The last funding round confirmed in this review, after a search for newer rounds through December 2026, was a US$157 million Series D in June 2021 at a US$1.1 billion valuation, bringing total funding to US$257 million. In January 2026 G2 agreed to buy Capterra, Software Advice and GetApp from Gartner; Wikipedia, citing later reporting, says the deal closed on 5 February 2026 for about US$110 million.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "Wikipedia, G2 (company)",
+              "url": "https://en.wikipedia.org/wiki/G2_(company)"
+            },
+            {
+              "label": "G2 Series D press release (PR Newswire), June 2021",
+              "url": "https://www.prnewswire.com/news-releases/g2-raises-157-million-in-series-d-financing-to-continue-accelerating-growth-of-the-worlds-most-trusted-software-marketplace-301317303.html"
+            },
+            {
+              "label": "G2 announcement of the agreement to acquire Capterra, Software Advice and GetApp",
+              "url": "https://company.g2.com/news/g2-acquires-capterra-software-advice-getapp"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "G2 says its combined marketplaces serve more than 200 million software buyers a year and hold more than 6 million reviews across over 2,000 categories. In November 2026 it put all four sites on one vendor platform; no revenue growth figure was found.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "G2 announcement of its unified platform, 10 November 2026",
+              "url": "https://company.g2.com/news/the-new-g2-innovation-drop"
+            },
+            {
+              "label": "G2 research press release (PR Newswire), 17 December 2026",
+              "url": "https://www.prnewswire.com/news-releases/new-g2-research-one-in-three-software-leaders-expects-agent-enabled-offerings-to-make-up-at-least-half-of-new-sales-by-end-of-2027-302970892.html"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 3.7 out of 5 from roughly 390 reviews (a search-result snapshot), with about 66% recommending it; other snapshots showed 3.6. Aggregate themes were not captured in this review.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor G2 reviews",
+              "url": "https://www.glassdoor.com/Reviews/G2-Reviews-E887582.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "Chicago Business Journal reported that G2 laid off 17 employees in July 2020 as it cut costs during the pandemic. No layoff report from a named news outlet or the company was found after that in a search through December 2026; this does not establish that none occurred.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "Chicago Business Journal on G2 layoffs, 9 July 2020",
+              "url": "https://www.bizjournals.com/chicago/inno/stories/news/2020/07/09/layoffs-at-g2-as-the-tech-company-cuts-costs.html"
+            }
+          ]
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-12-17",
+          "text": "G2 published research based on interviews with more than 200 B2B software leaders, finding one in three expects AI-agent offerings to make up at least half of new sales by the end of 2027.",
+          "source": "G2 (press release via PR Newswire)",
+          "url": "https://www.prnewswire.com/news-releases/new-g2-research-one-in-three-software-leaders-expects-agent-enabled-offerings-to-make-up-at-least-half-of-new-sales-by-end-of-2027-302970892.html"
+        },
+        {
+          "date": "2026-11-10",
+          "text": "G2 combined G2, Capterra, Software Advice and GetApp into one platform so software vendors can manage listings, campaigns and leads from a single login.",
+          "source": "G2 (company announcement)",
+          "url": "https://company.g2.com/news/the-new-g2-innovation-drop"
+        }
+      ],
+      "reviewedAt": "2026-12-23"
+    },
+    "Rolling Arrays": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Rolling Arrays is a Singapore-headquartered HR technology consultancy founded in 2009. It implements and supports SAP SuccessFactors and Workday, offers Qualtrics services, and sells its own SuccessFactors add-ons such as Reimburse, ePFile and ReeCap.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Rolling Arrays, About us",
+              "url": "https://rollingarrays.com/about-us/"
+            },
+            {
+              "label": "Rolling Arrays press release (EIN Presswire), 9 December 2025",
+              "url": "https://www.einpresswire.com/article/873430192/rolling-arrays-marks-16-years-of-hr-transformation-and-continued-global-expansion"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Rolling Arrays is privately held and no company-published or independently reported revenue figure was found in this review.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "Rolling Arrays announced on 27 November 2024 that Skyform, a platform backed by SeaTown Private Capital Master Fund, had acquired a controlling stake in it; the value was not disclosed. A later company release describes SeaTown as part of Temasek's asset management platform, and no separate venture funding round was found.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Rolling Arrays announcement on Skyform, 27 November 2024",
+              "url": "https://rollingarrays.com/news/rolling-arrays-joins-forces-with-skyform-to-lead-hrm-transformation-across-apac/"
+            },
+            {
+              "label": "Rolling Arrays press release (EIN Presswire), 9 December 2025",
+              "url": "https://www.einpresswire.com/article/873430192/rolling-arrays-marks-16-years-of-hr-transformation-and-continued-global-expansion"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "The company says it has served more than 150 clients across Asia on more than 200 HR transformation projects, and lists offices in India, Australia, Singapore, Hong Kong, Malaysia and the UAE. It joined the Workday partner programme in 2025; no revenue or headcount growth figures were verified.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "Rolling Arrays, About us",
+              "url": "https://rollingarrays.com/about-us/"
+            },
+            {
+              "label": "Workday newsroom, Rolling Arrays joins the Workday Partner Program",
+              "url": "https://en-sg.newsroom.workday.com/rolling-arrays-joins-the-workday-partner-program"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 4.2 out of 5 from roughly 190 reviews across all countries (a search-result snapshot); a Mumbai-only page showed about 4.1 from 22 reviews. Learning and career opportunities rate highest; work-life balance and management rate lower.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor Rolling Arrays reviews",
+              "url": "https://www.glassdoor.co.in/Reviews/Rolling-Arrays-Reviews-E1338098.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review, including a search for reports through December 2026. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [],
+      "reviewedAt": "2026-12-23"
+    },
+    "Skillz": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Skillz runs a mobile games platform where players compete in paid-entry skill-based tournaments. Its listed parent changed its name from Skillz Inc. to Firy Inc. in June 2026 and now trades on the NYSE as FIRY instead of SKLZ; Firy is a holding company for Skillz, the advertising business RZR and Beamable.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Firy Inc. Form 8-K on the name change, June 2026 (SEC)",
+              "url": "https://www.sec.gov/Archives/edgar/data/0001801661/000180166126000063/sklz-20260618.htm"
+            },
+            {
+              "label": "Firy Inc. press release on the Papaya court order, 2 November 2026",
+              "url": "https://investors.skillz.com/news/news-details/2026/U-S--Federal-Court-Orders-Papaya-to-Stop-Moving-Assets-Outside-the-United-States/default.aspx"
+            },
+            {
+              "label": "Firy Inc. third-quarter 2026 results release (SEC filing), 16 November 2026",
+              "url": "https://www.sec.gov/Archives/edgar/data/0001801661/000180166126000128/q326firyex991-earningsrele.htm"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Firy reported third-quarter 2026 revenue of US$31.3 million, up 14% year on year, and a net loss of US$12.5 million. These are unaudited figures for the whole group, not the Skillz games business alone.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Firy Inc. third-quarter 2026 results release (SEC filing), 16 November 2026",
+              "url": "https://www.sec.gov/Archives/edgar/data/0001801661/000180166126000128/q326firyex991-earningsrele.htm"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "The parent is publicly listed on the New York Stock Exchange, now as Firy Inc. (FIRY). It reported US$71.0 million of cash and cash equivalents at 30 September 2026; no new equity raise in 2026 was found.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Firy Inc. third-quarter 2026 results release (SEC filing), 16 November 2026",
+              "url": "https://www.sec.gov/Archives/edgar/data/0001801661/000180166126000128/q326firyex991-earningsrele.htm"
+            },
+            {
+              "label": "Firy Inc. Form 8-K on the name change, June 2026 (SEC)",
+              "url": "https://www.sec.gov/Archives/edgar/data/0001801661/000180166126000063/sklz-20260618.htm"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "Paying monthly active users fell to about 109,000 in the third quarter of 2026 from about 155,000 a year earlier, while group revenue rose 14%. Firy says it expects modest positive operating cash flow in 2027, and in its November 2026 releases it described a roughly US$730 million court judgment owed to Skillz by Papaya Gaming, which is in insolvency proceedings.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Firy Inc. third-quarter 2026 results release (SEC filing), 16 November 2026",
+              "url": "https://www.sec.gov/Archives/edgar/data/0001801661/000180166126000128/q326firyex991-earningsrele.htm"
+            },
+            {
+              "label": "Firy Inc. press release on the Papaya court order, 2 November 2026",
+              "url": "https://investors.skillz.com/news/news-details/2026/U-S--Federal-Court-Orders-Papaya-to-Stop-Moving-Assets-Outside-the-United-States/default.aspx"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor's main Skillz page shows about 3.0 out of 5 from roughly 345 reviews (a search-result snapshot), with about 48% recommending it. Pay and benefits rate highest and culture lowest; Glassdoor also carries a second, much smaller Skillz listing, so the figure is approximate.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor Skillz overview",
+              "url": "https://www.glassdoor.com/Overview/Working-at-Skillz-EI_IE784567.11,17.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "TechCrunch reported in May 2022 that Skillz laid off 70 employees, about 10% of staff, and the company's second-quarter 2022 results described a restructuring that eliminated about 10% of its employee base. No newer layoff report from a named outlet or the company was found in a search through December 2026.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "TechCrunch on tech layoffs including Skillz, 20 May 2022",
+              "url": "https://techcrunch.com/2022/05/20/startup-tech-layoff-may-week-3/"
+            },
+            {
+              "label": "Skillz second-quarter 2022 results (Business Wire), 3 August 2022",
+              "url": "https://www.businesswire.com/news/home/20220803005362/en/Skillz-Announces-Q2-2022-Results"
+            }
+          ]
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-11-16",
+          "text": "Firy Inc., the renamed parent of Skillz, reported third-quarter 2026 revenue of US$31.3 million, up 14% year on year, and a net loss of US$12.5 million.",
+          "source": "Firy Inc. (results release filed with the SEC)",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001801661/000180166126000128/q326firyex991-earningsrele.htm"
+        },
+        {
+          "date": "2026-11-02",
+          "text": "Firy said a US bankruptcy court in Delaware barred Papaya Gaming from moving money out of its US bank accounts, with limited exceptions, while Papaya owes Skillz about US$730 million under a court judgment.",
+          "source": "Firy Inc. (press release)",
+          "url": "https://investors.skillz.com/news/news-details/2026/U-S--Federal-Court-Orders-Papaya-to-Stop-Moving-Assets-Outside-the-United-States/default.aspx"
+        }
+      ],
+      "reviewedAt": "2026-12-23"
+    },
+    "Smartsheet": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Smartsheet sells a cloud work-management platform that teams use to plan, track and automate projects and processes; it also owns the brand-asset product Brandfolder. In December 2026 it said IDC named it a Leader in team collaboration applications.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Smartsheet press release on the IDC MarketScape (Business Wire), 10 December 2026",
+              "url": "https://www.businesswire.com/news/home/20261210788951/en/Smartsheet-Named-a-Leader-in-the-IDC-MarketScape-Worldwide-Team-Collaboration-Applications-2026-2027"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Smartsheet has not published results since it was taken private in January 2025. Its last confirmed figures here are from when it was listed: it announced passing US$1 billion of annualized recurring revenue in January 2024 and its fiscal 2024 annual report put annualized recurring revenue at US$1.031 billion; newer third-party estimates were not verified.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "Smartsheet announcement of US$1 billion annualized recurring revenue, January 2024",
+              "url": "https://www.smartsheet.com/content-center/news/smartsheet-reaches-1-billion-annualized-recurring-revenue"
+            },
+            {
+              "label": "Smartsheet fiscal 2024 annual report to shareholders (SEC)",
+              "url": "https://www.sec.gov/Archives/edgar/data/1366561/000136656124000096/smar2024ars.pdf"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Smartsheet is privately owned: funds managed by Blackstone and Vista Equity Partners completed their acquisition on 22 January 2025 in an all-cash deal valued at about US$8.4 billion, or US$56.50 a share. Its shares no longer trade on the New York Stock Exchange.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Vista Equity Partners, Blackstone and Vista complete acquisition of Smartsheet, 22 January 2025",
+              "url": "https://www.vistaequitypartners.com/news/blackstone-and-vista-equity-partners-complete-acquisition-of-smartsheet/"
+            },
+            {
+              "label": "Completion press release (Nasdaq), 22 January 2025",
+              "url": "https://www.nasdaq.com/press-release/blackstone-and-vista-equity-partners-complete-acquisition-smartsheet-2025-01-22"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "No current revenue, customer or headcount growth figures were found, because the company no longer reports results publicly. Recent company announcements seen in this review cover product launches and an analyst recognition, not growth numbers.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 3.1 out of 5 from roughly 1,340 reviews (a search-result snapshot), with about 40% recommending it, and says the rating fell over the past 12 months. Work-life balance rates highest and senior management lowest.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor Smartsheet reviews",
+              "url": "https://www.glassdoor.com/Reviews/Smartsheet-Reviews-E438753.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "Press reports of job cuts in 2025 and 2026 could not be opened and read in full, so nothing is stated here.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-12-10",
+          "text": "Smartsheet said it was named a Leader in the IDC MarketScape for worldwide team collaboration applications for 2026-2027.",
+          "source": "Smartsheet (press release via Business Wire)",
+          "url": "https://www.businesswire.com/news/home/20261210788951/en/Smartsheet-Named-a-Leader-in-the-IDC-MarketScape-Worldwide-Team-Collaboration-Applications-2026-2027"
+        }
+      ],
+      "reviewedAt": "2026-12-23"
+    },
+    "SpotDraft": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "SpotDraft sells contract lifecycle management software that in-house legal teams use to draft, review, approve and track contracts, with AI review features including one that runs on the user's own laptop. TechCrunch reports most of its staff are in Bengaluru.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "TechCrunch on SpotDraft's Series B extension, 26 January 2026",
+              "url": "https://techcrunch.com/2026/01/26/qualcomm-backs-spotdraft-to-scale-on-device-contract-ai-with-valuation-doubling-toward-400m/"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Entrackr reported that revenue rose to Rs 121.02 crore in FY25 from Rs 59.58 crore in FY24, while losses widened to Rs 121.43 crore from Rs 68.36 crore. These figures were not checked against the company's filings in this review.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Entrackr on SpotDraft's Series B extension, 27 January 2026",
+              "url": "https://entrackr.com/news/legal-tech-startup-spotdraft-raises-8-mn-in-series-b-extension-11032844"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "The last round confirmed in this review was a US$8 million Series B extension from Qualcomm Ventures in January 2026, which the company told TechCrunch valued it at about US$380 million. It followed a US$54 million Series B in February 2025; TechCrunch puts total funding at US$92 million.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "TechCrunch on SpotDraft's Series B extension, 26 January 2026",
+              "url": "https://techcrunch.com/2026/01/26/qualcomm-backs-spotdraft-to-scale-on-device-contract-ai-with-valuation-doubling-toward-400m/"
+            },
+            {
+              "label": "Entrackr on SpotDraft's Series B extension, 27 January 2026",
+              "url": "https://entrackr.com/news/legal-tech-startup-spotdraft-raises-8-mn-in-series-b-extension-11032844"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "In January 2026 the company said it had more than 700 customers, up from about 400 in February 2025, and more than 300 employees. It said it expected revenue to grow 100% in 2026 but gave no revenue figures.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "TechCrunch on SpotDraft's Series B extension, 26 January 2026",
+              "url": "https://techcrunch.com/2026/01/26/qualcomm-backs-spotdraft-to-scale-on-device-contract-ai-with-valuation-doubling-toward-400m/"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 4.3 out of 5 from roughly 107 reviews (a search-result snapshot; another showed 4.4 from 92), and a Bangalore-only page showed about 4.0 from 68 reviews. Culture rates highest and pay lowest.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor SpotDraft reviews",
+              "url": "https://www.glassdoor.co.uk/Reviews/SpotDraft-Reviews-E3382979.htm"
+            },
+            {
+              "label": "Glassdoor SpotDraft reviews in Bangalore",
+              "url": "https://www.glassdoor.com/Reviews/SpotDraft-Bangalore-Reviews-EI_IE3382979.0,9_IL.10,19_IM1091.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review, including a search for reports through December 2026. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-12-21",
+          "text": "In an interview, SpotDraft's chief technology officer Madhav Bhagat described plans for AI agents to handle routine contract work in 2027 while people keep control of legal judgment.",
+          "source": "Analytics Insight",
+          "url": "https://www.analyticsinsight.net/interview/spotdrafts-ai-vision-for-2027-building-self-managing-legal-technology-with-human-oversight"
+        }
+      ],
+      "reviewedAt": "2026-12-23"
     }
   },
   "careerChecks": [

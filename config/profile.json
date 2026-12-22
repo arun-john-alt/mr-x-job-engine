@@ -1,7 +1,7 @@
 {
   "name": "mr.x",
-  "profileAsOf": "2026-06",
-  "experienceYears": 7,
+  "profileAsOf": "2026-12",
+  "experienceYears": 7.5,
   "roleFocus": [
     "Digital Marketing Manager",
     "Growth Marketing Manager",
@@ -111,6 +111,37 @@
       "zoho analytics",
       "looker studio",
       "google data studio"
+    ],
+    "SQL and BigQuery": [
+      "sql",
+      "bigquery",
+      "big query"
+    ],
+    "Search Console": [
+      "google search console",
+      "search console"
+    ],
+    "AI tools and agents": [
+      "ai tools",
+      "ai workflows",
+      "prompt engineering",
+      "prompting",
+      "claude",
+      "chatgpt",
+      "ai automation",
+      "using ai"
+    ],
+    "Python (AI-assisted)": [
+      "python"
+    ],
+    "Spreadsheet modelling": [
+      "excel",
+      "google sheets",
+      "zoho sheet",
+      "spreadsheets"
+    ],
+    "GitHub": [
+      "github"
     ]
   },
   "unconfirmedTools": [
@@ -120,8 +151,6 @@
     "ga4",
     "google analytics 4",
     "google tag manager",
-    "sql",
-    "python",
     "amplitude",
     "mixpanel",
     "braze",
@@ -132,9 +161,10 @@
     "consumer saas",
     "genai saas"
   ],
-  "disclosure": "CV-supported skills, with a user-confirmed manager-equivalent promotion in June 2026. Seven years are documented through June 2026; later experience and compensation remain unconfirmed. Match percentages are evidence heuristics, not hiring probabilities.",
+  "disclosure": "Skills from the CV plus what the user confirmed in December 2026: seven and a half years of experience, manager-equivalent scope, AI-assisted building and analysis, and openness to senior individual-contributor roles. Match percentages are evidence heuristics, not hiring probabilities.",
   "leadershipLevel": "Manager-level, confirmed by the user",
-  "minimumRoleLevel": "Manager",
+  "minimumRoleLevel": "Manager, or a senior individual contributor",
   "marketExperience": "International markets, with the United States as the largest share; confirmed by the user",
-  "marketsConfirmed": true
+  "marketsConfirmed": true,
+  "includeIndividualContributors": true
 }

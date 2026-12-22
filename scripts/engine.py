@@ -280,8 +280,30 @@ def confirmed_role(title, role_name):
     return role_name == clean_title(title) or role_name_holds(role_name)
 
 
+SENIOR_WORD = re.compile(r'\b(?:senior|staff|principal)\b', re.I)
+CONTRIBUTOR_OUT = re.compile(r'\b(?:executive|associate|coordinator|trainee|apprentice|fellow|assistant)\b', re.I)
+
+
+def contributor_title(title):
+    """A marketing title with no level word: a specialist, strategist or marketer role. The user is open to these."""
+    if re.search(r'\bassistant\b', clean_title(title), re.I):
+        return False
+    title = level_text(clean_title(title))
+    if not ROLE.search(title) or SENIORITY.search(title) or JUNIOR.search(title) or FUTURE.search(title) or re.search(r'employer brand|talent|recruit', title, re.I):
+        return False
+    if re.search(r'\bproduct\s+(?:manager|management)\b', title, re.I) or CONTRIBUTOR_OUT.search(title) and not SENIOR_WORD.search(title):
+        return False
+    # Without a level word there is less to go on, so any other function's word keeps the title out.
+    return title_function(title) in ('marketing', 'weak') and not NOT_MARKETING.search(title)
+
+
+def contributor_level(title, minimum):
+    """An individual-contributor role counts when it is senior: by its title, or by the years the employer asks for."""
+    return minimum >= 4 or bool(SENIOR_WORD.search(level_text(clean_title(title)))) and minimum in (0, 3)
+
+
 def eligible(title, location, description, profile, role_name=None):
-    if not title_eligible(title) and not named_role(title, description) and not confirmed_role(title, role_name):
+    if not title_eligible(title) and not named_role(title, description) and not confirmed_role(title, role_name) and not (profile.get('includeIndividualContributors') and contributor_title(title)):
         return False
     local_cities = [city for city in profile['locations'] if city != 'Fully remote India']
     if any(contains(location, city) or city == 'Bengaluru' and contains(location, 'Bangalore') for city in local_cities):
@@ -563,8 +585,12 @@ def assess(posting, profile):
     # Read from the posting title or the employer-named role, never from a constructed label.
     stated_scope = role_name == clean_title(posting['title'])
     is_adjacent_level = not SENIORITY.search(level_text(role_name or clean_title(posting['title'])))
+    contributor = is_adjacent_level and not stated_scope and bool(profile.get('includeIndividualContributors')) and contributor_title(posting['title'])
+    # An individual-contributor role is listed only when it is senior, by title or by the years asked.
+    if contributor and not contributor_level(posting['title'], minimum):
+        return None
     if is_adjacent_level:
-        requirements.append('The title is below manager level; the employer states the scope extends to manager' if stated_scope else 'Analyst/associate title may be below the confirmed manager-level scope')
+        requirements.append('The title is below manager level; the employer states the scope extends to manager' if stated_scope else 'Individual-contributor title, below manager level' if contributor else 'Analyst/associate title may be below the confirmed manager-level scope')
     named_lower = LOWER_LEVEL.search(description)
     named_lower = named_lower.group(1).lower() if named_lower and not re.search(named_lower.group(1), posting['title'], re.I) else None
     if named_lower:
@@ -602,7 +628,7 @@ def assess(posting, profile):
         dict(name='Role alignment', weight=15, points=alignment, evidence=alignment_evidence),
         # A listing that names no tools at all is neutral, not a mismatch.
         dict(name='Tools and analysis', weight=15, points=max(0, min(15, len(tools) * 4) - min(6, len(missing) * 2)) if names_tools else 6, evidence=(', '.join(tools) or 'Named tools are not established by the CV') if names_tools else 'The listing names no specific tools; neutral'),
-        dict(name='Experience and scope', weight=20, points=max(3, 18 - max(0, minimum - profile['experienceYears']) * 3 - (0 if has_leadership else 3) - (5 if is_adjacent_level or named_lower else 0) - (3 if below_level else 0)), evidence=f'{profile["experienceYears"]} documented years through {profile["profileAsOf"]}; manager-equivalent scope confirmed; employer asks for: {(str(minimum) + (f" to {ceiling}" if ceiling else "+") + " years") if minimum else "not stated"}'),
+        dict(name='Experience and scope', weight=20, points=max(3, round(18 - max(0, minimum - profile['experienceYears']) * 3 - (0 if has_leadership else 3) - (3 if contributor else 5 if is_adjacent_level or named_lower else 0) - (3 if below_level else 0))), evidence=f'{profile["experienceYears"]} documented years through {profile["profileAsOf"]}; manager-equivalent scope confirmed; employer asks for: {(str(minimum) + (f" to {ceiling}" if ceiling else "+") + " years") if minimum else "not stated"}'),
         dict(name='Industry', weight=10, points=10 if industry else 3, evidence='SaaS/software context in the description' if industry else 'Product/SaaS context needs confirmation'),
         dict(name='Location', weight=10, points=8 if international else 10, evidence=posting['location']),
     ]
@@ -640,7 +666,7 @@ def scan(root=ROOT):
     previous = json.loads(path.read_text()) if path.exists() else dict(jobs=[], observations=[])
     now = dt.datetime.now(dt.timezone.utc)
     stamp = now.isoformat(timespec='seconds')
-    configuration_hash = hashlib.sha256(json.dumps([profile, boards, 'listing-qa-v25'], sort_keys=True).encode()).hexdigest()
+    configuration_hash = hashlib.sha256(json.dumps([profile, boards, 'listing-qa-v27'], sort_keys=True).encode()).hexdigest()
     last = timestamp(previous.get('checkedAt'))
     if last and previous.get('configurationHash') == configuration_hash and 0 <= (now - last).total_seconds() < 25 * 60:
         print('Employer scan cooldown: existing evidence retained.')
