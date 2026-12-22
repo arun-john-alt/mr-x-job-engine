@@ -226,12 +226,6 @@
     },
     {
       "kind": "ashby",
-      "slug": "Chapters",
-      "company": "Chapters",
-      "ownershipEvidence": "https://jobs.ashbyhq.com/Chapters/9710c7ff-7c3d-4c8c-92ae-0f52e8f60837"
-    },
-    {
-      "kind": "ashby",
       "slug": "Moxie",
       "company": "Moxie",
       "ownershipEvidence": "https://jobs.ashbyhq.com/Moxie/e5f2a2ea-0000-4af7-9258-409dddc309c5"
@@ -2601,10 +2595,10 @@
       "ownershipEvidence": "https://job-boards.greenhouse.io/nozominetworks/jobs/4738001005"
     },
     {
-      "kind": "greenhouse",
-      "slug": "ocrolusinc",
+      "kind": "ashby",
+      "slug": "ocrolus",
       "company": "Ocrolus",
-      "ownershipEvidence": "https://job-boards.greenhouse.io/ocrolusinc/jobs/6267102004"
+      "ownershipEvidence": "https://jobs.ashbyhq.com/ocrolus/3982aecf-d1ec-4932-a75a-0ec3cdd82ea7"
     },
     {
       "kind": "greenhouse",
