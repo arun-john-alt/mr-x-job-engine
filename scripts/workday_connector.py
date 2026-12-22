@@ -195,7 +195,8 @@ def read_board(board, fetcher, scan):
         return [], False, LIMITED if status == 'HTTP 429' else status or 'Career search unavailable'
     india, marketing = site_filters(first)
     if india and marketing:
-        queries = [('', {**india, **marketing}, None)]
+        # The marketing family first, then a text search, because growth roles are sometimes filed under another family.
+        queries = [('', {**india, **marketing}, None)] + [(term, india, None) for term in terms]
     elif india:
         queries = [(term, india, None) for term in terms]
     elif (first.get('total') or 0) <= 100:
@@ -205,7 +206,9 @@ def read_board(board, fetcher, scan):
     rows, seen, complete, limited = [], set(), True, False
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).date().isoformat()
     for text, applied, head in queries:
-        found, whole, status = search(fetcher, base, text, applied, head)
+        found, whole, status = search(fetcher, base, text, applied, head, pages=6 if not text or not marketing else 3)
+        # A text search is fuzzy and long; its tail past three pages is not worth the requests when the family was read in full.
+        whole = whole or bool(text and marketing and len(found) >= 60)
         if not whole:
             complete = False
             limited = limited or status == 'HTTP 429'

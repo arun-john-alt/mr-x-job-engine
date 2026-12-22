@@ -77,6 +77,10 @@ class WorkdayTests(unittest.TestCase):
                 return 'HTTP 404'
             if url.endswith('/jobs') and not payload['appliedFacets']:
                 return {'total': 900, 'jobPostings': [posting('/job/US/Engineer_R1', 'Engineer', 'US')] * 20, 'facets': FACETS}
+            if url.endswith('/jobs') and payload['searchText']:
+                # The text search inside India catches growth roles filed under another family.
+                self.assertEqual(payload['appliedFacets'], {'locationHierarchy1': ['in']})
+                return {'total': 1, 'jobPostings': [posting(path, 'Growth Marketing Manager', 'India - Bangalore')]}
             if url.endswith('/jobs'):
                 self.assertEqual(payload['appliedFacets'], {'locationHierarchy1': ['in'], 'jobFamilyGroup': ['mkt']})
                 return {'total': 3, 'jobPostings': [posting(path, 'Growth Marketing Manager', 'India - Bangalore'), posting(closed, 'Marketing Director', 'India - Bangalore'),
