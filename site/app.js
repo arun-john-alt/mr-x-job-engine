@@ -197,7 +197,7 @@ function renderMap(pool, lane) {
     const job = pool.find(item => item.id === place.id);
     const x = place.x - centre, z = place.y - centre;
     // Stronger matches stand taller as well as closer.
-    return {id:job.id, x, z, angle:Math.atan2(z, x), height:16 + Math.max(0, job.fit.total - 35) / 65 * 44, logo:logoFile(job.company), monogram:monogram(job.company),
+    return {id:job.id, company:job.company, fit:job.fit.total, x, z, angle:Math.atan2(z, x), height:16 + Math.max(0, job.fit.total - 35) / 65 * 44, logo:logoFile(job.company), monogram:monogram(job.company),
       saved:Boolean(saved[job.id]), passed:!saved[job.id] && Boolean(passed[job.id]), isNew:newRoles.has(job.id)};
   });
   const first = !mapShown.has(lane);
