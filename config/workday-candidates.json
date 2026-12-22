@@ -1,0 +1,653 @@
+{
+ "note": "Workday career sites found by web search on 2026-12-22 with India postings. Not scanned: Workday rate-limited 24 of 30 probes, so none is configured in sources.json yet. Probe each (scripts/workday_connector.py) before adding.",
+ "sites": [
+  {
+   "company": "3M",
+   "careersUrl": "https://3m.wd1.myworkdayjobs.com/Search",
+   "evidenceUrl": "https://3m.wd1.myworkdayjobs.com/Search/job/IN-Bangalore-Kar/Marketing-Manager---Home-Improvement_R01152953",
+   "note": "Marketing Manager - Home Improvement; also Product Marketer - Consumer Business and Activation Marketer, Bangalore"
+  },
+  {
+   "company": "Accenture",
+   "careersUrl": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers",
+   "evidenceUrl": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Associate-Director---Performance-Marketing_14479447",
+   "note": "Associate Director - Performance Marketing, Bangalore among listed Indian cities per search snippet"
+  },
+  {
+   "company": "Adobe",
+   "careersUrl": "https://adobe.wd5.myworkdayjobs.com/external_experienced",
+   "evidenceUrl": "https://adobe.wd5.myworkdayjobs.com/external_experienced/job/Bangalore/Product-Marketing-Specialist-Mgr_R166664/apply",
+   "note": "Product Marketing Specialist/Mgr (Senior Manager, Product Marketing), Bangalore"
+  },
+  {
+   "company": "Airbus",
+   "careersUrl": "https://ag.wd3.myworkdayjobs.com/Airbus",
+   "evidenceUrl": "https://ag.wd3.myworkdayjobs.com/en-US/Airbus/job/Senior-Communications-Manager--Airbus-in-India---South-Asia_JR10454183",
+   "note": "Bengaluru - Senior Communications Manager, Airbus in India & South Asia"
+  },
+  {
+   "company": "Alation",
+   "careersUrl": "https://alation.wd503.myworkdayjobs.com/ExternalSite",
+   "evidenceUrl": "https://alation.wd503.myworkdayjobs.com/ExternalSite/job/IND-CHENNAI/Senior-Product-Manager-II_R10000776",
+   "note": "Chennai (hybrid) - Senior Product Manager II"
+  },
+  {
+   "company": "Altera",
+   "careersUrl": "https://altera.wd1.myworkdayjobs.com/Altera",
+   "evidenceUrl": "https://altera.wd1.myworkdayjobs.com/Altera/job/Bengaluru-Karnataka-India/Senior-HR-Business-Partner---India-Leader_R03189",
+   "note": "Bengaluru - Senior HR Business Partner; Salesforce Developer (Sales & Marketing Cloud)"
+  },
+  {
+   "company": "Alteryx",
+   "careersUrl": "https://alteryx.wd5.myworkdayjobs.com/AlteryxCareers",
+   "evidenceUrl": "https://alteryx.wd5.myworkdayjobs.com/en-US/AlteryxCareers/job/Bangalore-India/Customer-Success-Manager_R11001/apply/applyManually",
+   "note": "Bangalore - Customer Success Manager"
+  },
+  {
+   "company": "Applied Materials",
+   "careersUrl": "https://amat.wd1.myworkdayjobs.com/External",
+   "evidenceUrl": "https://amat.wd1.myworkdayjobs.com/en-US/External/job/Global-Product-Marketing_R2620708",
+   "note": "Global Product Marketing, Bangalore per search snippet (city not in URL)"
+  },
+  {
+   "company": "Arctic Wolf",
+   "careersUrl": "https://arcticwolf.wd1.myworkdayjobs.com/External",
+   "evidenceUrl": "https://arcticwolf.wd1.myworkdayjobs.com/External?amp=&jobFamilyGroup=f6cfbd603ca11001ed8fdaad4f9a0000&jobFamilyGroup=f6cfbd603ca11001ed8fdbe0fca80000",
+   "note": "Bengaluru - product and engineering manager roles (seen in site listing snippet)"
+  },
+  {
+   "company": "AspenTech",
+   "careersUrl": "https://aspentech.wd5.myworkdayjobs.com/AspenTech",
+   "evidenceUrl": "https://aspentech.wd5.myworkdayjobs.com/en-US/AspenTech/job/Bengaluru-India/Customer-Success-Management-Digital-Touch-Manager_R6279/apply",
+   "note": "Bengaluru - Customer Success Management Digital Touch Manager"
+  },
+  {
+   "company": "AstraZeneca",
+   "careersUrl": "https://astrazeneca.wd3.myworkdayjobs.com/Careers",
+   "evidenceUrl": "https://astrazeneca.wd3.myworkdayjobs.com/en-US/careers/job/India---Chennai/Associate---Data-Analyst_R-246357",
+   "note": "Chennai - Associate Data Analyst; Senior Manager DevOps Platform; Director Supply Chain Process Analysis"
+  },
+  {
+   "company": "athenahealth",
+   "careersUrl": "https://athenahealth.wd1.myworkdayjobs.com/External",
+   "evidenceUrl": "https://athenahealth.wd1.myworkdayjobs.com/en-US/External/job/Chennai-India/Senior-Operations-Analyst_R14150",
+   "note": "Chennai - Senior Operations Analyst"
+  },
+  {
+   "company": "Autodesk",
+   "careersUrl": "https://autodesk.wd1.myworkdayjobs.com/Ext",
+   "evidenceUrl": "https://autodesk.wd1.myworkdayjobs.com/en-US/Ext/job/Director--Account-Based---Field-Marketing-India_26WD96563",
+   "note": "Director, Account Based & Field Marketing India (city not shown in snippet; Autodesk's India marketing roles are listed in Bangalore elsewhere)"
+  },
+  {
+   "company": "AVEVA",
+   "careersUrl": "https://aveva.wd3.myworkdayjobs.com/AVEVA_careers",
+   "evidenceUrl": "https://aveva.wd3.myworkdayjobs.com/AVEVA_careers/job/Bangalore-India/Senior-Product-Manager_R014905-1",
+   "note": "Bangalore - Senior Product Manager"
+  },
+  {
+   "company": "Bank of America (BA Continuum India)",
+   "careersUrl": "https://ghr.wd1.myworkdayjobs.com/lateral-ba_continuum",
+   "evidenceUrl": "https://ghr.wd1.myworkdayjobs.com/lateral-ba_continuum/job/Chennai-Tamil-Nadu/Manager_26021361",
+   "note": "Chennai - Manager (analytics and reporting)"
+  },
+  {
+   "company": "Barclays",
+   "careersUrl": "https://barclays.wd3.myworkdayjobs.com/External_Career_Site_Barclays",
+   "evidenceUrl": "https://barclays.wd3.myworkdayjobs.com/en-US/External_Career_Site_Barclays/job/DLF-IT-Park-Chennai/Assistant-Vice-President---Liquidity-Management---Strategy_JR-0000043444-2/apply/autofillWithResume",
+   "note": "Chennai (DLF IT Park) - AVP Liquidity Management & Strategy; KYC Senior Analyst"
+  },
+  {
+   "company": "Baxter",
+   "careersUrl": "https://baxter.wd1.myworkdayjobs.com/baxter",
+   "evidenceUrl": "https://baxter.wd1.myworkdayjobs.com/en-US/baxter/job/Bangalore-Karnataka/Sr-Eng--Cybersecurity_JR-202073-1",
+   "note": "Bangalore - Senior Engineer, Cybersecurity"
+  },
+  {
+   "company": "Bayer",
+   "careersUrl": "https://bayer.wd103.myworkdayjobs.com/Bayer_External_Career_Site",
+   "evidenceUrl": "https://bayer.wd103.myworkdayjobs.com/en-US/Bayer_External_Career_Site/job/Senior-Software-Engineer_JR10003063",
+   "note": "Bangalore - Senior Software Engineer"
+  },
+  {
+   "company": "BlackRock",
+   "careersUrl": "https://blackrock.wd1.myworkdayjobs.com/BlackRock_Professional",
+   "evidenceUrl": "https://blackrock.wd1.myworkdayjobs.com/en-US/BlackRock_Professional/job/Technology-Intern--BlackRock_R266314-1",
+   "note": "Bengaluru - Technology Intern; Fund Accounting / Aladdin Data Associate"
+  },
+  {
+   "company": "Bread Financial (India)",
+   "careersUrl": "https://alliancedata.wd5.myworkdayjobs.com/breadfinancial_India",
+   "evidenceUrl": "https://alliancedata.wd5.myworkdayjobs.com/breadfinancial_India/job/Bangalore-India/Senior---Channel-Execution--AJO-_R1013227",
+   "note": "Bangalore - Senior, Channel Execution (AJO) marketing technology"
+  },
+  {
+   "company": "BrowserStack",
+   "careersUrl": "https://browserstack.wd3.myworkdayjobs.com/External",
+   "evidenceUrl": "https://browserstack.wd3.myworkdayjobs.com/external/job/india-remote/account-manager---commercial-sales_jr103834",
+   "note": "India Remote - Account Manager, Commercial Sales"
+  },
+  {
+   "company": "Calix",
+   "careersUrl": "https://calix.wd1.myworkdayjobs.com/ExternalInternational",
+   "evidenceUrl": "https://calix.wd1.myworkdayjobs.com/en-US/ExternalInternational/job/Bangalore/Manager--Marketing-Operations_R-11947",
+   "note": "Manager, Marketing Operations, Bangalore"
+  },
+  {
+   "company": "Carelon Global Solutions India (Elevance Health)",
+   "careersUrl": "https://elevancehealth.wd1.myworkdayjobs.com/carelonglobal_in",
+   "evidenceUrl": "https://elevancehealth.wd1.myworkdayjobs.com/carelonglobal_in",
+   "note": "India-specific site surfaced for Bangalore query (individual posting and city not confirmed)"
+  },
+  {
+   "company": "Citi",
+   "careersUrl": "https://citi.wd5.myworkdayjobs.com/2",
+   "evidenceUrl": "https://citi.wd5.myworkdayjobs.com/2/job/Chennai-Tamil-Nadu-India/Trans-Srvcs-Analyst_25858172/apply",
+   "note": "Chennai - Trans Srvcs Analyst"
+  },
+  {
+   "company": "Clarivate",
+   "careersUrl": "https://clarivate.wd3.myworkdayjobs.com/Clarivate_Careers",
+   "evidenceUrl": "https://clarivate.wd3.myworkdayjobs.com/en-US/Clarivate_Careers/job/IND---Bangalore-DRG/Senior-Marketing-Operations-Analyst--Contract-_JREQ136005/apply/useMyLastApplication?pk_vid=980b87689377b1b516397696018a8830",
+   "note": "Bangalore - Senior Marketing Operations Analyst (Contract)"
+  },
+  {
+   "company": "Comcast",
+   "careersUrl": "https://comcast.wd115.myworkdayjobs.com/Comcast_Careers",
+   "evidenceUrl": "https://comcast.wd5.myworkdayjobs.com/Comcast_Careers/job/India---Chennai-Comcast-India-Engineering-Cent/Senior-Product-Manager_R418078",
+   "note": "Chennai (Comcast India Engineering Center) - Senior Product Manager. Evidence URL is on the older wd5 host; the wd115 host is the one in recent results listing Chennai engineering roles"
+  },
+  {
+   "company": "Commonwealth Bank of Australia",
+   "careersUrl": "https://cba.wd3.myworkdayjobs.com/commbank_careers",
+   "evidenceUrl": "https://cba.wd3.myworkdayjobs.com/commbank_careers/job/Bangalore---Manyata-Tech-Park-Road/Payments---Engineering-Manager_REQ266267-1/apply",
+   "note": "Bangalore (Manyata Tech Park) - Payments Engineering Manager"
+  },
+  {
+   "company": "CrowdStrike",
+   "careersUrl": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers",
+   "evidenceUrl": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/india---remote/regional-sales-manager--chennai--remote--ind-_r30339",
+   "note": "India - Remote (Chennai) - Regional Sales Manager"
+  },
+  {
+   "company": "Danaher",
+   "careersUrl": "https://danaher.wd1.myworkdayjobs.com/DanaherJobs",
+   "evidenceUrl": "https://danaher.wd1.myworkdayjobs.com/DanaherJobs/job/Bangalore-Karnataka-India/Marketing-Manager---High-Growth-Markets_R1306318",
+   "note": "Marketing Manager - High Growth Markets, Bangalore; also Leica Microsystems Marketing Lead Development Specialist"
+  },
+  {
+   "company": "Dell Technologies",
+   "careersUrl": "https://dell.wd1.myworkdayjobs.com/External",
+   "evidenceUrl": "https://dell.wd1.myworkdayjobs.com/zh-CN/External/job/Bangalore-India/Public-Cloud-Security-Engineer--Senior-Advisor-_R285577-1",
+   "note": "Bangalore - Public Cloud Security Engineer, Senior Advisor"
+  },
+  {
+   "company": "Deluxe",
+   "careersUrl": "https://deluxe.wd5.myworkdayjobs.com/USA_CAN",
+   "evidenceUrl": "https://deluxe.wd5.myworkdayjobs.com/en-US/USA_CAN/job/Software-Engineer_261153WD",
+   "note": "Chennai - Software Engineer (per result snippet; site name is USA_CAN, so India coverage should be checked)"
+  },
+  {
+   "company": "Dentsu",
+   "careersUrl": "https://dentsuaegis.wd3.myworkdayjobs.com/DAN_GLOBAL",
+   "evidenceUrl": "https://dentsuaegis.wd3.myworkdayjobs.com/DAN_GLOBAL/job/Bangalore/Senior-Manager-Integrated-Planning_R1097410",
+   "note": "Senior Manager - Integrated Planning (Carat media planning), Bangalore"
+  },
+  {
+   "company": "Deutsche Bank",
+   "careersUrl": "https://db.wd3.myworkdayjobs.com/DBWebsite",
+   "evidenceUrl": "https://db.wd3.myworkdayjobs.com/DBWebsite/2/refreshFacet/318c8bb6f553100021d223d9780d30be",
+   "note": "UNCONFIRMED posting - site listing surfaced for Bengaluru fintech query; no individual job URL seen"
+  },
+  {
+   "company": "Diageo",
+   "careersUrl": "https://diageo.wd3.myworkdayjobs.com/diageo_careers",
+   "evidenceUrl": "https://diageo.wd3.myworkdayjobs.com/en-US/diageo_careers/job/Bangalore-India/Manager---Demand-Planner_JR1127675",
+   "note": "Evidence posting is a Bangalore Manager - Demand Planner (not marketing); Diageo's Bangalore Brand Manager / Brand Management roles apply via this Workday tenant per other job boards"
+  },
+  {
+   "company": "Dow Jones / News Corp",
+   "careersUrl": "https://dowjones.wd1.myworkdayjobs.com/News_Corp_Careers",
+   "evidenceUrl": "https://dowjones.wd1.myworkdayjobs.com/News_Corp_Careers/job/Bangalore/Engineer--Security-Engineering-Automation_Job_Req_53812",
+   "note": "Bangalore - Engineer, Security Engineering Automation"
+  },
+  {
+   "company": "Edwards Lifesciences",
+   "careersUrl": "https://edwards.wd5.myworkdayjobs.com/edwardscareers",
+   "evidenceUrl": "https://edwards.wd5.myworkdayjobs.com/edwardscareers/2/refreshFacet/318c8bb6f553100021d223d9780d30be",
+   "note": "India-Remote appears as a location facet on the site; no individual India job URL seen"
+  },
+  {
+   "company": "Elsevier (RELX)",
+   "careersUrl": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs",
+   "evidenceUrl": "https://relx.wd3.myworkdayjobs.com/en-US/ElsevierJobs/job/Bengaluru/Product-manager-II_R120820",
+   "note": "Bengaluru - Product Manager II"
+  },
+  {
+   "company": "Ensono (India)",
+   "careersUrl": "https://itoinc.wd1.myworkdayjobs.com/EnsonoIN",
+   "evidenceUrl": "https://itoinc.wd1.myworkdayjobs.com/en-US/EnsonoIN/job/Senior-Mainframe-Storage-Administrator_JR007819",
+   "note": "India site, surfaced for Chennai query - Senior Mainframe Storage Administrator (city not confirmed in snippet)"
+  },
+  {
+   "company": "Equiniti",
+   "careersUrl": "https://equiniti.wd3.myworkdayjobs.com/Opportunities",
+   "evidenceUrl": "https://equiniti.wd3.myworkdayjobs.com/en-US/Opportunities/job/Bangalore/Product-Manager_R18069",
+   "note": "Bangalore - Product Manager; site also lists Chennai (Unit 2) roles"
+  },
+  {
+   "company": "F5",
+   "careersUrl": "https://ffive.wd5.myworkdayjobs.com/f5jobs",
+   "evidenceUrl": "https://ffive.wd5.myworkdayjobs.com/f5jobs/job/Bangalore/Field-Marketing-Partner_RP1035880",
+   "note": "Field Marketing Partner; also Sr Mgr, Field Marketing (RP1038632) and Marketing Operations Specialist, Bangalore"
+  },
+  {
+   "company": "Fidelity International",
+   "careersUrl": "https://fil.wd3.myworkdayjobs.com/001",
+   "evidenceUrl": "https://fil.wd3.myworkdayjobs.com/en-US/001/job/FIL-Bengaluru-Office/FTC---Associate---Workplace-Investing-Operations-1_J61859-1",
+   "note": "Bengaluru (FIL Bengaluru Office) - Associate, Workplace Investing Operations; Manager Data Analyst; marketing listings"
+  },
+  {
+   "company": "Finastra",
+   "careersUrl": "https://finastra.wd3.myworkdayjobs.com/FINC",
+   "evidenceUrl": "https://finastra.wd3.myworkdayjobs.com/FINC",
+   "note": "Bengaluru - Senior Product Manager; Product Manager, AI & Data (seen in site listing snippet)"
+  },
+  {
+   "company": "First Citizens India (SVB)",
+   "careersUrl": "https://svb.wd5.myworkdayjobs.com/firstcitizensindia",
+   "evidenceUrl": "https://svb.wd5.myworkdayjobs.com/firstcitizensindia",
+   "note": "India-specific site, surfaced for Bengaluru fintech query (individual posting not seen)"
+  },
+  {
+   "company": "Flex (Axiom)",
+   "careersUrl": "https://flextronics.wd1.myworkdayjobs.com/AXIOM_Careers",
+   "evidenceUrl": "https://flextronics.wd1.myworkdayjobs.com/AXIOM_Careers",
+   "note": "UNCONFIRMED posting - site root surfaced for Chennai query with Chennai listings; no individual job URL seen"
+  },
+  {
+   "company": "Flexera",
+   "careersUrl": "https://flexerasoftware.wd1.myworkdayjobs.com/FlexeraSoftware",
+   "evidenceUrl": "https://flexerasoftware.wd1.myworkdayjobs.com/FlexeraSoftware/job/Home-India/Senior-Product-Manager_16996",
+   "note": "Home / remote India - Senior Product Manager"
+  },
+  {
+   "company": "Fortrea",
+   "careersUrl": "https://fortrea.wd1.myworkdayjobs.com/Fortrea",
+   "evidenceUrl": "https://fortrea.wd1.myworkdayjobs.com/en-US/Fortrea/job/Bangalore/Apprentice---SEO_254878-1",
+   "note": "Bangalore - Apprentice, SEO"
+  },
+  {
+   "company": "General Motors",
+   "careersUrl": "https://generalmotors.wd5.myworkdayjobs.com/Careers_GM",
+   "evidenceUrl": "https://generalmotors.wd5.myworkdayjobs.com/Careers_GM/1/refreshFacet/318c8bb6f553100021d223d9780d30be",
+   "note": "UNCONFIRMED posting - site listing surfaced for Bengaluru, Karnataka query; no individual job URL seen"
+  },
+  {
+   "company": "Genesys",
+   "careersUrl": "https://genesys.wd1.myworkdayjobs.com/Genesys",
+   "evidenceUrl": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Sr-Partner-Marketing-Manager_JR112147",
+   "note": "Sr. Partner Marketing Manager, APAC; Bangalore (flexible) / Chennai / Hyderabad"
+  },
+  {
+   "company": "Genpact",
+   "careersUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers",
+   "evidenceUrl": "https://genpact.wd108.myworkdayjobs.com/en-US/External_Careers/job/Lead-Analyst---Process-Analytics---Consumer-and-Marketing-4D_JR10010915-1",
+   "note": "India (hybrid, city not named) - Team Lead / Delivery Manager, Marketing Analytics & Digital Marketing"
+  },
+  {
+   "company": "Gensler",
+   "careersUrl": "https://gensler.wd1.myworkdayjobs.com/genslercareers",
+   "evidenceUrl": "https://gensler.wd1.myworkdayjobs.com/en-US/genslercareers/job/Marketing-Manager_R-15600",
+   "note": "Marketing Manager, Bangalore office"
+  },
+  {
+   "company": "Global Payments (TSYS)",
+   "careersUrl": "https://tsys.wd1.myworkdayjobs.com/TSYS",
+   "evidenceUrl": "https://tsys.wd1.myworkdayjobs.com/TSYS",
+   "note": "Bengaluru - Product Proposition Manager, POS payments APAC (seen in site listing snippet)"
+  },
+  {
+   "company": "Guidehouse",
+   "careersUrl": "https://guidehouse.wd1.myworkdayjobs.com/External",
+   "evidenceUrl": "https://guidehouse.wd1.myworkdayjobs.com/External/job/IN---Chennai/Assistant-Manager---Data-Analyst_38033",
+   "note": "Chennai - Assistant Manager, Data Analyst; Quality Analyst"
+  },
+  {
+   "company": "Hewlett Packard Enterprise",
+   "careersUrl": "https://hpe.wd5.myworkdayjobs.com/WFMathpe",
+   "evidenceUrl": "https://hpe.wd5.myworkdayjobs.com/WFMathpe/job/Bangalore-Karnataka-India/Senior-Product-Marketing-Manager_1203570-1/apply",
+   "note": "Senior Product Marketing Manager, Bangalore (posting ~300 days old; same tenant also has sites Jobsathpe and ACJobSite)"
+  },
+  {
+   "company": "Hewlett Packard Enterprise",
+   "careersUrl": "https://hpe.wd5.myworkdayjobs.com/Jobsathpe",
+   "evidenceUrl": "https://hpe.wd5.myworkdayjobs.com/WFMathpe/job/Bangalore-Karnataka-India/Senior-Product-Marketing-Manager_1203570-1/apply",
+   "note": "Bangalore - Senior Product Marketing Manager; Chennai - Digital Customer Success Manager (Jobsathpe job 1217591-3). Alternate sites on same tenant: WFMathpe, ACJobSite"
+  },
+  {
+   "company": "Hitachi Energy",
+   "careersUrl": "https://hitachi.wd1.myworkdayjobs.com/hitachi",
+   "evidenceUrl": "https://hitachi.wd1.myworkdayjobs.com/en-US/hitachi/job/Product-Marketing-Manager_R0124495",
+   "note": "Product Marketing Manager (transformers), Bengaluru per search snippet"
+  },
+  {
+   "company": "HP Inc.",
+   "careersUrl": "https://hp.wd5.myworkdayjobs.com/ExternalCareerSite",
+   "evidenceUrl": "https://hp.wd5.myworkdayjobs.com/en-US/externalcareersite/job/Bengaluru-Karnataka-India/Small-Medium-Business--SMB--Analyst_3171695-1",
+   "note": "Bengaluru - Small Medium Business (SMB) Analyst"
+  },
+  {
+   "company": "Hy-Vee (HST Global)",
+   "careersUrl": "https://hyvee.wd1.myworkdayjobs.com/HSTGlobalCareers",
+   "evidenceUrl": "https://hyvee.wd1.myworkdayjobs.com/en-US/HSTGlobalCareers/job/HST-Global-Karle-Town-Centre-Bengaluru/Digital-Marketing-Coordinator_R220724",
+   "note": "Digital Marketing Coordinator, Bengaluru (junior role, not manager level)"
+  },
+  {
+   "company": "Infobip",
+   "careersUrl": "https://infobip.wd3.myworkdayjobs.com/InfobipCareers",
+   "evidenceUrl": "https://infobip.wd3.myworkdayjobs.com/en-US/InfobipCareers/job/Demand-Generation-Manager_JR104869",
+   "note": "Demand Generation Manager, Bangalore / New Delhi / Mumbai hybrid"
+  },
+  {
+   "company": "Intel",
+   "careersUrl": "https://intel.wd1.myworkdayjobs.com/External",
+   "evidenceUrl": "https://intel.wd1.myworkdayjobs.com/en-US/External/job/India-Global-Account-Sales-Manager_JR0277320",
+   "note": "Bangalore - India Global Account Sales Manager"
+  },
+  {
+   "company": "JLL",
+   "careersUrl": "https://jll.wd1.myworkdayjobs.com/jllcareers",
+   "evidenceUrl": "https://jll.wd1.myworkdayjobs.com/jllcareers/job/bengaluru-ka/senior-attack-surface-cloud-security-engineer_req493587-1/apply",
+   "note": "Bengaluru - Senior Attack Surface Cloud Security Engineer; also surfaced for Chennai and a Senior Product Marketing Manager role"
+  },
+  {
+   "company": "Kyndryl",
+   "careersUrl": "https://kyndryl.wd5.myworkdayjobs.com/KyndrylProfessionalCareers",
+   "evidenceUrl": "https://kyndryl.wd5.myworkdayjobs.com/KyndrylProfessionalCareers/job/Bangalore-Karnataka-India/Associate-Director---Marketing-Data_R-56375",
+   "note": "Associate Director - Marketing Data, Bangalore"
+  },
+  {
+   "company": "Labcorp",
+   "careersUrl": "https://labcorp.wd1.myworkdayjobs.com/External",
+   "evidenceUrl": "https://labcorp.wd1.myworkdayjobs.com/External/job/Bengaluru-India/Marketing-Automation-Campaign-Specialist_265970",
+   "note": "Bengaluru - Marketing Automation Campaign Specialist"
+  },
+  {
+   "company": "Levi Strauss & Co.",
+   "careersUrl": "https://levistraussandco.wd5.myworkdayjobs.com/External",
+   "evidenceUrl": "https://levistraussandco.wd5.myworkdayjobs.com/External/job/GCC-Office--ITC-Green-Center-Bengaluru-Karnataka-India/Product-Manager-I--Last-Mile_R-0160402",
+   "note": "Bengaluru (GCC office) - Product Manager I, Last Mile"
+  },
+  {
+   "company": "MarketStar",
+   "careersUrl": "https://wasatchproperty.wd1.myworkdayjobs.com/MarketStarCareersAPAC",
+   "evidenceUrl": "https://wasatchproperty.wd1.myworkdayjobs.com/en-US/MarketStarCareersAPAC/job/MarketStar-Bangalore-India/Associate-Director---Marketing_R20351",
+   "note": "Associate Director - Marketing, Bangalore"
+  },
+  {
+   "company": "MarketStar",
+   "careersUrl": "https://wasatchproperty.wd1.myworkdayjobs.com/MarketStarCareers",
+   "evidenceUrl": "https://wasatchproperty.wd1.myworkdayjobs.com/MarketStarCareers/11/refreshFacet/318c8bb6f553100021d223d9780d30be",
+   "note": "Bangalore roles seen in site listing snippet (sales/marketing services)"
+  },
+  {
+   "company": "Marvell",
+   "careersUrl": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers",
+   "evidenceUrl": "https://marvell.wd1.myworkdayjobs.com/en-US/MarvellCareers/job/India-Operations-Manager_2604884",
+   "note": "India - India Operations Manager (city not confirmed in snippet)"
+  },
+  {
+   "company": "Mimecast",
+   "careersUrl": "https://mimecast.wd5.myworkdayjobs.com/Mimecast-Careers",
+   "evidenceUrl": "https://mimecast.wd5.myworkdayjobs.com/Mimecast-Careers",
+   "note": "UNCONFIRMED posting - site root surfaced for Remote India / Bengaluru customer success query"
+  },
+  {
+   "company": "Movado Group",
+   "careersUrl": "https://movadogroup.wd1.myworkdayjobs.com/Careers",
+   "evidenceUrl": "https://movadogroup.wd1.myworkdayjobs.com/fr-CA/Careers/job/Brand-Manager---Movado_JR00003249",
+   "note": "Brand Manager - Movado (India), Bangalore per search snippet (closing date 18 Dec 2026, may be closed)"
+  },
+  {
+   "company": "Nissan (Renault-Nissan Alliance)",
+   "careersUrl": "https://alliance.wd3.myworkdayjobs.com/nissanjobs",
+   "evidenceUrl": "https://alliance.wd3.myworkdayjobs.com/en-US/nissanjobs?Location_Country=c4f78be1a8f14da0ab49ce1162348a5e&Location_Region_State_Province=65209da0144c4c0a888940bb289f14bc&locationCountry=c4f78be1a8f14da0ab49ce1162348a5e",
+   "note": "Chennai (NMIPL) - Product Planning, Marketing Specialist"
+  },
+  {
+   "company": "Northern Trust",
+   "careersUrl": "https://ntrs.wd1.myworkdayjobs.com/northerntrust",
+   "evidenceUrl": "https://ntrs.wd1.myworkdayjobs.com/en-US/northerntrust/job/Manager--Marketing-Operations_R156578-2",
+   "note": "Manager, Marketing Operations, Bangalore per search snippet"
+  },
+  {
+   "company": "nVent",
+   "careersUrl": "https://nvent.wd5.myworkdayjobs.com/nVent",
+   "evidenceUrl": "https://nvent.wd5.myworkdayjobs.com/de-DE/nVent/job/Bangalore-IN/Product-Marketing-Mgr_R23196-1",
+   "note": "Product Marketing Mgr (titled Product Manager), Bangalore"
+  },
+  {
+   "company": "NVIDIA",
+   "careersUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
+   "evidenceUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/0/refreshFacet/318c8bb6f553100021d223d9780d30be",
+   "note": "UNCONFIRMED posting - site listing surfaced for India remote and Chennai queries; no individual India job URL seen"
+  },
+  {
+   "company": "o9 Solutions",
+   "careersUrl": "https://o9solutions.wd5.myworkdayjobs.com/o9SolutionsExternal",
+   "evidenceUrl": "https://o9solutions.wd5.myworkdayjobs.com/en-US/o9SolutionsExternal/job/Bangalore-Karnataka-India/Associate-Customer-Success-Manager_JR102567?_sft_region=europe",
+   "note": "Bangalore - Associate Customer Success Manager"
+  },
+  {
+   "company": "OutSystems",
+   "careersUrl": "https://outsystems.wd503.myworkdayjobs.com/OutSystems",
+   "evidenceUrl": "https://outsystems.wd503.myworkdayjobs.com/en-US/OutSystems/job/Field-Marketing-Manager---India_R1714",
+   "note": "Marketing Manager - India (field marketing / demand generation), Bengaluru hybrid"
+  },
+  {
+   "company": "PayPal",
+   "careersUrl": "https://paypal.wd1.myworkdayjobs.com/jobs",
+   "evidenceUrl": "https://paypal.wd1.myworkdayjobs.com/en-US/jobs/job/Sr-Staff-Software-Engineer_R0138916-1",
+   "note": "Chennai, Tamil Nadu - Sr Staff Software Engineer"
+  },
+  {
+   "company": "Pfizer",
+   "careersUrl": "https://pfizer.wd1.myworkdayjobs.com/PfizerCareers",
+   "evidenceUrl": "https://pfizer.wd1.myworkdayjobs.com/en-US/PfizerCareers?Location_Country=c4f78be1a8f14da0ab49ce1162348a5e",
+   "note": "Chennai - Senior Manager macOS Endpoint Engineering; Manager Data Analytics & AI Engineering (India-filtered listing)"
+  },
+  {
+   "company": "Philips",
+   "careersUrl": "https://philips.wd3.myworkdayjobs.com/jobs-and-careers",
+   "evidenceUrl": "https://philips.wd3.myworkdayjobs.com/en-US/jobs-and-careers/job/Marketing-Operations---Events-Manager_594660",
+   "note": "Marketing Operations & Events Manager, Bangalore per search snippet (deadline 18 Dec 2026, may be closed)"
+  },
+  {
+   "company": "Poshmark",
+   "careersUrl": "https://poshmark.wd5.myworkdayjobs.com/Poshmark_Careers",
+   "evidenceUrl": "https://poshmark.wd5.myworkdayjobs.com/Poshmark_Careers/job/Chennai-Tamil-Nadu-India/Marketing-Associate--Email-Marketing_R-200327",
+   "note": "Chennai - Marketing Associate, Email Marketing"
+  },
+  {
+   "company": "Procore",
+   "careersUrl": "https://procore.wd12.myworkdayjobs.com/Procore_External_Careers",
+   "evidenceUrl": "https://procore.wd12.myworkdayjobs.com/en-US/Procore_External_Careers/job/Senior-Security-Engineer_R0016616",
+   "note": "Bengaluru - Senior Security Engineer"
+  },
+  {
+   "company": "Proofpoint",
+   "careersUrl": "https://proofpoint.wd5.myworkdayjobs.com/proofpointcareers",
+   "evidenceUrl": "https://proofpoint.wd5.myworkdayjobs.com/proofpointcareers/job/bengaluru-india---remote/senior-channel-account-manager_r14767",
+   "note": "Bengaluru, India - Remote - Senior Channel Account Manager"
+  },
+  {
+   "company": "PUMA",
+   "careersUrl": "https://puma.wd3.myworkdayjobs.com/Jobs_at_Puma",
+   "evidenceUrl": "https://puma.wd3.myworkdayjobs.com/Jobs_at_Puma/job/Local-Office-Bangalore/Manager-Social-Media-Marketing_R36295-1/apply",
+   "note": "Manager Social Media Marketing; also Senior Manager - Performance Marketing - Marketplace (R19048-1), Bangalore"
+  },
+  {
+   "company": "PwC",
+   "careersUrl": "https://pwc.wd3.myworkdayjobs.com/Global_Experienced_Careers",
+   "evidenceUrl": "https://pwc.wd3.myworkdayjobs.com/en-US/Global_Experienced_Careers/job/Bengaluru-Millenia/IN-Senior-Associate-Azure-Devops-Digital-Integration-Advisory-Kolkata_739661WD-1",
+   "note": "Bengaluru (Millenia) - Senior Associate Azure DevOps Advisory; Manager, AI Testing GCC Advisory"
+  },
+  {
+   "company": "Q2",
+   "careersUrl": "https://q2ebanking.wd5.myworkdayjobs.com/Q2",
+   "evidenceUrl": "https://q2ebanking.wd5.myworkdayjobs.com/Q2",
+   "note": "Senior Product Marketer, Digital Banking Platform and a Marketing General requisition listed under Bangalore (evidence is the site's job list, not a posting URL)"
+  },
+  {
+   "company": "Qualcomm",
+   "careersUrl": "https://qualcomm.wd5.myworkdayjobs.com/External",
+   "evidenceUrl": "https://qualcomm.wd5.myworkdayjobs.com/External/job/Bangalore/HW-Program-Manager--Compute-Sub-system-_3025402",
+   "note": "Bangalore - HW Program Manager (Compute Sub-system)"
+  },
+  {
+   "company": "Quantiphi",
+   "careersUrl": "https://quantiphi.wd1.myworkdayjobs.com/Careers_at_Quantiphi",
+   "evidenceUrl": "https://quantiphi.wd1.myworkdayjobs.com/Careers_at_Quantiphi",
+   "note": "Bengaluru - data architect role seen in site listing snippet"
+  },
+  {
+   "company": "RELX",
+   "careersUrl": "https://relx.wd3.myworkdayjobs.com/relx",
+   "evidenceUrl": "https://relx.wd3.myworkdayjobs.com/relx/8/refreshFacet/318c8bb6f553100021d223d9780d30be",
+   "note": "Demand Generation Manager listed under Bengaluru in the site's job search (evidence is a search-listing URL, not a posting)"
+  },
+  {
+   "company": "Revantage (Blackstone)",
+   "careersUrl": "https://revantage.wd1.myworkdayjobs.com/Revantage",
+   "evidenceUrl": "https://revantage.wd1.myworkdayjobs.com/Revantage/job/Bengaluru/Product-Manager_JR103613",
+   "note": "Bengaluru - Product Manager"
+  },
+  {
+   "company": "RingCentral",
+   "careersUrl": "https://ringcentral.wd1.myworkdayjobs.com/RingCentral_Careers",
+   "evidenceUrl": "https://ringcentral.wd1.myworkdayjobs.com/RingCentral_Careers/?locations=d991ab3e688c0149b95c51d503026f83",
+   "note": "UNCONFIRMED posting - location-filtered listing surfaced for Bangalore query"
+  },
+  {
+   "company": "RX / Reed Exhibitions (RELX)",
+   "careersUrl": "https://relx.wd3.myworkdayjobs.com/ReedExhibitions",
+   "evidenceUrl": "https://relx.wd3.myworkdayjobs.com/ja-JP/ReedExhibitions/page/4e79156feb141001cc35a14435590000",
+   "note": "Chennai (Taramani) - RX GTech India capability center, software engineering roles"
+  },
+  {
+   "company": "Salesforce",
+   "careersUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site",
+   "evidenceUrl": "https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/Marketing-Analytics---Sr-Analyst--Marketing-Operations_JR354747",
+   "note": "UNCONFIRMED city - Sr Analyst, Marketing Operations (Campaign Team) surfaced for India marketing operations query; location not shown in snippet"
+  },
+  {
+   "company": "ServiceTitan",
+   "careersUrl": "https://servicetitan.wd1.myworkdayjobs.com/ServiceTitan",
+   "evidenceUrl": "https://servicetitan.wd1.myworkdayjobs.com/ServiceTitan/job/India-Bengaluru-Karnataka/Manager--Product-Design_JR116608",
+   "note": "Bengaluru - Manager, Product Design; Lead Product Marketing Manager also tagged Bengaluru"
+  },
+  {
+   "company": "Shell",
+   "careersUrl": "https://shell.wd3.myworkdayjobs.com/ShellCareers",
+   "evidenceUrl": "https://shell.wd3.myworkdayjobs.com/en-US/ShellCareers/job/Bangalore---Retail-Office/Marketing-Implementation-Lead_R189913",
+   "note": "Bangalore (Retail Office) - Marketing Advisor, Internal Comms & PR"
+  },
+  {
+   "company": "Stanley Black & Decker",
+   "careersUrl": "https://sbdinc.wd1.myworkdayjobs.com/Stanley_Black_Decker_Career_Site",
+   "evidenceUrl": "https://sbdinc.wd1.myworkdayjobs.com/en-US/Stanley_Black_Decker_Career_Site/job/Bellandur-Bengaluru-East-Bangalore-Urban-District-Karnataka-India/Digital-Campaigns-Manager_REQ-1000042402",
+   "note": "Digital Campaigns Manager (B2B ABM / paid media), Bellandur, Bengaluru"
+  },
+  {
+   "company": "State Street",
+   "careersUrl": "https://statestreet.wd1.myworkdayjobs.com/Global",
+   "evidenceUrl": "https://statestreet.wd1.myworkdayjobs.com/en-US/Global",
+   "note": "Chennai - First Line GAC Support, Senior Associate (seen in site listing snippet)"
+  },
+  {
+   "company": "Synechron",
+   "careersUrl": "https://synechron.wd1.myworkdayjobs.com/SynechronCareers",
+   "evidenceUrl": "https://synechron.wd1.myworkdayjobs.com/SynechronCareers",
+   "note": "Bengaluru - Technology Delivery Manager, Banking & Financial Services (seen in site listing snippet)"
+  },
+  {
+   "company": "Target",
+   "careersUrl": "https://target.wd5.myworkdayjobs.com/targetcareers",
+   "evidenceUrl": "https://target.wd5.myworkdayjobs.com/targetcareers/job/BangaloreIndia/Product-Manager---Marketplace_R0000434202",
+   "note": "Evidence posting is a Bangalore Product Manager - Marketplace (not marketing); Target lists a Director Marketing role in Bengaluru on jobs.target.com"
+  },
+  {
+   "company": "TaskUs",
+   "careersUrl": "https://taskus.wd1.myworkdayjobs.com/Careers",
+   "evidenceUrl": "https://taskus.wd1.myworkdayjobs.com/en-US/Careers/job/Senior-Manager--Digital-Solutions_R_2506_8211",
+   "note": "Chennai - Senior Manager, Digital Solutions"
+  },
+  {
+   "company": "Temenos",
+   "careersUrl": "https://temenos.wd103.myworkdayjobs.com/Temenoscareers",
+   "evidenceUrl": "https://temenos.wd103.myworkdayjobs.com/en-US/Temenoscareers/job/Transformation-Director_JR2416",
+   "note": "UNCONFIRMED India posting - site surfaced for Chennai query but the roles seen were US remote and Singapore"
+  },
+  {
+   "company": "Thomson Reuters",
+   "careersUrl": "https://thomsonreuters.wd5.myworkdayjobs.com/External_Career_Site",
+   "evidenceUrl": "https://thomsonreuters.wd5.myworkdayjobs.com/en-US/External_Career_Site/job/India-Bengaluru-Karnataka/Senior-Cloud-Security-Engineer_JREQ201900",
+   "note": "Bengaluru - Senior Cloud Security Engineer"
+  },
+  {
+   "company": "Trimble",
+   "careersUrl": "https://trimble.wd1.myworkdayjobs.com/TrimbleCareers",
+   "evidenceUrl": "https://trimble.wd1.myworkdayjobs.com/TrimbleCareers",
+   "note": "UNCONFIRMED posting - site root surfaced for Chennai query with Chennai listings; no individual job URL seen"
+  },
+  {
+   "company": "Unilever",
+   "careersUrl": "https://unilever.wd3.myworkdayjobs.com/Unilever_Experienced_Professionals",
+   "evidenceUrl": "https://unilever.wd3.myworkdayjobs.com/en-US/Unilever_Experienced_Professionals/job/UniOps-Bangalore-Centre/Global-Recruitment-Marketing-Performance---Adoption-Lead_R-1168202/apply",
+   "note": "Bangalore (UniOps Bangalore Centre) - Global Recruitment Marketing Performance & Adoption Lead; marketing category listed"
+  },
+  {
+   "company": "Veralto",
+   "careersUrl": "https://veralto.wd1.myworkdayjobs.com/VeraltoCorporateJobs",
+   "evidenceUrl": "https://veralto.wd1.myworkdayjobs.com/pt-BR/VeraltoCorporateJobs/job/Bangalore-Karnataka-India/Digital-Marketing-Intern---SEO---Content--AI-focus-_R10264311-1",
+   "note": "Bangalore - Digital Marketing Intern (SEO / Content)"
+  },
+  {
+   "company": "Visa",
+   "careersUrl": "https://visa.wd5.myworkdayjobs.com/Visa",
+   "evidenceUrl": "https://visa.wd5.myworkdayjobs.com/Visa",
+   "note": "Bengaluru - finance manager role seen in site listing snippet; also Marketing Operations Analyst, B2B Marketing (job REF089683W-1, city unconfirmed)"
+  },
+  {
+   "company": "Walmart",
+   "careersUrl": "https://walmart.wd5.myworkdayjobs.com/WalmartExternal",
+   "evidenceUrl": "https://walmart.wd5.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP2/STAFF--SOFTWARE-ENGINEER_R-2451646",
+   "note": "Bangalore - Staff Software Engineer; Analyst, Supplier Contract Management"
+  },
+  {
+   "company": "Wells Fargo",
+   "careersUrl": "https://wf.wd1.myworkdayjobs.com/wellsfargojobs",
+   "evidenceUrl": "https://wf.wd1.myworkdayjobs.com/en-US/wellsfargojobs/job/Bengaluru-India/Securities-Operations-Associate_R-563929-1",
+   "note": "Bengaluru - Securities Operations Associate"
+  },
+  {
+   "company": "Workday",
+   "careersUrl": "https://workday.wd5.myworkdayjobs.com/Workday",
+   "evidenceUrl": "https://workday.wd5.myworkdayjobs.com/Workday/job/INDChennai/Senior-Product-Manager--Authentication_JR-0103445-1",
+   "note": "Chennai - Senior Product Manager, Authentication"
+  },
+  {
+   "company": "ZEISS",
+   "careersUrl": "https://zeissgroup.wd3.myworkdayjobs.com/External",
+   "evidenceUrl": "https://zeissgroup.wd3.myworkdayjobs.com/en-US/external/job/bangalore/head-of-strategic-marketing_jr_1053551/apply/autofillWithResume",
+   "note": "Head of Strategic Marketing (Ophthalmology, India), Bangalore"
+  },
+  {
+   "company": "Zillow",
+   "careersUrl": "https://zillow.wd5.myworkdayjobs.com/zillow_group_external",
+   "evidenceUrl": "https://zillow.wd5.myworkdayjobs.com/zillow_group_external/job/bengaluru/senior-marketing-technologist_p751179-1",
+   "note": "Senior Marketing Technologist, Bengaluru"
+  }
+ ]
+}
