@@ -101,7 +101,6 @@ function safeLink(attributes) {
 // Rebuilds employer HTML from text alone, so nothing is ever parsed into the page before it is clean:
 // the output holds only the tags written here, with no attributes beyond a checked link target.
 function rebuild(html) {
-  const lower = html.toLowerCase();
   const open = [];
   let out = '', text = false, tags = 0, index = 0, skip = null, depth = 0;
   const closeTo = name => {
@@ -125,8 +124,10 @@ function rebuild(html) {
     const closing = match[1] === '/', attributes = match[3];
     let name = match[2].toLowerCase();
     if (!closing && rawText.has(name)) {
-      const end = name === 'plaintext' ? -1 : lower.indexOf(`</${name}`,index);
-      const after = end < 0 ? -1 : html.indexOf('>',end);
+      const ending = new RegExp(`</${name}`,'gi');
+      ending.lastIndex = index;
+      const end = name === 'plaintext' ? null : ending.exec(html);
+      const after = end ? html.indexOf('>',end.index) : -1;
       index = after < 0 ? html.length : after + 1;
       continue;
     }
@@ -186,7 +187,7 @@ function capturedDescriptions(fetcher) {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(),25000);
       try {
-        const response = await fetcher('data/descriptions.json',{signal:controller.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
+        const response = await fetcher(`data/descriptions.json?refresh=${Date.now()}`,{signal:controller.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
         if (!response.ok) throw new Error('Captured descriptions request failed');
         const text = await response.text();
         if (text.length > 12_000_000) throw new Error('Captured descriptions exceed the reader limit');
