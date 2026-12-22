@@ -390,7 +390,7 @@
         },
         {
           "label": "Revenue",
-          "text": "The employer vacancy claims $35M+ ARR. ARR is an annualized recurring-revenue measure, not audited annual revenue.",
+          "text": "The employer's vacancy (posted 19 November 2026) claims $50M+ ARR. ARR is an annualized recurring-revenue measure stated by the company itself, not audited annual revenue.",
           "status": "Employer claim",
           "sources": [
             {
@@ -443,7 +443,8 @@
           "sources": []
         }
       ],
-      "news": []
+      "news": [],
+      "reviewedAt": "2026-12-22"
     },
     "Plotline": {
       "facts": [
@@ -610,17 +611,13 @@
         },
         {
           "label": "Layoffs",
-          "text": "An August 2026 individual review alleges departures and layoffs. No independently verified event date, scope or company confirmation was established.",
-          "status": "Uncorroborated review",
-          "sources": [
-            {
-              "label": "Glassdoor, 18 August 2026 individual review",
-              "url": "https://www.glassdoor.co.uk/Reviews/Employee-Review-Sprinto-E6218573-RVW105236547.htm"
-            }
-          ]
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
         }
       ],
-      "news": []
+      "news": [],
+      "reviewedAt": "2026-12-22"
     },
     "Konovo": {
       "facts": [
@@ -995,7 +992,6 @@
       "news": []
     },
     "Apna": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -1044,16 +1040,16 @@
         },
         {
           "label": "Business growth",
-          "text": "Core operating revenue fell 4% in FY25. In October 2025 Apna said its Blue Machines voice AI platform signed more than US$6 million of enterprise contracts within 45 days of launch; that figure is the company's own and is not audited.",
+          "text": "Operating revenue fell 4% to INR 122 crore in FY25: software-development support billed to its holding company dropped 31% to INR 63 crore, while revenue from recruitment solutions rose 61% to INR 57.1 crore. In October 2025 Apna said its Blue Machines voice AI platform had signed more than US$6 million of enterprise contracts within 45 days of launch, a company figure that is not audited.",
           "status": "Employer claim",
           "sources": [
             {
-              "label": "Entrackr on Blue Machines",
-              "url": "https://entrackr.com/snippets/apnaco-expands-into-voice-ai-with-bluemachinesai-sees-fast-enterprise-ai-adoption-10561621"
-            },
-            {
               "label": "Inc42, 24 October 2025",
               "url": "https://inc42.com/buzz/apna-narrows-fy25-loss-to-inr-50-cr-even-as-revenue-dips"
+            },
+            {
+              "label": "Entrackr on Blue Machines",
+              "url": "https://entrackr.com/snippets/apnaco-expands-into-voice-ai-with-bluemachinesai-sees-fast-enterprise-ai-adoption-10561621"
             }
           ]
         },
@@ -1075,7 +1071,8 @@
           "sources": []
         }
       ],
-      "news": []
+      "news": [],
+      "reviewedAt": "2026-12-22"
     },
     "Axelera AI": {
       "facts": [
@@ -1226,7 +1223,6 @@
       "reviewedAt": "2026-12-22"
     },
     "Bosch Group": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -1285,16 +1281,32 @@
         },
         {
           "label": "Layoffs",
-          "text": "Bosch's global job cuts were reported in January 2024 (about 1,200 software-division roles by end 2026) and in late September 2025 (about 13,000 roles, centred on Germany). These are older, not India-specific reports; no confirmed India layoff was found, though a possible transfer of up to 3,000 India tech staff to TCS was reported in November 2026 (see news).",
-          "status": "Historical report",
+          "text": "Bosch's announced job cuts are centred on Germany, not India: about 22,000 roles by 2030 (including about 13,000 announced in September 2025), plus about 900 at its Nuremberg plant (reported 28 September 2026) and about 750 at Abstatt (reported 5 November 2026), both by 2029. No confirmed India layoff was found, though a possible transfer of up to 3,000 India tech staff to TCS was reported in November 2026 (see news).",
+          "status": "Reported",
           "sources": [
             {
-              "label": "The Star (Reuters), 18 January 2024",
-              "url": "https://www.thestar.com.my/tech/tech-news/2024/01/18/bosch-aims-to-cut-1200-jobs-in-software-division-by-end-2026---handelsblatt"
+              "label": "Autohaus (dpa), 28 September 2026",
+              "url": "https://www.autohaus.de/nachrichten/autohersteller/autokrise-bosch-halbiert-belegschaft-in-nuernberg-3909979"
+            },
+            {
+              "label": "electrive, 29 September 2026",
+              "url": "https://www.electrive.com/2026/09/29/bosch-to-cut-half-its-workforce-in-nuremberg/"
+            },
+            {
+              "label": "Stuttgarter Zeitung, 5 November 2026",
+              "url": "https://www.stuttgarter-zeitung.de/wirtschaft/bosch-mobility-weitere-750-stellen-fallen-weg-wie-bosch-den-abbau-begruendet-79666718.html"
+            },
+            {
+              "label": "Il Sole 24 Ore, 25 September 2025",
+              "url": "https://en.ilsole24ore.com/art/bosch-will-cut-13000-jobs-by-2030-AHywVfpC"
             },
             {
               "label": "Business Standard, September 2025",
               "url": "https://www.business-standard.com/industry/news/bosch-job-cuts-13000-germany-auto-industry-tesla-byd-trump-tariffs-125092601114_1.html"
+            },
+            {
+              "label": "Deccan Chronicle, 18 November 2026",
+              "url": "https://www.deccanchronicle.com/business/robert-bosch-in-early-talks-with-tcs-to-sell-part-of-indian-tech-operations-2005483"
             }
           ]
         }
@@ -1312,7 +1324,8 @@
           "source": "Autocar Professional",
           "url": "https://www.autocarpro.in/news/bosch-limited-q2-profit-rises-19-percent-to-rs-840-crore-as-automotive-sales-jump-298-percent-135806"
         }
-      ]
+      ],
+      "reviewedAt": "2026-12-22"
     },
     "Brillio": {
       "reviewedAt": "2026-12-10T17:45:07+00:00",
@@ -1409,20 +1422,23 @@
       ]
     },
     "Bureau": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
-          "text": "Bureau, founded in 2020 and headquartered in San Francisco, sells a risk decisioning platform for fraud prevention, compliance and identity checks. Products include device fingerprinting, behavioural biometrics and real-time risk scores.",
+          "text": "Bureau, founded in 2020 and headquartered in San Francisco, sells a risk intelligence platform for fraud prevention, onboarding compliance and identity verification. Products include device intelligence (Device ID) and behavioural biometrics.",
           "status": "Reported",
           "sources": [
             {
-              "label": "ID Tech, 17 November 2026",
-              "url": "https://idtechwire.com/trulioo-adds-bureaus-device-intelligence-and-behavioral-biometrics-to-its-identity-risk-platform/"
-            },
-            {
               "label": "Bureau blog on its Series B",
               "url": "https://bureau.id/resources/blog/bureau-raises-30m-series-b-as-global-fraud-losses-hit-486b"
+            },
+            {
+              "label": "Simplify company profile (headquarters, founding year)",
+              "url": "https://simplify.jobs/c/Bureau"
+            },
+            {
+              "label": "Inc42 financials page",
+              "url": "https://inc42.com/company/bureau/financials/"
             }
           ]
         },
@@ -1454,7 +1470,7 @@
         },
         {
           "label": "Business growth",
-          "text": "The Indian entity's revenue grew about 6% in FY25, per Inc42, which also lists 286 employees. In November 2026 Trulioo announced it would embed Bureau's device and behavioural tools in its platform for customers in Asia-Pacific and the US.",
+          "text": "The Indian entity's revenue grew about 6% in FY25, per Inc42, which also lists 286 employees. A Trulioo press release of 17 November 2026 announcing a partnership with Bureau was withdrawn the same day as issued in error, so that partnership is not confirmed.",
           "status": "Reported",
           "sources": [
             {
@@ -1462,8 +1478,12 @@
               "url": "https://inc42.com/company/bureau/financials/"
             },
             {
-              "label": "ID Tech, 17 November 2026",
-              "url": "https://idtechwire.com/trulioo-adds-bureaus-device-intelligence-and-behavioral-biometrics-to-its-identity-risk-platform/"
+              "label": "Business Wire kill notice (FinancialContent copy), 17 November 2026",
+              "url": "https://www.financialcontent.com/article/bizwire-2026-11-17-trulioos-global-risk-platform-unlocks-device-and-behavioral-intelligence-via-bureau-partnership"
+            },
+            {
+              "label": "Trulioo newsroom (no Bureau release listed)",
+              "url": "https://www.trulioo.com/company/newsroom"
             }
           ]
         },
@@ -1480,14 +1500,8 @@
           "sources": []
         }
       ],
-      "news": [
-        {
-          "date": "2026-11-17",
-          "text": "Trulioo and Bureau announced a go-to-market partnership that adds Bureau's device fingerprinting, behavioural biometrics and network-graph fraud tools to Trulioo's identity risk platform.",
-          "source": "ID Tech",
-          "url": "https://idtechwire.com/trulioo-adds-bureaus-device-intelligence-and-behavioral-biometrics-to-its-identity-risk-platform/"
-        }
-      ]
+      "news": [],
+      "reviewedAt": "2026-12-22"
     },
     "CertifyOS": {
       "reviewedAt": "2026-12-10T17:45:07+00:00",
@@ -1687,7 +1701,6 @@
       "reviewedAt": "2026-12-22"
     },
     "Emergent Labs": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -1702,9 +1715,17 @@
         },
         {
           "label": "Revenue",
-          "text": "Emergent said in February 2026 that it had passed $100 million in annual run-rate revenue eight months after launch. This is an unaudited company claim based on annualising about one month of revenue, and the method was publicly debated; no later figure was found.",
+          "text": "Emergent's chief executive said in July 2026 that annual run-rate revenue had reached $120 million with more than 200,000 paying customers, up from the $100 million it claimed in February 2026, eight months after launch. These are unaudited company claims based on annualising recent revenue, a method that was publicly debated; in December 2026 he said the company was still burning cash.",
           "status": "Employer claim",
           "sources": [
+            {
+              "label": "TechCrunch, 15 July 2026",
+              "url": "https://techcrunch.com/2026/07/15/indian-ai-coding-startup-emergent-becomes-a-unicorn-just-over-a-year-after-launch/"
+            },
+            {
+              "label": "TechCrunch, 3 December 2026",
+              "url": "https://techcrunch.com/2026/12/03/vibe-coding-startups-look-to-advertising-for-growth-but-spam-risks-loom/"
+            },
             {
               "label": "TechCrunch, 17 Feb 2026",
               "url": "https://techcrunch.com/2026/02/17/emergent-hits-100m-arr-eight-months-after-launch-rolls-out-mobile-app"
@@ -1717,9 +1738,17 @@
         },
         {
           "label": "Funding",
-          "text": "Emergent announced a $130 million Series C on 17 July 2026 at a $1.5 billion valuation, led by Creaegis with MNI Ventures - Claypond Capital and Sentinel Global as co-leads. It followed a $70 million Series B in January 2026 from Khosla Ventures and SoftBank Vision Fund 2; total raised is stated as $230 million.",
+          "text": "Emergent announced a $130 million Series C on 15 July 2026 at a $1.5 billion valuation, led by Creaegis with MNI Ventures - Claypond Capital and Sentinel Global as co-leads. It followed a $70 million Series B in January 2026 led by Khosla Ventures and SoftBank Vision Fund 2; total raised is stated as $230 million.",
           "status": "Employer announcement",
           "sources": [
+            {
+              "label": "TechCrunch, 15 July 2026",
+              "url": "https://techcrunch.com/2026/07/15/indian-ai-coding-startup-emergent-becomes-a-unicorn-just-over-a-year-after-launch/"
+            },
+            {
+              "label": "SiliconANGLE, 15 July 2026",
+              "url": "https://siliconangle.com/2026/07/15/emergent-emerges-latest-ai-unicorn-raising-130m-funding/"
+            },
             {
               "label": "Emergent Series C release via AAP, 17 Jul 2026",
               "url": "https://www.aap.com.au/aapreleases/cision20260717ae06972/"
@@ -1732,12 +1761,20 @@
         },
         {
           "label": "Business growth",
-          "text": "The company said in July 2026 that more than 12 million applications had been built on the platform since launch and that its valuation rose about fivefold in four months. These are company figures and are not independently verified.",
+          "text": "The company said in July 2026 that more than 12 million applications had been built on the platform since launch. Its valuation rose fivefold, from about $300 million at the January 2026 Series B to $1.5 billion at the July 2026 Series C; the company calls this four months, while TechCrunch counts six.",
           "status": "Employer claim",
           "sources": [
             {
               "label": "Emergent Series C release via AAP, 17 Jul 2026",
               "url": "https://www.aap.com.au/aapreleases/cision20260717ae06972/"
+            },
+            {
+              "label": "TechCrunch, 15 July 2026",
+              "url": "https://techcrunch.com/2026/07/15/indian-ai-coding-startup-emergent-becomes-a-unicorn-just-over-a-year-after-launch/"
+            },
+            {
+              "label": "SiliconANGLE, 20 Jan 2026",
+              "url": "https://siliconangle.com/2026/01/20/vibe-coding-startup-emergent-triples-valuation-70m-funding-round/"
             }
           ]
         },
@@ -1754,10 +1791,10 @@
           "sources": []
         }
       ],
-      "news": []
+      "news": [],
+      "reviewedAt": "2026-12-22"
     },
     "Ethos Life": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -1840,9 +1877,34 @@
         },
         {
           "label": "Layoffs",
-          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
-          "status": "Not verified",
-          "sources": []
+          "text": "Historical: Ethos confirmed cutting 14% of staff in June 2020 and 40 employees (12%) in June 2022, and trade outlet Coverager reported a further round of about 50 people in February 2023, for which the company declined to give numbers. No independently verified layoff report from 2024 to 2026 was found in this review.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "Coverager, 5 June 2020: Layoffs at Ethos",
+              "url": "https://coverager.com/layoffs-at-ethos/"
+            },
+            {
+              "label": "Coverager, 24 June 2022: Ethos lays off 40 employees",
+              "url": "https://coverager.com/ethos-lays-off-40-employees/"
+            },
+            {
+              "label": "Coverager, 22 Feb 2023: Ethos conducts another round of layoffs",
+              "url": "https://coverager.com/ethos-conducts-another-round-of-layoffs/"
+            },
+            {
+              "label": "Archived copy: Coverager, June 2020",
+              "url": "https://web.archive.org/web/20250807224935/https://coverager.com/layoffs-at-ethos/"
+            },
+            {
+              "label": "Archived copy: Coverager, June 2022",
+              "url": "https://web.archive.org/web/20250805072158/https://coverager.com/ethos-lays-off-40-employees/"
+            },
+            {
+              "label": "Archived copy: Coverager, February 2023",
+              "url": "https://web.archive.org/web/20250616192301/https://coverager.com/ethos-conducts-another-round-of-layoffs/"
+            }
+          ]
         }
       ],
       "news": [
@@ -1858,10 +1920,10 @@
           "source": "Finviz (company press release)",
           "url": "https://finviz.com/news/410023/ethos-and-liberty-mutual-expand-relationship-to-help-protect-who-and-what-matters-most"
         }
-      ]
+      ],
+      "reviewedAt": "2026-12-22"
     },
     "Findem": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -1901,12 +1963,20 @@
         },
         {
           "label": "Business growth",
-          "text": "Findem said on 19 November 2026 that it ranked No. 131 on the 2026 Deloitte Technology Fast 500 on 546% revenue growth from 2022 to 2025. The percentage is company-submitted and no absolute revenue is disclosed; it also acquired Glider AI in March 2026.",
+          "text": "Findem said on 19 November 2026 that it ranked No. 131 on the 2026 Deloitte Technology Fast 500 on 546% revenue growth from 2022 to 2025; the percentage is company-submitted and no absolute revenue is disclosed. It also announced a definitive agreement to acquire Glider AI on 19 March 2026 (terms undisclosed), and Glider AI now describes itself as a Findem company.",
           "status": "Employer claim",
           "sources": [
             {
               "label": "Findem Fast 500 release, 19 Nov 2026",
               "url": "https://www.prweb.com/releases/findem-named-to-deloitte-technology-fast-500-for-second-consecutive-year-302944593.html"
+            },
+            {
+              "label": "Findem, 19 March 2026: Findem to Acquire Glider AI",
+              "url": "https://www.findem.ai/news/findem-to-acquire-glider-ai-to-deliver-hire-ready-candidates"
+            },
+            {
+              "label": "Glider AI website (\"a Findem company\")",
+              "url": "https://glider.ai/"
             },
             {
               "label": "Staffing Industry Analysts on Glider AI deal",
@@ -1949,7 +2019,8 @@
           "source": "PRWeb (company press release)",
           "url": "https://www.prweb.com/releases/findem-launches-readyslate-to-deliver-candidate-slates-with-ai-recruiting-agents-302915194.html"
         }
-      ]
+      ],
+      "reviewedAt": "2026-12-22"
     },
     "Freshworks": {
       "facts": [
@@ -2461,13 +2532,20 @@
       "news": []
     },
     "Lokal": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
-          "text": "Described in its April 2023 funding announcement as a hyperlocal content, community and classifieds platform for mostly non-English-speaking users in India's tier 2+ towns, with digital marketing services for small businesses. The description is from 2023.",
-          "status": "Employer description",
+          "text": "Lokal started as a hyperlocal content, community and classifieds app for mostly non-English-speaking users in India's tier 2+ towns. Forbes India reported in October 2025 that it now runs 53 apps in 10 languages across social media, jobs, matrimony, agriculture advice, astrology and learning, relying on small in-app payments.",
+          "status": "Reported",
           "sources": [
+            {
+              "label": "Forbes India, 27 Oct 2025",
+              "url": "https://www.forbesindia.com/article/enterprise/startups/lokal-wants-to-build-internet-afresh-for-the-non-metro-user/2988241/1"
+            },
+            {
+              "label": "Entrackr, 4 Feb 2025",
+              "url": "https://entrackr.com/exclusive/exclusive-lokal-launches-dostt-eaze-and-gyan-tv-plans-40-more-apps-8688452"
+            },
             {
               "label": "Entrepreneur India, 25 Apr 2023",
               "url": "https://india.entrepreneur.com/news-and-trends/lokal-raises-inr-120-crore-in-series-b-funding/450316"
@@ -2476,16 +2554,20 @@
         },
         {
           "label": "Revenue",
-          "text": "Revenue was about Rs 24.4 crore in FY24 (year to March 2024), up 21.6% from Rs 20.1 crore in FY23, with a net loss of about Rs 33.5 crore, per Inc42's financials page and TheKredible. No FY25 or FY26 figures were found, so this is over a year old.",
-          "status": "Historical report",
+          "text": "Forbes India reported in October 2025 that Lokal had revenue of Rs 67.4 crore in FY25 (year to March 2025), without stating the basis or a profit figure. For FY24, Inc42 shows revenue of Rs 24.4 crore (Entrackr put operating revenue at Rs 18.58 crore) and a net loss of about Rs 33.5 crore; no FY26 figures were found.",
+          "status": "Reported",
           "sources": [
+            {
+              "label": "Forbes India, 27 Oct 2025",
+              "url": "https://www.forbesindia.com/article/enterprise/startups/lokal-wants-to-build-internet-afresh-for-the-non-metro-user/2988241/1"
+            },
             {
               "label": "Inc42 company financials",
               "url": "https://inc42.com/company/lokal/financials/"
             },
             {
-              "label": "TheKredible",
-              "url": "https://thekredible.com/blogs/lokal-fy24-revenue-jumps-21-6-to-rs-24-5-cr"
+              "label": "Entrackr, 4 Feb 2025",
+              "url": "https://entrackr.com/exclusive/exclusive-lokal-launches-dostt-eaze-and-gyan-tv-plans-40-more-apps-8688452"
             }
           ]
         },
@@ -2506,9 +2588,13 @@
         },
         {
           "label": "Business growth",
-          "text": "The latest growth data found is FY24: revenue up 21.6% while the company remained loss-making. Nothing more recent was verified.",
-          "status": "Historical report",
+          "text": "Forbes India reported FY25 revenue of Rs 67.4 crore in October 2025, well above the Rs 24.4 crore Inc42 shows for FY24; the two figures come from different sources and may not be on the same basis. The company was loss-making in FY24, and no FY25 profit or loss figure was found.",
+          "status": "Reported",
           "sources": [
+            {
+              "label": "Forbes India, 27 Oct 2025",
+              "url": "https://www.forbesindia.com/article/enterprise/startups/lokal-wants-to-build-internet-afresh-for-the-non-metro-user/2988241/1"
+            },
             {
               "label": "Inc42 company financials",
               "url": "https://inc42.com/company/lokal/financials/"
@@ -2533,7 +2619,8 @@
           "sources": []
         }
       ],
-      "news": []
+      "news": [],
+      "reviewedAt": "2026-12-22"
     },
     "Meesho": {
       "reviewedAt": "2026-12-10T17:45:07+00:00",
@@ -2786,11 +2873,10 @@
       ]
     },
     "Omniscient Digital": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
-          "text": "Describes itself as an organic growth agency helping B2B brands be found across search engines and AI platforms, offering SEO, answer engine optimisation, content production, digital PR and analytics. It names Jasper, SAP, TikTok, Asana and Hotjar as clients and lists 28 people on its team page.",
+          "text": "Describes itself as an organic growth agency helping B2B brands be found across search engines and AI platforms, offering SEO, answer engine optimisation, content production, digital PR and analytics. It names Jasper, SAP, TikTok, Asana and Hotjar as clients and listed 29 people on its team page on 22 December 2026.",
           "status": "Employer description",
           "sources": [
             {
@@ -2839,10 +2925,10 @@
           "sources": []
         }
       ],
-      "news": []
+      "news": [],
+      "reviewedAt": "2026-12-22"
     },
     "Percona": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -2872,12 +2958,16 @@
         },
         {
           "label": "Funding",
-          "text": "Privately held and not listed. No venture round was found; ZoomInfo lists about $1 million from a single 2020 debt round, which is an aggregator figure rather than a company statement.",
+          "text": "Privately held and not listed; no venture or private-equity round was found. The only entry ZoomInfo lists is about US$1 million of debt in 2020 with 'PPP' as the sole participant; US Paycheck Protection Program records show a loan to Percona Staffing LLC approved on 27 April 2020, but this review did not confirm that the two entries are the same.",
           "status": "Provider estimate",
           "sources": [
             {
               "label": "ZoomInfo",
-              "url": "https://zoominfo.com/financial/percona-llc/353782621"
+              "url": "https://www.zoominfo.com/financial/percona-llc/353782621"
+            },
+            {
+              "label": "PPP loan record, Percona Staffing LLC",
+              "url": "https://pppreport.org/company/percona+staffing+l+l+c"
             }
           ]
         },
@@ -2929,7 +3019,8 @@
           "source": "IT Brief UK",
           "url": "https://itbrief.co.uk/story/percona-launches-high-availability-pmm-monitoring-platform"
         }
-      ]
+      ],
+      "reviewedAt": "2026-12-22"
     },
     "PhonePe": {
       "facts": [
@@ -3043,7 +3134,6 @@
       "reviewedAt": "2026-12-22"
     },
     "Razorpay": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -3096,9 +3186,17 @@
         },
         {
           "label": "Business growth",
-          "text": "FY26 payment volume was Rs 16.16 lakh crore and about 2.27 million businesses have been onboarded, per its filing as reported. The loss for the six months to September 2026 was Rs 170 crore (Rs 225 crore a year earlier), with the India B2B segment at an operating profit of Rs 39 crore.",
+          "text": "FY26 payment volume was Rs 16.16 lakh crore and about 2.27 million businesses have been onboarded, per its filing as reported. The loss for the six months to September 2026 was Rs 170 crore (Rs 225 crore a year earlier); the India B2B segment turned EBITDA-positive at about Rs 39 crore, though its earnings before interest and tax were still slightly negative (about Rs 4.5 crore).",
           "status": "Reported",
           "sources": [
+            {
+              "label": "Angel One, 3 Dec 2026: India B2B business turns EBITDA positive in H1 FY27",
+              "url": "https://www.angelone.in/news/ipos/razorpay-ipo-india-b2b-business-turns-ebitda-positive-in-h1-fy27-as-company-files-updated-papers"
+            },
+            {
+              "label": "Entrackr, 3 Dec 2026: Razorpay files updated IPO papers",
+              "url": "https://entrackr.com/news/razorpay-files-updated-ipo-papers-posts-rs-2408-cr-revenue-in-h1-fy27-12861598"
+            },
             {
               "label": "Business Today, 8 Dec 2026",
               "url": "https://www.businesstoday.in/latest/corporate/story/razorpay-crosses-rs16-16-lakh-crore-in-payments-in-fy26-572012-2026-12-08"
@@ -3118,9 +3216,14 @@
         },
         {
           "label": "Layoffs",
-          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "text": "No layoff announcement was found. Razorpay's updated draft prospectus, as reported, shows headcount fell 11% in a year to 2,832 at the end of September 2026 as departures outpaced hiring; the filing does not break down exits by reason, so this is not a confirmed layoff.",
           "status": "Not verified",
-          "sources": []
+          "sources": [
+            {
+              "label": "HRKatha, 10 Dec 2026: Razorpay's workforce declines 11%, IPO filing",
+              "url": "https://www.hrkatha.com/news/razorpays-workforce-declines-11-as-employee-exits-outpace-hiring-ipo-filing/"
+            }
+          ]
         }
       ],
       "news": [
@@ -3142,10 +3245,10 @@
           "source": "Inc42",
           "url": "https://inc42.com/buzz/razorpay-hit-by-cybersecurity-incidents-involving-%e2%82%b976-9-cr-ahead-of-ipo/"
         }
-      ]
+      ],
+      "reviewedAt": "2026-12-22"
     },
     "Riveron": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -3166,12 +3269,16 @@
         },
         {
           "label": "Funding",
-          "text": "Private equity owned: Kohlberg & Company acquired Riveron from H.I.G. Capital, with the sale completed on 13 July 2023 and H.I.G. keeping a minority stake (historical).",
+          "text": "Private equity owned: Kohlberg & Company acquired Riveron from H.I.G. Capital in a deal Riveron says was finalised on 6 July 2023 (H.I.G. announced the sale on 13 July 2023), with H.I.G. keeping a minority investment (historical).",
           "status": "Historical report",
           "sources": [
             {
-              "label": "Business Wire, 13 Jul 2023: H.I.G. Capital completes sale of Riveron",
-              "url": "https://www.businesswire.com/news/home/20230713298936/en/H.I.G.-Capital-Completes-Sale-of-Riveron"
+              "label": "Riveron: acquisition by Kohlberg & Company (update: finalized 6 July 2023)",
+              "url": "https://riveron.com/posts/riveron-to-be-acquired-by-kohlberg/"
+            },
+            {
+              "label": "H.I.G. Capital, 13 July 2023: H.I.G. Capital Completes Sale of Riveron",
+              "url": "https://hig.com/news/h-i-g-capital-completes-sale-of-riveron/"
             }
           ]
         },
@@ -3212,7 +3319,8 @@
           "sources": []
         }
       ],
-      "news": []
+      "news": [],
+      "reviewedAt": "2026-12-22"
     },
     "Rocketlane": {
       "reviewedAt": "2026-12-10T17:45:07+00:00",
@@ -3281,16 +3389,23 @@
       "news": []
     },
     "Swiggy": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
-          "text": "Swiggy runs a consumer app covering food delivery (Swiggy Food), quick commerce (Instamart), dining out (Dineout), events (Scenes) and the Swiggy One membership. In December 2025 it said it worked with over 2.6 lakh restaurants in 700+ cities and ran Instamart in 128 cities.",
+          "text": "Swiggy runs a consumer app covering food delivery (Swiggy Food), quick commerce (Instamart), dining out (Dineout), events (Scenes) and the Swiggy One membership. In October 2026 it said it worked with over 2.7 lakh restaurants in 750+ cities and ran Instamart in 133 cities; on 9 December 2026 it confirmed that Instamart is leaving 10 mostly smaller cities.",
           "status": "Employer description",
           "sources": [
             {
-              "label": "Swiggy press release, 13 Dec 2025",
-              "url": "https://www.swiggy.com/corporate/press-release/swiggy-successfully-completes-inr-10000-crore-qualified-institutions-placement/"
+              "label": "Swiggy press release, 22 Oct 2026 (Q2 FY27)",
+              "url": "https://www.swiggy.com/corporate/wp-content/uploads/2026/10/Press-release_Q2FY2027.pdf"
+            },
+            {
+              "label": "Storyboard18, 9 Dec 2026",
+              "url": "https://www.storyboard18.com/brand-marketing/swiggy-scales-back-instamart-in-select-smaller-cities-ws-l-116414.htm"
+            },
+            {
+              "label": "Business Standard, 8 Dec 2026",
+              "url": "https://www.business-standard.com/companies/news/swiggy-s-instamart-prepares-to-shut-operations-in-about-10-smaller-cities-126120801642_1.html"
             }
           ]
         },
@@ -3375,7 +3490,8 @@
           "source": "YourStory",
           "url": "https://yourstory.com/2026/10/swiggy-net-loss-drops-nearly-16-pc-to-rs-922-cr-in-q2"
         }
-      ]
+      ],
+      "reviewedAt": "2026-12-22"
     },
     "Vestd": {
       "facts": [
@@ -3512,7 +3628,6 @@
       "news": []
     },
     "Weave": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -3531,12 +3646,12 @@
           "status": "Employer announcement",
           "sources": [
             {
-              "label": "Business Wire, 18 Feb 2026: Weave Q4 and full year 2025 results",
-              "url": "https://www.businesswire.com/news/home/20260218591820/en/Weave-Announces-Fourth-Quarter-and-Full-Year-2025-Financial-Results/"
+              "label": "Weave Q4 and full year 2025 results (Business Wire release via FinancialContent, 19 Feb 2026)",
+              "url": "https://www.financialcontent.com/article/bizwire-2026-2-19-weave-announces-fourth-quarter-and-full-year-2025-financial-results"
             },
             {
-              "label": "Weave investor relations: Q2 2026 results",
-              "url": "https://investors.getweave.com/news/news-details/2026/Weave-Announces-Second-Quarter-2026-Financial-Results/default.aspx"
+              "label": "Weave Q2 2026 results (Business Wire release via FinancialContent, 6 Aug 2026)",
+              "url": "https://www.financialcontent.com/article/bizwire-2026-8-6-weave-announces-second-quarter-2026-financial-results"
             }
           ]
         },
@@ -3561,8 +3676,8 @@
           "status": "Employer announcement",
           "sources": [
             {
-              "label": "Business Wire, 18 Feb 2026: Weave Q4 and full year 2025 results",
-              "url": "https://www.businesswire.com/news/home/20260218591820/en/Weave-Announces-Fourth-Quarter-and-Full-Year-2025-Financial-Results/"
+              "label": "Weave Q4 and full year 2025 results (Business Wire release via FinancialContent, 19 Feb 2026)",
+              "url": "https://www.financialcontent.com/article/bizwire-2026-2-19-weave-announces-fourth-quarter-and-full-year-2025-financial-results"
             },
             {
               "label": "Nasdaq: Weave Communications Q2 earnings call highlights",
@@ -3595,7 +3710,8 @@
           "source": "Business Wire (via Webull)",
           "url": "https://www.webull.com/news/15814655143366656"
         }
-      ]
+      ],
+      "reviewedAt": "2026-12-22"
     },
     "WPP Media": {
       "reviewedAt": "2026-12-11T03:34:58+00:00",
@@ -3769,7 +3885,6 @@
       "reviewedAt": "2026-12-22"
     },
     "Fresh Prints": {
-      "reviewedAt": "2026-12-11T03:34:58+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -3788,16 +3903,12 @@
         },
         {
           "label": "Revenue",
-          "text": "The only sourced figure is old: annual revenue of US$40 million, reported by Entrepreneur in July 2022. Growjo's third-party estimate is lower, about US$21.9 million; no current company figure was found.",
+          "text": "The only sourced figure is old: annual revenue of US$40 million, reported by Entrepreneur in July 2022. No current company figure was found; third-party estimates vary widely and are not used here.",
           "status": "Historical report",
           "sources": [
             {
               "label": "Entrepreneur, 6 July 2022",
               "url": "https://www.entrepreneur.com/growing-a-business/these-college-kids-bought-a-custom-t-shirt-company-with/429522"
-            },
-            {
-              "label": "Growjo estimate",
-              "url": "https://growjo.com/company/FreshPrints"
             }
           ]
         },
@@ -3814,9 +3925,13 @@
         },
         {
           "label": "Business growth",
-          "text": "In July 2022 the company was reported to have 290 full-time employees and 625 student campus managers. No newer growth or headcount figure was found.",
-          "status": "Historical report",
+          "text": "Entrepreneur reported 290 full-time employees and 625 student campus managers in July 2022. The company's own About page now shows a team of 310+ and 380+ active campus managers (undated employer figures); no revenue growth figure was found.",
+          "status": "Employer claim",
           "sources": [
+            {
+              "label": "Fresh Prints About page",
+              "url": "https://www.freshprints.com/about-us"
+            },
             {
               "label": "Entrepreneur, 6 July 2022",
               "url": "https://www.entrepreneur.com/growing-a-business/these-college-kids-bought-a-custom-t-shirt-company-with/429522"
@@ -3845,10 +3960,10 @@
           "sources": []
         }
       ],
-      "news": []
+      "news": [],
+      "reviewedAt": "2026-12-22"
     },
     "Scopely": {
-      "reviewedAt": "2026-12-11T03:34:58+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -3882,9 +3997,17 @@
         },
         {
           "label": "Funding",
-          "text": "Not venture funded today: Savvy Games Group, owned by Saudi Arabia's Public Investment Fund, completed its US$4.9 billion acquisition of Scopely in July 2023.",
-          "status": "Historical report",
+          "text": "Not venture funded: Savvy Games Group, owned by Saudi Arabia's Public Investment Fund (PIF), completed its US$4.9 billion acquisition of Scopely in July 2023. On 16 December 2026 PIF announced Savvy Entertainment as the next stage of Savvy Games Group, led by EA chief executive Andrew Wilson, with Scopely and ESL FACEIT Group as portfolio companies and EA intended to join under a proposed reorganisation.",
+          "status": "Reported",
           "sources": [
+            {
+              "label": "PIF release via Zawya, 16 December 2026",
+              "url": "https://www.zawya.com/en/press-release/people-in-the-news/pif-announces-savvy-entertainment-with-andrew-wilson-named-chief-executive-officer-2996309"
+            },
+            {
+              "label": "PocketGamer.biz, 16 December 2026",
+              "url": "https://www.pocketgamer.biz/pif-launches-savvy-entertainment-with-eas-andrew-wilson-as-ceo/"
+            },
             {
               "label": "PIF newswire on the Savvy deal, 2023",
               "url": "https://pif.gov.sa/en/news-and-insights/newswire/2023/savvy-games-group-completes-acquisition-of-scopely-for-fourty-nine-billion"
@@ -3944,10 +4067,10 @@
           "source": "PocketGamer.biz",
           "url": "https://www.pocketgamer.biz/scopely-partners-with-marvel-for-monopoly-go-and-avengers-doomsday-crossover/"
         }
-      ]
+      ],
+      "reviewedAt": "2026-12-22"
     },
     "Xometry": {
-      "reviewedAt": "2026-12-11T03:34:58+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -3977,12 +4100,20 @@
         },
         {
           "label": "Funding",
-          "text": "Publicly listed on Nasdaq as XMTR since its June 2021 IPO, which raised about US$300 million. The company reported about US$505 million of cash and marketable securities at 30 September 2026.",
+          "text": "Listed on Nasdaq as XMTR since its 2021 IPO, which closed on 2 July 2021 with net proceeds of about US$325 million. In 2026 it raised about US$248 million net from a June follow-on share offering and sold about US$50 million of shares to a Siemens unit under an agreement dated 6 May 2026, and it reported about US$505 million of cash and marketable securities at 30 September 2026.",
           "status": "Reported",
           "sources": [
             {
-              "label": "Wikipedia, Xometry",
-              "url": "https://en.wikipedia.org/wiki/Xometry"
+              "label": "Xometry Form 10-Q for Q3 2026, common stock note (SEC)",
+              "url": "https://www.sec.gov/Archives/edgar/data/1657573/000119312526445554/R14.htm"
+            },
+            {
+              "label": "Xometry Form 10-Q filed November 2021, note on IPO proceeds (SEC)",
+              "url": "https://www.sec.gov/Archives/edgar/data/1657573/000095017021004153/R7.htm"
+            },
+            {
+              "label": "Xometry Q3 2026 results release (Finviz copy)",
+              "url": "https://finviz.com/news/414090/xometry-reports-record-third-quarter-2026-results"
             },
             {
               "label": "Xometry Q3 2026 results release (SEC 8-K exhibit), 3 November 2026",
@@ -4014,9 +4145,22 @@
         },
         {
           "label": "Layoffs",
-          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
-          "status": "Not verified",
-          "sources": []
+          "text": "Xometry's own SEC filings disclose workforce reductions in 2025 and 2026: its 10-Q for the third quarter of 2026 describes a restructuring that reduced its workforce, with about US$1.4 million of employee termination costs in that quarter. The number of roles cut was not confirmed in this review.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Xometry Form 10-Q for Q3 2026, restructuring note (SEC)",
+              "url": "https://www.sec.gov/Archives/edgar/data/1657573/000119312526445554/R17.htm"
+            },
+            {
+              "label": "Xometry Q3 2026 results release (Finviz copy)",
+              "url": "https://finviz.com/news/414090/xometry-reports-record-third-quarter-2026-results"
+            },
+            {
+              "label": "Xometry Q3 2026 results release (SEC 8-K exhibit), 3 November 2026",
+              "url": "https://www.sec.gov/Archives/edgar/data/0001657573/000119312526444354/xmtr-ex99_1.htm"
+            }
+          ]
         }
       ],
       "news": [
@@ -4038,10 +4182,10 @@
           "source": "Xometry (SEC filing)",
           "url": "https://www.sec.gov/Archives/edgar/data/0001657573/000119312526444354/xmtr-ex99_1.htm"
         }
-      ]
+      ],
+      "reviewedAt": "2026-12-22"
     },
     "OLIVER": {
-      "reviewedAt": "2026-12-11T03:34:58+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -4060,23 +4204,39 @@
         },
         {
           "label": "Revenue",
-          "text": "The only sourced figure found is old: when Brandtech (then You & Mr Jones) took a majority stake, OLIVER and Inside Ideas Group together were reported to have annual revenues of more than US$150 million. No current revenue figure for OLIVER was found.",
+          "text": "The only sourced figure found is old: when Brandtech (then You & Mr Jones) took a majority stake in January 2019, OLIVER and Inside Ideas Group together were reported to have annual revenues of more than US$150 million. No current revenue figure for OLIVER was found.",
           "status": "Historical report",
           "sources": [
             {
-              "label": "LBB Online on the 2018 majority-stake deal",
+              "label": "LBB Online, 10 January 2019: You & Mr Jones acquires majority stake in OLIVER",
               "url": "https://lbbonline.com/news/brandtech-group-you-mr-jones-acquires-majority-stake-in-oliver"
+            },
+            {
+              "label": "Archived copy of the LBB article",
+              "url": "https://web.archive.org/web/20250619234512/https://lbbonline.com/news/brandtech-group-you-mr-jones-acquires-majority-stake-in-oliver"
             }
           ]
         },
         {
           "label": "Funding",
-          "text": "Not separately funded: The Brandtech Group has held a majority stake in OLIVER since 2018. Brandtech itself was reported to be valued at US$4 billion after raising US$115 million; that is the parent's funding, not OLIVER's.",
+          "text": "Not separately funded: The Brandtech Group (then You & Mr Jones) took a majority stake in OLIVER and its parent Inside Ideas Group in January 2019. Brandtech itself was reported to be valued at US$4 billion after raising US$115 million; that is the parent's funding, not OLIVER's.",
           "status": "Historical report",
           "sources": [
             {
-              "label": "LBB Online on the 2018 majority-stake deal",
+              "label": "LBB Online, 10 January 2019: You & Mr Jones acquires majority stake in OLIVER",
               "url": "https://lbbonline.com/news/brandtech-group-you-mr-jones-acquires-majority-stake-in-oliver"
+            },
+            {
+              "label": "Archived copy of the LBB article",
+              "url": "https://web.archive.org/web/20250619234512/https://lbbonline.com/news/brandtech-group-you-mr-jones-acquires-majority-stake-in-oliver"
+            },
+            {
+              "label": "UK Companies House: Inside Ideas Group Ltd, persons with significant control",
+              "url": "https://find-and-update.company-information.service.gov.uk/company/09323085/persons-with-significant-control"
+            },
+            {
+              "label": "AdWorld.ie, 11 January 2019",
+              "url": "https://www.adworld.ie/2019/01/11/you-mr-jones-buys-controlling-stake-in-oliver-parent/"
             },
             {
               "label": "Marketing.ie on Brandtech's valuation",
@@ -4117,7 +4277,8 @@
           "sources": []
         }
       ],
-      "news": []
+      "news": [],
+      "reviewedAt": "2026-12-22"
     },
     "Datadog": {
       "facts": [
