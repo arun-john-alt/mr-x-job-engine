@@ -828,7 +828,7 @@
         },
         {
           "label": "Business growth",
-          "text": "The company describes a global consumer network and enterprise AI product. Network coverage is not verified revenue or customer growth.",
+          "text": "The company's website claims a consumer network of more than 5 million people in over 190 countries. These are its own marketing figures, not verified revenue or customer growth.",
           "status": "Employer claim",
           "sources": [
             {
@@ -839,7 +839,7 @@
         },
         {
           "label": "Employee sentiment",
-          "text": "Sparse, conflicting snapshots: Glassdoor overview shows 4.6/5 from 7 ratings, while later indexed 2026 reviews raise communication and job-security concerns. Do not treat the older aggregate as a current consensus.",
+          "text": "Glassdoor snapshots are sparse and inconsistent: one shows 4.6/5 from 7 ratings and another 5.0/5 from 5 ratings. That is too few reviews to be a reliable signal.",
           "status": "Sparse anonymous reviews",
           "sources": [
             {
@@ -847,24 +847,20 @@
               "url": "https://www.glassdoor.sg/Overview/Working-at-Rwazi-EI_IE5509150.11%2C16.htm"
             },
             {
-              "label": "Indexed October 2026 reviews",
-              "url": "https://heyrole.ai/company/rwazi.com"
+              "label": "Glassdoor overview, 5 ratings (search snapshot)",
+              "url": "https://www.glassdoor.com/Overview/X-EI_IE5509150.htm"
             }
           ]
         },
         {
           "label": "Layoffs",
-          "text": "An anonymous review dated 25 August 2026 alleges poor layoff communication. No independently verified scale or company confirmation was established.",
-          "status": "Uncorroborated review",
-          "sources": [
-            {
-              "label": "Glassdoor individual review",
-              "url": "https://www.glassdoor.co.in/Reviews/Employee-Review-Rwazi-E5509150-RVW105320152.htm"
-            }
-          ]
+          "text": "No independently verified recent layoff report found in this review. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
         }
       ],
-      "news": []
+      "news": [],
+      "reviewedAt": "2026-12-22"
     },
     "2070Health": {
       "reviewedAt": "2026-12-10T17:45:07+00:00",
@@ -1082,7 +1078,6 @@
       "news": []
     },
     "Axelera AI": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -1161,14 +1156,9 @@
           "text": "Axelera AI unveiled details of Titania, its third-generation chip architecture aimed at high-performance AI without liquid-cooled racks.",
           "source": "Axelera AI",
           "url": "https://axelera.ai/news/axelera-ai-unveils-titania-architecture-hpc-class-ai-responsiveness-without-liquid-cooled-racks-targeting-110b-underserved-market"
-        },
-        {
-          "date": "2026-09-15",
-          "text": "Axelera AI launched its Europa architecture with a group of hardware partners, including validated systems from Dell and Supermicro.",
-          "source": "Axelera AI",
-          "url": "https://axelera.ai/news/axelera-ai-launches-europa-delivers-physical-and-enterprise-ai-through-growing-partner-ecosystem-including-dell-and-supermicro"
         }
-      ]
+      ],
+      "reviewedAt": "2026-12-22"
     },
     "Blood": {
       "facts": [
@@ -1962,7 +1952,6 @@
       ]
     },
     "Freshworks": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -2033,7 +2022,7 @@
         },
         {
           "label": "Layoffs",
-          "text": "Freshworks announced on 5 May 2026, alongside Q1 results, that it would cut about 500 jobs, roughly 11% of its workforce, as part of an AI-led restructuring, with one-time charges of about $7-9 million. Reports said both India and US staff were affected.",
+          "text": "Freshworks announced on 5 May 2026, alongside Q1 results, that it would cut about 500 jobs, roughly 11% of its workforce, as part of an AI-led restructuring, with one-time charges of about $8 million. Outlook Business reported that both India and US operations were expected to be affected; no country breakdown was published.",
           "status": "Reported",
           "sources": [
             {
@@ -2043,6 +2032,10 @@
             {
               "label": "YourStory, May 2026",
               "url": "https://yourstory.com/2026/05/freshworks-to-cut-11-staff-registers-16-rise-in-revenue"
+            },
+            {
+              "label": "Outlook Business, May 2026",
+              "url": "https://www.outlookbusiness.com/markets/freshworks-to-cut-500-jobs-globally-in-fresh-restructuring-push"
             }
           ]
         }
@@ -2060,7 +2053,8 @@
           "source": "Freshworks press release",
           "url": "https://www.freshworks.com/pressrelease/freshworks-to-extend-freshservice-into-ai-and-software-spend-governance-with-agreement-to-acquire-torii/"
         }
-      ]
+      ],
+      "reviewedAt": "2026-12-22"
     },
     "Gushwork": {
       "reviewedAt": "2026-12-10T17:45:07+00:00",
@@ -2217,7 +2211,6 @@
       "news": []
     },
     "InMobi": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -2292,7 +2285,7 @@
         },
         {
           "label": "Layoffs",
-          "text": "The last layoff with press coverage found was in January 2024, when InMobi was reported to be cutting about 125 jobs, around 5% of staff, in an AI-led restructuring. A crowd-sourced tracker lists a further cut of about 100 India staff in March 2026, but no press report confirming it was found.",
+          "text": "The last layoff with press coverage found was in January 2024, when InMobi was reported to be cutting about 125 jobs, around 5% of staff, in an AI-led restructuring. No press report of a layoff in 2025 or 2026 was found in this review, which does not establish that none occurred.",
           "status": "Historical report",
           "sources": [
             {
@@ -2319,7 +2312,8 @@
           "source": "MediaNews4U",
           "url": "https://www.medianews4u.com/inmobi-names-hema-namburi-as-group-chief-financial-officer/"
         }
-      ]
+      ],
+      "reviewedAt": "2026-12-22"
     },
     "Interview Kickstart": {
       "reviewedAt": "2026-12-10T17:45:07+00:00",
@@ -2938,7 +2932,6 @@
       ]
     },
     "PhonePe": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -2953,7 +2946,7 @@
         },
         {
           "label": "Revenue",
-          "text": "FY26 (year to March 2026) operating revenue was Rs 7,920.5 crore, up about 11.5%, with a consolidated net loss of Rs 2,792 crore (FY25: Rs 1,727 crore), as reported from company filings. The FY25 base is given as Rs 7,105 crore or Rs 7,115 crore depending on the outlet.",
+          "text": "FY26 (year to March 2026) operating revenue was Rs 7,920.5 crore, up about 11.5% from Rs 7,105 crore, with a net loss of Rs 2,792 crore (FY25: Rs 1,727 crore), as reported from company filings. Reuters reported from an IPO filing on 9 December 2026 that first-half FY27 (April-September 2026) revenue was Rs 4,889 crore, up about 25%, with a profit after tax of Rs 201 crore against a loss of Rs 1,444 crore a year earlier.",
           "status": "Reported",
           "sources": [
             {
@@ -2963,13 +2956,17 @@
             {
               "label": "Outlook Business: PhonePe FY26 results",
               "url": "https://www.outlookbusiness.com/corporate/phonepe-fy26-losses-rs-2792-cr-revenue-rises-11-pc-lending-wealth-insurance-grow-ipo-plans"
+            },
+            {
+              "label": "The Star (Reuters), 9 Dec 2026: PhonePe turns profitable ahead of public debut",
+              "url": "https://www.thestar.com.my/tech/tech-news/2026/12/09/walmart-backed-indian-payments-firm-phonepe-turns-profitable-ahead-of-public-debut-filing-shows"
             }
           ]
         },
         {
           "label": "Funding",
-          "text": "Latest private round found: USD 600 million from General Atlantic at a reported USD 14.5 billion valuation (reported 31 October 2025, more than a year ago). Not listed: the IPO was deferred in March 2026, and Reuters reported on 25 November 2026 that the process has restarted at a valuation of up to USD 15 billion (source-based, not a company announcement).",
-          "status": "Historical report",
+          "text": "Not yet listed; the last private round found was USD 600 million from General Atlantic at a reported USD 14.5 billion valuation (October 2025). The IPO was paused in March 2026, and Reuters reported that PhonePe filed an addendum to its draft listing papers on 9 December 2026, with a listing expected between January and March 2027 as a sale of existing shares only at a source-based target valuation of USD 12-15 billion.",
+          "status": "Reported",
           "sources": [
             {
               "label": "Entrepreneur India, 31 Oct 2025: PhonePe secures USD 600 Mn from General Atlantic",
@@ -2978,6 +2975,10 @@
             {
               "label": "The Star (Reuters), 25 Nov 2026: PhonePe restarts IPO process",
               "url": "https://www.thestar.com.my/tech/tech-news/2026/11/25/walmart-backed-phonepe-restarts-ipo-process-eyes-up-to-15-billion-valuation-in-market-debut-source-says"
+            },
+            {
+              "label": "The Star (Reuters), 9 Dec 2026: PhonePe turns profitable ahead of public debut",
+              "url": "https://www.thestar.com.my/tech/tech-news/2026/12/09/walmart-backed-indian-payments-firm-phonepe-turns-profitable-ahead-of-public-debut-filing-shows"
             }
           ]
         },
@@ -3021,8 +3022,14 @@
       ],
       "news": [
         {
+          "date": "2026-12-09",
+          "text": "Reuters reported that PhonePe filed an addendum to its draft IPO papers showing a first-half FY27 profit after tax of Rs 201 crore (against a Rs 1,444 crore loss a year earlier) on revenue of Rs 4,889 crore, up about 25%.",
+          "source": "The Star (Reuters)",
+          "url": "https://www.thestar.com.my/tech/tech-news/2026/12/09/walmart-backed-indian-payments-firm-phonepe-turns-profitable-ahead-of-public-debut-filing-shows"
+        },
+        {
           "date": "2026-11-25",
-          "text": "Reuters, citing a source, reported that PhonePe has restarted its IPO process and is seeking a valuation of up to USD 15 billion.",
+          "text": "Reuters, citing a source, reported that PhonePe has restarted its IPO process and is seeking a valuation of USD 12 billion to 15 billion.",
           "source": "The Star (Reuters)",
           "url": "https://www.thestar.com.my/tech/tech-news/2026/11/25/walmart-backed-phonepe-restarts-ipo-process-eyes-up-to-15-billion-valuation-in-market-debut-source-says"
         },
@@ -3031,14 +3038,9 @@
           "text": "PhonePe announced plans to hire more than 20,000 on-roll frontline sales staff and deploy over 50 lakh payment devices over the next year, about half in rural India.",
           "source": "PhonePe press release",
           "url": "https://www.phonepe.com/press/phonepe-announces-big-rural-merchant-expansion-plans-to-hire-20-000-additional-on-roll-sales-employees-in-rural-india-and-deploy-50-lakh-payment-devices"
-        },
-        {
-          "date": "2026-09-11",
-          "text": "PhonePe reportedly shut its US engineering office of seven to eight engineers after about four years.",
-          "source": "Inc42",
-          "url": "https://inc42.com/buzz/phonepe-shuts-down-engineering-office-in-the-us-report/"
         }
-      ]
+      ],
+      "reviewedAt": "2026-12-22"
     },
     "Razorpay": {
       "reviewedAt": "2026-12-10T17:45:07+00:00",
@@ -3376,7 +3378,6 @@
       ]
     },
     "Vestd": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -3421,7 +3422,7 @@
         },
         {
           "label": "Business growth",
-          "text": "The company says it has been profitable for ten years and is building enterprise features; it gained FCA approval as a PISCES operator in April 2026. No customer-count or revenue-growth figure was found; GetLatka lists about 85 employees as of September 2025.",
+          "text": "The company says it stayed profitable through its first ten years without institutional funding and is building enterprise features; it gained FCA approval as a PISCES operator in April 2026. No customer-count or revenue-growth figure was found; GetLatka lists about 85 employees as of September 2025.",
           "status": "Employer claim",
           "sources": [
             {
@@ -3436,7 +3437,7 @@
         },
         {
           "label": "Employee sentiment",
-          "text": "Glassdoor shows about 4.1/5 from only 15 reviews (UK staff, not India-specific). Praise is for fully remote working and open leadership; concerns are limited career structure, pay, and one 2025 review alleging poorer progression for women.",
+          "text": "Glassdoor shows about 4.1/5 from only 15 reviews (UK staff, not India-specific). Praise is for fully remote working and open leadership; concerns are limited career structure and pay.",
           "status": "Sparse anonymous reviews",
           "sources": [
             {
@@ -3452,7 +3453,8 @@
           "sources": []
         }
       ],
-      "news": []
+      "news": [],
+      "reviewedAt": "2026-12-22"
     },
     "Virallens": {
       "reviewedAt": "2026-12-10T17:45:07+00:00",
@@ -3693,7 +3695,6 @@
       ]
     },
     "iSpeedToLead": {
-      "reviewedAt": "2026-12-11T03:34:58+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -3729,12 +3730,16 @@
         },
         {
           "label": "Business growth",
-          "text": "Its website claims more than 750 verified leads a day and coverage of 35 US states; these are the company's own unaudited figures. Built In lists 47 employees and a 2021 founding year.",
+          "text": "A company press release from January 2026 claims more than 750 verified leads a day and over 40,000 members, and its website lists leads for 35 US states; these are the company's own unaudited figures. Built In lists 47 employees and a 2021 founding year.",
           "status": "Employer claim",
           "sources": [
             {
               "label": "iSpeedToLead website",
               "url": "https://www.ispeedtolead.com/"
+            },
+            {
+              "label": "iSpeedToLead press release via AZ Big Media, January 2026",
+              "url": "https://azbigmedia.com/real-estate/ispeedtolead-launches-ai-search-for-40000-real-estate-investors"
             },
             {
               "label": "Built In profile",
@@ -3744,7 +3749,7 @@
         },
         {
           "label": "Employee sentiment",
-          "text": "Glassdoor shows about 3.8 out of 5 from only 13 to 16 reviews (a search-result snapshot), so it is a weak signal. Reviewers praise pay, remote work and learning; one critical review alleges constant hiring and firing, near round-the-clock work and monitoring software.",
+          "text": "Glassdoor shows about 3.8 out of 5 from only 13 to 16 reviews (a search-result snapshot), so it is a weak signal. Reviewers praise pay, remote work and learning.",
           "status": "Sparse anonymous reviews",
           "sources": [
             {
@@ -3760,7 +3765,8 @@
           "sources": []
         }
       ],
-      "news": []
+      "news": [],
+      "reviewedAt": "2026-12-22"
     },
     "Fresh Prints": {
       "reviewedAt": "2026-12-11T03:34:58+00:00",
