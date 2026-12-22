@@ -1,5 +1,6 @@
 const apiHosts = new Set(['api.ashbyhq.com','api.lever.co','boards-api.greenhouse.io','api.smartrecruiters.com']);
 const requests = new Map();
+let captured = null;
 
 export class ListingUnavailableError extends Error {
   constructor(message) {super(message);this.name='ListingUnavailableError';}
@@ -24,7 +25,7 @@ function identity(value) {
   const ids=url.searchParams.getAll('gh_jid');
   if (customBoards[url.hostname] && ids.length && new Set(ids).size===1 && /^\d+$/.test(ids[0]) && !url.username && !url.password && url.protocol==='https:') return `greenhouse:${customBoards[url.hostname]}:${ids[0]}`;
   const greenhouse=url.pathname.match(/^\/([\w-]+)\/jobs\/(\d+)\/?$/);
-  if (['job-boards.greenhouse.io','boards.greenhouse.io'].includes(url.hostname) && greenhouse) return `greenhouse:${greenhouse[1]}:${greenhouse[2]}`;
+  if (['job-boards.greenhouse.io','job-boards.eu.greenhouse.io','boards.greenhouse.io'].includes(url.hostname) && greenhouse) return `greenhouse:${greenhouse[1]}:${greenhouse[2]}`;
   return `${url.hostname}${url.pathname.replace(/\/application\/?$/, '').replace(/\/$/, '')}`.toLowerCase();
 }
 
@@ -64,41 +65,158 @@ export function escapeText(value) {
   return String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
 }
 
-export function safeDescription(html, plain = '') {
-  if (!html) return `<p>${escapeText(plain).replace(/\n\n/g,'</p><p>').replace(/\n/g,'<br>')}</p>`;
-  const template = document.createElement('template');
-  template.innerHTML = html;
-  // Greenhouse can return an entity-encoded document rather than literal tags.
-  if (!template.content.querySelector('*') && /&lt;\/?(?:p|div|h[1-6]|ul|li)\b/i.test(html)) template.innerHTML = template.content.textContent;
-  const forbidden = new Set(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','FORM','INPUT','BUTTON','TEXTAREA','SVG','MATH','IMG','VIDEO','AUDIO','LINK','META','NOSCRIPT']);
-  const tags = new Set(['P','UL','OL','LI','STRONG','B','EM','I','BR','H1','H2','H3','H4','H5','H6','A','BLOCKQUOTE','TABLE','THEAD','TBODY','TR','TH','TD','HR']);
-  const copy = node => {
-    if (node.nodeType === 3) return document.createTextNode(node.textContent);
-    const fragment = document.createDocumentFragment();
-    if (node.nodeType !== 1 || forbidden.has(node.tagName)) return fragment;
-    const element = tags.has(node.tagName) ? document.createElement(/^H[1-6]$/.test(node.tagName) ? 'h4' : node.tagName.toLowerCase()) : fragment;
-    if (node.tagName === 'A') {
-      try {
-        const url = new URL(node.getAttribute('href'));
-        if (url.protocol === 'https:' && !url.username && !url.password) {element.href=url.href;element.target='_blank';element.rel='noopener noreferrer nofollow';element.referrerPolicy='no-referrer';}
-      } catch {}
-    }
-    for (const child of node.childNodes) element.append(copy(child));
-    return element;
-  };
-  const result = document.createElement('div');
-  for (const child of template.content.childNodes) result.append(copy(child));
-  return result.innerHTML;
+const plainDescription = plain => `<p>${escapeText(plain).replace(/\n\n/g,'</p><p>').replace(/\n/g,'<br>')}</p>`;
+const namedEntities = {amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:'\u00a0'};
+function decodeEntities(value) {
+  return value.replace(/&(?:#(\d{1,7})|#x([0-9a-f]{1,6})|(amp|lt|gt|quot|apos|nbsp));?/gi,(match,decimal,hex,name) => {
+    if (name) return namedEntities[name.toLowerCase()];
+    const code = decimal ? Number(decimal) : parseInt(hex,16);
+    return code > 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff) ? String.fromCodePoint(code) : '';
+  });
 }
 
-export function clearReaderCache() {requests.clear();}
+// Elements whose content is raw text to the browser: everything up to the matching end tag is dropped unread.
+const rawText = new Set(['script','style','textarea','title','iframe','noscript','xmp','noembed','noframes','plaintext']);
+// Elements dropped together with everything inside them.
+const dropped = new Set(['object','form','button','select','datalist','svg','math','video','audio','canvas','picture','template','head','applet','frameset','map','dialog']);
+// Elements with no content that are dropped on their own (every <img> goes: the page allows no remote images).
+const droppedVoid = new Set(['img','input','embed','link','meta','source','track','base','param','area','frame','option','optgroup']);
+const kept = new Set(['p','ul','ol','li','strong','b','em','i','br','h4','a','blockquote','table','thead','tbody','tr','th','td','hr']);
+const blocks = new Set(['p','h4','ul','ol','table','blockquote','hr']);
+const tagPattern = /<(\/?)([a-z][a-z0-9:-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>/iy;
+const linkAttributes = ' target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer"';
+
+function safeLink(attributes) {
+  // The first href wins, as it does in a browser; only absolute https links without credentials survive.
+  for (const [,name,double,single,bare] of attributes.matchAll(/([^\s"'=<>\/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g)) {
+    if (name.toLowerCase() !== 'href') continue;
+    try {
+      const url = new URL(decodeEntities(double ?? single ?? bare ?? '').trim());
+      return url.protocol === 'https:' && !url.username && !url.password ? url.href : '';
+    } catch {return '';}
+  }
+  return '';
+}
+
+// Rebuilds employer HTML from text alone, so nothing is ever parsed into the page before it is clean:
+// the output holds only the tags written here, with no attributes beyond a checked link target.
+function rebuild(html) {
+  const lower = html.toLowerCase();
+  const open = [];
+  let out = '', text = false, tags = 0, index = 0, skip = null, depth = 0;
+  const closeTo = name => {
+    const at = open.lastIndexOf(name);
+    if (at < 0) return;
+    while (open.length > at) out += `</${open.pop()}>`;
+  };
+  while (index < html.length) {
+    const next = html.indexOf('<',index);
+    const chunk = html.slice(index,next < 0 ? html.length : next);
+    if (chunk && !skip) {out += chunk.replace(/</g,'&lt;').replace(/>/g,'&gt;'); if (/\S/.test(chunk.replace(/&nbsp;?/gi,''))) text = true;}
+    if (next < 0) break;
+    index = next;
+    if (html.startsWith('<!--',index)) {const end = html.indexOf('-->',index + 4); index = end < 0 ? html.length : end + 3; continue;}
+    if (/^<[!?]/.test(html.slice(index,index + 2))) {const end = html.indexOf('>',index); index = end < 0 ? html.length : end + 1; continue;}
+    tagPattern.lastIndex = index;
+    const match = tagPattern.exec(html);
+    if (!match) {if (!skip) out += '&lt;'; index++; continue;}
+    index += match[0].length;
+    tags++;
+    const closing = match[1] === '/', attributes = match[3];
+    let name = match[2].toLowerCase();
+    if (!closing && rawText.has(name)) {
+      const end = name === 'plaintext' ? -1 : lower.indexOf(`</${name}`,index);
+      const after = end < 0 ? -1 : html.indexOf('>',end);
+      index = after < 0 ? html.length : after + 1;
+      continue;
+    }
+    if (skip) {
+      if (name === skip && !(/\/\s*$/.test(attributes) && (name === 'svg' || name === 'math'))) depth += closing ? -1 : 1;
+      if (!depth) skip = null;
+      continue;
+    }
+    if (dropped.has(name)) {
+      if (!closing && !(/\/\s*$/.test(attributes) && (name === 'svg' || name === 'math'))) {skip = name; depth = 1;}
+      continue;
+    }
+    if (droppedVoid.has(name)) continue;
+    if (/^h[1-6]$/.test(name)) name = 'h4';
+    if (!kept.has(name)) continue;
+    if (closing) {if (name !== 'br' && name !== 'hr') closeTo(name); continue;}
+    // A block start ends an open paragraph, as a browser would, unless a list item or cell sits between them.
+    if (blocks.has(name) && open.lastIndexOf('p') > Math.max(...['li','td','th','blockquote'].map(inner => open.lastIndexOf(inner)))) closeTo('p');
+    if (name === 'br' || name === 'hr') {out += `<${name}>`; continue;}
+    if (name === 'a') {
+      closeTo('a');
+      const href = safeLink(attributes);
+      if (!href) continue;
+      out += `<a href="${escapeText(href)}"${linkAttributes}>`;
+    } else {
+      if (name === 'li' && open.at(-1) === 'li') closeTo('li');
+      out += `<${name}>`;
+    }
+    open.push(name);
+  }
+  while (open.length) out += `</${open.pop()}>`;
+  return {out,text,tags};
+}
+
+export function safeDescription(html, plain = '') {
+  if (!html || typeof html !== 'string') return plainDescription(plain);
+  let result = rebuild(html);
+  // Greenhouse can return an entity-encoded document rather than literal tags.
+  if (!result.tags && /&lt;\/?(?:p|div|h[1-6]|ul|li)\b/i.test(html)) result = rebuild(decodeEntities(html));
+  return result.text || !plain ? result.out : plainDescription(plain);
+}
+
+function capturedPosting(job) {
+  // Kula and Workable postings are their own source; Workday's source is its API on the same host, which no browser may read.
+  if (/^https:\/\/(?:careers\.kula\.ai\/[\w-]+\/\d+-[\w-]+|apply\.workable\.com\/j\/[A-Z0-9]{6,16})$/.test(job.url)) return job.sourceUrl === job.url ? 'copy' : '';
+  try {
+    const url = new URL(job.url);
+    if (url.protocol !== 'https:' || !/^[a-z0-9-]+\.wd\d+\.myworkdayjobs\.com$/.test(url.hostname) || url.username || url.password || url.port) return '';
+    const source = new URL(job.sourceUrl);
+    return source.protocol === 'https:' && source.hostname === url.hostname && !source.username && !source.password && !source.port && source.pathname.startsWith('/wday/cxs/') ? 'workday' : '';
+  } catch {return '';}
+}
+
+function capturedDescriptions(fetcher) {
+  if (!captured) {
+    const request = (async () => {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(),25000);
+      try {
+        const response = await fetcher('data/descriptions.json',{signal:controller.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
+        if (!response.ok) throw new Error('Captured descriptions request failed');
+        const text = await response.text();
+        if (text.length > 12_000_000) throw new Error('Captured descriptions exceed the reader limit');
+        const payload = JSON.parse(text);
+        const descriptions = payload?.descriptions;
+        if (payload?.schemaVersion !== 1 || !descriptions || typeof descriptions !== 'object' || Array.isArray(descriptions)) throw new Error('Captured descriptions are not in the expected form');
+        return descriptions;
+      } finally {clearTimeout(timeout);}
+    })();
+    captured = request;
+    request.catch(() => {if (captured === request) captured = null;});
+  }
+  return captured;
+}
+
+export function clearReaderCache() {requests.clear();captured = null;}
 
 export async function loadListing(job, fetcher = fetch) {
-  // Kula and Workable listings are captured in full during the scan, so the reader shows that copy.
-  if (job.employerDescription && /^https:\/\/(?:careers\.kula\.ai\/[\w-]+\/\d+-[\w-]+|apply\.workable\.com\/j\/[A-Z0-9]{6,16})$/.test(job.url) && job.sourceUrl === job.url) {
+  // Kula, Workable and Workday listings are captured in full during the scan, so the reader shows that copy.
+  const posting = capturedPosting(job);
+  if (posting === 'workday' && !job.capturedDescription) throw new Error('No employer description was captured for this listing');
+  if (posting && job.capturedDescription) {
     const age = Date.now() - Date.parse(job.lastConfirmedOpenAt);
     if (!(age >= 0 && age < 48 * 3600 * 1000)) throw new Error('Employer description needs a fresh check');
-    return job.employerDescription;
+    const descriptions = await capturedDescriptions(fetcher);
+    if (typeof job.id !== 'string' || !Object.hasOwn(descriptions,job.id)) throw new ListingUnavailableError('No captured description exists for this listing');
+    const entry = descriptions[job.id];
+    const pairs = entry?.facts;
+    if (!entry || typeof entry.html !== 'string' || typeof entry.plain !== 'string' || !(entry.html || entry.plain) || !Array.isArray(pairs) || !pairs.every(pair => Array.isArray(pair) && pair.length === 2 && pair.every(value => typeof value === 'string'))) throw new Error('Captured description is not in the expected form');
+    return {html:entry.html,plain:entry.plain,facts:pairs.filter(([,value]) => value.trim()),captured:true};
   }
   const url = sourceEndpoint(job.sourceUrl);
   if (!requests.has(url)) {
