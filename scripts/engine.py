@@ -206,18 +206,35 @@ def eligible(title, location, description, profile):
 
 
 
+SCOPE = re.compile('world[\\s-]?wide|\\bglobal\\b|anywhere(?! in (?!the world|india|asia|apac))|\\bAPAC\\b|\\bAPJ\\b|Asia.Pacific', re.I)
+# A stated place or work-authorisation limit; the country code is case-sensitive so the pronoun 'us' is not a country,
+# and each pattern stays inside one sentence.
+RESTRICTION = re.compile('(?:must|only|restricted to|required to|need to|position (?:is )?based|role (?:is )?based)[^.\\n]{0,70}(?:reside|resident|located|based|authoriz|citizen|United States|(?-i:\\bUSA?\\b)|Canada|United Kingdom|Europe|Singapore|Australia)', re.I)
+RESTRICT_PLACE = re.compile('\\b(?:requires?|required|must|need(?:s|ed)?|should|have) (?:you |candidates? |applicants? )?(?:to )?be (?:based|located|residing|resident)\\b[^.\\n]{0,25}\\b(?:in|within)\\b[^.\\n]{0,25}?(?:(?-i:\\bUSA?\\b|\\bU\\.S\\.(?:A\\.)?)|United States|North America|the Americas|Canada|United Kingdom|(?-i:\\bUK\\b|\\bEU\\b|\\bEMEA\\b|\\bLATAM\\b|\\bAMER\\b|\\bNAMER\\b)|Europe|Latin America|France|Germany|Netherlands|Spain|Poland|Ireland|Australia|Singapore|Japan|Mexico|Brazil)|\\b(?:can|may) be based anywhere (?:in|within) (?:the )?(?:(?-i:\\bUSA?\\b|\\bU\\.S\\.(?:A\\.)?)|United States|North America|the Americas|Canada|United Kingdom|(?-i:\\bUK\\b|\\bEU\\b|\\bEMEA\\b|\\bLATAM\\b|\\bAMER\\b|\\bNAMER\\b)|Europe|Latin America|France|Germany|Netherlands|Spain|Poland|Ireland|Australia|Singapore|Japan|Mexico|Brazil)|\\bremote(?:ly)?,? (?:within|in|from|across|anywhere in|based in) (?:the )?(?:(?-i:\\bUSA?\\b|\\bU\\.S\\.(?:A\\.)?)|United States|North America|the Americas|Canada|United Kingdom|(?-i:\\bUK\\b|\\bEU\\b|\\bEMEA\\b|\\bLATAM\\b|\\bAMER\\b|\\bNAMER\\b)|Europe|Latin America|France|Germany|Netherlands|Spain|Poland|Ireland|Australia|Singapore|Japan|Mexico|Brazil)|\\b(?:open|available|limited|restricted) to (?:the )?(?:(?-i:\\bUSA?\\b|\\bU\\.S\\.(?:A\\.)?)|United States|North America|the Americas|Canada|United Kingdom|(?-i:\\bUK\\b|\\bEU\\b|\\bEMEA\\b|\\bLATAM\\b|\\bAMER\\b|\\bNAMER\\b)|Europe|Latin America|France|Germany|Netherlands|Spain|Poland|Ireland|Australia|Singapore|Japan|Mexico|Brazil)[^.\\n]{0,12}\\bonly\\b|\\b(?:work authori[sz]ation|authori[sz]ed to work|eligib\\w+ to work|right to work)\\b[^.\\n]{0,40}?(?:(?-i:\\bUSA?\\b|\\bU\\.S\\.(?:A\\.)?)|United States|North America|the Americas|Canada|United Kingdom|(?-i:\\bUK\\b|\\bEU\\b|\\bEMEA\\b|\\bLATAM\\b|\\bAMER\\b|\\bNAMER\\b)|Europe|Latin America|France|Germany|Netherlands|Spain|Poland|Ireland|Australia|Singapore|Japan|Mexico|Brazil)|(?:(?-i:\\bUSA?\\b|\\bU\\.S\\.(?:A\\.)?)|United States|North America|the Americas|Canada|United Kingdom|(?-i:\\bUK\\b|\\bEU\\b|\\bEMEA\\b|\\bLATAM\\b|\\bAMER\\b|\\bNAMER\\b)|Europe|Latin America|France|Germany|Netherlands|Spain|Poland|Ireland|Australia|Singapore|Japan|Mexico|Brazil) citizen(?:ship)?\\b', re.I)
+NAMES_INDIA = re.compile('\\bindia\\b|\\basia\\b|\\bapac\\b|worldwide|anywhere in the world', re.I)
+US_HOURS = re.compile('(?:able|availab\\w+|required|expected|need) to work (?:in |on |during )?(?:(?:US|Eastern|Pacific|EST|PST|ET|PT)\\b|U\\.S\\.)[^.]{0,20}(?:hours|time)', re.I)
+
+
+def restricted_elsewhere(description):
+    """True when the employer's text limits where the person may live or work to places that do not include India."""
+    for pattern in (RESTRICTION, RESTRICT_PLACE):
+        for match in pattern.finditer(description):
+            if not NAMES_INDIA.search(description[max(0, match.start() - 60):match.end() + 80]):
+                return True
+    return False
+
+
 def international_eligible(title, location, description, remote, profile):
     # Manager level and role family stay identical; only geography expands.
     if not eligible(title, 'Chennai', description, profile) or not remote:
         return False
     if re.search(r'\bhybrid\b|\bon.?site\b', location, re.I):
         return False
-    scope = bool(re.search(r'worldwide|\bglobal\b|anywhere(?! in (?!the world|india|asia|apac))|\bAPAC\b|Asia.Pacific', location, re.I))
+    scope = bool(SCOPE.search(location))
     if not scope:
         return False
     # A global company or a regional remit does not override a residency restriction.
-    restriction = r'(?:must|only|restricted to|required to|need to|position (?:is )?based|role (?:is )?based).{0,70}(?:reside|resident|located|based|authoriz|citizen|United States|\bUSA?\b|Canada|United Kingdom|Europe|Singapore|Australia)'
-    if re.search(restriction, description, re.I):
+    if restricted_elsewhere(description):
         return False
     if re.search(r'(?:this (?:role|position)|(?:applicants?|candidates?) (?:must|are required to|need to)).{0,55}(?:located|based|reside|authorized).{0,45}(?:United States|U\.S\.|United Kingdom|Canada|Australia|Singapore|Europe)', description, re.I):
         return False
@@ -227,7 +244,7 @@ def international_eligible(title, location, description, remote, profile):
     for named in re.findall(r'(?:open to|accepting|considering|hiring|looking for) (?:candidates|applicants|people|talent) (?:based |located |residing |living )?(?:in|from|across|within) ([^.;\n]{3,120})', description, re.I):
         if not re.search(r'india|asia|apac|worldwide|global|anywhere|any (?:country|location)|all (?:countries|locations)', named, re.I):
             return False
-    if re.search(r'(?:able|required|expected|need) to work (?:in |on |during )?(?:US|U\.S\.|Eastern|Pacific|EST|PST|ET|PT)\b[^.]{0,20}(?:hours|time)', description, re.I):
+    if US_HOURS.search(description):
         return False
     # "Based within UTC-6 to UTC+3" names a time-zone band; India (UTC+5:30) must fall inside it.
     for low, high in re.findall(r'UTC\s*([+\-−–]\s*\d{1,2})(?::\d\d)?\s*(?:to|and|through|[-–—])\s*UTC\s*([+\-−–]\s*\d{1,2})', description):

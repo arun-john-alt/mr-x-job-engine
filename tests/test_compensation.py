@@ -41,6 +41,22 @@ class CompensationTests(unittest.TestCase):
         self.assertIsNone(connectors.exact_key(row['absolute_url']+'&gh_jid=124'))
         self.assertIsNone(connectors.exact_key('https://databricks.com.evil.example/job?gh_jid=123'))
 
+    def test_an_employers_own_careers_page_is_linked_through_greenhouse_when_it_carries_the_posting_id(self):
+        board=dict(kind='greenhouse',slug='datadog',company='Datadog')
+        row=dict(id=8139190,title='Senior Partner Marketing Manager',location=dict(name='Bangalore, India'),absolute_url='https://careers.datadoghq.com/detail/8139190/?gh_jid=8139190',content='Employer description')
+        item=connectors.normalize(board,row,network)
+        self.assertEqual(item['url'],'https://job-boards.greenhouse.io/datadog/jobs/8139190')
+        self.assertTrue(connectors.application_evidence(board,row,item))
+        for address in ['https://careers.datadoghq.com/detail/8139190/?gh_jid=999', 'https://careers.datadoghq.com/detail/8139190/', 'http://careers.datadoghq.com/detail/?gh_jid=8139190', 'https://careers.datadoghq.com/detail/?gh_jid=8139190&gh_jid=1']:
+            self.assertIsNone(connectors.normalize(board,dict(row,absolute_url=address),network))
+
+    def test_the_eu_greenhouse_host_is_a_posting_host(self):
+        board=dict(kind='greenhouse',slug='mariadbplc',company='MariaDB')
+        row=dict(id=5036269101,title='Field Marketing Manager',location=dict(name='Remote - India'),absolute_url='https://job-boards.eu.greenhouse.io/mariadbplc/jobs/5036269101',content='Employer description')
+        item=connectors.normalize(board,row,network)
+        self.assertEqual(item['url'],row['absolute_url'])
+        self.assertTrue(connectors.application_evidence(board,row,item))
+
     def test_socket_timeout_is_retried_without_duplicate_success_requests(self):
         board=dict(kind='ashby',slug='example',company='Example')
         successful=(board,[],[],'Complete')

@@ -66,6 +66,17 @@ class IndiaCodeTests(unittest.TestCase):
                           ('In-Office', 'In-Office'), ('In Office - San Jose, California', 'In Office - San Jose, California'), ('Evansville, IN', 'Evansville, IN'), ('United States - Indianapolis, IN', 'United States - Indianapolis, IN')]:
             self.assertEqual(connectors.india_code(raw), read)
 
+    def test_a_bare_remote_location_takes_its_country_from_the_feed(self):
+        ashby = {'id': 'a1', 'title': 'Growth Marketing Manager', 'location': 'Remote', 'isRemote': True, 'jobUrl': 'https://jobs.ashbyhq.com/acme/a1',
+                 'descriptionPlain': 'Lead campaigns.', 'address': {'postalAddress': {'addressCountry': 'India'}}}
+        item = connectors.normalize({'kind': 'ashby', 'slug': 'acme', 'company': 'Acme'}, ashby, network)
+        self.assertEqual(item['location'], 'Remote (India) (fully remote India)')
+        lever = {'id': 'l1', 'text': 'Growth Marketing Manager', 'categories': {'location': 'Remote'}, 'country': 'US', 'workplaceType': 'remote', 'hostedUrl': 'https://jobs.lever.co/acme/l1', 'description': 'Lead campaigns.'}
+        item = connectors.normalize({'kind': 'lever', 'slug': 'acme', 'company': 'Acme'}, lever, network)
+        self.assertEqual(item['location'], 'Remote (US)')
+        item = connectors.normalize({'kind': 'lever', 'slug': 'acme', 'company': 'Acme'}, dict(lever, country='IN'), network)
+        self.assertEqual(item['location'], 'Remote (India) (fully remote India)')
+
     def test_greenhouse_descriptions_lose_their_escaped_markup(self):
         row = {'id': 7, 'title': 'Brand Manager', 'location': {'name': 'Bengaluru, India'}, 'absolute_url': 'https://job-boards.greenhouse.io/acme/jobs/7',
                'content': '&lt;p&gt;&lt;strong&gt;9&lt;/strong&gt;&lt;span&gt; to 12 years&lt;/span&gt; in marketing &amp;amp; communications&lt;/p&gt;'}

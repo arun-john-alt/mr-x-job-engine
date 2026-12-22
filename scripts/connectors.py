@@ -20,7 +20,7 @@ from pathlib import Path
 
 API_HOSTS={'api.smartrecruiters.com','api.ashbyhq.com','api.lever.co','boards-api.greenhouse.io','apply.workable.com'}
 CUSTOM_GREENHOUSE={'databricks.com':'databricks','www.mongodb.com':'mongodb','jobs.elastic.co':'elastic'}
-JOB_HOSTS={'jobs.smartrecruiters.com','jobs.ashbyhq.com','jobs.lever.co','job-boards.greenhouse.io','boards.greenhouse.io','careers.kula.ai','apply.workable.com'}
+JOB_HOSTS={'jobs.smartrecruiters.com','jobs.ashbyhq.com','jobs.lever.co','job-boards.greenhouse.io','job-boards.eu.greenhouse.io','boards.greenhouse.io','careers.kula.ai','apply.workable.com'}
 
 def norm(value):
     return re.sub(r'[^a-z0-9]+',' ',str(value).casefold()).strip()
@@ -42,7 +42,7 @@ def exact_key(url):
         return ('smart',parts[0].lower(),ident[0]) if ident else None
     if u.hostname in ('jobs.ashbyhq.com','jobs.lever.co') and len(parts)>=2:
         return ('ashby' if 'ashby' in u.hostname else 'lever',parts[0].lower(),parts[1])
-    if u.hostname in ('job-boards.greenhouse.io','boards.greenhouse.io') and len(parts)==3 and parts[1]=='jobs':
+    if u.hostname in ('job-boards.greenhouse.io','job-boards.eu.greenhouse.io','boards.greenhouse.io') and len(parts)==3 and parts[1]=='jobs':
         return ('greenhouse',parts[0].lower(),parts[2])
     return None
 
@@ -52,6 +52,14 @@ def india_code(location):
     """Spell out the country code IN as India, one place at a time; Indiana and the word "in" are left alone."""
     # "Bengaluru, IN", "IN - Bangalore", "IN-Pune" and "IN Bangalore" all carry the country code.
     return '; '.join(part.strip() if INDIANA.search(part) else re.sub(r'(?<=[,(/\-] )IN\b|(?<=,)IN\b|^IN$|^IN(?=\s*[-\u2013\u2014:]\s*\S)|^IN(?=\s+[A-Z][a-z])','India',part.strip()) for part in location.split(';'))
+
+def own_page_posting(url,ident):
+    """True when an employer's own careers address carries exactly this Greenhouse posting's id."""
+    try:u=urllib.parse.urlsplit(url)
+    except ValueError:return False
+    if u.scheme!='https' or not u.hostname or u.username or u.password:return False
+    values=urllib.parse.parse_qs(u.query).get('gh_jid',[])
+    return len(values)==1 and values[0]==str(ident) and bool(re.fullmatch(r'\d+',values[0]))
 
 def api_url(kind,slug,ident=None,offset=0):
     if not re.fullmatch(r'[A-Za-z0-9_-]+',slug):raise ValueError('Invalid board identifier')
@@ -104,6 +112,14 @@ def normalize(board,row,scan):
         desc=scan.plain(scan.plain(row.get('content','')));url=row.get('absolute_url','');req=ident;posted=row.get('first_published') or row.get('updated_at','');company=board['company']
         if urllib.parse.urlsplit(url).hostname in CUSTOM_GREENHOUSE and exact_key(url)==('greenhouse',slug.lower(),ident):
             url=f'https://job-boards.greenhouse.io/{slug}/jobs/{ident}'
+        # Many employers serve their Greenhouse postings from their own careers page. The row came from this board's
+        # own feed; when its address carries the same posting id, link Greenhouse's page for it, which forwards there.
+        elif urllib.parse.urlsplit(url).hostname not in JOB_HOSTS and own_page_posting(url,ident):
+            url=f'https://job-boards.greenhouse.io/{slug}/jobs/{ident}'
+    # A bare "Remote" often has its country in a structured field of the feed; say it, so the place rules can read it.
+    if re.fullmatch(r'\W*(?:fully\s+|100%\s+)?remote\W*',loc or '',re.I):
+        country=((row.get('address') or {}).get('postalAddress') or {}).get('addressCountry') if kind=='ashby' else row.get('country') if kind=='lever' else None
+        if isinstance(country,str) and country.strip():loc=f"Remote ({'India' if country.strip().upper() in ('IN','IND') else country.strip()})"
     loc=india_code(loc)
     if remote and re.search(r'\bindia\b',loc,re.I):loc+=' (fully remote India)'
     elif remote and not re.search(r'remote',loc,re.I):loc+=' (remote)'
@@ -139,7 +155,7 @@ def application_evidence(board,row,item):
     if kind=='smart':return row.get('active') is True and exact_key(row.get('applyUrl',''))==exact_key(item['url'])
     if kind=='ashby':return row.get('isListed') is not False and exact_key(row.get('applyUrl',''))==exact_key(item['url'])
     if kind=='lever':return exact_key(row.get('applyUrl',''))==exact_key(item['url'])
-    return str(row.get('id'))==item['id'] and exact_key(row.get('absolute_url',''))==exact_key(item['url'])
+    return str(row.get('id'))==item['id'] and (exact_key(row.get('absolute_url',''))==exact_key(item['url']) or own_page_posting(row.get('absolute_url',''),item['id']) and exact_key(item['url'])==('greenhouse',board['slug'].lower(),item['id']))
 
 def collect_kula(board, fetcher, scan):
     base = f"https://careers.kula.ai/{board['slug']}"
