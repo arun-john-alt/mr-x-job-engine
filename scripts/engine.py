@@ -24,6 +24,84 @@ MARKETING_TITLE = re.compile(r'marketing|demand|paid media|\bppc\b|\bseo\b|\bsem
 JUNIOR = re.compile(r'\bfreelance\b|\btranslat|\blinguist|\bintern(?:ship)?\b|\btrainee\b|\bjunior\b|\bentry.level|\bgraduate\b', re.I)
 
 
+# The function a title names sits beside its level word: "Customer Success Manager - Marketing Cloud" is customer
+# success, "Program Manager, Influencer Marketing" is marketing. A marketing word elsewhere in the title does not decide.
+PRODUCT_NAMES = re.compile(r'\bmarketing cloud\b|\bgrowth multiplier\b|\bmarketing platform\b|\bmarketing hub\b', re.I)
+TITLE_PHRASES = [(re.compile(pattern, re.I), token) for pattern, token in [
+    (r'demand[- ]gen(?:eration)?', 'demandgen'), (r'paid (?:media|social|search|acquisition)', 'paidmedia'), (r'(?:user|customer) acquisition', 'useracquisition'),
+    (r'talent acquisition', 'recruiting'), (r'customer (?:success|support|experience|service|care)', 'customersuccess'), (r'business development', 'bizdev'),
+    (r'account[- ]based', 'abm'), (r'pre-?sales', 'presales'), (r'human resources', 'hr'), (r'vice president', 'vp'), (r'tech(?:nical)? lead', 'techlead'),
+    (r'data cent(?:er|re)', 'datacenter'), (r'real estate', 'realestate'), (r'supply chain', 'supply'), (r'product[- ]led growth', 'growth')]]
+LEVEL_TOKENS = {'manager', 'director', 'head', 'vp', 'lead', 'chief', 'officer', 'cmo', 'president', 'svp', 'avp', 'evp', 'gm'}
+CORE_TOKENS = {'marketing', 'marketer', 'demandgen', 'paidmedia', 'useracquisition', 'seo', 'sem', 'ppc', 'lifecycle', 'cmo', 'brand', 'branding', 'abm'}
+WEAK_TOKENS = {'growth', 'acquisition'}
+# These decide wherever they stand, unless they directly qualify a marketing word ("Developer Marketing Manager").
+FIXED_TOKENS = {'engineer', 'engineers', 'developer', 'developers', 'designer', 'architect', 'scientist', 'recruiter', 'recruiting', 'recruitment', 'hrbp', 'counsel',
+                'attorney', 'accountant', 'analyst', 'techlead', 'consultant', 'consultants', 'writer', 'editor', 'animator', 'producer', 'presales'}
+OTHER_TOKENS = FIXED_TOKENS | {'sales', 'engineering', 'software', 'technical', 'consulting', 'talent', 'customersuccess', 'support', 'account', 'accounts', 'bizdev',
+                               'solutions', 'solution', 'success', 'product', 'finance', 'legal', 'design', 'research', 'security', 'partnerships', 'partnership',
+                               'alliances', 'people', 'hr', 'supply', 'procurement', 'merchandising', 'category', 'pricing', 'investor', 'datacenter', 'realestate',
+                               'compliance', 'risk', 'audit', 'treasury', 'tax', 'payroll', 'facilities', 'infrastructure', 'platform', 'qa', 'quality'}
+# A general word takes its function from the word before it: "Lifecycle Operations", "Sales Operations", "Marketing Data".
+INHERITING_TOKENS = {'operations', 'ops', 'program', 'programs', 'project', 'projects', 'strategy', 'strategic', 'planning', 'data', 'analytics', 'technology',
+                     'automation', 'science', 'insights', 'enablement', 'communications', 'content', 'excellence', 'effectiveness', 'performance'}
+# Only these look past their own phrase when nothing precedes them: "Program Manager, Influencer Marketing".
+OPEN_TOKENS = {'program', 'programs', 'project', 'projects', 'strategy', 'strategic', 'operations', 'ops', 'planning', 'performance'}
+JOINERS = {'and', '&', '/', '+'}
+VETO_TOKENS = {'sales', 'presales', 'bizdev', 'customersuccess', 'support', 'account', 'accounts', 'engineering', 'recruiting', 'partnerships', 'consulting', 'product', 'procurement', 'supply'}
+TITLE_SPLIT = re.compile(r'\s*(?:[,|:;@()\[\]]|\s[-\u2013\u2014]\s|[-\u2013\u2014]\s|\s[-\u2013\u2014])\s*')
+
+
+def title_tokens(text):
+    for pattern, token in TITLE_PHRASES:
+        text = pattern.sub(f' {token} ', text)
+    return re.findall(r"[a-z0-9']+|[&/+]", text.lower())
+
+
+def phrase_function(tokens):
+    """Read a function phrase from its head, the last word, backwards."""
+    if any(token in FIXED_TOKENS and not (index + 1 < len(tokens) and tokens[index + 1] in CORE_TOKENS) for index, token in enumerate(tokens)):
+        return 'other'
+    weak = False
+    for index in range(len(tokens) - 1, -1, -1):
+        token = tokens[index]
+        if token in CORE_TOKENS:
+            return 'marketing'
+        if token in WEAK_TOKENS:
+            weak = True
+        elif token in OTHER_TOKENS and not (token in FIXED_TOKENS and index + 1 < len(tokens) and tokens[index + 1] in CORE_TOKENS):
+            if index > 0 and tokens[index - 1] in JOINERS:
+                # "Marketing and Partnerships", "Marketing Technology & Platform": a shared remit still counts.
+                shared = phrase_function(tokens[:index - 1])
+                return 'marketing' if shared == 'marketing' else 'weak' if weak or shared == 'weak' else 'other'
+            return 'other'
+    return 'weak' if weak else None
+
+
+QUALIFIERS = {'of', 'the', 'for', 'senior', 'sr', 'associate', 'staff', 'principal', 'group', 'global', 'regional', 'general', 'executive', 'deputy'}
+
+
+def title_function(title):
+    """'marketing', 'weak' (growth or acquisition only), 'other', or None when the title does not say."""
+    parts = [title_tokens(part) for part in TITLE_SPLIT.split(PRODUCT_NAMES.sub(' ', title)) if part and part.strip()]
+    position = next((index for index, part in enumerate(parts) if any(token in LEVEL_TOKENS for token in part)), None)
+    if position is None:
+        return phrase_function([token for part in parts for token in part])
+    later = [[token for token in part if token not in LEVEL_TOKENS] for part in parts[position + 1:]]
+    phrase = [token for token in parts[position] if token not in LEVEL_TOKENS and token not in QUALIFIERS]
+    found = phrase_function(phrase)
+    if found is None and all(token in OPEN_TOKENS or token in JOINERS for token in phrase):
+        # A bare level word, or one qualified only by a general word, takes its function from the parts that follow.
+        while later and found is None:
+            found = phrase_function(later.pop(0))
+    elif found is None and any(token in INHERITING_TOKENS for token in phrase):
+        found = 'other'
+    # "Manager, Growth - Online Sales": growth alone does not outweigh another function named later in the title.
+    if found == 'weak' and any(token in VETO_TOKENS for part in later for token in part):
+        return 'other'
+    return found
+
+
 def timestamp(stamp):
     try:
         parsed = dt.datetime.fromisoformat(stamp.replace('Z', '+00:00'))
@@ -47,7 +125,11 @@ def eligible(title, location, description, profile):
     if (not ROLE.search(title) or not SENIORITY.search(level) or JUNIOR.search(title)
             or re.search(r'\bassistant\b', level, re.I) or re.search(r'\bproduct\s+(?:manager|management)\b', title, re.I)):
         return False
-    if NOT_MARKETING.search(title) and not (MARKETING_TITLE.search(title) and not re.search(r'employer brand|talent|recruit', title, re.I)):
+    function = title_function(title)
+    if function == 'other' or re.search(r'employer brand|talent|recruit', title, re.I):
+        return False
+    # Growth or acquisition alone, or a title that names no function, still yields to another function's word.
+    if function in (None, 'weak') and NOT_MARKETING.search(title) and not MARKETING_TITLE.search(title):
         return False
     local_cities = [city for city in profile['locations'] if city != 'Fully remote India']
     if any(contains(location, city) or city == 'Bengaluru' and contains(location, 'Bangalore') for city in local_cities):

@@ -206,6 +206,33 @@ class MatchingTests(unittest.TestCase):
             validate(payload)
 
 
+class TitleFunctionTests(unittest.TestCase):
+    def test_the_function_beside_the_level_word_decides(self):
+        from scripts.engine import title_function
+        cases = {
+            'marketing': ['Product Marketing Manager, Developer Tools', 'Marketing Manager - Partnerships', 'Community Marketing Manager', 'Developer Marketing Manager - APAC',
+                          'VP Sales & Marketing', 'VP Marketing & Sales', 'Senior Manager, Growth Marketing', 'Lead, Demand Generation', 'Marketing Operations Manager',
+                          'Technical Content Marketing Manager', 'Director of Marketing Analytics', 'Lifecycle Operations Manager', 'Chief Marketing Officer',
+                          'Demand Generation Manager, Enterprise Sales', 'Program Manager, Influencer Marketing', 'Manager, Marketing Data and Technology (R14345)',
+                          'Marketing Technology & Platform Lead', 'Performance Manager (Demand Gen) (Performance Marketing) (Canada)', 'Community & Brand Lead'],
+            'weak': ['Growth Manager', 'Vice President, Growth, India', 'Product-led Growth Manager, D.OS (Cloud and Data Platform)_MPIN', 'Head of Growth & Partnerships'],
+            'other': ['Customer Success Manager -Marketing Cloud', 'Director, Technical Consulting (Salesforce Data & Marketing Cloud)', 'Lead Software Engineer - Marketing Technology',
+                      'Senior Account Manager - Digital Marketing & Project Delivery', 'Marketing Data Analyst Lead', 'Supply and Acquisition Lead',
+                      'Sr. Product Strategy & Growth Manager (Expansion)', 'Data Center Acquisition Manager', 'Manager, Growth - Online Sales', 'Marketing Account Manager',
+                      'Lead HRBP Sales and Marketing', 'Head of Content Design, Conversion & Growth', 'Salesforce Marketing Cloud Tech Lead', 'Talent Acquisition Manager'],
+            None: ['Manager, Global Priority Campaigns', 'Senior Manager'],
+        }
+        for expected, titles in cases.items():
+            for title in titles:
+                self.assertEqual(title_function(title), expected, title)
+
+    def test_a_marketing_word_as_a_product_or_team_name_does_not_admit_another_function(self):
+        for title in ['Customer Success Manager -Marketing Cloud', 'Lead Software Engineer - Performance Marketing', 'Supply and Acquisition Lead', 'Sr. Product Strategy & Growth Manager (Expansion)']:
+            self.assertFalse(eligible(title, 'Bengaluru, India', description(), PROFILE), title)
+        for title in ['Growth Marketing Manager', 'Program Manager, Influencer Marketing', 'VP Sales & Marketing', 'Head of Growth']:
+            self.assertTrue(eligible(title, 'Bengaluru, India', description(), PROFILE), title)
+
+
 class RecoveryTests(unittest.TestCase):
     def setUp(self):
         self.research = {'checkedAt':(NOW-dt.timedelta(hours=3)).isoformat()}
