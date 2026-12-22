@@ -16,11 +16,12 @@ except ModuleNotFoundError:
 ROOT = Path(__file__).resolve().parents[1]
 IST = ZoneInfo('Asia/Kolkata')
 WORKDAY_BUDGET_SECONDS = 300
-ROLE = re.compile(r'\bmarketing\b|\bgrowth\b|\bdemand generation\b|\bpaid (?:media|social|search|acquisition)\b|\bacquisition\b|\bseo\b|\bsem\b|\bppc\b|\blifecycle\b|\bcmo\b|\bbrand(?:ing)?\b', re.I)
+ROLE = re.compile(r'\bmarketing\b|\bmarketers?\b|\bgrowth\b|\bdemand[- ]gen(?:eration)?\b|\bpaid (?:media|social|search|acquisition)\b|\bacquisition\b|\bseo\b|\bsem\b|\bppc\b|\babm\b|\baccount[- ]based\b|\bsearch engine (?:optimi[sz]ation|marketing)\b|\blifecycle\b|\bcmo\b|\bbrand(?:ing)?\b', re.I)
 # 'Lead' counts as manager level (confirmed by the user); 'lead generation' is a function, not a level.
-SENIORITY = re.compile(r'\bmanager\b|\bdirector\b|\bhead\b|\b[ase]?vp\b|vice president|chief marketing|\bcmo\b|\blead\b(?!\s*gen)|\bleader\b', re.I)
-NOT_MARKETING = re.compile(r'\b(?:sales|engineering|engineer|developer|software|tech(?:nical)? lead|recruitment|recruiting|talent|customer success|client|account (?:manager|management|executive|director)|business development|partnerships?|community|employer brand(?:ing)?|designer|program manager)\b', re.I)
-MARKETING_TITLE = re.compile(r'marketing|demand|paid media|\bppc\b|\bseo\b|\bsem\b', re.I)
+# General manager grades (GM, AGM, DGM) and assistant vice president sit above manager in Indian companies.
+SENIORITY = re.compile(r'\bmanager\b|\bdirector\b|\bhead\b|\b[ase]?vp\b|vice[- ]president|\bpresident\b|\b[ad]?gm\b|chief marketing|\bchief (?:growth|brand|digital|revenue) officer\b|\bcmo\b|\blead\b(?!\s*gen)|\bleader\b', re.I)
+NOT_MARKETING = re.compile(r'\b(?:sales|engineering|engineer|developer|software|tech(?:nical)? lead|recruitment|recruiting|talent|customer success|client|account (?:manager|management|executive|director)|business development|partnerships?|community|employer brand(?:ing)?|designer|program manager|project manager)\b', re.I)
+MARKETING_TITLE = re.compile(r'marketing|\bmarketers?\b|demand|paid media|\bppc\b|\bseo\b|\bsem\b|\babm\b|\baccount[- ]based\b|search engine optimi[sz]ation', re.I)
 JUNIOR = re.compile(r'\bfreelance\b|\btranslat|\blinguist|\bintern(?:ship)?\b|\btrainee\b|\bjunior\b|\bentry.level|\bgraduate\b', re.I)
 
 
@@ -31,17 +32,26 @@ TITLE_PHRASES = [(re.compile(pattern, re.I), token) for pattern, token in [
     (r'demand[- ]gen(?:eration)?', 'demandgen'), (r'paid (?:media|social|search|acquisition)', 'paidmedia'), (r'(?:user|customer) acquisition', 'useracquisition'),
     (r'talent acquisition', 'recruiting'), (r'customer (?:success|support|experience|service|care)', 'customersuccess'), (r'business development', 'bizdev'),
     (r'account[- ]based', 'abm'), (r'pre-?sales', 'presales'), (r'human resources', 'hr'), (r'vice president', 'vp'), (r'tech(?:nical)? lead', 'techlead'),
-    (r'data cent(?:er|re)', 'datacenter'), (r'real estate', 'realestate'), (r'supply chain', 'supply'), (r'product[- ]led growth', 'growth')]]
-LEVEL_TOKENS = {'manager', 'director', 'head', 'vp', 'lead', 'leader', 'chief', 'officer', 'cmo', 'president', 'svp', 'avp', 'evp', 'gm'}
-CORE_TOKENS = {'marketing', 'marketer', 'demandgen', 'paidmedia', 'useracquisition', 'seo', 'sem', 'ppc', 'lifecycle', 'cmo', 'brand', 'branding', 'abm'}
+    (r'data cent(?:er|re)', 'datacenter'), (r'real estate', 'realestate'), (r'supply chain', 'supply'), (r'product[- ]led growth', 'growth'),
+    (r'vice-president', 'vp'), (r'search engine (?:optimi[sz]ation|marketing)', 'seo'), (r'chief of staff', 'chiefofstaff'), (r'office of the \w+', 'chiefofstaff'),
+    (r'fp\s*&\s*a', 'fpa')]]
+LEVEL_TOKENS = {'manager', 'director', 'head', 'vp', 'lead', 'leader', 'chief', 'officer', 'cmo', 'president', 'svp', 'avp', 'evp', 'gm', 'agm', 'dgm'}
+# Lifecycle, brand and SEM name marketing only when no other function's word qualifies them: "Product Lifecycle Manager",
+# "Brand Protection Manager" and "Scanning Electron Microscope (SEM) Lab Manager" are other work.
+CONTEXT_TOKENS = {'lifecycle', 'brand', 'sem'}
+SOLID_TOKENS = {'marketing', 'marketer', 'marketers', 'demandgen', 'paidmedia', 'useracquisition', 'seo', 'ppc', 'cmo', 'branding', 'abm'}
+CORE_TOKENS = SOLID_TOKENS | CONTEXT_TOKENS
+CONTEXT_BLOCKERS = {'development', 'asset', 'assets', 'employee', 'contract', 'contracts', 'protection', 'store', 'stores', 'safety', 'value'}
+LABORATORY_TOKENS = {'microscope', 'microscopy', 'electron', 'lab', 'laboratory'}
 WEAK_TOKENS = {'growth', 'acquisition'}
 # These decide wherever they stand, unless they directly qualify a marketing word ("Developer Marketing Manager").
 FIXED_TOKENS = {'engineer', 'engineers', 'developer', 'developers', 'designer', 'architect', 'scientist', 'recruiter', 'recruiting', 'recruitment', 'hrbp', 'counsel',
-                'attorney', 'accountant', 'analyst', 'techlead', 'consultant', 'consultants', 'writer', 'editor', 'animator', 'producer', 'presales'}
+                'attorney', 'accountant', 'analyst', 'techlead', 'consultant', 'consultants', 'writer', 'editor', 'animator', 'producer', 'presales', 'chiefofstaff', 'professor', 'trainer'}
 OTHER_TOKENS = FIXED_TOKENS | {'sales', 'engineering', 'software', 'technical', 'consulting', 'talent', 'customersuccess', 'support', 'account', 'accounts', 'bizdev',
                                'solutions', 'solution', 'success', 'product', 'finance', 'legal', 'design', 'research', 'security', 'partnerships', 'partnership',
                                'alliances', 'people', 'hr', 'supply', 'procurement', 'merchandising', 'category', 'pricing', 'investor', 'datacenter', 'realestate',
-                               'compliance', 'risk', 'audit', 'treasury', 'tax', 'payroll', 'facilities', 'infrastructure', 'platform', 'qa', 'quality'}
+                               'compliance', 'risk', 'audit', 'treasury', 'tax', 'payroll', 'facilities', 'infrastructure', 'platform', 'qa', 'quality',
+                               'delivery', 'process', 'fpa', 'medical', 'creative', 'faculty', 'servicing', 'office', 'admin', 'administrative'}
 # A general word takes its function from the word before it: "Lifecycle Operations", "Sales Operations", "Marketing Data".
 INHERITING_TOKENS = {'operations', 'ops', 'program', 'programs', 'project', 'projects', 'strategy', 'strategic', 'planning', 'data', 'analytics', 'technology',
                      'automation', 'science', 'insights', 'enablement', 'communications', 'content', 'excellence', 'effectiveness', 'performance'}
@@ -60,11 +70,17 @@ def title_tokens(text):
 
 def phrase_function(tokens):
     """Read a function phrase from its head, the last word, backwards."""
-    if any(token in FIXED_TOKENS and not (index + 1 < len(tokens) and tokens[index + 1] in CORE_TOKENS) for index, token in enumerate(tokens)):
+    # "Pre-Sales and Marketing Manager" shares the remit with marketing, as "VP Sales & Marketing" does.
+    shared = lambda index: index + 2 < len(tokens) and tokens[index + 1] in JOINERS and tokens[index + 2] in SOLID_TOKENS
+    if any(token in FIXED_TOKENS and not (index + 1 < len(tokens) and tokens[index + 1] in CORE_TOKENS) and not shared(index) for index, token in enumerate(tokens)):
         return 'other'
     weak = False
     for index in range(len(tokens) - 1, -1, -1):
         token = tokens[index]
+        if token in CONTEXT_TOKENS and not any(other in SOLID_TOKENS for other in tokens):
+            # "Product & Brand Manager" shares the remit; "Product Lifecycle Manager" does not.
+            joined = lambda place: abs(place - index) == 2 and tokens[(place + index) // 2] in JOINERS
+            return 'other' if any((other in OTHER_TOKENS or other in CONTEXT_BLOCKERS) and not joined(place) for place, other in enumerate(tokens)) else 'marketing'
         if token in CORE_TOKENS:
             return 'marketing'
         if token in WEAK_TOKENS:
@@ -78,13 +94,24 @@ def phrase_function(tokens):
     return 'weak' if weak else None
 
 
-QUALIFIERS = {'of', 'the', 'for', 'senior', 'sr', 'associate', 'staff', 'principal', 'group', 'global', 'regional', 'general', 'executive', 'deputy'}
+QUALIFIERS = {'of', 'the', 'for', 'senior', 'sr', 'associate', 'staff', 'principal', 'group', 'global', 'regional', 'general', 'executive', 'deputy', 'assistant', 'vice'}
+
+
+def title_parts(title):
+    """The title's parts as token lists, and the index of the first part that carries a level word."""
+    parts = [title_tokens(part) for part in TITLE_SPLIT.split(PRODUCT_NAMES.sub(' ', clean_title(title))) if part and part.strip()]
+    return parts, next((index for index, part in enumerate(parts) if any(token in LEVEL_TOKENS for token in part)), None)
+
+
+def level_phrase(title):
+    """The words that stand beside the level word: 'Engineering Manager' -> ['engineering']."""
+    parts, position = title_parts(title)
+    return [] if position is None else [token for token in parts[position] if token not in LEVEL_TOKENS and token not in QUALIFIERS]
 
 
 def title_function(title):
     """'marketing', 'weak' (growth or acquisition only), 'other', or None when the title does not say."""
-    parts = [title_tokens(part) for part in TITLE_SPLIT.split(PRODUCT_NAMES.sub(' ', clean_title(title))) if part and part.strip()]
-    position = next((index for index, part in enumerate(parts) if any(token in LEVEL_TOKENS for token in part)), None)
+    parts, position = title_parts(title)
     if position is None:
         return phrase_function([token for part in parts for token in part])
     later = [[token for token in part if token not in LEVEL_TOKENS] for part in parts[position + 1:]]
@@ -104,6 +131,10 @@ def title_function(title):
     # "Manager, Growth - Online Sales": growth alone does not outweigh another function named later in the title.
     if found == 'weak' and any(token in VETO_TOKENS for part in later for token in part):
         return 'other'
+    # Lifecycle, brand or SEM alone yields to another function's word anywhere else in the title.
+    if found == 'marketing' and not any(token in SOLID_TOKENS for part in parts for token in part):
+        if any(token in LABORATORY_TOKENS for part in parts for token in part) or any(token in VETO_TOKENS for part in parts[position + 1:] for token in part):
+            return 'other'
     return found
 
 
@@ -124,27 +155,48 @@ def contains(text, phrase):
     return bool(re.search(r'(?<!\w)' + re.escape(phrase) + r'(?!\w)', text, re.I))
 
 
-NAMED_ROLE = re.compile(r"(?:looking for|hiring|seeking|searching for|in search of)\s+(?:an?|our(?:\s+(?:first|next))?|the)\s+([^.;:!?\n]{3,110}?)(?=\s+(?:to|who|that|with|for|in|at|will|based)\b|\s*[.,;:!?\n(]|$)|\bas\s+(?:an?|the|our)\s+([^.;:!?\n]{3,110}?),\s*you(?:'ll|\u2019ll|\s+will|\s+are)\b", re.I)
+# The employer's hiring sentence. The name may hold commas ("a Senior Manager, Performance Marketing to own paid").
+NAMED_ROLE = re.compile(r"(?:looking for|hiring|seeking|searching for|in search of)\s+(?:an?|our(?:\s+(?:first|next))?|the)\s+([^.;:!?\n]{3,110}?)(?=\s+(?:to|who|that|with|for|in|at|will|based)\b|\s*[.;:!?\n(]|$)|\bas\s+(?:an?|the|our)\s+([^.;:!?\n]{3,110}?),\s*you(?:'ll|\u2019ll|\s+will|\s+are)\b", re.I)
+# Words that show the sentence describes a reporting line, a team or a list of openings rather than this role.
+NOT_A_ROLE_NAME = re.compile(r"\breport(?:s|ing)? to\b|\bpart of\b|\bmember of\b|\bhires?\b|\bteams?\b|\bright hand\b", re.I)
+SEVERAL_OPENINGS = re.compile(r"(?:,|\band\b|\bor\b)\s+(?:an?|the|our|two|three|four|five|several|many|\d+)\s", re.I)
+NEGATED = re.compile(r"\b(?:not|never|also|no longer)\s+(?:currently\s+|actively\s+)?$|n['\u2019]t\s+(?:currently\s+|actively\s+)?$", re.I)
 IC_TITLE = re.compile(r'\b(?:specialist|associate|analyst|executive|coordinator|representative|designer|artist|engineer|developer|editor|writer|strategist|partners?|buyer|recruiter|trainer|contractor|consultant|moderator|grader|agent)\b', re.I)
-# "The scope of this role is specialist or manager": the employer states that the opening extends to manager level.
-DUAL_LEVEL = re.compile(r'\b(?:scope|level|title|designation|grade|role|position)\b[^.\n]{0,80}\b(?:specialist|executive|associate|analyst|strategist)\s*(?:or|/|to)\s*(?:senior\s+|sr\.?\s+)?(?:manager|lead)\b', re.I)
+# "The scope of this role will flex as Specialist or Manager": the employer states that the opening extends to manager level.
+# "In this role you will work with our strategist to lead research" is an ordinary sentence and says no such thing.
+DUAL_LEVEL = re.compile(r'\b(?:scope|level|title|designation|grade)\b[^.\n]{0,60}\b(?:specialist|executive|associate|analyst)\s*(?:or|/)\s*(?:senior\s+|sr\.?\s+)?manager\b', re.I)
 
 
-# A notice inviting applications for roles that may open later is not a vacancy.
-FUTURE = re.compile(r'future opening|talent (?:pool|community|network)|general application|expression of interest|evergreen', re.I)
+# A notice inviting applications for roles that may open later is not a vacancy. "Evergreen" may also be a product or team name.
+FUTURE = re.compile(r'\bfuture openings?\b|\btalent (?:pool|community|network)\b|\bgeneral application\b|\bexpression of interest\b|\bevergreen\s+(?:req(?:uisition)?|roles?|positions?|posting|openings?|hiring)\b|[(\[-]\s*evergreen\s*[)\]]?\s*$|^\s*evergreen\s*[:\u2013\u2014-]', re.I)
+ABBREVIATIONS = [(re.compile(r'\basst\b\.?\s*', re.I), 'Assistant '), (re.compile(r'\bjr\b\.?\s*', re.I), 'Junior '), (re.compile(r'\bsn?r\b\.?\s*', re.I), 'Senior ')]
+
+
+def expand(text):
+    """Spell out level abbreviations: 'Asst. Manager' is an assistant manager, 'Jr. Manager' a junior one."""
+    for pattern, word in ABBREVIATIONS:
+        text = pattern.sub(word, text)
+    return text
 
 
 def clean_title(title):
     # Requisition formats such as "Deputy Manager_Marketing" hide whole words from a word-boundary match.
-    return re.sub(r'_+', ' ', title)
+    return expand(re.sub(r'_+', ' ', title)).strip()
+
+
+def level_text(title):
+    """The title with the grades that only sound junior resolved: assistant vice president and assistant general manager
+    are above manager; 'Assistant Manager / Manager' advertises both levels; a lone assistant manager is below."""
+    level = re.sub(r'\bassistant\s+(vice[- ]president|general\s+manager)\b', r'\1', title, flags=re.I)
+    return re.sub(r'\bassistant\s+manager\b', ' ', level, flags=re.I)
 
 
 def title_eligible(title):
     """Manager level or above, in a marketing function, by the title alone."""
     title = clean_title(title)
-    # 'Assistant Manager / Manager' advertises both levels; a lone assistant-manager title stays out.
-    level = re.sub(r'\bassistant\s+manager\b', ' ', title, flags=re.I)
-    if (not ROLE.search(title) or not SENIORITY.search(level) or JUNIOR.search(title) or FUTURE.search(title)
+    level = level_text(title)
+    # A marketing word inside a product name ("Salesforce Marketing Cloud") does not name the function.
+    if (not ROLE.search(PRODUCT_NAMES.sub(' ', title)) or not SENIORITY.search(level) or JUNIOR.search(title) or FUTURE.search(title)
             or re.search(r'\bassistant\b', level, re.I) or re.search(r'\bproduct\s+(?:manager|management)\b', title, re.I)):
         return False
     function = title_function(title)
@@ -159,39 +211,77 @@ def title_eligible(title):
 def near_miss(title):
     """A title that fails only for want of a level word or a marketing word; the employer's text may supply it."""
     title = clean_title(title)
-    level = re.sub(r'\bassistant\s+manager\b', ' ', title, flags=re.I)
+    level = level_text(title)
     if JUNIOR.search(title) or re.search(r'\bassistant\b', level, re.I) or re.search(r'\bproduct\s+(?:manager|management)\b', title, re.I):
         return False
     if re.search(r'employer brand|talent|recruit', title, re.I) or FUTURE.search(title):
         return False
-    has_role, has_level = bool(ROLE.search(title)), bool(SENIORITY.search(level))
+    has_role, has_level = bool(ROLE.search(PRODUCT_NAMES.sub(' ', title))), bool(SENIORITY.search(level))
+    # A lone assistant manager is a stated level below manager, not a missing one.
+    if not has_level and re.search(r'\bassistant\b', title, re.I):
+        return False
     # A marketing word under another function's head ("Marketing Account Manager") is not a near miss.
     if has_role and title_function(title) == 'other':
         return False
+    if has_level and not has_role:
+        # "Engineering Manager", "Finance Director": the level word belongs to another function, so a marketing
+        # role named in the text is a different opening.
+        phrase = level_phrase(title)
+        parts, position = title_parts(title)
+        beside = ' '.join(parts[position]) if position is not None else title
+        if phrase_function(phrase) == 'other' or NOT_MARKETING.search(beside):
+            return False
     return has_role != has_level
 
 
+def role_name_holds(name):
+    """A captured name is a role name when it is short, eligible on its own, and its level word leads or ends it."""
+    words = [word for word in re.findall(r"[\w&'\u2019/+-]+", name) if re.search(r'\w', word)]
+    if not 1 < len(words) <= 8 or NOT_A_ROLE_NAME.search(name) or not title_eligible(name):
+        return False
+    if re.search(r'\b(?:regional|enterprise|account|commercial)\b', name, re.I) and not MARKETING_TITLE.search(name):
+        return False
+    return bool(SENIORITY.search(' '.join(words[:3])) or SENIORITY.search(' '.join(words[-3:])))
+
+
 def named_role(title, description):
-    """The role the employer names in its own hiring sentence, when the posting title alone falls just short."""
+    """The role the employer names in its own hiring sentence, when the posting title alone falls just short.
+    Where the employer only states that the opening extends to manager level, the posting title itself is returned."""
     if not description or title_eligible(title) or not near_miss(title):
         return None
     title = clean_title(title)
     if not IC_TITLE.search(title):
-        for match in NAMED_ROLE.finditer(description):
-            name = ' '.join((match.group(1) or match.group(2) or '').split())
-            if not name or not title_eligible(name) or re.search(r'\b(?:regional|enterprise|account|commercial)\b', name, re.I) and not MARKETING_TITLE.search(name):
+        text = expand(description)
+        for match in NAMED_ROLE.finditer(text):
+            # "We are not looking for a ...", "We are also hiring a ...": another opening, or none.
+            if NEGATED.search(text[max(0, match.start() - 24):match.start()]):
                 continue
-            # A word for another function in the posting title stays binding unless the named role is plainly marketing.
-            if NOT_MARKETING.search(title) and not MARKETING_TITLE.search(name):
+            captured = ' '.join((match.group(1) or match.group(2) or '').split()).strip(' ,-\u2013\u2014')
+            # "hiring a Marketing Director, a designer and two engineers" lists several openings.
+            if SEVERAL_OPENINGS.search(captured):
                 continue
-            return name
+            # "a hands-on, analytical Performance Marketing Manager": the name starts after the adjectives.
+            for name in dict.fromkeys([re.sub(r'^(?:and|or)\s+', '', captured.rsplit(',', 1)[-1].strip(), flags=re.I), captured.split(',', 1)[0].strip(), captured]):
+                if not name or not role_name_holds(name):
+                    continue
+                # A word for another function in the posting title stays binding unless the named role is plainly marketing.
+                if NOT_MARKETING.search(title) and not MARKETING_TITLE.search(name):
+                    continue
+                return name
     if ROLE.search(title) and DUAL_LEVEL.search(description):
-        return title + ' (manager scope stated)'
+        return title
     return None
 
 
-def eligible(title, location, description, profile):
-    if not title_eligible(title) and not named_role(title, description):
+def confirmed_role(title, role_name):
+    """A role name stored when the employer's full text was read still admits its posting once only the excerpt is left."""
+    if not role_name or title_eligible(title) or not near_miss(title):
+        return False
+    return role_name == clean_title(title) or title_eligible(role_name)
+
+
+def eligible(title, location, description, profile, role_name=None):
+    if not title_eligible(title) and not named_role(title, description) and not confirmed_role(title, role_name):
         return False
     local_cities = [city for city in profile['locations'] if city != 'Fully remote India']
     if any(contains(location, city) or city == 'Bengaluru' and contains(location, 'Bangalore') for city in local_cities):
@@ -209,24 +299,40 @@ def eligible(title, location, description, profile):
 SCOPE = re.compile('world[\\s-]?wide|\\bglobal\\b|anywhere(?! in (?!the world|india|asia|apac))|\\bAPAC\\b|\\bAPJ\\b|Asia.Pacific', re.I)
 # A stated place or work-authorisation limit; the country code is case-sensitive so the pronoun 'us' is not a country,
 # and each pattern stays inside one sentence.
-RESTRICTION = re.compile('(?:must|only|restricted to|required to|need to|position (?:is )?based|role (?:is )?based)[^.\\n]{0,70}(?:reside|resident|located|based|authoriz|citizen|United States|(?-i:\\bUSA?\\b)|Canada|United Kingdom|Europe|Singapore|Australia)', re.I)
+PLACES = '(?:(?-i:\\bUSA?\\b|\\bU\\.S\\.(?:A\\.)?)|United States|North America|the Americas|Canada|United Kingdom|(?-i:\\bUK\\b|\\bEU\\b|\\bEMEA\\b|\\bLATAM\\b|\\bAMER\\b|\\bNAMER\\b)|Europe|Latin America|France|Germany|Netherlands|Spain|Poland|Ireland|Australia|Singapore|Japan|Mexico|Brazil)'
+# The modal must govern a residency verb, or people and a place: "must be comfortable with account-based marketing" and
+# "must have experience marketing to buyers in the United States" say nothing about where the person lives.
+RESTRICTION = re.compile('\\b(?:must|only|restricted to|required to|need to)\\b[^.;\\n]{0,45}?(?:\\bresid(?:e|es|ing|ents?|ency)\\b|\\blocated\\b|(?<![-\\w])based\\s+(?:in|within|out of|anywhere)\\b|\\blive\\s+in\\b|\\bauthori[sz]ed\\b|\\bcitizens?\\b)'
+                         '|\\b(?:must|only|restricted to|required to|need to)\\b[^.;\\n]{0,30}?\\b(?:candidates?|applicants?|employees?|persons?|people|individuals)\\b[^.;\\n]{0,40}?\\b(?:in|within|from)\\s+(?:the\\s+)?' + PLACES +
+                         '|\\b(?:position|role) (?:is )?based\\b[^.;\\n]{0,70}?' + PLACES, re.I)
 RESTRICT_PLACE = re.compile('\\b(?:requires?|required|must|need(?:s|ed)?|should|have) (?:you |candidates? |applicants? )?(?:to )?be (?:based|located|residing|resident)\\b[^.\\n]{0,25}\\b(?:in|within)\\b[^.\\n]{0,25}?(?:(?-i:\\bUSA?\\b|\\bU\\.S\\.(?:A\\.)?)|United States|North America|the Americas|Canada|United Kingdom|(?-i:\\bUK\\b|\\bEU\\b|\\bEMEA\\b|\\bLATAM\\b|\\bAMER\\b|\\bNAMER\\b)|Europe|Latin America|France|Germany|Netherlands|Spain|Poland|Ireland|Australia|Singapore|Japan|Mexico|Brazil)|\\b(?:can|may) be based anywhere (?:in|within) (?:the )?(?:(?-i:\\bUSA?\\b|\\bU\\.S\\.(?:A\\.)?)|United States|North America|the Americas|Canada|United Kingdom|(?-i:\\bUK\\b|\\bEU\\b|\\bEMEA\\b|\\bLATAM\\b|\\bAMER\\b|\\bNAMER\\b)|Europe|Latin America|France|Germany|Netherlands|Spain|Poland|Ireland|Australia|Singapore|Japan|Mexico|Brazil)|\\bremote(?:ly)?,? (?:within|in|from|across|anywhere in|based in) (?:the )?(?:(?-i:\\bUSA?\\b|\\bU\\.S\\.(?:A\\.)?)|United States|North America|the Americas|Canada|United Kingdom|(?-i:\\bUK\\b|\\bEU\\b|\\bEMEA\\b|\\bLATAM\\b|\\bAMER\\b|\\bNAMER\\b)|Europe|Latin America|France|Germany|Netherlands|Spain|Poland|Ireland|Australia|Singapore|Japan|Mexico|Brazil)|\\b(?:open|available|limited|restricted) to (?:the )?(?:(?-i:\\bUSA?\\b|\\bU\\.S\\.(?:A\\.)?)|United States|North America|the Americas|Canada|United Kingdom|(?-i:\\bUK\\b|\\bEU\\b|\\bEMEA\\b|\\bLATAM\\b|\\bAMER\\b|\\bNAMER\\b)|Europe|Latin America|France|Germany|Netherlands|Spain|Poland|Ireland|Australia|Singapore|Japan|Mexico|Brazil)[^.\\n]{0,12}\\bonly\\b|\\b(?:work authori[sz]ation|authori[sz]ed to work|eligib\\w+ to work|right to work)\\b[^.\\n]{0,40}?(?:(?-i:\\bUSA?\\b|\\bU\\.S\\.(?:A\\.)?)|United States|North America|the Americas|Canada|United Kingdom|(?-i:\\bUK\\b|\\bEU\\b|\\bEMEA\\b|\\bLATAM\\b|\\bAMER\\b|\\bNAMER\\b)|Europe|Latin America|France|Germany|Netherlands|Spain|Poland|Ireland|Australia|Singapore|Japan|Mexico|Brazil)|(?:(?-i:\\bUSA?\\b|\\bU\\.S\\.(?:A\\.)?)|United States|North America|the Americas|Canada|United Kingdom|(?-i:\\bUK\\b|\\bEU\\b|\\bEMEA\\b|\\bLATAM\\b|\\bAMER\\b|\\bNAMER\\b)|Europe|Latin America|France|Germany|Netherlands|Spain|Poland|Ireland|Australia|Singapore|Japan|Mexico|Brazil) citizen(?:ship)?\\b', re.I)
 NAMES_INDIA = re.compile('\\bindia\\b|\\basia\\b|\\bapac\\b|worldwide|anywhere in the world', re.I)
+SENTENCE_END = re.compile('[.!?](?=\\s+[A-Z0-9\\u2022*-]|\\s*$)|[\\n;]')
+# A capitalised word or a known place: what follows "candidates in/from/across" names places only when it has one.
+NAMES_A_PLACE = re.compile(PLACES + '|(?-i:\\b[A-Z][a-z]{2,})|\\bcountr|\\bregions?\\b|\\banywhere\\b|\\blocations?\\b|\\btime ?zones?\\b', re.I)
 US_HOURS = re.compile('(?:able|availab\\w+|required|expected|need) to work (?:in |on |during )?(?:(?:US|Eastern|Pacific|EST|PST|ET|PT)\\b|U\\.S\\.)[^.]{0,20}(?:hours|time)', re.I)
+
+
+def sentence_of(description, match):
+    """The sentence that holds a match."""
+    starts = [boundary.end() for boundary in SENTENCE_END.finditer(description, 0, match.start())]
+    end = SENTENCE_END.search(description, match.end())
+    return description[starts[-1] if starts else 0:end.start() if end else len(description)]
 
 
 def restricted_elsewhere(description):
     """True when the employer's text limits where the person may live or work to places that do not include India."""
     for pattern in (RESTRICTION, RESTRICT_PLACE):
         for match in pattern.finditer(description):
-            if not NAMES_INDIA.search(description[max(0, match.start() - 60):match.end() + 80]):
+            # India has to be named in the sentence that holds the limit, not somewhere nearby.
+            if not NAMES_INDIA.search(sentence_of(description, match)):
                 return True
     return False
 
 
-def international_eligible(title, location, description, remote, profile):
+def international_eligible(title, location, description, remote, profile, role_name=None):
     # Manager level and role family stay identical; only geography expands.
-    if not eligible(title, 'Chennai', description, profile) or not remote:
+    if not eligible(title, 'Chennai', description, profile, role_name) or not remote:
         return False
     if re.search(r'\bhybrid\b|\bon.?site\b', location, re.I):
         return False
@@ -236,13 +342,15 @@ def international_eligible(title, location, description, remote, profile):
     # A global company or a regional remit does not override a residency restriction.
     if restricted_elsewhere(description):
         return False
-    if re.search(r'(?:this (?:role|position)|(?:applicants?|candidates?) (?:must|are required to|need to)).{0,55}(?:located|based|reside|authorized).{0,45}(?:United States|U\.S\.|United Kingdom|Canada|Australia|Singapore|Europe)', description, re.I):
-        return False
+    for match in re.finditer(r'(?:this (?:role|position)|(?:applicants?|candidates?) (?:must|are required to|need to)).{0,55}(?:located|based|reside|authorized).{0,45}(?:United States|U\.S\.|United Kingdom|Canada|Australia|Singapore|Europe)', description, re.I):
+        if not NAMES_INDIA.search(sentence_of(description, match)):
+            return False
     if re.search(r'(?:not (?:available|open)|cannot (?:hire|employ)|excluding).{0,30}India', description, re.I):
         return False
     # "Open to candidates in the United States or Latin America" names the eligible places; India must be among them.
     for named in re.findall(r'(?:open to|accepting|considering|hiring|looking for) (?:candidates|applicants|people|talent) (?:based |located |residing |living )?(?:in|from|across|within) ([^.;\n]{3,120})', description, re.I):
-        if not re.search(r'india|asia|apac|worldwide|global|anywhere|any (?:country|location)|all (?:countries|locations)', named, re.I):
+        # "People from all backgrounds", "talent across marketing and sales": no place is named, so nothing is limited.
+        if NAMES_A_PLACE.search(named) and not re.search(r'india|asia|apac|worldwide|global|anywhere|any (?:country|location)|all (?:countries|locations)', named, re.I):
             return False
     if US_HOURS.search(description):
         return False
@@ -256,18 +364,34 @@ def international_eligible(title, location, description, remote, profile):
 
 def search_lane(posting, profile):
     posting = dict(posting, title=clean_title(posting['title']))
-    if re.search(r'\b(?:sales|engineering|recruiting|talent|human resources|people|product|business|design)\b',posting.get('department',''),re.I) and not re.search(r'marketing|demand generation|paid media|ppc|seo',posting['title'],re.I):
+    # A role name stored with a listed job stands in for the hiring sentence when only its excerpt is left.
+    role_name = posting.get('roleName')
+    if re.search(r'\b(?:sales|engineering|recruiting|talent|human resources|people|product|business|design)\b', posting.get('department', ''), re.I) and not MARKETING_TITLE.search(posting['title']):
         return None
-    if re.search(r'\b(?:regional|enterprise|account|commercial)\b',posting['title'],re.I) and not re.search(r'marketing|demand generation|paid media|ppc|seo',posting['title'],re.I):
+    if re.search(r'\b(?:regional|enterprise|account|commercial)\b', posting['title'], re.I) and not MARKETING_TITLE.search(posting['title']):
         return None
-    if eligible(posting['title'], posting['location'], posting['description'], profile):
+    if eligible(posting['title'], posting['location'], posting['description'], profile, role_name):
         return 'primary'
-    if international_eligible(posting['title'], posting['location'], posting['description'], posting.get('remote',False), profile):
+    if international_eligible(posting['title'], posting['location'], posting['description'], posting.get('remote', False), profile, role_name):
         return 'international'
     return None
 
 
-LEVEL_WORDS = re.compile(r'\b(?:senior|sr|associate|staff|principal|lead|manager|head|of|director|vp|vice president|chief|officer|cmo|regional|india|apac|global|and|&)\b', re.I)
+ROLE_EVIDENCE = re.compile(r"the employer's text names the role: (.+?)(?: \(manager scope stated\))?$")
+
+
+def stored_role_name(job):
+    """The employer-named role kept with a listed job; older records carry it only in their role-alignment evidence."""
+    if job.get('roleName'):
+        return job['roleName']
+    for category in job.get('fit', {}).get('categories', []):
+        found = ROLE_EVIDENCE.search(category.get('evidence', '')) if category.get('name') == 'Role alignment' else None
+        if found:
+            return clean_title(found.group(1))
+    return None
+
+
+LEVEL_WORDS = re.compile(r'\b(?:senior|sr|associate|assistant|deputy|general|staff|principal|lead|manager|head|of|director|[ase]?vp|vice[- ]president|president|[ad]?gm|chief|officer|cmo|regional|india|apac|global|and|&)\b', re.I)
 
 
 def title_core(title):
@@ -300,23 +424,45 @@ def role_alignment(title, profile):
     return 5, 'Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus'
 
 
-YEARS = re.compile(r'(\d{1,2})\s*\+?\s*(?:(?:[-–—]|to)\s*(\d{1,2})\s*(\+)?)?\s*(?:years?|yrs?)\b(?!\s*(?:ago|old|in business|of history))', re.I)
+# Every gap is bounded so a long run of whitespace cannot make the search slow; "120 years" is not "20 years".
+YEARS = re.compile(r'(?<![\d.])(\d{1,2})\s{0,3}\+?\s{0,3}(?:(?:[-–—]|to)\s{0,3}(\d{1,2})\s{0,3}(\+)?)?\s{0,3}(?:years?|yrs?)\b(?!\s{0,3}(?:ago|old|in business|of (?:history|age|heritage|excellence)))', re.I)
 
 
 HISTORY_BEFORE = re.compile(r'(?:for|in|over|nearly|almost|after)\s+(?:more than|over|nearly|almost|the (?:last|past))\s*$|(?:nearly|almost|last|past)\s*$', re.I)
-HISTORY_AFTER = re.compile(r'\s*(?:later\b|,?\s*(?:we|our)\b|of (?:innovation|history|service|growth)\b)', re.I)
-ENTRY_LEVEL = re.compile(r'\b[0-2]\s*(?:[-–—]|to)\s*[1-3]\s*\+?\s*(?:years?|yrs?)\b', re.I)
+HISTORY_AFTER = re.compile(r'\s*(?:later\b|,?\s*(?:we|our)\b|of (?:innovation|history|service|growth|heritage|excellence|age|experience in business)\b)', re.I)
+ENTRY_LEVEL = re.compile(r'\b[0-2]\s{0,3}(?:[-–—]|to)\s{0,3}[1-3]\s{0,3}\+?\s{0,3}(?:years?|yrs?)\b', re.I)
 CHANNELS = re.compile(r'\bcampaigns?\b|\bpaid (?:media|social|search)\b|\bseo\b|\bsem\b|\bppc\b|\bdemand gen(?:eration)?\b|\blead gen(?:eration)?\b|\bcontent marketing\b|\bemail\b|\blifecycle\b|\bfunnel\b|\bcac\b|\broas\b|\bad spend\b|\bperformance marketing\b|\bsocial media\b|\borganic\b|\bbrand\b', re.I)
 SALES_WORK = re.compile(r'\b(?:field sales|b2b sales|inside sales|sales targets?|sales quota|own(?:ing)? (?:a )?quota|territory|cold call|business development|new business|consultative sell|revenue targets?|RFPs?\b|pitch(?:es|ing)? (?:to|for) (?:clients|prospects|new)|clos(?:e|ing) (?:deals|new (?:clients|business|accounts)))', re.I)
 
 
-PEOPLE = re.compile(r"\b(?:managing|mentoring|coaching)\s+(?:(?:or|and)\s+\w+\s+)?[^.;\n]{0,80}?\b(?:marketers|specialists|managers)\b|\b(?:manag(?:e|es|ing)|lead(?:s|ing)?|build(?:s|ing)?|grow(?:s|ing)?|hir(?:e|es|ing)|mentor(?:s|ing)?|coach(?:es|ing)?|develop(?:s|ing)?)\s+(?:and\s+\w+\s+){0,2}(?:a|an|the|your|our)\s+(?:[\w-]+\s+){0,3}teams?\b(?!\s+(?:meeting|player|spirit))|\bteam of \w+ (?:marketers|people|specialists|managers)|\bpeople (?:management|manager|leader)|\bdirect reports?\b|\bmanaging (?:people|marketers|a team)|\bline manage", re.I)
+# The people named must be the object of the verb: "managing budgets and reporting to finance managers" manages no one.
+PEOPLE = re.compile(r"\b(?:managing|mentor(?:s|ing)?|coach(?:es|ing)?)\s+(?:(?:or|and)\s+\w+\s+)?(?:(?!\b(?:to|for|with|including|alongside|between|from)\b)[^.,;\n]){0,80}?\b(?:marketers|specialists|managers)\b"
+                    r"|\b(?:manag(?:e|es|ing)|lead(?:s|ing)?|build(?:s|ing)?|grow(?:s|ing)?|hir(?:e|es|ing)|mentor(?:s|ing)?|coach(?:es|ing)?|develop(?:s|ing)?)\s+(?:and\s+\w+\s+){0,2}(?:a|an|the|your|our)\s+(?:[\w-]+\s+){0,3}teams?\b(?!\s+(?:meeting|player|spirit))"
+                    r"|\b(?:manag(?:e|es|ed|ing)|lead(?:s|ing)?|led|mentor(?:s|ing)?|coach(?:es|ing)?)\s+(?:[\w-]+\s+){0,2}teams\b(?!\s+(?:meetings?|players?))"
+                    r"|\bteam of \w+ (?:marketers|people|specialists|managers)|\bpeople (?:management|manager|leader)|\bdirect reports?\b|\bmanaging (?:people|marketers|a team)|\bline manage", re.I)
 INDIVIDUAL = re.compile(r'\bindividual[- ]contributor\b|\bno direct reports\b|\bIC role\b', re.I)
+# "This is not an individual contributor role", "starting as an individual contributor", "moved from individual contributor".
+NOT_INDIVIDUAL = re.compile(r"(?:\b(?:not|never|from|beyond|start(?:s|ing|ed)? (?:out )?as|began as|more than|rather than)\b|n['\u2019]t\b)[^.;\n]{0,30}$", re.I)
 # The employer's text names the role at a lower level than its title: "As a Performance Marketing Specialist, you will".
-LOWER_LEVEL = re.compile(r"(?:(?:job title|role|position|designation)\s*[:\u2013-]\s*|(?:looking for|hiring|seeking|join (?:us|our team) as|as)\s+(?:a|an|our)\s+)(?:[\w&/-]+\s+){0,5}?(specialist|analyst|executive|associate|coordinator)\b(?=\s*(?:[,.:;\n]|$|\s(?:to|who|you|with)\b))", re.I)
-HOURS = re.compile(r"\b(?:night|evening|US|UK|EST|PST|rotational)\s+shifts?\b|\bshift (?:timings?|hours)\b|\b\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?\s*(?:to|[-\u2013\u2014])\s*\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?\s*(?:IST|EST|ET|PST|PT|GMT|BST|CET)\b|\boverlap(?:ping)?\b[^.\n]{0,60}\b(?:EST|ET|Eastern|PST|PT|Pacific|CET|GMT|US|UK|European)\b(?:\s+(?:time|hours|business hours))?", re.I)
+LOWER_LEVEL = re.compile(r"(?:\b(?:job title|role|position|designation)[ \t]*[:\u2013-][ \t]*|\b(?:looking for|hiring|seeking|join (?:us|our team) as|as)[ \t]+(?:a|an|our)[ \t]+)(?:(?!(?:to|of|with)\b)[\w&/-]+[ \t]+){0,5}?(specialist|analyst|executive|associate|coordinator)\b(?=\s*(?:[,.:;\n]|$|\s(?:to|who|you|with)\b))", re.I)
+# Country and zone codes are matched in capitals only, so the pronoun in "help us shift budget" is not a country.
+HOURS = re.compile(r"\b(?:night|evening|rotational|(?-i:US|UK|EST|PST))\s+shifts?\b(?!\s+(?:(?:are|is)\s+not\s+required|not\s+required|in|to|towards?|from|away)\b)|\bshift (?:timings?|hours)\b"
+                   r"|\b\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?\s*(?:to|[-\u2013\u2014])\s*\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?\s*(?:IST|EST|ET|PST|PT|GMT|BST|CET)\b"
+                   r"|(?<!\bno )\boverlap(?:ping)?\b[^.\n]{0,60}(?:(?-i:\b(?:EST|ET|PST|PT|CET|GMT|BST)\b)|\b(?:(?-i:US|UK)|Eastern|Pacific|European)\b[^.\n]{0,20}?\b(?:time|hours|team|teams|time ?zones?|mornings?|afternoons?|evenings?|working day)\b)", re.I)
 OPTIONAL_HEADING = re.compile(r"nice[- ]to[- ]have|good[- ]to[- ]have|bonus points?|preferred (?:qualifications|skills|experience)|would be (?:a plus|great)|brownie points|plus points", re.I)
-REQUIRED_HEADING = re.compile(r"\brequirements?\b|\bqualifications\b|must[- ]haves?|what you(?:'|\u2019)?ll (?:do|need|bring)|responsibilities|who you are|about you\b|what we(?:'|\u2019)?re looking for", re.I)
+REQUIRED_HEADING = re.compile(r"\brequirements?\b|\bqualifications\b|\brequired (?:skills|experience)\b|\bessentials?\b|must[- ]haves?|what you(?:'|\u2019)?ll (?:do|need|bring)|responsibilities|who you are|about you\b|what we(?:'|\u2019)?re looking for", re.I)
+
+
+def heading(sentence):
+    """The part of a sentence that can act as a section heading: the words before an early colon, or its opening words.
+    "Experience with Tableau would be a plus." is a statement about one tool, not a heading for what follows."""
+    head = sentence.split(':', 1)[0] if ':' in sentence[:50] else sentence
+    return ' '.join(head.split()[:6])
+
+
+def individual_role(description):
+    """True when the employer calls the role an individual-contributor one, and not when it says the opposite."""
+    return any(not NOT_INDIVIDUAL.search(description[max(0, match.start() - 40):match.start()]) for match in INDIVIDUAL.finditer(description))
 
 
 def marketing_work(title, description):
@@ -327,7 +473,8 @@ def marketing_work(title, description):
     channels = len({match.lower() for match in CHANNELS.findall(description)})
     selling = len({match.group(0).lower() for match in SALES_WORK.finditer(description)})
     # A description that keeps returning to selling is a sales job, however often an agency's boilerplate says marketing.
-    return (mentions >= 3 or mentions >= 2 and channels >= 2) and not (selling and mentions < 5) and not (selling >= 3 and mentions < 3 * selling)
+    # One passing mention of new business in a text about paid media, SEO and email does not make it one.
+    return (mentions >= 3 or mentions >= 2 and channels >= 2 or mentions and channels >= 3) and not (selling >= 2 and mentions < 5) and not (selling >= 3 and mentions < 3 * selling)
 
 
 def experience_range(description):
@@ -367,9 +514,9 @@ def assess(posting, profile):
     # Everything after a "nice to have" heading stays optional until a requirements heading returns.
     optional, in_optional = set(), False
     for index, sentence in enumerate(sentences):
-        if OPTIONAL_HEADING.search(sentence):
+        if OPTIONAL_HEADING.search(heading(sentence)):
             in_optional = True
-        elif REQUIRED_HEADING.search(sentence):
+        elif REQUIRED_HEADING.search(heading(sentence)):
             in_optional = False
         if in_optional:
             optional.add(index)
@@ -377,10 +524,10 @@ def assess(posting, profile):
         for index, sentence in enumerate(sentences):
             if not contains(sentence, tool):
                 continue
-            if index in optional or re.search(r'not required|nice.to.have|preferred|a plus|bonus|optional', sentence, re.I):
+            if index in optional or re.search(r'not required|nice.to.have|preferred|preferably|ideally|a plus|bonus|optional', sentence, re.I):
                 continue
             # "tools such as Braze" names an example, not a requirement.
-            if re.search(r'(?:such as|e\.g\.|for example|like|including)[^.;]{0,60}' + re.escape(tool), sentence, re.I):
+            if re.search(r'(?:such as|e\.g\.|for example|like)[^.;]{0,60}' + re.escape(tool), sentence, re.I):
                 continue
             if not re.search(r'requir|must|proficien|hands.on|experience (?:with|in|using)|expertise', sentence, re.I):
                 continue
@@ -394,27 +541,29 @@ def assess(posting, profile):
     # An ask such as "0-2 years" is an entry-level role whatever the title says.
     if minimum <= 2 and ENTRY_LEVEL.search(description):
         return None
-    if not marketing_work(named_role(posting['title'], description) or clean_title(posting['title']), description):
+    role_name = named_role(posting['title'], description) or (posting.get('roleName') if confirmed_role(posting['title'], posting.get('roleName')) else None)
+    if not marketing_work(role_name or clean_title(posting['title']), description):
         return None
     if minimum > profile['experienceYears']:
         requirements.append(f'Advertised {minimum}+ years exceeds the {profile["experienceYears"]} years documented through {profile["profileAsOf"]}; later experience needs confirmation')
     below_level = bool(ceiling and ceiling <= profile['experienceYears'] - 2)
     if below_level:
         requirements.append(f'Advertised range tops out at {ceiling} years; the role may sit below the confirmed manager-level scope')
-    individual = bool(INDIVIDUAL.search(description))
+    individual = individual_role(description)
     has_leadership = bool(PEOPLE.search(description)) and not individual
     if individual:
         requirements.append('The employer describes an individual-contributor role; no team to manage')
     elif not has_leadership:
         requirements.append('People-management responsibility is not established in this description')
-    role_name = named_role(posting['title'], description)
-    is_adjacent_level = not bool(SENIORITY.search(role_name or clean_title(posting['title'])))
+    # Read from the posting title or the employer-named role, never from a constructed label.
+    stated_scope = role_name == clean_title(posting['title'])
+    is_adjacent_level = not SENIORITY.search(level_text(role_name or clean_title(posting['title'])))
     if is_adjacent_level:
-        requirements.append('Analyst/associate title may be below the confirmed manager-level scope')
+        requirements.append('The title is below manager level; the employer states the scope extends to manager' if stated_scope else 'Analyst/associate title may be below the confirmed manager-level scope')
     named_lower = LOWER_LEVEL.search(description)
     named_lower = named_lower.group(1).lower() if named_lower and not re.search(named_lower.group(1), posting['title'], re.I) else None
     if named_lower:
-        requirements.append(f'The description calls this a {named_lower} role; it may sit below the confirmed manager-level scope')
+        requirements.append(f'The description calls this {"an" if named_lower[0] in "aeiou" else "a"} {named_lower} role; it may sit below the confirmed manager-level scope')
     if HOURS.search(description):
         requirements.append('Working hours or a time-zone overlap are specified; check the shift before pursuing')
     if re.search(r'independent contractor|contractor engagement', description, re.I):
@@ -439,7 +588,9 @@ def assess(posting, profile):
     names_tools = bool(tools or missing or re.search(r'\b(?:hubspot|marketo|salesforce|ga4|google analytics|semrush|ahrefs|google ads|meta ads|linkedin ads|tableau|looker|sql)\b', description, re.I))
     industry = bool(re.search(r'\bsaas\b|\bsoftware\b|\b(?:our|the company.s|an?|its) (?:[\w-]+ ){0,3}platform\b|\bplatform (?:company|that|for|to)\b|\bapis?\b|\bcloud\b|\bfintech\b|\bAI.(?:powered|native|driven|platform|company)|technology company|tech company|product company', description, re.I))
     alignment, alignment_evidence = role_alignment(role_name or clean_title(posting['title']), profile)
-    if role_name:
+    if stated_scope:
+        alignment_evidence += '; the employer\'s text states that the scope extends to manager level'
+    elif role_name:
         alignment_evidence += f'; the employer\'s text names the role: {role_name}'
     categories = [
         dict(name='Responsibilities', weight=30, points=round(30 * len(matched) / len(profile['responsibilities'])), evidence=', '.join(matched)),
@@ -484,7 +635,7 @@ def scan(root=ROOT):
     previous = json.loads(path.read_text()) if path.exists() else dict(jobs=[], observations=[])
     now = dt.datetime.now(dt.timezone.utc)
     stamp = now.isoformat(timespec='seconds')
-    configuration_hash = hashlib.sha256(json.dumps([profile, boards, 'listing-qa-v24'], sort_keys=True).encode()).hexdigest()
+    configuration_hash = hashlib.sha256(json.dumps([profile, boards, 'listing-qa-v25'], sort_keys=True).encode()).hexdigest()
     last = timestamp(previous.get('checkedAt'))
     if last and previous.get('configurationHash') == configuration_hash and 0 <= (now - last).total_seconds() < 25 * 60:
         print('Employer scan cooldown: existing evidence retained.')
@@ -511,10 +662,15 @@ def scan(root=ROOT):
             fit = assess(posting, profile)
             if fit is None:
                 continue
-            confirmed.append(dict(id=hashlib.sha256(posting['url'].encode()).hexdigest()[:16], company=posting['company'], lane=posting['lane'], remote=posting['remote'], title=posting['title'], location=posting['location'], url=posting['url'], sourceUrl=posting['api'], descriptionHash=hashlib.sha256(posting['description'].encode()).hexdigest(), excerpt=' '.join(re.sub(r'\[https?://[^\]\s]+\]', ' ', network.plain(posting['description'])).split()[:80]), fit=fit, compensation=dict(posting.get('compensation',dict(pay=[],equity=[])),checkedAt=stamp), lastConfirmedOpenAt=stamp, refreshState='Exact employer application evidence checked', publishedAt=posting['posted'], **({'capturedDescription': True} if posting.get('employerDescription') else {})))
+            role_name = named_role(posting['title'], posting['description'])
+            confirmed.append(dict(id=hashlib.sha256(posting['url'].encode()).hexdigest()[:16], company=posting['company'], lane=posting['lane'], remote=posting['remote'], title=posting['title'], location=posting['location'], url=posting['url'], sourceUrl=posting['api'], descriptionHash=hashlib.sha256(posting['description'].encode()).hexdigest(), excerpt=' '.join(re.sub(r'\[https?://[^\]\s]+\]', ' ', network.plain(posting['description'])).split()[:80]), fit=fit, compensation=dict(posting.get('compensation',dict(pay=[],equity=[])),checkedAt=stamp), lastConfirmedOpenAt=stamp, refreshState='Exact employer application evidence checked', publishedAt=posting['posted'], **({'roleName': role_name} if role_name else {}), **({'capturedDescription': True} if posting.get('employerDescription') else {})))
             if posting.get('employerDescription'):
                 captured[confirmed[-1]['id']] = posting['employerDescription']
     # Search-scope changes remove excluded roles from results, without declaring closure.
+    # The hiring sentence that admitted a role often lies beyond its excerpt, so the role name confirmed then is kept with the job.
+    for job in previous.get('jobs', []):
+        if stored_role_name(job) and not job.get('roleName'):
+            job['roleName'] = stored_role_name(job)
     in_scope = [job for job in previous.get('jobs', []) if search_lane(dict(job, description=job.get('excerpt','')), profile) == job.get('lane','primary')]
     # A role from an employer that is no longer configured leaves the results too.
     configured = {board['company'] for board in boards}

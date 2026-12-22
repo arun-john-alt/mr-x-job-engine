@@ -351,3 +351,313 @@ class RuleChangeTests(unittest.TestCase):
             report = engine.scan(root)
         self.assertEqual([job['company'] for job in report['jobs']], ['Failed'])
         self.assertTrue(report['jobs'][0]['refreshState'].startswith('Not returned'))
+
+
+class ReviewFindingsTests(unittest.TestCase):
+    """One case per finding of the matcher review, with the reviewer's own inputs."""
+    WORLD = dict(title='Marketing Manager', location='Remote - Worldwide', remote=True)
+
+    def fit(self, text, title='Marketing Manager'):
+        return assess(dict(description=description(text), title=title, location='Bengaluru'), PROFILE)
+
+    def gaps(self, text, title='Marketing Manager'):
+        return self.fit(text, title)['gaps']
+
+    def scope(self, text, title='Marketing Manager'):
+        return next(c['points'] for c in self.fit(text, title)['categories'] if c['name'] == 'Experience and scope')
+
+    def scan_with_failed_feed(self, jobs):
+        import shutil, tempfile
+        from unittest.mock import patch
+        from scripts import engine
+        root = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, root)
+        (root / 'config').mkdir(); (root / 'site/data').mkdir(parents=True)
+        (root / 'config/profile.json').write_text(json.dumps(PROFILE))
+        (root / 'config/sources.json').write_text(json.dumps(dict(boards=[dict(kind='ashby', slug='b', company='Failed')])))
+        stamp = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
+        stored = [dict(dict(id=str(index), url=f'https://jobs.ashbyhq.com/failed/{index}', company='Failed', location='Bengaluru', lane='primary', excerpt='We build software for finance teams.', lastConfirmedOpenAt=stamp, fit=dict(total=50, categories=[], supported=[], gaps=[])), **job) for index, job in enumerate(jobs)]
+        (root / 'site/data/jobs.json').write_text(json.dumps(dict(jobs=stored, observations=[], configurationHash='older-rules', checkedAt=stamp)))
+        with patch.object(engine, 'collect', lambda board, profile: (board, [], [], 'Partial: HTTP 503')):
+            return engine.scan(root)['jobs']
+
+    def test_01_a_role_admitted_by_its_named_role_stays_listed_when_its_employer_is_not_read(self):
+        from scripts.engine import named_role
+        evidence = lambda text: dict(total=50, supported=[], gaps=[], categories=[dict(name='Role alignment', weight=15, points=5, evidence=text)])
+        kept = self.scan_with_failed_feed([
+            dict(title='Campaign, Programs and Events Manager - GCC Programs', roleName='Field Marketing - Campaign, Programs and Events manager'),
+            dict(title='Organic Marketing', roleName='Organic Marketing Lead'),
+            # Scope stated by the employer: the stored name is the posting title itself.
+            dict(title='Performance Marketing Specialist (Fully Remote)', roleName='Performance Marketing Specialist (Fully Remote)'),
+            # Records written before the name was stored carry it in their evidence line.
+            dict(title='Growth Management - Growth PML | Experience : 5 -12 yrs', fit=evidence("Title names a core focus area (growth); the employer's text names the role: highly driven and analytical Senior Growth Lead")),
+            dict(title='Performance Marketing Specialist', fit=evidence("Title names a core focus area; the employer's text names the role: Performance Marketing Specialist (manager scope stated)")),
+            # No stored name and none in the text: out of scope, as before.
+            dict(title='Organic Marketing Executive'),
+            dict(title='Software Engineer', roleName='Marketing Manager'),
+        ])
+        self.assertEqual(sorted(job['title'] for job in kept), sorted(['Campaign, Programs and Events Manager - GCC Programs', 'Organic Marketing', 'Performance Marketing Specialist (Fully Remote)', 'Growth Management - Growth PML | Experience : 5 -12 yrs', 'Performance Marketing Specialist']))
+        self.assertTrue(all(job['refreshState'].startswith('Not returned') and job['roleName'] for job in kept))
+        self.assertEqual(named_role('Organic Marketing', 'We are hiring an Organic Marketing Lead to own SEO and content.'), 'Organic Marketing Lead')
+        # A newly confirmed job records the name it was admitted under.
+        import shutil, tempfile
+        from unittest.mock import patch
+        from scripts import engine
+        root = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, root)
+        (root / 'config').mkdir()
+        (root / 'config/profile.json').write_text(json.dumps(PROFILE))
+        (root / 'config/sources.json').write_text(json.dumps(dict(boards=[dict(kind='ashby', slug='a', company='Read')])))
+        found = lambda number, title, text: dict(url=f'https://jobs.ashbyhq.com/read/{number}', api='https://api.ashbyhq.com/posting-api/job-board/read', company='Read', title=title, location='Bengaluru', remote=False, posted='2026-12-01', description=description(text))
+        postings = [found(1, 'Organic Marketing', 'We are hiring an Organic Marketing Lead to own SEO and content.'), found(2, 'Growth Marketing Manager', ''),
+                    found(3, 'Performance Marketing Specialist', 'The scope will flex as Specialist or Manager depending on experience.')]
+        with patch.object(engine, 'collect', lambda board, profile: (board, postings, postings, 'Complete')):
+            names = {job['title']: job.get('roleName') for job in engine.scan(root)['jobs']}
+        self.assertEqual(names, {'Organic Marketing': 'Organic Marketing Lead', 'Growth Marketing Manager': None, 'Performance Marketing Specialist': 'Performance Marketing Specialist'})
+        posting = dict(title='Organic Marketing', location='India', excerpt='Short.', description='Short.', remote=True)
+        self.assertIsNone(search_lane(posting, PROFILE))
+        self.assertEqual(search_lane(dict(posting, location='Chennai', roleName='Organic Marketing Lead'), PROFILE), 'primary')
+        self.assertIsNone(search_lane(dict(posting, location='Mumbai', roleName='Organic Marketing Lead'), PROFILE))
+        # The public data file may carry the stored name.
+        published = json.loads((Path(__file__).resolve().parents[1] / 'site/data/jobs.json').read_text())
+        published['jobs'][0]['roleName'] = 'Organic Marketing Lead'
+        validate(published)
+
+    def test_02_a_marketing_role_named_in_another_functions_posting_is_a_different_opening(self):
+        from scripts.engine import near_miss
+        for title, text in [('Engineering Manager', 'We build things. We are also hiring a Head of Marketing.'), ('Office Manager', 'We are also hiring a Head of Marketing.'),
+                            ('Finance Director', 'We are hiring a Marketing Director and you will support them.'), ('Engineering Manager', 'We are hiring a Head of Marketing.'),
+                            ('Office Manager', 'We are hiring a Head of Marketing.')]:
+            self.assertFalse(eligible(title, 'Chennai', text, PROFILE), title)
+        for title in ['Engineering Manager', 'Office Manager', 'Finance Director', 'Sales Director']:
+            self.assertFalse(near_miss(title), title)
+        # The level word stands beside no other function, so the employer's sentence may still supply the marketing word.
+        self.assertTrue(eligible('Media Planning Manager - Content & Creator Partnership', 'Chennai', 'We are looking for an Influencer Marketing Manager to lead creator programs.', PROFILE))
+
+    def test_03_a_reporting_line_another_opening_or_a_negation_is_not_this_roles_name(self):
+        from scripts.engine import named_role
+        for title, text in [('Growth Marketer', 'As an integral part of the Growth Marketing team reporting to the Head of Marketing, you will run experiments.'),
+                            ('Marketing Generalist', 'As the first marketing hire reporting to our Head of Growth, you will do everything.'),
+                            ('Digital Marketing', 'Our recruiting team is also hiring a Marketing Director, a designer and two engineers.'),
+                            ('Digital Marketing', 'We are hiring a Marketing Director, a designer and two engineers.'),
+                            ('Digital Marketing', 'We are not looking for a Marketing Manager who only delegates; we want a doer.'),
+                            ('Digital Marketing', "We aren't hiring a Marketing Manager this year.")]:
+            self.assertIsNone(named_role(title, text), text)
+            self.assertFalse(eligible(title, 'Chennai', text, PROFILE), text)
+        for title, text, name in [('Digital Marketing', 'We are looking for a Director of Performance Marketing to own paid.', 'Director of Performance Marketing'),
+                                  ('Demand Generation', 'We are hiring a Head of Demand Generation for our India team.', 'Head of Demand Generation'),
+                                  ('Growth Management - Growth PML', 'We are looking for a highly driven and analytical Senior Growth Lead to own growth.', 'highly driven and analytical Senior Growth Lead'),
+                                  ('Growth Management', 'We are looking for a strategic, hands-on, and data-driven Growth Manager to scale acquisition.', 'data-driven Growth Manager'),
+                                  ('APAC Performance Marketer', 'We\u2019re hiring a Paid Media Manager to scale our paid acquisition across the full funnel.', 'Paid Media Manager'),
+                                  ('Organic Marketing', 'As our Organic Marketing Lead, you will own SEO.', 'Organic Marketing Lead')]:
+            self.assertEqual(named_role(title, text), name, text)
+
+    def test_04_an_ordinary_sentence_does_not_state_manager_scope_and_the_level_is_read_from_the_title(self):
+        from scripts.engine import named_role, DUAL_LEVEL
+        for title, text in [('SEO Specialist', 'In this role you will work with our content strategist to lead keyword research.'),
+                            ('Digital Marketing Executive', 'In this role you will support the senior marketing executive to lead campaigns.'),
+                            ('Performance Marketing', 'The position reports to the marketing analyst to manager ratio committee.')]:
+            self.assertIsNone(named_role(title, text), text)
+            self.assertFalse(eligible(title, 'Chennai', description(text), PROFILE), text)
+        for text in ['The scope will flex as Specialist or Manager depending on experience.', 'Designation: Executive / Manager', 'The scope of this role is specialist or manager depending on experience.']:
+            self.assertTrue(DUAL_LEVEL.search(text), text)
+        stated = 'The scope will flex as Specialist or Manager depending on experience.'
+        name = named_role('Performance Marketing Specialist (Fully Remote)', stated)
+        self.assertEqual(name, 'Performance Marketing Specialist (Fully Remote)')
+        self.assertNotIn('manager scope stated', name)
+        fit = self.fit(stated, 'Performance Marketing Specialist')
+        self.assertTrue(any('below manager level' in gap for gap in fit['gaps']))
+        self.assertEqual(self.scope(stated, 'Performance Marketing Specialist'), self.scope('', 'Performance Marketing Manager') - 5)
+        self.assertFalse(any('manager scope stated' in category['evidence'] for category in fit['categories']))
+        named = self.fit('We are hiring an Organic Marketing Lead to own SEO and content.', 'Organic Marketing')
+        self.assertFalse(any('below' in gap for gap in named['gaps']))
+
+    def test_05_lifecycle_brand_and_sem_yield_to_another_functions_word(self):
+        from scripts.engine import title_eligible, title_function
+        for title in ['Manager, Software Development Lifecycle', 'Product Lifecycle Manager', 'Asset Lifecycle Manager', 'Employee Lifecycle Manager', 'Contract Lifecycle Management Lead',
+                      'Brand Protection Manager', 'Brand Store Manager', 'Scanning Electron Microscope (SEM) Lab Manager', 'Lifecycle Value Manager (Enterprise Customer Success/ Expansion), UK']:
+            self.assertFalse(title_eligible(title), title)
+            self.assertEqual(title_function(title), 'other', title)
+            self.assertFalse(eligible(title, 'Chennai', description(), PROFILE), title)
+        for title in ['Product & Brand Manager', 'Brand and Partnerships Lead', 'Program Manager, Brand Programs (Contract)', 'Lifecycle Marketing Manager', 'Lifecycle Manager', 'Lifecycle Operations Manager', 'Senior Manager, CRM & Lifecycle', 'Brand Manager', 'Sr. Manager, Brand', 'Manager - Branding',
+                      'Community & Brand Lead', 'Head of Brand', 'SEM Manager', 'Head of SEO & SEM', 'Product Marketing Manager, Lifecycle', 'Brand Marketing Manager - Stores']:
+            self.assertTrue(title_eligible(title), title)
+
+    def test_06_india_must_be_named_in_the_sentence_that_holds_the_limit(self):
+        valid = description()
+        self.assertTrue(international_eligible('Marketing Manager', 'Remote - Worldwide', valid, True, PROFILE))
+        self.assertFalse(international_eligible('Marketing Manager', 'Remote - Worldwide', valid + 'You must reside in the United States. Our engineering hub is in India.', True, PROFILE))
+        self.assertFalse(international_eligible('Marketing Manager', 'Remote - Worldwide', valid + 'Our engineering hub is in India. You must reside in the United States.', True, PROFILE))
+        for text in ['You must reside in India or the United States.', 'Candidates must be located in the U.S. or India.', 'You must be based in APAC; India preferred.']:
+            self.assertTrue(international_eligible('Marketing Manager', 'Remote - Worldwide', valid + text, True, PROFILE), text)
+
+    def test_07_a_denied_or_past_individual_contributor_statement_is_not_one(self):
+        ic = 'The employer describes an individual-contributor role; no team to manage'
+        for text in ['This is not an individual contributor role; you will manage a team of five marketers.',
+                     'Starting as a strategic individual contributor, you will lay the foundational groundwork before building a team.',
+                     'You have grown from individual contributor to leading a team.']:
+            gaps = self.gaps(text)
+            self.assertNotIn(ic, gaps, text)
+            self.assertFalse(any('People-management' in gap for gap in gaps), text)
+        self.assertEqual(self.scope('This is not an individual contributor role; you will manage a team of five marketers.'), 18)
+        for text in ['This is a hands-on individual contributor role.', 'In this Senior Staff individual contributor role you own paid.', 'We want a senior individual contributor who owns the funnel.',
+                     'This role has no direct reports.', 'This is an individual contributor role.']:
+            self.assertIn(ic, self.gaps(text), text)
+
+    def test_08_grades_above_manager_count_whatever_their_spelling(self):
+        from scripts.engine import title_eligible
+        for title in ['Assistant Vice President - Marketing', 'Assistant General Manager - Marketing', 'GM - Marketing', 'AGM - Marketing', 'DGM - Marketing', 'President - Marketing',
+                      'Vice-President Marketing', 'Chief Brand Officer', 'Chief Growth Officer', 'AVP - Marketing', 'Deputy General Manager Marketing', 'Vice President - Marketing',
+                      'General Manager - Marketing', 'Asst. Vice President - Marketing', 'AGM / DGM - Digital Marketing']:
+            self.assertTrue(title_eligible(title), title)
+            self.assertTrue(eligible(title, 'Chennai', description(), PROFILE), title)
+        fit = self.fit('', 'AGM - Marketing')
+        self.assertFalse(any('below' in gap for gap in fit['gaps']))
+        for title in ['AGM - Marketing', 'Assistant Vice President - Marketing', 'President - Marketing', 'Deputy General Manager Marketing']:
+            self.assertEqual(role_alignment(title, PROFILE)[0], 12, title)
+        self.assertEqual(role_alignment('DGM - Performance Marketing', PROFILE)[0], 15)
+        for title in ['Assistant Manager - Marketing', 'Assistant Marketing Manager', 'Marketing Assistant to the Vice President', 'Assistant to the General Manager - Marketing', 'GM - Sales']:
+            self.assertFalse(title_eligible(title), title)
+
+    def test_09_demand_gen_abm_marketer_and_spelled_out_seo_titles_count(self):
+        from scripts.engine import title_eligible, marketing_work
+        for title in ['Head of Demand Gen', 'Demand Gen Lead', 'ABM Manager', 'Senior Manager, ABM', 'Lead Performance Marketer', 'Senior Manager - Search Engine Optimization',
+                      'Account-Based Marketing Manager', 'Head of Account Based Marketing', 'Director, Demand Generation']:
+            self.assertTrue(title_eligible(title), title)
+            self.assertEqual(search_lane(dict(title=title, location='Chennai', description=description(), remote=False), PROFILE), 'primary', title)
+            self.assertTrue(marketing_work(title, 'Own the number.'), title)
+        for title in ['Performance Marketer', 'Demand Gen Specialist', 'ABM Analyst', 'Search Engine Optimization Executive', 'Account Manager', 'Enterprise Account Director']:
+            self.assertFalse(title_eligible(title), title)
+
+    def test_10_abbreviated_assistant_and_junior_managers_stay_out(self):
+        from scripts.engine import title_eligible, near_miss
+        for title in ['Asst. Manager - Marketing', 'Jr. Manager - Marketing', 'Asst Manager - Marketing', 'Jr Marketing Manager', 'Assistant Manager - Marketing', 'Junior Marketing Manager']:
+            self.assertFalse(title_eligible(title), title)
+            self.assertFalse(near_miss(title), title)
+            self.assertFalse(eligible(title, 'Chennai', description('We are hiring a Marketing Manager to own paid.'), PROFILE), title)
+        for title in ['Sr. Manager - Marketing', 'Sr Marketing Manager', 'Asst. Manager / Manager - Performance Marketing', 'Manager - Marketing']:
+            self.assertTrue(title_eligible(title), title)
+        self.assertFalse(title_eligible('Sr.Product Manager – Marketing OS, LeadGen'))
+
+    def test_11_people_management_needs_people_as_the_object(self):
+        from scripts.engine import PEOPLE
+        for text in ['Proven experience leading teams of marketers.', 'lead cross-functional teams', 'Mentor junior marketers', 'managing teams of 5+', 'mentoring and coaching junior marketers',
+                     'managing a group of performance marketers', 'Lead a team of five marketers']:
+            self.assertTrue(PEOPLE.search(text), text)
+        for text in ['You will be managing budgets and reporting to finance managers.', 'managing stakeholders, including senior managers', 'managing campaigns for account managers',
+                     'mentorship programs and a learning budget', 'lead generation campaigns', 'You are a team player']:
+            self.assertFalse(PEOPLE.search(text), text)
+        base = 'Own paid media, SEO, demand generation, pricing, analytics and budget for a B2B SaaS software platform. Use Google Ads, Meta Ads and Zoho CRM. ' * 6
+        gap = lambda text: any('People-management' in g for g in assess(dict(description=base + text, title='Marketing Manager', location='Bengaluru'), PROFILE)['gaps'])
+        self.assertFalse(gap('Proven experience leading teams of marketers.'))
+        self.assertTrue(gap('You will be managing budgets and reporting to finance managers.'))
+
+    def test_12_a_lower_level_name_must_be_the_roles_own(self):
+        from scripts.engine import LOWER_LEVEL
+        for text in ['Our team has a dedicated SEO analyst, a designer and a writer.', 'You will act as a mentor to the marketing associate.', 'Position: Marketing Manager\nReports to an executive.',
+                     'Position: Marketing Manager Reports to an executive.']:
+            self.assertIsNone(LOWER_LEVEL.search(text), text)
+            self.assertFalse(any('it may sit below' in gap for gap in self.gaps(text)), text)
+        self.assertEqual(self.scope('Our team has a dedicated SEO analyst, a designer and a writer.'), self.scope(''))
+        self.assertTrue(any('calls this a specialist role' in gap for gap in self.gaps('As a Performance Marketing Specialist, you will set up campaigns.')))
+        self.assertTrue(any('calls this an analyst role' in gap for gap in self.gaps('We are hiring a Marketing Analyst to report on spend.')))
+        self.assertTrue(any('calls this an executive role' in gap for gap in self.gaps('Designation: Digital Marketing Executive.')))
+
+    def test_13_the_pronoun_us_and_a_shift_in_budget_are_not_working_hours(self):
+        from scripts.engine import HOURS
+        for text in ['We need you to help us shift budget toward paid social.', 'Ensure no overlap between paid and organic for US campaigns', 'Our UK shift in strategy', 'Night shifts are not required',
+                     'Our teams overlap with product and sales.']:
+            self.assertIsNone(HOURS.search(text), text)
+            self.assertFalse(any('Working hours' in gap for gap in self.gaps(text)), text)
+        for text in ['Shift timings: 2PM -11PM IST', 'rotational shifts', 'overlap with US Eastern morning hours', 'overlap +/- 3 hours with US Eastern Time', 'This role works the US shift.',
+                     'Night shift role.', 'The shift is 1:30 PM - 10:30 PM IST.', 'Some overlap with EST is expected.', 'At least three hours of overlap with US Eastern Time is needed.']:
+            self.assertTrue(HOURS.search(text), text)
+
+    def test_14_an_inline_preference_does_not_make_the_next_sentence_optional(self):
+        tools = lambda text: next((gap for gap in self.gaps(text) if 'not established by the CV' in gap), '').lower()
+        first = tools('Experience with Tableau would be a plus. Strong hands-on experience with HubSpot and Marketo is essential.')
+        self.assertTrue('hubspot' in first and 'marketo' in first and 'tableau' not in first, first)
+        self.assertIn('hubspot', tools('Preferred experience: fintech. Required skills: hands-on experience with HubSpot.'))
+        third = tools('Must be proficient in tools including HubSpot and Marketo.')
+        self.assertTrue('hubspot' in third and 'marketo' in third, third)
+        self.assertEqual(tools('Nice to have. Certifications. Hands-on experience with HubSpot.'), '')
+        self.assertEqual(tools('Nice to have: hands-on experience with HubSpot. Hands-on experience with Marketo.'), '')
+        self.assertEqual(tools('Requirements. Experience with automation tools such as HubSpot is required.'), '')
+        self.assertEqual(tools('Familiarity with marketing automation platforms, ideally including Marketo and HubSpot, and expertise in events.'), '')
+        self.assertEqual(tools('Preferred Qualifications. We encourage applicants who may not meet every preferred requirement. Experience using automation tools (preferably HubSpot).'), '')
+
+    def test_15_a_role_name_may_hold_a_comma_or_an_abbreviation(self):
+        from scripts.engine import named_role
+        cases = [('We are looking for a hands-on, analytical Performance Marketing Manager to own paid.', 'analytical Performance Marketing Manager'),
+                 ('We\u2019re looking for a Senior Manager, Performance Marketing to own paid.', 'Senior Manager, Performance Marketing'),
+                 ('We are looking for a Sr. Manager - Performance Marketing to own paid.', 'Senior Manager - Performance Marketing'),
+                 ('We are looking for a Performance Marketing Manager, based in Chennai, to own paid.', 'Performance Marketing Manager'),
+                 ('We are hiring a Performance Marketing Manager.', 'Performance Marketing Manager')]
+        for text, name in cases:
+            self.assertEqual(named_role('Performance Marketing', text), name, text)
+            self.assertTrue(eligible('Performance Marketing', 'Chennai', text, PROFILE), text)
+        self.assertIsNone(named_role('Performance Marketing', 'We are looking for a hands-on, analytical Performance Marketing Specialist to own paid.'))
+
+    def test_16_one_passing_mention_of_selling_does_not_outweigh_marketing_channels(self):
+        from scripts.engine import marketing_work
+        self.assertTrue(marketing_work('Head of Growth', 'Own growth marketing and the marketing budget. Lead marketing campaigns across paid media, SEO and email. Build the marketing team. Partner with sales on new business pipeline.'))
+        self.assertTrue(marketing_work('Growth Manager', 'Own growth for the product. Run marketing campaigns across paid social, SEO and lifecycle to hit revenue targets. Report on marketing ROI and marketing attribution.'))
+        self.assertFalse(marketing_work('Vice President, Growth', 'Hunt, pitch and close new business. Respond to RFPs. Work with marketing. Partner with marketing on decks. Own revenue targets.'))
+        self.assertFalse(marketing_work('Growth Manager', 'Own sales targets in your territory. Marketing sends leads. Marketing runs events. Marketing owns the brand.'))
+
+    def test_17_evergreen_as_a_product_or_team_name_is_not_a_future_opening(self):
+        from scripts.engine import title_eligible
+        for title in ['SEO Manager - Evergreen Content', 'Head of Marketing, Evergreen', 'Evergreen Content Marketing Manager']:
+            self.assertTrue(title_eligible(title), title)
+        for title in ['Marketing Manager (Evergreen)', 'Marketing Manager - Evergreen', 'Marketing Manager - Evergreen Requisition', 'Evergreen: Marketing Manager', 'Paid Media Manager (Remote US) - Future Opening',
+                      'Join our Marketing Talent Community - Manager', 'Marketing Manager - General Application']:
+            self.assertFalse(title_eligible(title), title)
+
+    def test_18_a_level_word_attached_to_another_function_or_a_product_name_is_not_marketing(self):
+        from scripts.engine import title_eligible
+        for title in ['Lead - Salesforce Marketing Cloud', 'Salesforce Marketing Cloud Lead', 'Delivery Manager - Digital Marketing', 'Process Lead - Digital Marketing Operations', 'Professor & Head - Marketing',
+                      'Chief of Staff to CMO', 'FP&A Senior Manager, Marketing', 'Medical Director - Market Access Marketing', 'Industry Principal, Office of the CMO (Regulated Industries)', 'Creative Director, Growth']:
+            self.assertFalse(title_eligible(title), title)
+            self.assertFalse(eligible(title, 'Chennai', description(), PROFILE), title)
+        # A project manager whose only marketing word is 'acquisition' runs customer projects; a shared remit still counts.
+        self.assertFalse(title_eligible('IN_RBAI_EMS Acquisition & Customer Project Manager_IN'))
+        self.assertTrue(title_eligible('Pre-Sales and Marketing Manager'))
+        for title in ['Marketing Project Manager', 'Marketing Cloud Marketing Manager', 'Medical Marketing Manager', 'Creative Marketing Manager', 'Head of Marketing', 'CMO', 'Director of Marketing Operations', 'Cluster Marketing Manager']:
+            self.assertTrue(title_eligible(title), title)
+
+    def test_19_only_a_residency_requirement_restricts_where_the_person_may_live(self):
+        from scripts.engine import restricted_elsewhere
+        for text in ['You must be comfortable with account-based marketing.', 'You must have experience marketing to buyers in the United States.', 'You are required to travel; team is based in Singapore.']:
+            self.assertFalse(restricted_elsewhere(text), text)
+            self.assertEqual(search_lane(dict(self.WORLD, description=description(text)), PROFILE), 'international', text)
+        for text in ['Must reside in the United States.', 'You must be based in the United States.', 'Candidates must be located in Canada.', 'Only candidates in the United States will be considered.',
+                     'You must be authorized to work in the United States.', 'This role is based in Singapore.', 'Applicants need to live in Europe.']:
+            self.assertTrue(restricted_elsewhere(text), text)
+            self.assertIsNone(search_lane(dict(self.WORLD, description=description(text)), PROFILE), text)
+
+    def test_20_people_from_all_backgrounds_names_no_place(self):
+        for text in ['We are looking for people from all backgrounds.', 'We are hiring talent across marketing and sales.', "We're accepting applicants from diverse industries."]:
+            self.assertEqual(search_lane(dict(self.WORLD, description=description(text)), PROFILE), 'international', text)
+        for text in ['Remote, open to candidates in the United States or Latin America.', 'We are hiring talent across Nigeria and Kenya.', 'Open to applicants within the following countries only.']:
+            self.assertIsNone(search_lane(dict(self.WORLD, description=description(text)), PROFILE), text)
+        self.assertEqual(search_lane(dict(self.WORLD, description=description('Open to candidates in India, Europe and the Americas.')), PROFILE), 'international')
+
+    def test_21_company_age_and_minimum_age_are_not_experience_asks(self):
+        self.assertEqual(experience_range('We have 120 years of heritage. 5+ years of experience.'), (5, 0))
+        self.assertEqual(experience_range('Employees must be 18+ years of age. 5+ years of experience.'), (5, 0))
+        self.assertEqual(experience_range('20 years of heritage. 5+ years of experience.'), (5, 0))
+        self.assertEqual(experience_range('12+ years of experience in marketing.'), (12, 0))
+        self.assertFalse(any('exceeds' in gap for gap in self.gaps('We have 120 years of heritage. 5+ years of experience.')))
+
+    def test_22_the_years_pattern_stays_linear_on_long_whitespace(self):
+        import time
+        from scripts.engine import YEARS, ENTRY_LEVEL
+        started = time.perf_counter()
+        self.assertEqual(experience_range('We need 5' + ' \n' * 750 + 'things'), (0, 0))
+        self.assertEqual(list(YEARS.finditer('5' + ' ' * 20000 + 'x')), [])
+        self.assertIsNone(ENTRY_LEVEL.search('0' + ' ' * 20000 + 'x'))
+        self.assertIsNone(ENTRY_LEVEL.search(('1 - ' + ' ' * 200) * 200))
+        self.assertLess(time.perf_counter() - started, 1.0)
+        for text, expected in {'3-5+ years': (3, 0), '8 to 10 yrs': (8, 10), '5 + years': (5, 0), '4 – 10 years': (4, 10), '6+yrs': (6, 0)}.items():
+            self.assertEqual(experience_range(text), expected, text)
+        self.assertTrue(ENTRY_LEVEL.search('0 - 2 years'))
