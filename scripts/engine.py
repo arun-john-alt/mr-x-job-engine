@@ -144,7 +144,7 @@ YEARS = re.compile(r'(\d{1,2})\s*\+?\s*(?:(?:[-–—]|to)\s*(\d{1,2})\s*\+?)?\s
 HISTORY_BEFORE = re.compile(r'(?:for|in|over|nearly|almost|after)\s+(?:more than|over|nearly|almost|the (?:last|past))\s*$|(?:nearly|almost|last|past)\s*$', re.I)
 HISTORY_AFTER = re.compile(r'\s*(?:later\b|,?\s*(?:we|our)\b|of (?:innovation|history|service|growth)\b)', re.I)
 ENTRY_LEVEL = re.compile(r'\b[0-2]\s*(?:[-–—]|to)\s*[1-3]\s*\+?\s*(?:years?|yrs?)\b', re.I)
-SALES_WORK = re.compile(r'\b(?:field sales|b2b sales|inside sales|sales targets?|sales quota|own(?:ing)? (?:a )?quota|territory|cold call)', re.I)
+SALES_WORK = re.compile(r'\b(?:field sales|b2b sales|inside sales|sales targets?|sales quota|own(?:ing)? (?:a )?quota|territory|cold call|business development|new business|consultative sell|revenue targets?|RFPs?\b|pitch(?:es|ing)? (?:to|for) (?:clients|prospects|new)|clos(?:e|ing) (?:deals|new (?:clients|business|accounts)))', re.I)
 
 
 def marketing_work(title, description):

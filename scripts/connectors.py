@@ -50,7 +50,8 @@ INDIANA=re.compile(r'indianapolis|fort wayne|carmel|bloomington|south bend|evans
 
 def india_code(location):
     """Spell out the country code IN as India, one place at a time; Indiana and the word "in" are left alone."""
-    return '; '.join(part.strip() if INDIANA.search(part) else re.sub(r'(?<=[,(/\-] )IN\b|(?<=,)IN\b|^IN$','India',part.strip()) for part in location.split(';'))
+    # "Bengaluru, IN", "IN - Bangalore", "IN-Pune" and "IN Bangalore" all carry the country code.
+    return '; '.join(part.strip() if INDIANA.search(part) else re.sub(r'(?<=[,(/\-] )IN\b|(?<=,)IN\b|^IN$|^IN(?=\s*[-\u2013\u2014:]\s*\S)|^IN(?=\s+[A-Z][a-z])','India',part.strip()) for part in location.split(';'))
 
 def api_url(kind,slug,ident=None,offset=0):
     if not re.fullmatch(r'[A-Za-z0-9_-]+',slug):raise ValueError('Invalid board identifier')
@@ -99,7 +100,8 @@ def normalize(board,row,scan):
         url=row.get('hostedUrl','');req=ident;posted=lever_date(row.get('createdAt'));company=board['company']
     else:
         loc=(row.get('location') or {}).get('name') or '';remote=bool(re.search(r'\bremote\b|home.based',loc+' '+str(title),re.I)) or bool(board.get('remoteOnlyEvidence'))
-        desc=scan.plain(row.get('content',''));url=row.get('absolute_url','');req=ident;posted=row.get('first_published') or row.get('updated_at','');company=board['company']
+        # Greenhouse sends its HTML escaped, so one pass only reveals the tags; the second removes them.
+        desc=scan.plain(scan.plain(row.get('content','')));url=row.get('absolute_url','');req=ident;posted=row.get('first_published') or row.get('updated_at','');company=board['company']
         if urllib.parse.urlsplit(url).hostname in CUSTOM_GREENHOUSE and exact_key(url)==('greenhouse',slug.lower(),ident):
             url=f'https://job-boards.greenhouse.io/{slug}/jobs/{ident}'
     loc=india_code(loc)

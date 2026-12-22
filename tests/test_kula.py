@@ -61,4 +61,15 @@ class IndiaCodeTests(unittest.TestCase):
         self.assertEqual(connectors.india_code('Chennai, TN, IN'), 'Chennai, TN, India')
         self.assertEqual(connectors.india_code('Detroit, MI; Indianapolis, IN; Chicago, IL'), 'Detroit, MI; Indianapolis, IN; Chicago, IL')
         self.assertEqual(connectors.india_code('Anywhere in France'), 'Anywhere in France')
+        for raw, read in [('IN - Bangalore', 'India - Bangalore'), ('IN-Pune', 'India-Pune'), ('IN Bangalore', 'India Bangalore'), ('IN-Bangalore-MSO; IN-Mumbai-MSO', 'India-Bangalore-MSO; India-Mumbai-MSO'),
+                          ('MY - Kuala Lumpur; SG - Singapore; IN - Bangalore', 'MY - Kuala Lumpur; SG - Singapore; India - Bangalore'), ('IN - Remote', 'India - Remote'),
+                          ('In-Office', 'In-Office'), ('In Office - San Jose, California', 'In Office - San Jose, California'), ('Evansville, IN', 'Evansville, IN'), ('United States - Indianapolis, IN', 'United States - Indianapolis, IN')]:
+            self.assertEqual(connectors.india_code(raw), read)
+
+    def test_greenhouse_descriptions_lose_their_escaped_markup(self):
+        row = {'id': 7, 'title': 'Brand Manager', 'location': {'name': 'Bengaluru, India'}, 'absolute_url': 'https://job-boards.greenhouse.io/acme/jobs/7',
+               'content': '&lt;p&gt;&lt;strong&gt;9&lt;/strong&gt;&lt;span&gt; to 12 years&lt;/span&gt; in marketing &amp;amp; communications&lt;/p&gt;'}
+        item = connectors.normalize({'kind': 'greenhouse', 'slug': 'acme', 'company': 'Acme'}, row, network)
+        self.assertNotIn('<', item['description'])
+        self.assertIn('9 to 12 years in marketing & communications', ' '.join(item['description'].split()))
 
