@@ -289,47 +289,62 @@
         },
         {
           "label": "Revenue",
-          "text": "Times of India reported FY26 turnover of ₹45.1 crore, unaudited, on 16 June 2026. Treat it as a reported figure, not audited accounts.",
+          "text": "Times of India reported in June 2026 that revenue reached ₹45.1 crore in FY26, citing unaudited financials. No audited FY26 accounts were found in this review.",
           "status": "Reported, unaudited",
           "sources": [
             {
-              "label": "Times of India",
-              "url": "https://timesofindia.indiatimes.com/business/india-business/sarvam-joins-unicorn-club-raises-234-million/amp_articleshow/131756742.cms"
+              "label": "Times of India, June 2026",
+              "url": "https://timesofindia.indiatimes.com/business/india-business/sarvam-joins-unicorn-club-raises-234-million/articleshow/131756742.cms"
             }
           ]
         },
         {
           "label": "Funding",
-          "text": "15 June 2026: $234M first close of a planned $300M Series B, at a stated $1.5B valuation. The full $300M is not confirmed closed.",
-          "status": "Employer announcement",
+          "text": "Sarvam announced a $234M first close of a planned $300M Series B at a $1.5B post-money valuation on 15 June 2026. Company filings reported in early August 2026 showed a further ₹698 crore (about $74M) led by Nvidia, which Entrepreneur India said completed the round; October 2026 reports of talks for a new raise at a $3-4B valuation are unconfirmed.",
+          "status": "Reported",
           "sources": [
             {
-              "label": "Sarvam announcement",
+              "label": "Sarvam announcement, 15 Jun 2026",
               "url": "https://www.sarvam.ai/announcing-series-b"
+            },
+            {
+              "label": "Entrackr, 3 Aug 2026",
+              "url": "https://entrackr.com/exclusive/exclusive-sarvam-ai-board-to-approve-74-funding-mn-from-nvidia-glade-brook-others-12223413"
+            },
+            {
+              "label": "Inc42, 5 Aug 2026",
+              "url": "https://inc42.com/buzz/sarvam-to-raise-74-mn-in-series-b-extension-from-nvidia-others/"
+            },
+            {
+              "label": "Entrepreneur India, 6 Aug 2026",
+              "url": "https://india.entrepreneur.com/business-news/nvidia-leads-usd-74-million-investment-in-sarvam-ai"
+            },
+            {
+              "label": "Inc42, 28 Oct 2026 (talks, unconfirmed)",
+              "url": "https://inc42.com/buzz/cognizant-in-talks-to-invest-in-sarvam-at-3-5-bn-to-4-bn-valuation-report/"
             }
           ]
         },
         {
           "label": "Business growth",
-          "text": "Recent reporting describes a commercial expansion push beyond India. Monetization and the cost of AI infrastructure remain questions to examine.",
+          "text": "Sarvam said on 9 November 2026 that over 100 enterprises and government institutions build on its products, as it hired former Google Cloud India head Sashikumar Sreedharan as President and Chief Business Officer. Its paid Token Factory service, launched on 16 November, drew criticism for offering Chinese open models; India's IT secretary defended it, per Inc42.",
           "status": "Reported",
           "sources": [
             {
-              "label": "Le Monde, 16 November 2026",
-              "url": "https://www.lemonde.fr/economie/article/2026/11/16/sarvam-symbole-des-ambitions-indiennes-dans-la-course-mondiale-a-l-ia_6811900_3234.html"
+              "label": "Sarvam blog, 9 Nov 2026",
+              "url": "https://www.sarvam.ai/blogs/sashikumar-sreedharan-joins-sarvam"
+            },
+            {
+              "label": "Inc42, 26 Nov 2026",
+              "url": "https://inc42.com/buzz/it-secy-defends-sarvams-token-factory-over-chinese-llm-debate/"
             }
           ]
         },
         {
           "label": "Employee sentiment",
-          "text": "Glassdoor public snapshot: 3.5/5 from 10 ratings. Feedback values ownership and colleagues, while raising concerns about working hours and changing priorities. Very small sample.",
-          "status": "Anonymous reviews",
-          "sources": [
-            {
-              "label": "Glassdoor, 10 ratings",
-              "url": "https://www.glassdoor.co.in/Overview/Working-at-SarvamAI-EI_IE10739508.11%2C19.htm"
-            }
-          ]
+          "text": "No review profile for Sarvam could be opened and confirmed in this review, so no rating is given. Profiles under similar names were not matched to this company and are excluded.",
+          "status": "Not verified",
+          "sources": []
         },
         {
           "label": "Layoffs",
@@ -340,12 +355,25 @@
       ],
       "news": [
         {
-          "date": "2026-11-16",
-          "text": "Le Monde reports a commercial leadership and international expansion push, alongside monetization challenges.",
-          "source": "Le Monde",
-          "url": "https://www.lemonde.fr/economie/article/2026/11/16/sarvam-symbole-des-ambitions-indiennes-dans-la-course-mondiale-a-l-ia_6811900_3234.html"
+          "date": "2026-11-26",
+          "text": "Inc42 reports India's IT secretary defended Sarvam's Token Factory after criticism that the paid service offers Chinese open models.",
+          "source": "Inc42",
+          "url": "https://inc42.com/buzz/it-secy-defends-sarvams-token-factory-over-chinese-llm-debate/"
+        },
+        {
+          "date": "2026-11-09",
+          "text": "Sarvam names former Google Cloud India head Sashikumar Sreedharan President and Chief Business Officer; he also joins the board.",
+          "source": "Sarvam",
+          "url": "https://www.sarvam.ai/blogs/sashikumar-sreedharan-joins-sarvam"
+        },
+        {
+          "date": "2026-10-28",
+          "text": "Inc42, citing an ET report, says Cognizant is in talks to invest as part of a proposed $300M raise at a $3.5-4B valuation. Neither company has confirmed it.",
+          "source": "Inc42",
+          "url": "https://inc42.com/buzz/cognizant-in-talks-to-invest-in-sarvam-at-3-5-bn-to-4-bn-valuation-report/"
         }
-      ]
+      ],
+      "reviewedAt": "2026-12-22"
     },
     "ImagineArt": {
       "facts": [
@@ -1143,7 +1171,6 @@
       ]
     },
     "Blood": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -1164,7 +1191,7 @@
         },
         {
           "label": "Funding",
-          "text": "Tatler Asia reported in March 2025 a S$2 million Series A in May 2023 led by DSG Consumer Partners with AngelCentral, and a seven-figure Series B in 2024 from the same investors (amount not disclosed). Femtech Insider gave the Series A as US$1.5 million.",
+          "text": "Blood raised a Series A in May 2023 led by DSG Consumer Partners with AngelCentral, given as S$2 million by Tatler Asia and US$1.5 million by Femtech Insider. DSG announced on 10 February 2025 that it led a Series B; the amount is undisclosed (Tatler calls it seven-figure and dates it to 2024).",
           "status": "Historical report",
           "sources": [
             {
@@ -1174,6 +1201,10 @@
             {
               "label": "Femtech Insider on Series A",
               "url": "https://femtechinsider.com/blood-series-a/"
+            },
+            {
+              "label": "DSG Consumer Partners, 10 Feb 2025",
+              "url": "https://www.dsgcp.com/insights/why-we-doubled-down-on-our-partnership-with-blood-championing-comfort-and-confidence-in-the-femcare-revolution"
             }
           ]
         },
@@ -1201,7 +1232,8 @@
           "sources": []
         }
       ],
-      "news": []
+      "news": [],
+      "reviewedAt": "2026-12-22"
     },
     "Bosch Group": {
       "reviewedAt": "2026-12-10T17:45:07+00:00",
@@ -1596,7 +1628,6 @@
       "news": []
     },
     "Drivetrain": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -1621,12 +1652,16 @@
         },
         {
           "label": "Funding",
-          "text": "The only round found is a $15 million Series A reported on 19 October 2022 from Elevation Capital, Jungle Ventures and Venture Highway, plus about 25 angel investors. No later round was found, so this is over four years old.",
+          "text": "A $15 million Series A was reported on 19 October 2022, led by Elevation Capital, Jungle Ventures and Venture Highway with more than 25 angel investors; Business Today also mentioned an undisclosed seed round in 2021. No later round was found, so this is over four years old.",
           "status": "Historical report",
           "sources": [
             {
               "label": "YourStory, 19 Oct 2022",
               "url": "https://yourstory.com/2022/10/funding-us-saas-startup-drivetrain-ai-elevation-capital-jungle-ventures"
+            },
+            {
+              "label": "Business Today, 19 Oct 2022",
+              "url": "https://www.businesstoday.in/latest/corporate/story/elevation-capital-leads-15-mn-funding-in-ex-partners-ai-saas-start-up-drivetrain-350311-2022-10-19"
             }
           ]
         },
@@ -1658,7 +1693,8 @@
           "sources": []
         }
       ],
-      "news": []
+      "news": [],
+      "reviewedAt": "2026-12-22"
     },
     "Emergent Labs": {
       "reviewedAt": "2026-12-10T17:45:07+00:00",
