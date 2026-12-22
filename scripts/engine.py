@@ -230,7 +230,7 @@ CHANNELS = re.compile(r'\bcampaigns?\b|\bpaid (?:media|social|search)\b|\bseo\b|
 SALES_WORK = re.compile(r'\b(?:field sales|b2b sales|inside sales|sales targets?|sales quota|own(?:ing)? (?:a )?quota|territory|cold call|business development|new business|consultative sell|revenue targets?|RFPs?\b|pitch(?:es|ing)? (?:to|for) (?:clients|prospects|new)|clos(?:e|ing) (?:deals|new (?:clients|business|accounts)))', re.I)
 
 
-PEOPLE = re.compile(r"\b(?:manag(?:e|es|ing)|lead(?:s|ing)?|build(?:s|ing)?|grow(?:s|ing)?|hir(?:e|es|ing)|mentor(?:s|ing)?|coach(?:es|ing)?|develop(?:s|ing)?)\s+(?:and\s+\w+\s+){0,2}(?:a|an|the|your|our)\s+(?:[\w-]+\s+){0,3}teams?\b(?!\s+(?:meeting|player|spirit))|\bteam of \w+ (?:marketers|people|specialists|managers)|\bpeople (?:management|manager|leader)|\bdirect reports?\b|\bmanaging (?:people|marketers|a team)|\bline manage", re.I)
+PEOPLE = re.compile(r"\b(?:managing|mentoring|coaching)\s+(?:(?:or|and)\s+\w+\s+)?[^.;\n]{0,80}?\b(?:marketers|specialists|managers)\b|\b(?:manag(?:e|es|ing)|lead(?:s|ing)?|build(?:s|ing)?|grow(?:s|ing)?|hir(?:e|es|ing)|mentor(?:s|ing)?|coach(?:es|ing)?|develop(?:s|ing)?)\s+(?:and\s+\w+\s+){0,2}(?:a|an|the|your|our)\s+(?:[\w-]+\s+){0,3}teams?\b(?!\s+(?:meeting|player|spirit))|\bteam of \w+ (?:marketers|people|specialists|managers)|\bpeople (?:management|manager|leader)|\bdirect reports?\b|\bmanaging (?:people|marketers|a team)|\bline manage", re.I)
 INDIVIDUAL = re.compile(r'\bindividual[- ]contributor\b|\bno direct reports\b|\bIC role\b', re.I)
 # The employer's text names the role at a lower level than its title: "As a Performance Marketing Specialist, you will".
 LOWER_LEVEL = re.compile(r"(?:(?:job title|role|position|designation)\s*[:\u2013-]\s*|(?:looking for|hiring|seeking|join (?:us|our team) as|as)\s+(?:a|an|our)\s+)(?:[\w&/-]+\s+){0,5}?(specialist|analyst|executive|associate|coordinator)\b(?=\s*(?:[,.:;\n]|$|\s(?:to|who|you|with)\b))", re.I)
@@ -245,7 +245,9 @@ def marketing_work(title, description):
     if MARKETING_TITLE.search(title) or re.search(r'social media|content|brand|lifecycle|e-?mail|performance|organic', title, re.I):
         return True
     channels = len({match.lower() for match in CHANNELS.findall(description)})
-    return (mentions >= 3 or mentions >= 2 and channels >= 2) and not (SALES_WORK.search(description) and mentions < 5)
+    selling = len({match.group(0).lower() for match in SALES_WORK.finditer(description)})
+    # A description that keeps returning to selling is a sales job, however often an agency's boilerplate says marketing.
+    return (mentions >= 3 or mentions >= 2 and channels >= 2) and not (selling and mentions < 5) and not (selling >= 3 and mentions < 3 * selling)
 
 
 def experience_range(description):
@@ -398,7 +400,7 @@ def scan(root=ROOT):
     previous = json.loads(path.read_text()) if path.exists() else dict(jobs=[], observations=[])
     now = dt.datetime.now(dt.timezone.utc)
     stamp = now.isoformat(timespec='seconds')
-    configuration_hash = hashlib.sha256(json.dumps([profile, boards, 'listing-qa-v22'], sort_keys=True).encode()).hexdigest()
+    configuration_hash = hashlib.sha256(json.dumps([profile, boards, 'listing-qa-v23'], sort_keys=True).encode()).hexdigest()
     last = timestamp(previous.get('checkedAt'))
     if last and previous.get('configurationHash') == configuration_hash and 0 <= (now - last).total_seconds() < 25 * 60:
         print('Employer scan cooldown: existing evidence retained.')

@@ -271,6 +271,8 @@ class ReadingTheDescriptionTests(unittest.TestCase):
         self.assertTrue(marketing_work('Head of Growth', 'Own marketing strategy. Run paid media campaigns and SEO. Lead marketing planning and the marketing budget.'))
         self.assertFalse(marketing_work('Vice President, Growth', 'Hunt, pitch and close new business. Respond to RFPs. Work with marketing. Partner with marketing on decks. Own revenue targets.'))
         self.assertFalse(marketing_work('Growth Manager', 'Own expansion revenue with the product team. Marketing is a partner team. Marketing reviews prompts.'))
+        agency = 'We are a marketing group. Our marketing platform leads. Marketing matters. ' * 2 + 'Own business development, new business pitches, RFP responses, consultative selling and revenue targets.'
+        self.assertFalse(marketing_work('Vice President, Growth, India', agency))
 
 
 class RecoveryTests(unittest.TestCase):
