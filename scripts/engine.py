@@ -41,8 +41,8 @@ LEVEL_TOKENS = {'manager', 'director', 'head', 'vp', 'lead', 'leader', 'chief', 
 CONTEXT_TOKENS = {'lifecycle', 'brand', 'sem'}
 SOLID_TOKENS = {'marketing', 'marketer', 'marketers', 'demandgen', 'paidmedia', 'useracquisition', 'seo', 'ppc', 'cmo', 'branding', 'abm'}
 CORE_TOKENS = SOLID_TOKENS | CONTEXT_TOKENS
-CONTEXT_BLOCKERS = {'development', 'asset', 'assets', 'employee', 'contract', 'contracts', 'protection', 'store', 'stores', 'safety', 'value'}
-LABORATORY_TOKENS = {'microscope', 'microscopy', 'electron', 'lab', 'laboratory'}
+CONTEXT_BLOCKERS = {'development', 'asset', 'assets', 'employee', 'contract', 'contracts', 'protection', 'store', 'stores', 'outlet', 'ambassador', 'safety', 'value'}
+LABORATORY_TOKENS = {'microscope', 'microscopy', 'electron', 'lab', 'laboratory', 'hardware'}
 WEAK_TOKENS = {'growth', 'acquisition'}
 # These decide wherever they stand, unless they directly qualify a marketing word ("Developer Marketing Manager").
 FIXED_TOKENS = {'engineer', 'engineers', 'developer', 'developers', 'designer', 'architect', 'scientist', 'recruiter', 'recruiting', 'recruitment', 'hrbp', 'counsel',
@@ -51,7 +51,7 @@ OTHER_TOKENS = FIXED_TOKENS | {'sales', 'engineering', 'software', 'technical', 
                                'solutions', 'solution', 'success', 'product', 'finance', 'legal', 'design', 'research', 'security', 'partnerships', 'partnership',
                                'alliances', 'people', 'hr', 'supply', 'procurement', 'merchandising', 'category', 'pricing', 'investor', 'datacenter', 'realestate',
                                'compliance', 'risk', 'audit', 'treasury', 'tax', 'payroll', 'facilities', 'infrastructure', 'platform', 'qa', 'quality',
-                               'delivery', 'process', 'fpa', 'medical', 'creative', 'faculty', 'servicing', 'office', 'admin', 'administrative'}
+                               'delivery', 'process', 'fpa', 'medical', 'creative', 'faculty', 'servicing', 'office', 'admin', 'administrative', 'store'}
 # A general word takes its function from the word before it: "Lifecycle Operations", "Sales Operations", "Marketing Data".
 INHERITING_TOKENS = {'operations', 'ops', 'program', 'programs', 'project', 'projects', 'strategy', 'strategic', 'planning', 'data', 'analytics', 'technology',
                      'automation', 'science', 'insights', 'enablement', 'communications', 'content', 'excellence', 'effectiveness', 'performance'}
@@ -277,7 +277,7 @@ def confirmed_role(title, role_name):
     """A role name stored when the employer's full text was read still admits its posting once only the excerpt is left."""
     if not role_name or title_eligible(title) or not near_miss(title):
         return False
-    return role_name == clean_title(title) or title_eligible(role_name)
+    return role_name == clean_title(title) or role_name_holds(role_name)
 
 
 def eligible(title, location, description, profile, role_name=None):
@@ -425,7 +425,7 @@ def role_alignment(title, profile):
 
 
 # Every gap is bounded so a long run of whitespace cannot make the search slow; "120 years" is not "20 years".
-YEARS = re.compile(r'(?<![\d.])(\d{1,2})\s{0,3}\+?\s{0,3}(?:(?:[-–—]|to)\s{0,3}(\d{1,2})\s{0,3}(\+)?)?\s{0,3}(?:years?|yrs?)\b(?!\s{0,3}(?:ago|old|in business|of (?:history|age|heritage|excellence)))', re.I)
+YEARS = re.compile(r'(?<![\d.])(\d{1,2})\s{0,3}\+?\s{0,3}(?:(?:[-–—]|to)\s{0,3}(\d{1,2})\s{0,3}(\+)?)?\s{0,3}(?:years?|yrs?)\b(?!\s{0,3}(?:ago|back|old|in business|of (?:history|age|heritage|excellence)))', re.I)
 
 
 HISTORY_BEFORE = re.compile(r'(?:for|in|over|nearly|almost|after)\s+(?:more than|over|nearly|almost|the (?:last|past))\s*$|(?:nearly|almost|last|past)\s*$', re.I)
@@ -438,7 +438,7 @@ SALES_WORK = re.compile(r'\b(?:field sales|b2b sales|inside sales|sales targets?
 # The people named must be the object of the verb: "managing budgets and reporting to finance managers" manages no one.
 PEOPLE = re.compile(r"\b(?:managing|mentor(?:s|ing)?|coach(?:es|ing)?)\s+(?:(?:or|and)\s+\w+\s+)?(?:(?!\b(?:to|for|with|including|alongside|between|from)\b)[^.,;\n]){0,80}?\b(?:marketers|specialists|managers)\b"
                     r"|\b(?:manag(?:e|es|ing)|lead(?:s|ing)?|build(?:s|ing)?|grow(?:s|ing)?|hir(?:e|es|ing)|mentor(?:s|ing)?|coach(?:es|ing)?|develop(?:s|ing)?)\s+(?:and\s+\w+\s+){0,2}(?:a|an|the|your|our)\s+(?:[\w-]+\s+){0,3}teams?\b(?!\s+(?:meeting|player|spirit))"
-                    r"|\b(?:manag(?:e|es|ed|ing)|lead(?:s|ing)?|led|mentor(?:s|ing)?|coach(?:es|ing)?)\s+(?:[\w-]+\s+){0,2}teams\b(?!\s+(?:meetings?|players?))"
+                    r"|\b(?:manag(?:e|ed|ing)|lead(?:ing)?|led|mentor(?:ing)?|coach(?:ing)?)\s+(?:(?!(?:with|to|for|of|from|and|or|gen|generation)\b)[\w-]+\s+){0,2}teams\b(?!\s+(?:meetings?|players?))"
                     r"|\bteam of \w+ (?:marketers|people|specialists|managers)|\bpeople (?:management|manager|leader)|\bdirect reports?\b|\bmanaging (?:people|marketers|a team)|\bline manage", re.I)
 INDIVIDUAL = re.compile(r'\bindividual[- ]contributor\b|\bno direct reports\b|\bIC role\b', re.I)
 # "This is not an individual contributor role", "starting as an individual contributor", "moved from individual contributor".
@@ -524,7 +524,12 @@ def assess(posting, profile):
         for index, sentence in enumerate(sentences):
             if not contains(sentence, tool):
                 continue
-            if index in optional or re.search(r'not required|nice.to.have|preferred|preferably|ideally|a plus|bonus|optional', sentence, re.I):
+            # A preference counts when it stands beside the tool, not anywhere in a run-on paragraph.
+            place = re.search(r'(?<!\w)' + re.escape(tool) + r'(?!\w)', sentence, re.I)
+            if index in optional or re.search(r'not required|nice.to.have|preferred|preferably|ideally|a plus|bonus|optional', sentence[max(0, place.start() - 250):place.end() + 60], re.I):
+                continue
+            # "Salesforce, HubSpot or similar systems" names a kind of tool, not this one.
+            if re.search(r'^[^.;]{0,40}\bor (?:similar|equivalent|comparable)\b', sentence[place.end():], re.I):
                 continue
             # "tools such as Braze" names an example, not a requirement.
             if re.search(r'(?:such as|e\.g\.|for example|like)[^.;]{0,60}' + re.escape(tool), sentence, re.I):

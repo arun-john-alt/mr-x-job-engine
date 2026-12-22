@@ -419,9 +419,7 @@ class ReviewFindingsTests(unittest.TestCase):
         self.assertEqual(search_lane(dict(posting, location='Chennai', roleName='Organic Marketing Lead'), PROFILE), 'primary')
         self.assertIsNone(search_lane(dict(posting, location='Mumbai', roleName='Organic Marketing Lead'), PROFILE))
         # The public data file may carry the stored name.
-        published = json.loads((Path(__file__).resolve().parents[1] / 'site/data/jobs.json').read_text())
-        published['jobs'][0]['roleName'] = 'Organic Marketing Lead'
-        validate(published)
+        validate(dict(schemaVersion=1, candidate='mr.x', profile={'name': 'mr.x'}, jobs=[dict(url='https://jobs.lever.co/example/1', roleName='Organic Marketing Lead', fit={'total': 0, 'categories': []})]))
 
     def test_02_a_marketing_role_named_in_another_functions_posting_is_a_different_opening(self):
         from scripts.engine import near_miss
@@ -479,6 +477,8 @@ class ReviewFindingsTests(unittest.TestCase):
             self.assertFalse(title_eligible(title), title)
             self.assertEqual(title_function(title), 'other', title)
             self.assertFalse(eligible(title, 'Chennai', description(), PROFILE), title)
+        for title in ['Store Manager - Brand Outlet', 'Lifecycle Manager - Hardware', 'Brand Ambassador Lead']:
+            self.assertFalse(title_eligible(title), title)
         for title in ['Product & Brand Manager', 'Brand and Partnerships Lead', 'Program Manager, Brand Programs (Contract)', 'Lifecycle Marketing Manager', 'Lifecycle Manager', 'Lifecycle Operations Manager', 'Senior Manager, CRM & Lifecycle', 'Brand Manager', 'Sr. Manager, Brand', 'Manager - Branding',
                       'Community & Brand Lead', 'Head of Brand', 'SEM Manager', 'Head of SEO & SEM', 'Product Marketing Manager, Lifecycle', 'Brand Marketing Manager - Stores']:
             self.assertTrue(title_eligible(title), title)
@@ -545,6 +545,7 @@ class ReviewFindingsTests(unittest.TestCase):
                      'managing a group of performance marketers', 'Lead a team of five marketers']:
             self.assertTrue(PEOPLE.search(text), text)
         for text in ['You will be managing budgets and reporting to finance managers.', 'managing stakeholders, including senior managers', 'managing campaigns for account managers',
+                     'Work with vertical leads and sales teams to identify audiences', 'partner with lead generation teams', 'manage relationships with teams',
                      'mentorship programs and a learning budget', 'lead generation campaigns', 'You are a team player']:
             self.assertFalse(PEOPLE.search(text), text)
         base = 'Own paid media, SEO, demand generation, pricing, analytics and budget for a B2B SaaS software platform. Use Google Ads, Meta Ads and Zoho CRM. ' * 6
@@ -584,6 +585,9 @@ class ReviewFindingsTests(unittest.TestCase):
         self.assertEqual(tools('Nice to have: hands-on experience with HubSpot. Hands-on experience with Marketo.'), '')
         self.assertEqual(tools('Requirements. Experience with automation tools such as HubSpot is required.'), '')
         self.assertEqual(tools('Familiarity with marketing automation platforms, ideally including Marketo and HubSpot, and expertise in events.'), '')
+        self.assertEqual(tools('Tools knowledge required: Salesforce, HubSpot, or similar CRM and marketing automation systems.'), '')
+        run_on = 'Required: hands-on experience with HubSpot ' + 'and with planning field programs for enterprise buyers ' * 6 + 'ideally selling to enterprise accounts.'
+        self.assertIn('hubspot', tools(run_on))
         self.assertEqual(tools('Preferred Qualifications. We encourage applicants who may not meet every preferred requirement. Experience using automation tools (preferably HubSpot).'), '')
 
     def test_15_a_role_name_may_hold_a_comma_or_an_abbreviation(self):
@@ -647,6 +651,7 @@ class ReviewFindingsTests(unittest.TestCase):
         self.assertEqual(experience_range('Employees must be 18+ years of age. 5+ years of experience.'), (5, 0))
         self.assertEqual(experience_range('20 years of heritage. 5+ years of experience.'), (5, 0))
         self.assertEqual(experience_range('12+ years of experience in marketing.'), (12, 0))
+        self.assertEqual(experience_range('Founded 15 years back; requires 6 yrs'), (6, 0))
         self.assertFalse(any('exceeds' in gap for gap in self.gaps('We have 120 years of heritage. 5+ years of experience.')))
 
     def test_22_the_years_pattern_stays_linear_on_long_whitespace(self):
