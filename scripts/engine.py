@@ -289,6 +289,7 @@ def scan(root=ROOT):
         print('Employer scan cooldown: existing evidence retained.')
         return previous
     confirmed, sources, unread = [], [], set()
+    captured = {}
     earlier = {source['company']: source for source in previous.get('sources', [])}
     # Workday limits requests per caller, so its employers are read one after another inside a time budget,
     # least recently read first; the ones that do not fit wait for the next scan.
@@ -309,7 +310,9 @@ def scan(root=ROOT):
             fit = assess(posting, profile)
             if fit is None:
                 continue
-            confirmed.append(dict(id=hashlib.sha256(posting['url'].encode()).hexdigest()[:16], company=posting['company'], lane=posting['lane'], remote=posting['remote'], title=posting['title'], location=posting['location'], url=posting['url'], sourceUrl=posting['api'], descriptionHash=hashlib.sha256(posting['description'].encode()).hexdigest(), excerpt=' '.join(re.sub(r'\[https?://[^\]\s]+\]', ' ', network.plain(posting['description'])).split()[:80]), fit=fit, compensation=dict(posting.get('compensation',dict(pay=[],equity=[])),checkedAt=stamp), lastConfirmedOpenAt=stamp, refreshState='Exact employer application evidence checked', publishedAt=posting['posted'], **({'employerDescription': posting['employerDescription']} if posting.get('employerDescription') else {})))
+            confirmed.append(dict(id=hashlib.sha256(posting['url'].encode()).hexdigest()[:16], company=posting['company'], lane=posting['lane'], remote=posting['remote'], title=posting['title'], location=posting['location'], url=posting['url'], sourceUrl=posting['api'], descriptionHash=hashlib.sha256(posting['description'].encode()).hexdigest(), excerpt=' '.join(re.sub(r'\[https?://[^\]\s]+\]', ' ', network.plain(posting['description'])).split()[:80]), fit=fit, compensation=dict(posting.get('compensation',dict(pay=[],equity=[])),checkedAt=stamp), lastConfirmedOpenAt=stamp, refreshState='Exact employer application evidence checked', publishedAt=posting['posted'], **({'capturedDescription': True} if posting.get('employerDescription') else {})))
+            if posting.get('employerDescription'):
+                captured[confirmed[-1]['id']] = posting['employerDescription']
     # Search-scope changes remove excluded roles from results, without declaring closure.
     in_scope = [job for job in previous.get('jobs', []) if search_lane(dict(job, description=job.get('excerpt','')), profile) == job.get('lane','primary')]
     # A role from an employer that is no longer configured leaves the results too.
@@ -321,6 +324,17 @@ def scan(root=ROOT):
         selected = {job['url'] for job in confirmed}
         in_scope = [job for job in in_scope if job['url'] in selected or job['company'] not in complete]
     jobs = reconcile(in_scope, confirmed, now, unread)
+    # Employer text captured at scan time is published beside the roles, not inside them, so the first load stays light.
+    descriptions_path = root / 'site/data/descriptions.json'
+    kept = json.loads(descriptions_path.read_text()).get('descriptions', {}) if descriptions_path.exists() else {}
+    descriptions = {}
+    for job in jobs:
+        text = captured.get(job['id']) or kept.get(job['id']) or job.get('employerDescription')
+        job.pop('employerDescription', None)
+        job.pop('capturedDescription', None)
+        if text:
+            descriptions[job['id']] = text
+            job['capturedDescription'] = True
     count = sum(job['availability'] == 'confirmed' and job.get('lane','primary') == 'primary' for job in jobs)
     international_count = sum(job['availability'] == 'confirmed' and job.get('lane') == 'international' for job in jobs)
     observations = [sample for sample in previous.get('observations', []) if timestamp(sample['checkedAt']) and 0 <= (now - timestamp(sample['checkedAt'])).total_seconds() < 7 * 86400]
@@ -329,6 +343,7 @@ def scan(root=ROOT):
     report = dict(schemaVersion=1, candidate='mr.x', checkedAt=stamp, configurationHash=configuration_hash, profile=profile, jobs=jobs, sources=sources, observations=observations, confirmedCount=count, internationalConfirmedCount=international_count, paidSearchCalls=0, scanDateIst=now.astimezone(IST).date().isoformat())
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
+    descriptions_path.write_text(json.dumps(dict(schemaVersion=1, checkedAt=stamp, descriptions=descriptions), ensure_ascii=False, indent=1) + '\n')
     print(f'{count} primary and {international_count} global remote employer-confirmed roles; {failures} incomplete sources. No paid search used.')
     return report
 

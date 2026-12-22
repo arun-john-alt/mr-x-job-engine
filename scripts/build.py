@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-ALLOWED = {'index.html', 'styles.css', 'app.js', 'model.js', 'reader.js', 'map.js', 'motion.js', 'field3d.js', 'favicon.svg', 'fonts/archivo.woff2', 'fonts/archivo-ext.woff2', 'fonts/Archivo-OFL.txt', 'data/jobs.json', 'data/companies.json'}
+ALLOWED = {'index.html', 'styles.css', 'app.js', 'model.js', 'reader.js', 'map.js', 'motion.js', 'field3d.js', 'favicon.svg', 'fonts/archivo.woff2', 'fonts/archivo-ext.woff2', 'fonts/Archivo-OFL.txt', 'data/jobs.json', 'data/companies.json', 'data/descriptions.json'}
 LOGO = re.compile(r'logos/[a-z0-9-]+\.png')
 BLOCKED = {'email', 'phone', 'resume', 'master', 'contact', 'currentCtcLpa', 'employmentHistory', 'education', 'privateNotes'}
 
@@ -57,6 +57,18 @@ def validate_companies(payload):
                 raise ValueError('Unsafe research source URL')
 
 
+def validate_descriptions(payload, jobs):
+    """Employer text captured at scan time: one entry per role that says it has one, and nothing else."""
+    if payload.get('schemaVersion') != 1 or not isinstance(payload.get('descriptions'), dict):
+        raise ValueError('Unexpected description schema')
+    expected = {job['id'] for job in jobs if job.get('capturedDescription')}
+    if set(payload['descriptions']) != expected:
+        raise ValueError('Captured descriptions must match the roles that reference them')
+    for entry in payload['descriptions'].values():
+        if set(entry) != {'html', 'plain', 'facts'} or not isinstance(entry['html'], str) or not isinstance(entry['plain'], str):
+            raise ValueError('Unexpected captured description')
+
+
 def validate_logos(source, actual):
     """Logos must be small PNGs listed in logos/index.json; nothing else may enter logos/."""
     index = json.loads((source / 'logos/index.json').read_text())
@@ -77,7 +89,9 @@ def build():
     logos = validate_logos(source, actual)
     if actual != ALLOWED | logos | {'logos/index.json'} or any(path.is_symlink() for path in source.rglob('*')):
         raise ValueError('Unexpected or missing public files')
-    validate(json.loads((source / 'data/jobs.json').read_text()))
+    research = json.loads((source / 'data/jobs.json').read_text())
+    validate(research)
+    validate_descriptions(json.loads((source / 'data/descriptions.json').read_text()), research['jobs'])
     validate_companies(json.loads((source / 'data/companies.json').read_text()))
     for path in source.rglob('*'):
         if path.is_file() and path.suffix not in ('.png', '.woff2') and re.search(r'gh[pousr]_[A-Za-z0-9]{20,}|-----BEGIN .*PRIVATE KEY', path.read_text()):
