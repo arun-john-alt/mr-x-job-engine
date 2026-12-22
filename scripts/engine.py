@@ -220,13 +220,23 @@ def role_alignment(title, profile):
     return 5, 'Title specialism (for example product, field, content or partner marketing) differs from the growth, demand and performance focus'
 
 
-YEARS = re.compile(r'(\d{1,2})\s*\+?\s*(?:(?:[-–—]|to)\s*(\d{1,2})\s*\+?)?\s*(?:years?|yrs?)\b(?!\s*(?:ago|old|in business|of history))', re.I)
+YEARS = re.compile(r'(\d{1,2})\s*\+?\s*(?:(?:[-–—]|to)\s*(\d{1,2})\s*(\+)?)?\s*(?:years?|yrs?)\b(?!\s*(?:ago|old|in business|of history))', re.I)
 
 
 HISTORY_BEFORE = re.compile(r'(?:for|in|over|nearly|almost|after)\s+(?:more than|over|nearly|almost|the (?:last|past))\s*$|(?:nearly|almost|last|past)\s*$', re.I)
 HISTORY_AFTER = re.compile(r'\s*(?:later\b|,?\s*(?:we|our)\b|of (?:innovation|history|service|growth)\b)', re.I)
 ENTRY_LEVEL = re.compile(r'\b[0-2]\s*(?:[-–—]|to)\s*[1-3]\s*\+?\s*(?:years?|yrs?)\b', re.I)
+CHANNELS = re.compile(r'\bcampaigns?\b|\bpaid (?:media|social|search)\b|\bseo\b|\bsem\b|\bppc\b|\bdemand gen(?:eration)?\b|\blead gen(?:eration)?\b|\bcontent marketing\b|\bemail\b|\blifecycle\b|\bfunnel\b|\bcac\b|\broas\b|\bad spend\b|\bperformance marketing\b|\bsocial media\b|\borganic\b|\bbrand\b', re.I)
 SALES_WORK = re.compile(r'\b(?:field sales|b2b sales|inside sales|sales targets?|sales quota|own(?:ing)? (?:a )?quota|territory|cold call|business development|new business|consultative sell|revenue targets?|RFPs?\b|pitch(?:es|ing)? (?:to|for) (?:clients|prospects|new)|clos(?:e|ing) (?:deals|new (?:clients|business|accounts)))', re.I)
+
+
+PEOPLE = re.compile(r"\b(?:manag(?:e|es|ing)|lead(?:s|ing)?|build(?:s|ing)?|grow(?:s|ing)?|hir(?:e|es|ing)|mentor(?:s|ing)?|coach(?:es|ing)?|develop(?:s|ing)?)\s+(?:and\s+\w+\s+){0,2}(?:a|an|the|your|our)\s+(?:[\w-]+\s+){0,3}teams?\b(?!\s+(?:meeting|player|spirit))|\bteam of \w+ (?:marketers|people|specialists|managers)|\bpeople (?:management|manager|leader)|\bdirect reports?\b|\bmanaging (?:people|marketers|a team)|\bline manage", re.I)
+INDIVIDUAL = re.compile(r'\bindividual[- ]contributor\b|\bno direct reports\b|\bIC role\b', re.I)
+# The employer's text names the role at a lower level than its title: "As a Performance Marketing Specialist, you will".
+LOWER_LEVEL = re.compile(r"(?:(?:job title|role|position|designation)\s*[:\u2013-]\s*|(?:looking for|hiring|seeking|join (?:us|our team) as|as)\s+(?:a|an|our)\s+)(?:[\w&/-]+\s+){0,5}?(specialist|analyst|executive|associate|coordinator)\b(?=\s*(?:[,.:;\n]|$|\s(?:to|who|you|with)\b))", re.I)
+HOURS = re.compile(r"\b(?:night|evening|US|UK|EST|PST|rotational)\s+shifts?\b|\bshift (?:timings?|hours)\b|\b\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?\s*(?:to|[-\u2013\u2014])\s*\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?\s*(?:IST|EST|ET|PST|PT|GMT|BST|CET)\b|\boverlap(?:ping)?\b[^.\n]{0,60}\b(?:EST|ET|Eastern|PST|PT|Pacific|CET|GMT|US|UK|European)\b(?:\s+(?:time|hours|business hours))?", re.I)
+OPTIONAL_HEADING = re.compile(r"nice[- ]to[- ]have|good[- ]to[- ]have|bonus points?|preferred (?:qualifications|skills|experience)|would be (?:a plus|great)|brownie points|plus points", re.I)
+REQUIRED_HEADING = re.compile(r"\brequirements?\b|\bqualifications\b|must[- ]haves?|what you(?:'|\u2019)?ll (?:do|need|bring)|responsibilities|who you are|about you\b|what we(?:'|\u2019)?re looking for", re.I)
 
 
 def marketing_work(title, description):
@@ -234,7 +244,8 @@ def marketing_work(title, description):
     mentions = len(re.findall(r'\bmarketing\b', description, re.I))
     if MARKETING_TITLE.search(title) or re.search(r'social media|content|brand|lifecycle|e-?mail|performance|organic', title, re.I):
         return True
-    return mentions >= 2 and not (SALES_WORK.search(description) and mentions < 4)
+    channels = len({match.lower() for match in CHANNELS.findall(description)})
+    return (mentions >= 3 or mentions >= 2 and channels >= 2) and not (SALES_WORK.search(description) and mentions < 5)
 
 
 def experience_range(description):
@@ -244,7 +255,8 @@ def experience_range(description):
         # "For more than 25 years, we have..." is the employer's history, not an ask.
         if HISTORY_BEFORE.search(description[max(0, match.start() - 24):match.start()]) or HISTORY_AFTER.match(description[match.end():match.end() + 24]):
             continue
-        low, high = int(match.group(1)), int(match.group(2) or 0)
+        # "3-5+ years" is an open-ended ask, not a range that tops out at five.
+        low, high = int(match.group(1)), 0 if match.group(3) else int(match.group(2) or 0)
         if 0 < low <= 25 and low > best[0]:
             best = (low, high if high > low else 0)
     return best
@@ -270,11 +282,23 @@ def assess(posting, profile):
     tools = [label for label, terms in profile['tools'].items() if any(contains(description, term) for term in terms)]
     sentences = re.split(r'(?<=[.!?])\s+|[\n;•]', description)
     missing = []
+    # Everything after a "nice to have" heading stays optional until a requirements heading returns.
+    optional, in_optional = set(), False
+    for index, sentence in enumerate(sentences):
+        if OPTIONAL_HEADING.search(sentence):
+            in_optional = True
+        elif REQUIRED_HEADING.search(sentence):
+            in_optional = False
+        if in_optional:
+            optional.add(index)
     for tool in profile['unconfirmedTools']:
-        for sentence in sentences:
+        for index, sentence in enumerate(sentences):
             if not contains(sentence, tool):
                 continue
-            if re.search(r'not required|nice.to.have|preferred|a plus|bonus|optional', sentence, re.I):
+            if index in optional or re.search(r'not required|nice.to.have|preferred|a plus|bonus|optional', sentence, re.I):
+                continue
+            # "tools such as Braze" names an example, not a requirement.
+            if re.search(r'(?:such as|e\.g\.|for example|like|including)[^.;]{0,60}' + re.escape(tool), sentence, re.I):
                 continue
             if not re.search(r'requir|must|proficien|hands.on|experience (?:with|in|using)|expertise', sentence, re.I):
                 continue
@@ -295,12 +319,21 @@ def assess(posting, profile):
     below_level = bool(ceiling and ceiling <= profile['experienceYears'] - 2)
     if below_level:
         requirements.append(f'Advertised range tops out at {ceiling} years; the role may sit below the confirmed manager-level scope')
-    has_leadership = bool(re.search(r'lead.{0,20}team|manage.{0,20}team|managing (?:people|a team)|leading (?:a |the )?teams?|build (?:the|a|out|and lead).{0,14}team|people (?:management|leader)|direct reports|mentor|team of \w+ (?:marketers|people)', description, re.I))
-    if not has_leadership:
+    individual = bool(INDIVIDUAL.search(description))
+    has_leadership = bool(PEOPLE.search(description)) and not individual
+    if individual:
+        requirements.append('The employer describes an individual-contributor role; no team to manage')
+    elif not has_leadership:
         requirements.append('People-management responsibility is not established in this description')
     is_adjacent_level = not bool(SENIORITY.search(posting['title']))
     if is_adjacent_level:
         requirements.append('Analyst/associate title may be below the confirmed manager-level scope')
+    named_lower = LOWER_LEVEL.search(description)
+    named_lower = named_lower.group(1).lower() if named_lower and not re.search(named_lower.group(1), posting['title'], re.I) else None
+    if named_lower:
+        requirements.append(f'The description calls this a {named_lower} role; it may sit below the confirmed manager-level scope')
+    if HOURS.search(description):
+        requirements.append('Working hours or a time-zone overlap are specified; check the shift before pursuing')
     if re.search(r'independent contractor|contractor engagement', description, re.I):
         requirements.append('Independent-contractor engagement is stated; employment terms and benefits need confirmation')
     market = re.search(r'(?i:experience (?:with|in|marketing to) (?:the )?|marketing to |demand generation for (?:the )?)(US|U\.S\.|United States|North America[n]?|European|EMEA|UK)\b[^.\n]{0,12}(?:market|buyers|audience|customers)?', description)
@@ -321,14 +354,14 @@ def assess(posting, profile):
     if international:
         requirements.append('Worldwide/APAC remote scope is stated; confirm India engagement, working hours and location-specific pay before pursuing')
     names_tools = bool(tools or missing or re.search(r'\b(?:hubspot|marketo|salesforce|ga4|google analytics|semrush|ahrefs|google ads|meta ads|linkedin ads|tableau|looker|sql)\b', description, re.I))
-    industry = bool(re.search(r'\bsaas\b|\bsoftware\b|\bplatform\b|\bapis?\b|\bcloud\b|\bfintech\b|\bAI.(?:powered|native|driven|platform|company)|technology company|tech company|product company', description, re.I))
+    industry = bool(re.search(r'\bsaas\b|\bsoftware\b|\b(?:our|the company.s|an?|its) (?:[\w-]+ ){0,3}platform\b|\bplatform (?:company|that|for|to)\b|\bapis?\b|\bcloud\b|\bfintech\b|\bAI.(?:powered|native|driven|platform|company)|technology company|tech company|product company', description, re.I))
     alignment, alignment_evidence = role_alignment(posting['title'], profile)
     categories = [
         dict(name='Responsibilities', weight=30, points=round(30 * len(matched) / len(profile['responsibilities'])), evidence=', '.join(matched)),
         dict(name='Role alignment', weight=15, points=alignment, evidence=alignment_evidence),
         # A listing that names no tools at all is neutral, not a mismatch.
         dict(name='Tools and analysis', weight=15, points=max(0, min(15, len(tools) * 4) - min(6, len(missing) * 2)) if names_tools else 6, evidence=(', '.join(tools) or 'Named tools are not established by the CV') if names_tools else 'The listing names no specific tools; neutral'),
-        dict(name='Experience and scope', weight=20, points=max(3, 18 - max(0, minimum - profile['experienceYears']) * 3 - (0 if has_leadership else 3) - (5 if is_adjacent_level else 0) - (3 if below_level else 0)), evidence=f'{profile["experienceYears"]} documented years through {profile["profileAsOf"]}; manager-equivalent scope confirmed; employer asks for: {(str(minimum) + (f" to {ceiling}" if ceiling else "+") + " years") if minimum else "not stated"}'),
+        dict(name='Experience and scope', weight=20, points=max(3, 18 - max(0, minimum - profile['experienceYears']) * 3 - (0 if has_leadership else 3) - (5 if is_adjacent_level or named_lower else 0) - (3 if below_level else 0)), evidence=f'{profile["experienceYears"]} documented years through {profile["profileAsOf"]}; manager-equivalent scope confirmed; employer asks for: {(str(minimum) + (f" to {ceiling}" if ceiling else "+") + " years") if minimum else "not stated"}'),
         dict(name='Industry', weight=10, points=10 if industry else 3, evidence='SaaS/software context in the description' if industry else 'Product/SaaS context needs confirmation'),
         dict(name='Location', weight=10, points=8 if international else 10, evidence=posting['location']),
     ]

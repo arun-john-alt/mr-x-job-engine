@@ -82,7 +82,7 @@ def normalize(board,row,scan):
     if row.get('active') is False:return None
     title=row.get('name') if kind=='smart' else row.get('text') if kind=='lever' else row.get('title')
     if kind=='smart':
-        l=row.get('location',{});loc=l.get('fullLocation') or ', '.join(str(l.get(k,'')) for k in ['city','region','country'])
+        l=row.get('location',{});loc=re.sub(r'(?:,\s*)+,', ',', l.get('fullLocation') or ', '.join(str(l[k]) for k in ['city','region','country'] if l.get(k))).strip(', ')
         remote=l.get('remote') is True
         sections=row.get('jobAd',{}).get('sections',{})
         desc=' '.join(scan.plain(v.get('text','')) for v in sections.values() if isinstance(v,dict))

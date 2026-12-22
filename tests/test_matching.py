@@ -233,6 +233,46 @@ class TitleFunctionTests(unittest.TestCase):
             self.assertTrue(eligible(title, 'Bengaluru, India', description(), PROFILE), title)
 
 
+class ReadingTheDescriptionTests(unittest.TestCase):
+    def assess(self, text, title='Growth Marketing Manager'):
+        return assess(dict(description=description(text), title=title, location='Bengaluru'), PROFILE)
+
+    def test_an_open_ended_range_has_no_ceiling(self):
+        self.assertEqual(experience_range('3-5+ years of experience'), (3, 0))
+        self.assertEqual(experience_range('3-5 years of experience'), (3, 5))
+        self.assertFalse(any('tops out' in gap for gap in self.assess('3-5+ years in growth marketing.')['gaps']))
+
+    def test_people_management_needs_a_team_to_manage_not_boilerplate(self):
+        from scripts.engine import PEOPLE
+        for text in ['Lead a team of five marketers', 'You will manage the performance marketing team', 'Hire, mentor and grow a team', 'three direct reports']:
+            self.assertTrue(PEOPLE.search(text), text)
+        for text in ['Work closely with the leadership team', 'mentorship programs and a learning budget', 'You are a team player', 'lead generation campaigns']:
+            self.assertFalse(PEOPLE.search(text), text)
+        fit = self.assess('This is an individual contributor role.')
+        self.assertIn('The employer describes an individual-contributor role; no team to manage', fit['gaps'])
+
+    def test_a_lower_level_name_in_the_text_is_a_caution(self):
+        fit = self.assess('As a Performance Marketing Specialist, you will set up campaigns.', 'Performance Marketing Manager')
+        self.assertTrue(any('specialist role' in gap for gap in fit['gaps']))
+        self.assertFalse(any('specialist role' in gap for gap in self.assess('Work with the senior analyst on reports.')['gaps']))
+
+    def test_stated_hours_and_overlap_are_a_caution(self):
+        for text in ['The shift is 1:30 PM - 10:30 PM IST.', 'At least three hours of overlap with US Eastern Time is needed.']:
+            self.assertTrue(any('Working hours' in gap for gap in self.assess(text)['gaps']), text)
+        self.assertFalse(any('Working hours' in gap for gap in self.assess('Our teams overlap with product and sales.')['gaps']))
+
+    def test_tools_under_a_nice_to_have_heading_or_given_as_examples_are_not_asks(self):
+        self.assertTrue(any('hubspot' in gap.lower() for gap in self.assess('Requirements. Hands-on experience with HubSpot is required.')['gaps']))
+        self.assertFalse(any('hubspot' in gap.lower() for gap in self.assess('Nice to have. Certifications. Hands-on experience with HubSpot.')['gaps']))
+        self.assertFalse(any('hubspot' in gap.lower() for gap in self.assess('Requirements. Experience with automation tools such as HubSpot is required.')['gaps']))
+
+    def test_growth_titles_need_marketing_evidence_and_sales_work_stays_out(self):
+        from scripts.engine import marketing_work
+        self.assertTrue(marketing_work('Head of Growth', 'Own marketing strategy. Run paid media campaigns and SEO. Lead marketing planning and the marketing budget.'))
+        self.assertFalse(marketing_work('Vice President, Growth', 'Hunt, pitch and close new business. Respond to RFPs. Work with marketing. Partner with marketing on decks. Own revenue targets.'))
+        self.assertFalse(marketing_work('Growth Manager', 'Own expansion revenue with the product team. Marketing is a partner team. Marketing reviews prompts.'))
+
+
 class RecoveryTests(unittest.TestCase):
     def setUp(self):
         self.research = {'checkedAt':(NOW-dt.timedelta(hours=3)).isoformat()}
