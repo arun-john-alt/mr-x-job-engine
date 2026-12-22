@@ -76,7 +76,7 @@ def lever_date(created):
 
 def normalize(board,row,scan):
     kind,slug=board['kind'],board['slug']
-    if kind=='workday':return row if row.get('id') and row.get('url') else None
+    if kind=='workday':return dict(row,compensation=compensation_terms({},row.get('description',''))) if row.get('id') and row.get('url') else None
     ident=str(row.get('id',''))
     if row.get('active') is False:return None
     title=row.get('name') if kind=='smart' else row.get('text') if kind=='lever' else row.get('title')

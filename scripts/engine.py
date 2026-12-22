@@ -15,6 +15,7 @@ except ModuleNotFoundError:
 
 ROOT = Path(__file__).resolve().parents[1]
 IST = ZoneInfo('Asia/Kolkata')
+WORKDAY_BUDGET_SECONDS = 300
 ROLE = re.compile(r'\bmarketing\b|\bgrowth\b|\bdemand generation\b|\bpaid (?:media|social|acquisition)\b|\bacquisition\b|\bseo\b|\bsem\b|\bppc\b|\blifecycle\b|\bcmo\b|\bbrand(?:ing)?\b', re.I)
 # 'Lead' counts as manager level (confirmed by the user); 'lead generation' is a function, not a level.
 SENIORITY = re.compile(r'\bmanager\b|\bdirector\b|\bhead\b|\bvp\b|vice president|chief marketing|\bcmo\b|\blead\b(?!\s*gen)', re.I)
@@ -252,10 +253,12 @@ def assess(posting, profile):
     return dict(total=sum(category['points'] for category in categories), categories=categories, supported=list(matched) + tools + ([market_match] if market_match else []), gaps=list(dict.fromkeys(requirements)), salary='Not verified; target not set' if profile['minimumTotalCtcLpa'] is None else 'Annual total CTC not verified')
 
 
-def reconcile(previous, confirmed, now):
+def reconcile(previous, confirmed, now, unread=frozenset()):
     merged = {job['url']: job for job in previous}
     for job in merged.values():
-        job['refreshState'] = 'Not returned in this scan; closure unconfirmed'
+        # A role whose employer was not read in this scan keeps the state of its last read.
+        if job['company'] not in unread:
+            job['refreshState'] = 'Not returned in this scan; closure unconfirmed'
     for job in confirmed:
         merged[job['url']] = job
     for job in merged.values():
@@ -275,6 +278,7 @@ def scan(root=ROOT):
     boards = json.loads((root / 'config/sources.json').read_text())['boards']
     network.is_relevant = lambda title, location, description: eligible(title, location, description, profile) or international_eligible(title, location, description, bool(re.search(r'remote',location,re.I)), profile)
     connectors.relevant = lambda posting, _: search_lane(posting, profile) is not None
+    network.ROLE = ROLE
     path = root / 'site/data/jobs.json'
     previous = json.loads(path.read_text()) if path.exists() else dict(jobs=[], observations=[])
     now = dt.datetime.now(dt.timezone.utc)
@@ -284,10 +288,21 @@ def scan(root=ROOT):
     if last and previous.get('configurationHash') == configuration_hash and 0 <= (now - last).total_seconds() < 25 * 60:
         print('Employer scan cooldown: existing evidence retained.')
         return previous
-    confirmed, sources = [], []
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        batches = list(pool.map(lambda board: collect(board, profile), boards))
+    confirmed, sources, unread = [], [], set()
+    earlier = {source['company']: source for source in previous.get('sources', [])}
+    # Workday limits requests per caller, so its employers are read one after another inside a time budget,
+    # least recently read first; the ones that do not fit wait for the next scan.
+    slow = sorted((board for board in boards if board['kind'] == 'workday'), key=lambda board: earlier.get(board['company'], {}).get('checkedAt') or '')
+    fast = [board for board in boards if board['kind'] != 'workday']
+    connectors.workday.budget(WORKDAY_BUDGET_SECONDS)
+    with ThreadPoolExecutor(max_workers=9) as pool:
+        queued = pool.submit(lambda: [collect(board, profile) for board in slow])
+        batches = list(pool.map(lambda board: collect(board, profile), fast)) + queued.result()
     for board, raw, selected, status in batches:
+        if status == connectors.workday.DEFERRED:
+            unread.add(board['company'])
+            sources.append(earlier.get(board['company']) or dict(company=board['company'], kind=board['kind'], slug=board['slug'], status='Queued; not read yet', examined=0, relevant=0, checkedAt=None))
+            continue
         sources.append(dict(company=board['company'], kind=board['kind'], slug=board['slug'], status=status, examined=len(raw), relevant=len(selected), checkedAt=stamp))
         for posting in selected:
             posting['lane'] = search_lane(posting, profile)
@@ -302,14 +317,14 @@ def scan(root=ROOT):
     in_scope = [job for job in in_scope if job['company'] in configured]
     if previous.get('configurationHash') != configuration_hash:
         # After a rule change, a role the new rules did not select from a completely read feed leaves the results.
-        complete = {source['company'] for source in sources if source['status'] in ('Complete', 'Search complete')}
+        complete = {source['company'] for source in sources if source['status'] in ('Complete', 'Search complete')} - unread
         selected = {job['url'] for job in confirmed}
         in_scope = [job for job in in_scope if job['url'] in selected or job['company'] not in complete]
-    jobs = reconcile(in_scope, confirmed, now)
+    jobs = reconcile(in_scope, confirmed, now, unread)
     count = sum(job['availability'] == 'confirmed' and job.get('lane','primary') == 'primary' for job in jobs)
     international_count = sum(job['availability'] == 'confirmed' and job.get('lane') == 'international' for job in jobs)
     observations = [sample for sample in previous.get('observations', []) if timestamp(sample['checkedAt']) and 0 <= (now - timestamp(sample['checkedAt'])).total_seconds() < 7 * 86400]
-    failures = sum(source['status'] not in ('Complete', 'Search complete') for source in sources)
+    failures = sum(source['status'] not in ('Complete', 'Search complete') and not source['status'].startswith('Queued') for source in sources)
     observations.append(dict(checkedAt=stamp, confirmed=count, internationalConfirmed=international_count, sourceFailures=failures))
     report = dict(schemaVersion=1, candidate='mr.x', checkedAt=stamp, configurationHash=configuration_hash, profile=profile, jobs=jobs, sources=sources, observations=observations, confirmedCount=count, internationalConfirmedCount=international_count, paidSearchCalls=0, scanDateIst=now.astimezone(IST).date().isoformat())
     path.parent.mkdir(parents=True, exist_ok=True)
