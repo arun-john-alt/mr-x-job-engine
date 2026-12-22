@@ -51,6 +51,8 @@ INDIANA=re.compile(r'indianapolis|fort wayne|carmel|bloomington|south bend|evans
 def india_code(location):
     """Spell out the country code IN as India, one place at a time; Indiana and the word "in" are left alone."""
     # "Bengaluru, IN", "IN - Bangalore", "IN-Pune" and "IN Bangalore" all carry the country code.
+    # "CA - Remote; IN - Remote; TX - Remote" lists American states; there IN is Indiana.
+    if len(re.findall(r'(?:^|;)\s*(?:A[LKZR]|C[AOT]|DE|FL|GA|HI|I[DLA]|K[SY]|LA|M[EDAINSOT]|N[EVHJMYCD]|O[HKR]|PA|RI|S[CD]|T[NX]|UT|V[TA]|W[AVIY])\s*[-\u2013]',location))>=1:return '; '.join(part.strip() for part in location.split(';'))
     return '; '.join(part.strip() if INDIANA.search(part) else re.sub(r'(?<=[,(/\-] )IN\b|(?<=,)IN\b|^IN$|^IN(?=\s*[-\u2013\u2014:]\s*\S)|^IN(?=\s+[A-Z][a-z])','India',part.strip()) for part in location.split(';'))
 
 def own_page_posting(url,ident):
@@ -118,7 +120,9 @@ def normalize(board,row,scan):
             url=f'https://job-boards.greenhouse.io/{slug}/jobs/{ident}'
     # A bare "Remote" often has its country in a structured field of the feed; say it, so the place rules can read it.
     if re.fullmatch(r'\W*(?:fully\s+|100%\s+)?remote\W*',loc or '',re.I):
-        country=((row.get('address') or {}).get('postalAddress') or {}).get('addressCountry') if kind=='ashby' else row.get('country') if kind=='lever' else None
+        address=row.get('address') if isinstance(row.get('address'),dict) else {}
+        postal=address.get('postalAddress') if isinstance(address.get('postalAddress'),dict) else {}
+        country=postal.get('addressCountry') if kind=='ashby' else row.get('country') if kind=='lever' else None
         if isinstance(country,str) and country.strip():loc=f"Remote ({'India' if country.strip().upper() in ('IN','IND') else country.strip()})"
     loc=india_code(loc)
     if remote and re.search(r'\bindia\b',loc,re.I):loc+=' (fully remote India)'

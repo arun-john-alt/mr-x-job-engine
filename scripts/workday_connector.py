@@ -152,7 +152,7 @@ def site_filters(blob):
         india = {parameter: country[parameter]}
     elif places:
         parameter = max(sorted(places), key=lambda name: len(places[name]))
-        india = {parameter: places[parameter][:40]}
+        india = {parameter: places[parameter]}
     marketing = {}
     if family:
         parameter = sorted(family)[0]
@@ -206,14 +206,20 @@ def read_board(board, fetcher, scan):
     rows, seen, complete, limited = [], set(), True, False
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).date().isoformat()
     for text, applied, head in queries:
-        found, whole, status = search(fetcher, base, text, applied, head, pages=6 if not text or not marketing else 3)
+        if out_of_time():
+            complete = False
+            break
+        family_read = bool(india and marketing)
+        found, whole, status = search(fetcher, base, text, applied, head, pages=3 if text and family_read else 6)
         # A text search is fuzzy and long; its tail past three pages is not worth the requests when the family was read in full.
-        whole = whole or bool(text and marketing and len(found) >= 60)
+        whole = whole or bool(text and family_read and len(found) >= 60)
         if not whole:
             complete = False
             limited = limited or status == 'HTTP 429'
         for row in found:
-            title = row.get('title', ''); loc = row.get('locationsText', ''); path = row.get('externalPath', '')
+            if not isinstance(row, dict):
+                continue
+            title = row.get('title') or ''; loc = row.get('locationsText') or ''; path = row.get('externalPath') or ''
             # Only titles the matcher could accept are worth a detail request.
             if path in seen or not path.startswith('/job/') or not scan.ROLE.search(title) or scan.EXCLUDE.search(title) or not scan.is_relevant(title, 'Chennai', ''):
                 continue

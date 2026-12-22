@@ -63,7 +63,7 @@ class IndiaCodeTests(unittest.TestCase):
         self.assertEqual(connectors.india_code('Anywhere in France'), 'Anywhere in France')
         for raw, read in [('IN - Bangalore', 'India - Bangalore'), ('IN-Pune', 'India-Pune'), ('IN Bangalore', 'India Bangalore'), ('IN-Bangalore-MSO; IN-Mumbai-MSO', 'India-Bangalore-MSO; India-Mumbai-MSO'),
                           ('MY - Kuala Lumpur; SG - Singapore; IN - Bangalore', 'MY - Kuala Lumpur; SG - Singapore; India - Bangalore'), ('IN - Remote', 'India - Remote'),
-                          ('In-Office', 'In-Office'), ('In Office - San Jose, California', 'In Office - San Jose, California'), ('Evansville, IN', 'Evansville, IN'), ('United States - Indianapolis, IN', 'United States - Indianapolis, IN')]:
+                          ('CA - Remote; IN - Remote; TX - Remote', 'CA - Remote; IN - Remote; TX - Remote'), ('In-Office', 'In-Office'), ('In Office - San Jose, California', 'In Office - San Jose, California'), ('Evansville, IN', 'Evansville, IN'), ('United States - Indianapolis, IN', 'United States - Indianapolis, IN')]:
             self.assertEqual(connectors.india_code(raw), read)
 
     def test_a_bare_remote_location_takes_its_country_from_the_feed(self):
