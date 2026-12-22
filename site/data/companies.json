@@ -5710,6 +5710,564 @@
         }
       ],
       "reviewedAt": "2026-12-23"
+    },
+    "Eight Sleep": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Eight Sleep sells the Pod, a smart mattress cover with built-in sleep-tracking sensors, plus an AI sleep coach. The company calls itself a sleep fitness company and says it is expanding into AI-driven health monitoring.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Eight Sleep job board on Ashby, read 23 December 2026",
+              "url": "https://jobs.ashbyhq.com/eightsleep"
+            },
+            {
+              "label": "Crunchbase News on Eight Sleep's US$50 million round, 4 March 2026",
+              "url": "https://news.crunchbase.com/venture/unicorn-eight-sleep-funding-ai-driven-health/"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Eight Sleep is privately held and does not publish annual revenue. The company told TechCrunch in November 2026 that it had passed US$1 billion in lifetime (cumulative) revenue; this is a company statement, not an audited or annual figure.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "TechCrunch on Eight Sleep's replacement offer for older Pod hubs, 30 November 2026",
+              "url": "https://techcrunch.com/2026/11/30/eight-sleep-offers-free-replacements-after-update-disables-some-of-its-older-devices/"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Eight Sleep raised US$50 million in March 2026 in a round led by Tether Investments at a US$1.5 billion valuation, after US$100 million in August 2025. Crunchbase News put total funding at more than US$250 million; no newer round was found.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Crunchbase News on Eight Sleep's US$50 million round, 4 March 2026",
+              "url": "https://news.crunchbase.com/venture/unicorn-eight-sleep-funding-ai-driven-health/"
+            },
+            {
+              "label": "TechCrunch on Eight Sleep's replacement offer for older Pod hubs, 30 November 2026",
+              "url": "https://techcrunch.com/2026/11/30/eight-sleep-offers-free-replacements-after-update-disables-some-of-its-older-devices/"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "The company told TechCrunch that demand for its Pod 6 helped it pass US$1 billion in lifetime revenue, and executives said it became free-cash-flow positive in 2025. Its job board says it sells in over 30 countries and listed 31 openings on 23 December 2026.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "TechCrunch on Eight Sleep's replacement offer for older Pod hubs, 30 November 2026",
+              "url": "https://techcrunch.com/2026/11/30/eight-sleep-offers-free-replacements-after-update-disables-some-of-its-older-devices/"
+            },
+            {
+              "label": "Crunchbase News on Eight Sleep's US$50 million round, 4 March 2026",
+              "url": "https://news.crunchbase.com/venture/unicorn-eight-sleep-funding-ai-driven-health/"
+            },
+            {
+              "label": "Eight Sleep job board on Ashby, read 23 December 2026",
+              "url": "https://jobs.ashbyhq.com/eightsleep"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 3.8 to 4.0 out of 5 from roughly 40 to 45 reviews (a search-result snapshot; regional pages differ). Reviewers praise colleagues and the product; recurring concerns are long hours and demanding leadership, and the company's own job adverts say staff often work 60 or more hours a week.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor Eight Sleep overview",
+              "url": "https://www.glassdoor.com/Overview/Working-at-Eight-Sleep-EI_IE2131100.11,22.htm"
+            },
+            {
+              "label": "Eight Sleep job board on Ashby, read 23 December 2026",
+              "url": "https://jobs.ashbyhq.com/eightsleep"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review, including a search for reports through December 2026. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-11-30",
+          "text": "TechCrunch reported that a firmware problem disabled some older Pod 3 and Pod 4 hubs; Eight Sleep said it was offering affected members free repairs or replacements, including out of warranty.",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2026/11/30/eight-sleep-offers-free-replacements-after-update-disables-some-of-its-older-devices/"
+        }
+      ],
+      "reviewedAt": "2026-12-23"
+    },
+    "EverAI": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "EverAI Limited, registered in Malta, runs AI companionship products; its site calls its flagship the world's largest AI companionship platform, and the terms of service of Candy AI (candy.ai) name EverAI Limited as operator. The products are adult-oriented: its job adverts ask candidates to be comfortable with products based on uncensored models and NSFW content.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "EverAI job board on Ashby, read 23 December 2026",
+              "url": "https://jobs.ashbyhq.com/everai"
+            },
+            {
+              "label": "EverAI company website",
+              "url": "https://www.everai.ai/"
+            },
+            {
+              "label": "Candy AI terms of service naming EverAI Limited as operator",
+              "url": "https://candy.ai/terms-of-service"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "EverAI is privately held and no company-published or filed revenue figure was found. Revenue numbers on third-party sites conflict widely and none was confirmed, so no figure is given.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "No company announcement or named news report of a funding round was found. Data aggregators list an early-stage round in 2026 but disagree on details, and other sites call the company bootstrapped; neither version was confirmed.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Business growth",
+          "text": "EverAI's job adverts claim 60 million users in three years and a team of about 100, with a stated target of 100 million users. Its board carried 66 postings on 23 December 2026, many of them the same remote role listed once per country; these are company claims, not audited figures.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "EverAI job board on Ashby, read 23 December 2026",
+              "url": "https://jobs.ashbyhq.com/everai"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 4.9 to 5.0 out of 5 from only 13 to 15 reviews (a search-result snapshot). That is too few reviews to be a reliable signal; reviewers praise the team and pace.",
+          "status": "Sparse anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor EverAI reviews",
+              "url": "https://www.glassdoor.com/Reviews/EverAI-Reviews-E11059596.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review, including a search for reports through December 2026. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [],
+      "reviewedAt": "2026-12-23"
+    },
+    "Lingaro": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Lingaro (Lingaro Group) is a data and AI consultancy that describes itself as a global end-to-end data and AI partner to leading brands and enterprises. Its job adverts describe selling data and analytics, AI and digital transformation services to large enterprises alongside partners such as Databricks, Microsoft and Google.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Lingaro Group website",
+              "url": "https://www.lingarogroup.com/"
+            },
+            {
+              "label": "Lingaro job board on Lever, read 23 December 2026",
+              "url": "https://jobs.lever.co/lingarogroup"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Lingaro is privately held and no company-published revenue figure was found. Third-party estimates seen in search results range widely and were not confirmed, so no figure is given.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "No funding round, investor or ownership disclosure was found on the company's site or in named news reports in this review.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Business growth",
+          "text": "Lingaro's website says it has more than 1,500 employees and over 18 years in data and analytics. Its job board listed 75 openings on 23 December 2026, including 30 in India and 27 in Poland; no revenue growth figure was found.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "Lingaro Group website",
+              "url": "https://www.lingarogroup.com/"
+            },
+            {
+              "label": "Lingaro job board on Lever, read 23 December 2026",
+              "url": "https://jobs.lever.co/lingarogroup"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 3.8 out of 5 from roughly 216 reviews (a search-result snapshot; a global figure, not India-specific), with about 73% recommending it. Reviewers praise work-life balance and colleagues; recurring concerns are pay and senior management, the lowest-rated category.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor Lingaro reviews",
+              "url": "https://www.glassdoor.com/Reviews/Lingaro-Reviews-E676785.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review, including a search for reports through December 2026. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [],
+      "reviewedAt": "2026-12-23"
+    },
+    "Liventus": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Liventus is a software services firm based in Northbrook, Illinois, with offices in Chicago and Bengaluru; it says it replaces legacy systems, automates workflows and builds AI and decision-intelligence platforms, notably for equipment finance. It says it was founded in 2002 and runs a separate India job board with remote roles.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Liventus website",
+              "url": "https://www.liventus.com/"
+            },
+            {
+              "label": "Liventus About page",
+              "url": "https://www.liventus.com/about"
+            },
+            {
+              "label": "Liventus India job board on Greenhouse, read 23 December 2026",
+              "url": "https://job-boards.greenhouse.io/liventusindia"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Liventus is privately held and no revenue figure from the company or a named source was found.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "No outside funding round or investor was found in this review. The company's site names its founders but does not publish ownership or financing details.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Business growth",
+          "text": "Liventus announced on 1 April 2026 that it had acquired Tamarack, an equipment-finance technology firm, describing the combined business as a 150-plus engineer organisation; deal terms were not given. Its site states about 150 employees and more than 200 clients served.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Liventus announcement of the Tamarack acquisition, 1 April 2026",
+              "url": "https://www.liventus.com/tamarack/"
+            },
+            {
+              "label": "Liventus About page",
+              "url": "https://www.liventus.com/about"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 4.1 out of 5 from roughly 94 reviews, and its Bangalore page about 4.3 to 4.4 from roughly 47 reviews (search-result snapshots). Reviewers praise benefits and flexible managers; the most common concern is daily tracking of active hours.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor Liventus reviews",
+              "url": "https://www.glassdoor.com/Reviews/Liventus-Reviews-E646838.htm"
+            },
+            {
+              "label": "Glassdoor Liventus Bangalore reviews",
+              "url": "https://www.glassdoor.com/Reviews/Liventus-Bangalore-Reviews-EI_IE646838.0,8_IL.9,18_IM1091.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review, including a search for reports through December 2026. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [],
+      "reviewedAt": "2026-12-23"
+    },
+    "Maker Lab": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "This is Maker Lab of Singapore, the marketing agency owned by Miroma Group, not other firms with the same name. Its job board describes a marketing consultancy that builds in-house micro-agencies embedded in client teams, and current adverts refer to teams embedded with a global technology client; Miroma's 2022 announcement named Google, Netflix and Taco Bell as clients.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Maker Lab job board on Workable, read 23 December 2026",
+              "url": "https://apply.workable.com/maker-lab/"
+            },
+            {
+              "label": "Maker Lab website",
+              "url": "https://www.wearemakerlab.com/"
+            },
+            {
+              "label": "Miroma Group announcement of the Maker Lab acquisition, 23 March 2022",
+              "url": "https://miromagroup.com/miroma-group-acquires-in-housing-agency-maker-lab/"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "No revenue figure for Maker Lab from the company, its parent or a named source was found.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "No funding round for Maker Lab was found. Miroma Group announced in March 2022 that it had completed its acquisition of Maker Lab, and a current Maker Lab job advert refers to Miroma as its holding company; the price was not disclosed.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "Miroma Group announcement of the Maker Lab acquisition, 23 March 2022",
+              "url": "https://miromagroup.com/miroma-group-acquires-in-housing-agency-maker-lab/"
+            },
+            {
+              "label": "Marketech APAC on Miroma Group's acquisition of Maker Lab, 23 March 2022",
+              "url": "https://marketech-apac.com/the-miroma-group-fully-acquires-in-housing-agency-maker-lab-to-boost-apac-presence/"
+            },
+            {
+              "label": "Maker Lab job board on Workable, read 23 December 2026",
+              "url": "https://apply.workable.com/maker-lab/"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "Maker Lab's job board listed 27 postings on 23 December 2026 across Singapore, India, Malaysia, Thailand, Indonesia, Japan and Vietnam. In March 2022 Miroma said Maker Lab had a team of 150 in Asia-Pacific; no current headcount or revenue growth figure was found.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "Maker Lab job board on Workable, read 23 December 2026",
+              "url": "https://apply.workable.com/maker-lab/"
+            },
+            {
+              "label": "Miroma Group announcement of the Maker Lab acquisition, 23 March 2022",
+              "url": "https://miromagroup.com/miroma-group-acquires-in-housing-agency-maker-lab/"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor's page for MAKER LAB, whose Singapore reviews describe a client-embedded agency, shows about 2.6 out of 5 from roughly 38 reviews (a search-result snapshot; older snapshots differ), with about 44% recommending it. Reviewers praise flexible remote working; career opportunities is the lowest-rated category.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor MAKER LAB overview",
+              "url": "https://www.glassdoor.sg/Overview/Working-at-MAKER-LAB-EI_IE4245840.11,20.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review, including a search for reports through December 2026. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [],
+      "reviewedAt": "2026-12-23"
+    },
+    "PriceLabs": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "PriceLabs sells dynamic pricing and revenue management software for short-term rentals and hospitality. It says it was founded in 2014 and is headquartered in Chicago.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "PriceLabs job board on Workable, read 23 December 2026",
+              "url": "https://apply.workable.com/pricelabs/"
+            },
+            {
+              "label": "PriceLabs press centre",
+              "url": "https://hello.pricelabs.co/press/"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "PriceLabs is privately held and no company-published revenue figure was found. Third-party estimates seen in search results conflict widely and were not confirmed, so no figure is given.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "Onex, a private equity firm, lists PriceLabs as an Onex Partners portfolio company since March 2026; the stake and price were not found. PriceLabs earlier announced US$30 million from Summit Partners in 2022, saying it had been bootstrapped and profitable since 2014.",
+          "status": "Investor announcement",
+          "sources": [
+            {
+              "label": "Onex portfolio page for PriceLabs",
+              "url": "https://www.onex.com/portfolio/OP-OpCo-PriceLabs"
+            },
+            {
+              "label": "PriceLabs blog post on its US$30 million funding from Summit Partners, 2022",
+              "url": "https://hello.pricelabs.co/blog/pricelabs-30m-in-funding/"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "PriceLabs said in 2022 that it priced over 160,000 properties; its job board now says more than 750,000 listings in over 150 countries, while its press page says 600,000-plus listings and 60,000-plus customers. These are company figures that differ between pages and are not independently audited.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "PriceLabs blog post on its US$30 million funding from Summit Partners, 2022",
+              "url": "https://hello.pricelabs.co/blog/pricelabs-30m-in-funding/"
+            },
+            {
+              "label": "PriceLabs job board on Workable, read 23 December 2026",
+              "url": "https://apply.workable.com/pricelabs/"
+            },
+            {
+              "label": "PriceLabs press centre",
+              "url": "https://hello.pricelabs.co/press/"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 4.5 out of 5 from roughly 67 to 72 reviews (a search-result snapshot), with about 92% recommending it. Reviewers praise culture and work-life balance; the most common concern is pay below comparable jobs.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor PriceLabs reviews",
+              "url": "https://www.glassdoor.com/Reviews/PriceLabs-Reviews-E3242222.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review, including a search for reports through December 2026. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-10-06",
+          "text": "PriceLabs launched Athena, an AI revenue analyst that monitors listings on a schedule and emails recommendations; changes apply only after the user approves them.",
+          "source": "Short Term Rentalz",
+          "url": "https://shorttermrentalz.com/news/pricelabs-ai-analyst-athena/"
+        },
+        {
+          "date": "2026-10-01",
+          "text": "PriceLabs published its second annual Global Host Report, a survey of more than 1,200 short-term rental hosts in 72 countries; it reported that 58% now use AI tools for their listings.",
+          "source": "10 Minutes Hotels",
+          "url": "https://en.10minhotel.com/2026/10/01/pricelabs-survey-of-1200-short-term-rental-hosts-finds-ai-use-quadrupled-in-one-year/"
+        }
+      ],
+      "reviewedAt": "2026-12-23"
+    },
+    "XBOW": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "XBOW sells an AI system for offensive security testing: its software autonomously finds, validates and exploits vulnerabilities in applications, as a continuous alternative to point-in-time penetration tests. It calls itself an autonomous offensive security company and says it was founded by Oege de Moor, creator of GitHub Copilot.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "XBOW job board on Ashby, read 23 December 2026",
+              "url": "https://jobs.ashbyhq.com/xbowcareers"
+            },
+            {
+              "label": "XBOW press release on its US$35 million Series C extension, 6 May 2026",
+              "url": "https://xbow.com/news/xbow-secures-additional-35m-from-strategic-investors"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "XBOW is privately held and no revenue figure from the company or a named source was found.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "XBOW announced a US$120 million Series C on 18 March 2026, led by DFJ Growth and Northzone, which it said valued it at over US$1 billion, and a further US$35 million from strategic investors including NVentures and Samsung Ventures on 6 May 2026. No later round was found.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "XBOW press release on its US$120 million Series C, 18 March 2026",
+              "url": "https://xbow.com/news/xbow-raises-120m-to-scale"
+            },
+            {
+              "label": "XBOW press release on its US$35 million Series C extension, 6 May 2026",
+              "url": "https://xbow.com/news/xbow-secures-additional-35m-from-strategic-investors"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "In May 2026 XBOW said it served more than 100 customers and had recently passed 250 employees. No revenue growth figure was found; its job board listed 5 remote openings on 23 December 2026.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "XBOW press release on its US$35 million Series C extension, 6 May 2026",
+              "url": "https://xbow.com/news/xbow-secures-additional-35m-from-strategic-investors"
+            },
+            {
+              "label": "XBOW job board on Ashby, read 23 December 2026",
+              "url": "https://jobs.ashbyhq.com/xbowcareers"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "No reliable rating was verified. A Glassdoor page named XBOW shows only about 5 reviews and includes a review dated 2010, so it could not be confirmed as this company and is not used.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review, including a search for reports through December 2026. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-11-18",
+          "text": "XBOW said it had earned the AWS AI Competency, adding to its earlier AWS Security Competency.",
+          "source": "XBOW",
+          "url": "https://xbow.com/news/xbow-earns-aws-ai-competency-for-applying-ai-to-autonomous-offensive-security"
+        },
+        {
+          "date": "2026-10-28",
+          "text": "XBOW said it was named to the Fortune Cyber 60 list of venture-backed cybersecurity startups for a second consecutive year.",
+          "source": "Business Wire via Yahoo Finance",
+          "url": "https://finance.yahoo.com/technology/ai/articles/xbow-named-fortune-cyber-60-120000245.html"
+        },
+        {
+          "date": "2026-10-13",
+          "text": "XBOW said Google's Chrome Vulnerability Reward Program awarded it US$250,000 for a full-chain exploit against Chrome on Windows, which Google has since fixed.",
+          "source": "XBOW",
+          "url": "https://xbow.com/news/xbow-rewarded-for-exploit-affecting-a-billion-users"
+        }
+      ],
+      "reviewedAt": "2026-12-23"
     }
   },
   "careerChecks": [
