@@ -115,9 +115,9 @@ One family, Archivo, in two widths. Display text (page headings, role titles on 
 
 ## Layout
 
-A sticky mast holds the wordmark, five destinations and two utility actions. Discover and Global remote open with a two-column hero on cobalt. On the left: the headline, then three large numbers with one-line labels (roles, employers whose feed was read to the end, new since the last visit), then the primary action beside a small progress bar and count, then the check time in small type. There is no descriptive paragraph. On the right: the field. Below, a paper sheet holds the sticky filter bar, the role rows and the footer. Saved, Profile and Sources use a single-column hero with one short line under the headline.
+A sticky mast holds the wordmark, five destinations and two utility actions. Discover and Global remote open with a two-column hero on cobalt. On the left: the headline, then three large numbers with one-line labels (roles, employers whose feed was read to the end, new since the last visit), then the primary action beside a small progress bar and count, then the check time in small type. There is no descriptive paragraph. On the right: the field. Below, a paper sheet holds the sticky filter bar, the role rows and the footer. Saved, Profile and Sources use a single-column hero: Saved shows a chip per status in use, the others only the headline and the check time.
 
-Below 1080px the hero stacks. Below 860px the destinations move to a floating dock at the bottom: five equal cells, each an icon over a one-line label ("Global remote" shortens to "Global"), with counts as small badges on the icon. Only the icon carries the yellow marker, so every label sits on the same line and nothing looks offset. The mast becomes opaque (a filtered ancestor would trap the fixed dock), the sheet runs edge to edge, filters stop sticking and sort takes its own row, role rows stack their actions full width, and field labels grow so they stay legible at the smaller scale.
+The hero keeps its two columns down to 900px, with the field in a narrower column (42 percent, never under 300px); below 900px it stacks. Below 860px the destinations move to a floating dock at the bottom: five equal cells, each an icon over a one-line label ("Global remote" shortens to "Global"), with counts as small badges on the icon. Only the icon carries the yellow marker, so every label sits on the same line and nothing looks offset. The mast becomes opaque (a filtered ancestor would trap the fixed dock), the sheet runs edge to edge, filters stop sticking and sort takes its own row, role rows stack their actions full width, and field labels grow so they stay legible at the smaller scale.
 
 ## The field
 
@@ -145,26 +145,40 @@ A full-screen dialog on deep cobalt showing one undecided role at a time on a pa
 
 ### Role file
 
-A paper sheet from the right edge (full screen on phones), opened as a modal dialog by clicking anywhere on a row. Top bar: employer page link and Close. Header: logo, company, title and the same icon facts as the row. Then four tabs, one short panel at a time, switched by click, the 1 to 4 keys or the arrow keys:
+A paper sheet from the right edge (full screen at 860px and below), opened as a modal dialog by clicking anywhere on a row. Top bar: Previous and Next with a position ("3 of 65"), then Close. Previous and Next walk the roles in the order of the list the file was opened from (the filtered list, Saved, or the review queue); J and K do the same, and the tab in view is kept. With a single role in the list the pair is left out. Header: logo, company, title and the same icon facts as the row; when the role is saved, its status and note sit under the facts. Then four tabs, one short panel at a time, switched by click, the 1 to 4 keys or the arrow keys:
 
-- Overview: the score with its strip, what matches as chips, what to check first, and two tiles for pay and equity.
+- Overview: the score with its strip, what matches as chips, what to check first, and two tiles for pay and equity. When neither is published the tiles give way to one quiet line, "Pay and equity not published".
 - Match: the six components with points and evidence.
 - Listing: the employer's own text.
 - Company: research facts, recent news and what to ask the recruiter.
 
-One line at the foot gives the time the role was last confirmed open. Bottom bar: Pass and Save. S and X act on the open file.
+One line at the foot gives the time the role was last confirmed open. Bottom bar: Pass, Save, then Employer page as the filled cobalt action, because it is the one that leaves the site. Save is outlined in ink and turns yellow when saved. S and X act on the open file.
+
+### Saved
+
+A saved role keeps its own record on the device (`mr.x.tracker`: when it was saved, a status, a note, and what was last known of it), so it never disappears from the shortlist. Rows are the same as Discover with one more line: a compact status menu (Saved, Applied, Interviewing, Offer, Closed) and a one-line note that is kept as it is typed. The hero shows one chip per status in use, a number and a word. The summary line carries "Copy list", which puts a plain-text list (title, company, status, link) on the clipboard.
+
+Saved roles the fresh data does not list (missing from the feed, or not confirmed for 48 hours) follow under the heading "No longer listed": a faded logo and title, the company, the date last seen, the status and note, a link to the employer page and Remove. Nothing there says closed. Remove and unsave raise the usual toast, and Undo puts the record back exactly as it was.
 
 ### Sources
 
-Four numbers, then a table of employers. Employers with a role listed, or a failed check, are shown; the rest sit behind one "Show N more with nothing listed" button so the page stays short with hundreds of employers.
+Up to five numbers (feeds read, queued when any, failed, postings read, listed employers researched), then a table of employers: Employer, Last read, Postings, Listed. Last read is a tick with a short age ("2h ago") for a feed read to the end, a clock with "Queued" or "Deferred" for a feed that was not attempted this scan, and a warning in the darker vermilion with the reason for a failed one. Only a feed read to the end counts as read, here and in the hero's employers figure; queued and deferred feeds count as neither read nor failed, and nothing is ever shown as closed. Employers with a role listed, or a failed check, are shown; the rest sit behind one "Show N more with nothing listed" button so the page stays short with hundreds of employers.
+
+### Links
+
+Every view has an address: `#/` Discover, `#/global`, `#/saved`, `#/profile`, `#/sources`, and `#/role/<id>` for a role file, which opens over the list the role belongs to. A link to a role that is unknown or no longer fresh shows the toast "No longer listed" over the normal page. Switching views, opening a role file and opening the review each add one history entry, so the browser's Back closes what was opened last and returns focus to the row; Previous and Next rewrite the entry instead of adding to it. A file reached by a direct link has nothing beneath it, so closing it rewrites the address to its list. The page title follows: "mr.x · Saved", "mr.x · Growth Marketing Manager at Employer". Other fragments (the skip link) are left alone.
 
 ### Loading
 
-The page opens on a full cobalt screen with a flat radar: three rings (the inner one vermilion), a beam that keeps sweeping, three yellow blips and the line "Sweeping the field". It is plain markup and CSS, so it shows before any script runs. It stays until the roles are read and the logos on the field have arrived (at most 2.5 seconds for logos), so the radar appears whole, then fades. If scripts fail it releases by itself after twelve seconds. With reduced motion the radar holds still.
+The page opens on a full cobalt screen with a flat radar: three rings (the inner one vermilion), a beam that keeps sweeping, three yellow blips and the line "Sweeping the field". It is plain markup and CSS, so it shows before any script runs. It goes as soon as the roles are drawn; logos and company research fill in afterwards. If scripts fail it releases by itself after twelve seconds. With reduced motion the radar holds still.
+
+The five modules are preloaded at the same content-hashed addresses the imports use, and `data/jobs.json` is preloaded and requested once, revalidated rather than cache-busted. Company research is fetched after the roles are on screen; until it lands the Company tab reads "Loading company research…" and the Sources figure shows an ellipsis.
+
+After each successful load the payload is kept on the device (`mr.x.snapshot`, skipped above about 1.5 MB). A repeat visit draws that copy at once, then checks for a newer one and redraws only if the check time changed: no arrival motion, the same row under the eye, the same focus, and any open dialog left open. The check time under the headline is always that of the data on screen. If the newer copy cannot be fetched, a notice says which copy is showing.
 
 ### Feedback
 
-Decisions raise a paper toast with Undo for 6.5 seconds; the toast moves into whichever dialog is open. Hero progress counts the whole collection regardless of filters. Show passed reveals passed roles with Restore. Empty and failed states name the problem and offer the recovery.
+Keyboard focus is always drawn: a cobalt ring around the search field and around the whole row whose title has focus. Decisions raise a paper toast with Undo (a 44px target) for 6.5 seconds; the toast moves into whichever dialog is open. Hero progress counts the whole collection regardless of filters. Show passed reveals passed roles with Restore. Empty and failed states name the problem and offer the recovery.
 
 ## Motion
 
