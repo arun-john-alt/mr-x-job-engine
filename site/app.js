@@ -248,16 +248,20 @@ function savedIntro() {
 /* The field */
 function renderMap(pool, lane) {
   const centre = FIELD.size / 2;
-  const points = pool.map(job => ({id:job.id, title:job.title, fit:job.fit.total}));
+  // The field draws one mark per employer, so each employer is placed once, at its strongest role.
+  const best = new Map();
+  for (const job of pool) if (!best.has(job.company) || job.fit.total > best.get(job.company).fit.total) best.set(job.company, job);
+  const points = [...best.values()].map(job => ({id:job.id, title:job.title, fit:job.fit.total}));
   const spans = wedges(points);
   // Marks shrink as the field fills so they keep their own space.
-  const field = {...FIELD, node:pool.length > 44 ? 12 : pool.length > 30 ? 14 : FIELD.node};
+  const field = {...FIELD, node:points.length > 44 ? 12 : points.length > 30 ? 14 : FIELD.node};
   const radians = degrees => degrees * Math.PI / 180;
-  const nodes = layout(points, field).map(place => {
-    const job = pool.find(item => item.id === place.id);
-    const x = place.x - centre, z = place.y - centre;
+  const centre2 = new Map(layout(points, field).map(place => [best.get(pool.find(item => item.id === place.id).company).company, place]));
+  const nodes = pool.map(job => {
+    const place = centre2.get(job.company);
+    const x = place.x - centre, z = place.y - centre, top = best.get(job.company).fit.total;
     // Stronger matches stand taller as well as closer.
-    return {id:job.id, company:job.company, fit:job.fit.total, x, z, angle:Math.atan2(z, x), height:16 + Math.max(0, job.fit.total - 35) / 65 * 44, logo:logoFile(job.company), monogram:monogram(job.company),
+    return {id:job.id, company:job.company, fit:job.fit.total, x, z, angle:Math.atan2(z, x), height:16 + Math.max(0, top - 35) / 65 * 44, logo:logoFile(job.company), monogram:monogram(job.company),
       saved:Boolean(saved[job.id]), passed:!saved[job.id] && Boolean(passed[job.id]), isNew:newRoles.has(job.id)};
   });
   const first = !mapShown.has(lane);

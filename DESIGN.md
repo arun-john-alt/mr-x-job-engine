@@ -123,6 +123,8 @@ The hero keeps its two columns down to 900px, with the field in a narrower colum
 
 A radar in three dimensions, drawn by `site/field3d.js` on a canvas with its own perspective projection (no library). `site/map.js` still decides where each role belongs: distance from the centre follows the evidence match (rings at 90, 70 and 50 percent; the 90 ring is vermilion) and the wedge follows the specialism named in the title. The field then stands those positions on a tilted disc: each employer logo sits on a stem, taller for a stronger match, with the vermilion mr.x core at the centre.
 
+Each employer has one mark, placed at its strongest role; a small yellow badge counts its roles when there are several, and a tap opens the strongest one not yet passed. A mark starts as a white disc with the employer's initials and its logo fades in when it arrives.
+
 It is always moving. The disc turns slowly, a vermilion beam keeps sweeping with a fading wake, and each mark lifts for a moment as the beam passes. The disc leans toward the pointer and can be dragged to spin; on first arrival the disc grows and the marks rise in order. A yellow ring means saved, a faded mark means passed, a vermilion dot means new. Hover shows the title, company and score; a click opens the role file; pointing at a row in the list lights its mark.
 
 On phones (560px and below) the field takes the screen: the canvas runs edge to edge on a taller stage, the disc is seen from higher up so it fills the width, and logos and labels are drawn larger. A sector name that would run off the side fades out until the turn brings it back.
