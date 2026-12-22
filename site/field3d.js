@@ -159,7 +159,7 @@ export function createField(canvas, {onOpen, onHover}) {
       const {base, top} = thing;
       if (thing.core) {
         context.globalAlpha = eased;
-        const radius = data.core * top.size * eased;
+        const radius = Math.max(0, data.core * top.size * eased) || 0;
         context.strokeStyle = palette.signal; context.lineWidth = 2; ring(data.core + 8); context.stroke();
         context.beginPath(); context.arc(top.x, top.y, radius, 0, TAU); context.fillStyle = palette.hot; context.fill();
         context.font = `800 ${Math.round(17 * top.size)}px Archivo, sans-serif`; context.fillStyle = palette.hotInk;
