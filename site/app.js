@@ -1,4 +1,4 @@
-import {isFresh, visibleJobs, loadSaved, availabilityNotice, postedLabel, postedTime, newSinceLastVisit, loadPassed, triageProgress, decide} from './model.js';
+import {isFresh, visibleJobs, loadSaved, availabilityNotice, postedTime, newSinceLastVisit, loadPassed, triageProgress, decide, sourceState, ago, readSnapshot, writeSnapshot} from './model.js';
 import {loadListing, safeDescription, clearReaderCache, ListingUnavailableError} from './reader.js';
 import {SECTORS, FIELD, radiusFor, layout, wedges} from './map.js';
 import {createField} from './field3d.js';
@@ -13,6 +13,10 @@ const LIST_VIEWS = ['jobs','international','saved'];
 
 let research;
 let companyResearch;
+// Company research arrives after the roles: 'loading', then 'ready' or 'failed'.
+let companyState = 'loading';
+let sourcesExpanded = false;
+let fileJob = null;
 let view = 'jobs';
 let storage;
 try {storage = window.localStorage;} catch {storage = null;}
@@ -38,6 +42,8 @@ let entrance = true;
 const deck = $('#deck');
 const file = $('#file');
 const jobById = id => research?.jobs.find(job => job.id === id);
+// The open file keeps its role even if a background refresh no longer lists it.
+const known = id => jobById(id) || (fileJob?.id === id ? fileJob : null);
 const laneOf = current => current === 'international' ? 'international' : current === 'saved' ? null : 'primary';
 const placeName = lane => lane === 'international' ? 'Global remote' : 'Discover';
 
@@ -217,7 +223,7 @@ function renderHero(progress, lane, undecided) {
   $('#heading').innerHTML = titles[view];
   hero.classList.toggle('solo', !['jobs','international'].includes(view));
   // Only feeds that were read to the end count as checked.
-  const feeds = research.sources.filter(source => ['Complete','Search complete'].includes(source.status)).length;
+  const feeds = research.sources.filter(source => sourceState(source.status) === 'read').length;
   const fresh = lane ? research.jobs.filter(job => isFresh(job) && (job.lane || 'primary') === lane && newRoles.has(job.id)).length : 0;
   const stat = (number, label) => `<div><b class="count">${escape(number)}</b><span>${label}</span></div>`;
   // Three numbers instead of a sentence; the detail lives in Profile and Sources.
@@ -277,7 +283,7 @@ function readerContent(job) {
   if (!state || state.status === 'loading') return '<p class="reader-status" role="status">Loading the complete employer listing…</p>';
   if (state.status === 'error') return `<p class="notice error">${state.unavailable ? 'This exact listing is missing from the current employer feed. Availability is unconfirmed; the vacancy is not marked closed.' : 'The employer listing could not be loaded here. Retry the request or check the employer page. A failed request does not establish closure.'} Your last verified match remains above.</p><button class="quiet-button" data-reader-retry="${escape(job.id)}">Retry employer listing</button>`;
   const details = state.content;
-  return `<dl class="listing-facts">${details.facts.map(([label,value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl><div class="employer-description">${safeDescription(details.html,details.plain)}</div>${job.employerDescription ? `<p class="evidence-date">Employer text checked ${escape(date(job.lastConfirmedOpenAt))} IST</p>` : `<p class="evidence-date">Loaded from the employer ${escape(date(state.loadedAt))} IST</p><button class="quiet-button" data-reader-retry="${escape(job.id)}">Refresh employer text</button>`}`;
+  return `<dl class="listing-facts">${details.facts.map(([label,value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl><div class="employer-description">${safeDescription(details.html,details.plain)}</div>${job.capturedDescription ? `<p class="evidence-date">Employer text checked ${escape(date(job.lastConfirmedOpenAt))} IST</p>` : `<p class="evidence-date">Loaded from the employer ${escape(date(state.loadedAt))} IST</p><button class="quiet-button" data-reader-retry="${escape(job.id)}">Refresh employer text</button>`}`;
 }
 
 async function ensureReader(job, restoreFocus = false) {
@@ -316,7 +322,7 @@ function sourceLinks(sources) {
 
 function companyContext(job) {
   const company = companyResearch?.companies?.[job.company];
-  if (!company) return `<p class="reader-status">${companyResearch ? 'Not researched yet. Company research is written by hand and this employer was listed after the last review.' : 'Company research could not be loaded. Choose Refresh to retry.'}</p>`;
+  if (!company) return `<p class="reader-status" role="status">${companyResearch ? 'Not researched yet. Company research is written by hand and this employer was listed after the last review.' : companyState === 'loading' ? 'Loading company research…' : 'Company research could not be loaded. Choose Refresh to retry.'}</p>`;
   // Each employer carries its own review date; older entries fall back to the file's.
   const reviewed = company.reviewedAt || companyResearch.reviewedAt;
   const age = Date.now() - new Date(reviewed).getTime();
@@ -374,7 +380,7 @@ function openFile(id) {
   fileOpener = deck.open ? null : document.activeElement;
   const source = deck.open ? deck.querySelector('.card .logo') : document.querySelector(`#role-${CSS.escape(id)} .logo`);
   const opening = !file.open;
-  fileId = id;
+  fileId = id; fileJob = job;
   if (opening) fileTab = 'overview';
   file.innerHTML = fileContent(job);
   if (!file.open) file.showModal();
@@ -435,7 +441,8 @@ function deckDecide(decision) {
   if (!current || current.classList.contains('out-pass') || current.classList.contains('out-save')) return;
   const id = current.dataset.card;
   if (!commit(id, decision)) return;
-  toast(decision === 'save' ? `Saved ${jobById(id).title}.` : `Passed on ${jobById(id).title}.`, true);
+  const title = jobById(id)?.title || 'role';
+  toast(decision === 'save' ? `Saved ${title}.` : `Passed on ${title}.`, true);
   const next = () => renderDeck(true);
   if (motion()) {current.classList.add(decision === 'save' ? 'out-save' : 'out-pass'); setTimeout(next, 250);} else next();
 }
@@ -467,15 +474,25 @@ function renderProfile() {
 }
 
 function renderSources() {
-  const complete = source => ['Complete','Search complete'].includes(source.status);
-  const failures = research.sources.filter(source => !complete(source)).length;
+  const count = state => research.sources.filter(source => sourceState(source.status) === state).length;
+  const [read, waiting, failed] = [count('read'), count('waiting'), count('failed')];
   const careerChecks = (companyResearch?.careerChecks || []).map(check => `<li><h3>${escape(check.company)} <span>${escape(check.status)}</span></h3><p>${escape(check.note)}</p><p class="research-date">${escape(check.checkedAt)} · ${sourceLinks([{label:'Career page',url:check.url}])}</p></li>`).join('');
   const sources = [...research.sources].sort((a, b) => b.relevant - a.relevant || a.company.localeCompare(b.company));
   const stat = (number, label) => `<div><b>${escape(number)}</b><span>${label}</span></div>`;
   // Employers with a role listed, or a failed check, come first; the rest open on request.
-  const quiet = sources.filter(source => !source.relevant && complete(source)).length;
+  const shown = source => source.relevant || sourceState(source.status) === 'failed';
+  const quiet = sources.filter(source => !shown(source)).length;
   const listed = [...new Set(research.jobs.filter(job => isFresh(job)).map(job => job.company))];
-  $('#content').innerHTML = `<section class="document"><div class="stats paper-stats">${stat(research.sources.length, 'feeds read hourly')}${stat(failures, failures === 1 ? 'failed' : 'failed')}${stat(research.sources.reduce((sum, source) => sum + source.examined, 0).toLocaleString('en-IN'), 'postings read')}${companyResearch ? stat(`${listed.filter(name => companyResearch.companies[name]).length}/${listed.length}`, 'listed employers researched') : ''}</div></section><div class="table-wrap"><table class="sources-table"><thead><tr><th scope="col">Employer</th><th scope="col">Check</th><th scope="col">Read</th><th scope="col">Listed</th></tr></thead><tbody>${sources.map(source => `<tr${source.relevant || !complete(source) ? '' : ' class="quiet-source" hidden'}><th scope="row"><span>${logo(source.company, true)}${escape(source.company)}</span></th><td class="${complete(source) ? '' : 'source-problem'}">${escape(source.status)}</td><td>${source.examined}</td><td>${source.relevant}</td></tr>`).join('')}</tbody></table></div>${quiet ? `<p class="more-sources"><button type="button" class="quiet" id="all-sources" aria-expanded="false">Show ${quiet} more with nothing listed</button></p>` : ''}${careerChecks ? `<section class="document"><h2>Checked by hand</h2><ul class="career-checks">${careerChecks}</ul></section>` : ''}`;
+  const researched = companyResearch ? `${listed.filter(name => companyResearch.companies[name]).length}/${listed.length}` : companyState === 'loading' ? '…' : '';
+  // The check column says when the feed was last read; a feed that was not read says why, never "closed".
+  const check = source => {
+    const state = sourceState(source.status), when = ago(source.checkedAt);
+    const reason = escape(String(source.status).split(';')[0].replace(' to the next scan', ''));
+    if (state === 'read') return `<td class="source-check">${ICON.yes}<span class="sr-only">Read </span>${when || 'Read'}</td>`;
+    if (state === 'waiting') return `<td class="source-check source-waiting">${ICON.age}${reason}${when ? ` · read ${when}` : ''}</td>`;
+    return `<td class="source-check source-problem">${ICON.check}${reason}${when ? ` · ${when}` : ''}</td>`;
+  };
+  $('#content').innerHTML = `<section class="document"><div class="stats paper-stats">${stat(read, read === research.sources.length ? 'feeds read hourly' : `of ${research.sources.length} feeds read`)}${waiting ? stat(waiting, 'queued') : ''}${stat(failed, 'failed')}${stat(research.sources.reduce((sum, source) => sum + source.examined, 0).toLocaleString('en-IN'), 'postings read')}${researched ? stat(researched, 'listed employers researched') : ''}</div></section><div class="table-wrap"><table class="sources-table"><thead><tr><th scope="col">Employer</th><th scope="col">Last read</th><th scope="col">Postings</th><th scope="col">Listed</th></tr></thead><tbody>${sources.map(source => `<tr${shown(source) ? '' : ` class="quiet-source"${sourcesExpanded ? '' : ' hidden'}`}><th scope="row"><span>${logo(source.company, true)}${escape(source.company)}</span></th>${check(source)}<td>${escape(source.examined)}</td><td>${escape(source.relevant)}</td></tr>`).join('')}</tbody></table></div>${quiet && !sourcesExpanded ? `<p class="more-sources"><button type="button" class="quiet" id="all-sources" aria-expanded="false">Show ${quiet} more with nothing listed</button></p>` : ''}${careerChecks ? `<section class="document"><h2>Checked by hand</h2><ul class="career-checks">${careerChecks}</ul></section>` : ''}`;
 }
 
 function switchView(next) {
@@ -508,51 +525,93 @@ function render() {
   arrive();
 }
 
+/* Loading */
 let loading = true;
-async function load() {
+function releaseLoader() {
+  if (!loading) return;
+  loading = false;
+  const loader = $('#loader');
+  if (loader) {loader.classList.add('done'); setTimeout(() => loader.remove(), 600);}
+}
+function enableControls() {
+  for (const control of document.querySelectorAll('.nav, #filters input, #filters select')) control.disabled = !research;
+}
+
+// Redraws behind whatever the visitor is doing: no arrival motion, the same row under the eye, the same focus, dialogs left open.
+function renderQuietly() {
+  const anchor = [...document.querySelectorAll('#content .row')].find(row => row.getBoundingClientRect().bottom > 0);
+  const top = anchor?.getBoundingClientRect().top, y = window.scrollY;
+  const active = document.activeElement;
+  const focused = active?.closest?.('#content .row')?.id;
+  const control = active?.matches?.('[data-save]') ? '[data-save]' : active?.matches?.('[data-pass], [data-restore]') ? '[data-pass], [data-restore]' : '.role-open';
+  entrance = false;
+  render();
+  const again = anchor && document.getElementById(anchor.id);
+  if (again) window.scrollBy({top:again.getBoundingClientRect().top - top, behavior:'instant'}); else window.scrollTo({top:y, behavior:'instant'});
+  if (focused) document.getElementById(focused)?.querySelector(control)?.focus({preventScroll:true});
+  if (file.open && fileJob) {refreshFile(); ensureReader(known(fileId));}
+}
+
+// Company research never holds up the roles; whatever is waiting on it is patched when it lands.
+async function loadCompanies() {
+  try {
+    const response = await fetch('data/companies.json', {cache:'no-cache'});
+    if (!response.ok) throw new Error('Company research unavailable');
+    const incoming = await response.json();
+    if (incoming.schemaVersion !== 1 || !incoming.companies) throw new Error('Unexpected company research');
+    companyResearch = incoming; companyState = 'ready';
+  } catch {if (!companyResearch) companyState = 'failed';}
+  const panel = document.getElementById('file-panel-company');
+  if (file.open && fileJob && panel) panel.innerHTML = companyContext(fileJob);
+  if (view === 'sources' && research) {const y = window.scrollY; renderSources(); window.scrollTo({top:y, behavior:'instant'});}
+}
+
+async function load(event) {
   $('#reload').disabled = true;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15000);
   try {
-    // The three files are independent, so they are requested together.
-    const stamp = Date.now();
-    const contextRequest = fetch(`data/companies.json?refresh=${stamp}`, {signal:controller.signal,cache:'no-store'}).catch(() => null);
-    const logoRequest = fetch('logos/index.json', {signal:controller.signal}).catch(() => null);
-    const response = await fetch(`data/jobs.json?refresh=${stamp}`, {signal:controller.signal,cache:'no-store'});
+    const logoRequest = fetch('logos/index.json', {signal:controller.signal}).then(response => response.ok ? response.json() : null).catch(() => null);
+    // The browser revalidates its own copy, so an unchanged file costs one short conditional request.
+    const response = await fetch('data/jobs.json', {signal:controller.signal, cache:'no-cache'});
     if (!response.ok) throw new Error('Employer research could not be loaded');
     const incoming = await response.json();
-    try {
-      const context = await contextRequest;
-      if (!context?.ok) throw new Error('Company research unavailable');
-      const incomingContext = await context.json();
-      if (incomingContext.schemaVersion !== 1 || !incomingContext.companies) throw new Error('Unexpected company research');
-      companyResearch = incomingContext;
-    } catch {companyResearch = null;}
-    if (incoming.candidate !== 'mr.x' || !Array.isArray(incoming.jobs)) throw new Error('Unexpected research dataset');
-    try {
-      const index = await (await logoRequest).json();
-      if (index && typeof index === 'object' && !Array.isArray(index)) logos = index;
-    } catch {logos = {};}
-    if (research && research.checkedAt !== incoming.checkedAt) {readerGeneration++;readerStates.clear();clearReaderCache();}
-    research = incoming;
+    if (incoming.candidate !== 'mr.x' || !Array.isArray(incoming.jobs) || !Array.isArray(incoming.sources) || !incoming.profile) throw new Error('Unexpected research dataset');
+    const index = await logoRequest;
+    const nextLogos = index && typeof index === 'object' && !Array.isArray(index) ? index : logos;
+    const first = !research;
+    const newer = first || research.checkedAt !== incoming.checkedAt;
+    const changed = newer || JSON.stringify(nextLogos) !== JSON.stringify(logos);
+    if (!first && newer) {readerGeneration++; readerStates.clear(); clearReaderCache();}
+    research = incoming; logos = nextLogos;
     newRoles = new Set([...newRoles, ...newSinceLastVisit(storage, incoming.jobs.filter(job => isFresh(job)).map(job => job.id))]);
+    if (storage) writeSnapshot(storage, research, logos);
     $('#status').innerHTML = '';
-    if (loading) {
-      // The first view waits briefly for the logos on the field, so the radar arrives whole.
-      const files = [...new Set(incoming.jobs.filter(job => isFresh(job)).map(job => logoFile(job.company)).filter(Boolean))];
-      const fetched = file => new Promise(done => {const picture = new Image(); picture.onload = picture.onerror = done; picture.src = `logos/${file}`;});
-      await Promise.race([Promise.all(files.map(fetched)), new Promise(done => setTimeout(done, 2500))]);
-    }
-    render();
+    // The copy kept on this device is already on screen; redraw only when the employer check is a newer one.
+    if (first) render(); else if (changed) renderQuietly();
+    if (event) toast(newer ? `Updated. Checked ${date(research.checkedAt)} IST.` : 'Nothing new since the last check.');
   } catch {
-    $('#status').innerHTML = '<p class="notice error">The published research could not be loaded. Check your connection and choose Refresh to retry.</p>';
+    $('#status').innerHTML = research
+      ? `<p class="notice error">The latest research could not be loaded, so this is the copy checked ${escape(date(research.checkedAt))} IST. Choose Refresh to retry.</p>`
+      : '<p class="notice error">The published research could not be loaded. Check your connection and choose Refresh to retry.</p>';
     if (!research) {$('#content').innerHTML = ''; $('#intro').textContent = 'Research unavailable.'; $('#freshness').textContent = '';}
   } finally {
     clearTimeout(timeout);
     $('#reload').disabled = false;
-    if (loading) {loading = false; const loader = $('#loader'); if (loader) {loader.classList.add('done'); setTimeout(() => loader.remove(), 600);}}
-    for (const control of document.querySelectorAll('.nav, #filters input, #filters select')) control.disabled = !research;
+    releaseLoader();
+    enableControls();
   }
+  loadCompanies();
+}
+
+// A repeat visit draws the copy kept on this device at once, then checks for a newer one.
+function start() {
+  const kept = storage && readSnapshot(storage);
+  if (kept && kept.research.jobs.some(job => isFresh(job))) {
+    research = kept.research; logos = kept.logos;
+    render(); releaseLoader(); enableControls();
+  }
+  load();
 }
 
 /* Decisions from the list */
@@ -576,13 +635,13 @@ function renderInPlace(id, focusNext = false, control = '.role-open') {
 }
 
 function refreshFile() {
-  const job = jobById(fileId);
-  if (job) file.querySelector('.file-actions').innerHTML = fileActions(job);
+  const job = known(fileId);
+  if (job && file.open) file.querySelector('.file-actions').innerHTML = fileActions(job);
 }
 
 function pass(id) {
   if (!commit(id, 'pass')) return;
-  const title = jobById(id).title;
+  const title = known(id).title;
   if (file.open) {closeFile(); toast(`Passed on ${title}.`, true); return;}
   const current = document.getElementById(`role-${id}`);
   const finish = () => {renderInPlace(id, true); toast(`Passed on ${title}.`, true);};
@@ -592,7 +651,7 @@ function pass(id) {
 function restore(id) {
   if (!commit(id, 'clear')) return;
   if (file.open) {refreshFile(); file.querySelector('[data-pass]')?.focus();} else renderInPlace(id, false, '[data-pass]');
-  toast(`${jobById(id).title} is back in the list.`, true);
+  toast(`${known(id).title} is back in the list.`, true);
 }
 
 function toggleSave(id) {
@@ -692,7 +751,7 @@ document.addEventListener('click', event => {
   if (data.view) {closeDeck(); switchView(data.view);}
   if ('reset' in data) {if (view === 'saved') view = 'jobs'; $('#search').value = ''; $('#minimum').value = '0'; $('#location').value = 'all'; $('#sort').value = 'match'; showPassed = false; render();}
   if ('undo' in data) undo();
-  if (button.id === 'all-sources') {document.querySelectorAll('.quiet-source').forEach(row => {row.hidden = false;}); button.parentElement.remove();}
+  if (button.id === 'all-sources') {sourcesExpanded = true; document.querySelectorAll('.quiet-source').forEach(row => {row.hidden = false;}); button.parentElement.remove();}
   if ('review' in data) openDeck();
   if ('closeDeck' in data) closeDeck();
   if ('closeFile' in data) closeFile();
@@ -737,4 +796,4 @@ $('#reload').addEventListener('click', load);
 $('#shortcuts-toggle').addEventListener('click', () => toggleShortcuts());
 $('#search').addEventListener('input', renderJobs);
 for (const id of ['#location','#minimum','#sort']) $(id).addEventListener('change', renderJobs);
-load();
+start();

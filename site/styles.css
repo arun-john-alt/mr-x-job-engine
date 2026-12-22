@@ -110,7 +110,7 @@ progress::-moz-progress-bar{background:var(--signal);border-radius:2px}
 /* Filters */
 .filters{position:sticky;top:69px;z-index:10;display:flex;gap:10px;padding:14px 0;background:var(--night);border-bottom:1px solid var(--line-soft)}
 .search-label{flex:1;display:flex;align-items:center;gap:10px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--faint)}
-.search-label:focus-within{border-color:var(--mark)}
+.search-label:focus-within{border-color:var(--mark);outline:2px solid var(--mark);outline-offset:2px}
 input{width:100%;min-width:0;border:0;background:transparent;padding:12px 0;font-size:16px}
 input:focus-visible{outline:0}
 input::placeholder{color:var(--faint)}
@@ -122,7 +122,7 @@ select{border:1px solid var(--line);border-radius:12px;background:var(--surface)
 .roles{border-top:1px solid var(--line-soft)}
 .row{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) 132px auto;gap:6px 22px;align-items:center;padding:22px 14px;margin:0 -14px;border-bottom:1px solid var(--line-soft);border-radius:14px;scroll-margin-top:150px}
 .row:has(.role-open:hover){background:var(--surface)}
-.row:has(.role-open:focus-visible){background:var(--surface);outline:2px solid var(--mark);outline-offset:-2px}
+.row:has(.role-open:focus-visible){background:var(--surface);outline:3px solid var(--mark);outline-offset:-3px}
 .logo{display:inline-grid;place-items:center;flex-shrink:0;width:48px;height:48px;border-radius:13px;background:#fff;overflow:hidden}
 .logo img{display:block;width:100%;height:100%;object-fit:contain}
 .logo.monogram{background:var(--raised);border:1px solid var(--line);color:var(--ink);font-size:15px;font-weight:650}
@@ -194,6 +194,9 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:40px;padding-top:22px
 .sources-table tr:last-child>*{border-bottom:0}
 .sources-table td{color:var(--muted);font-variant-numeric:tabular-nums}
 .source-problem{color:var(--amber)!important}
+.source-check svg{width:15px;height:15px;margin-right:7px;vertical-align:-2px;stroke-width:2;color:var(--mark)}
+.source-waiting svg{color:var(--faint)}
+.source-problem svg{color:inherit}
 .career-checks{list-style:none;padding:0;margin:0}
 .career-checks li{padding:18px 0;border-top:1px solid var(--line-soft)}
 .career-checks h3{margin:0 0 6px}
@@ -308,13 +311,17 @@ html:has(dialog[open]){overflow:hidden}
 /* Toast */
 #toast{position:fixed;left:50%;bottom:28px;z-index:40;transform:translateX(-50%);display:none;align-items:center;gap:16px;padding:12px 20px;border-radius:12px;background:var(--paper);color:var(--paper-ink);font-size:14px;font-weight:500;box-shadow:0 14px 40px -12px #0008;max-width:calc(100vw - 32px)}
 #toast.visible{display:flex}
-.toast-action{display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:var(--paper-ink);font-weight:650;font-size:14px;text-decoration:underline;text-underline-offset:4px;min-height:32px;padding:0}
+.toast-action{display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:var(--paper-ink);font-weight:650;font-size:14px;text-decoration:underline;text-underline-offset:4px;min-height:44px;min-width:44px;padding:0 4px;margin:-8px -4px}
 .toast-action kbd{color:var(--paper-muted);border-color:var(--paper-line)}
 
 @media(max-width:1080px){
+  /* Two columns hold down to 900px with a narrower radar; below that the hero stacks. */
+  .hero{grid-template-columns:minmax(0,1fr) minmax(300px,42%);gap:clamp(20px,3vw,40px)}
+  #shortcuts-toggle{display:none}
+}
+@media(max-width:899px){
   .hero{grid-template-columns:1fr}
   .field{justify-self:center;max-width:520px}
-  #shortcuts-toggle{display:none}
 }
 @media(max-width:860px){
   html{scroll-padding-top:70px}
@@ -465,13 +472,13 @@ nav{position:relative}
   /* A floating dock: every destination is an icon over a one-line label, the marker sits behind the icon only. */
   body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
   nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));gap:0;padding:6px 4px;border:1px solid var(--line-soft);border-radius:22px;background:var(--deep);box-shadow:0 12px 28px -12px #000a;backdrop-filter:none;-webkit-backdrop-filter:none}
-  .nav{gap:6px;padding:6px 0 4px;min-height:56px;border-radius:16px;font-size:11px;font-weight:500;line-height:1;white-space:nowrap;color:var(--muted)}
+  .nav{gap:6px;padding:6px 0 4px;min-height:56px;border-radius:16px;font-size:12px;font-weight:500;line-height:1;white-space:nowrap;color:var(--muted)}
   .nav:hover{background:none}
   .nav svg{width:22px;height:22px;margin:4px 0}
   .nav.active{color:var(--ink);font-weight:600}
   .nav.active svg{color:var(--signal-ink)}
   .nav-long{display:none}
-  .nav-count{top:2px;left:calc(50% + 9px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--ink);color:var(--signal-ink);font-size:10px;font-weight:700;line-height:17px;text-align:center;opacity:1}
+  .nav-count{top:1px;left:calc(50% + 9px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--ink);color:var(--signal-ink);font-size:12px;font-weight:700;line-height:19px;text-align:center;opacity:1}
   .nav-pill{border-radius:15px}
   #toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 }
@@ -496,7 +503,7 @@ nav{position:relative}
 }
 /* The field drifts back as the list takes over the screen; only where the browser can tie it to scrolling. */
 @supports (animation-timeline:scroll()){
-  @media(prefers-reduced-motion:no-preference) and (min-width:1081px){
+  @media(prefers-reduced-motion:no-preference) and (min-width:900px){
     .field{animation:field-drift linear both;animation-timeline:scroll(root);animation-range:0 640px}
     @keyframes field-drift{to{transform:translateY(70px) scale(.9);opacity:.3}}
   }
@@ -635,7 +642,7 @@ nav{position:relative}
 .more-sources button{min-height:44px;padding:10px 18px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--ink);font:inherit;font-weight:550}
 .more-sources button:hover{background:var(--surface)}
 
-/* Loading: a flat radar that keeps sweeping until the roles and their logos are ready.
+/* Loading: a flat radar that keeps sweeping until the roles are drawn.
    It lives in the page markup so it is on screen before any script runs, and it lets go by itself
    after twelve seconds so a failed script can never leave the page covered. */
 #loader{position:fixed;inset:0;z-index:200;display:grid;place-content:center;justify-items:center;gap:22px;background:var(--night);color:var(--ink);animation:loader-release .4s linear 12s forwards}
@@ -659,4 +666,9 @@ nav{position:relative}
 @media(prefers-reduced-motion:reduce){
   .loader-sweep,.loader-dot{animation:none}
   #loader.done{transition:none}
+}
+
+/* Phones: links inside company research are finger-sized. */
+@media(max-width:860px){
+  .research-sources a,.company-news a,.career-checks a{display:inline-flex;align-items:center;min-height:44px}
 }

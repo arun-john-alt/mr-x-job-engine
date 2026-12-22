@@ -114,3 +114,163 @@ export function decide(saved, passed, id, decision) {
   if (decision === 'pass') nextPassed[id] = new Date().toISOString();
   return {saved: nextSaved, passed: nextPassed};
 }
+
+/* Employer feeds */
+// 'read' is a feed read to the end; 'waiting' was not attempted this scan (neither read nor failed); anything else failed.
+export function sourceState(status) {
+  const text = String(status || '');
+  if (text === 'Complete' || text === 'Search complete') return 'read';
+  if (/^(Queued|Deferred)\b/.test(text)) return 'waiting';
+  return 'failed';
+}
+
+// "12m ago", "2h ago", "3d ago"; empty when the time is missing, unreadable or in the future.
+export function ago(stamp, now = new Date()) {
+  const age = stamp ? now.getTime() - Date.parse(stamp) : NaN;
+  if (!Number.isFinite(age) || age < 0) return '';
+  const minutes = Math.floor(age / 60000);
+  if (minutes < 1) return 'just now';
+  if (minutes < 60) return `${minutes}m ago`;
+  if (minutes < 48 * 60) return `${Math.floor(minutes / 60)}h ago`;
+  return `${Math.floor(minutes / 1440)}d ago`;
+}
+
+/* The last payload shown on this device, so a repeat visit can draw before the network answers. */
+const SNAPSHOT = 'mr.x.snapshot';
+export function readSnapshot(storage) {
+  try {
+    const stored = JSON.parse(storage.getItem(SNAPSHOT) || 'null');
+    const research = stored?.research;
+    if (stored?.v !== 1 || research?.candidate !== 'mr.x' || !Array.isArray(research.jobs) || !Array.isArray(research.sources) || !research.profile || !research.checkedAt) return null;
+    const logos = stored.logos && typeof stored.logos === 'object' && !Array.isArray(stored.logos) ? stored.logos : {};
+    return {research, logos};
+  } catch {
+    return null;
+  }
+}
+
+export function writeSnapshot(storage, research, logos = {}, limit = 1_500_000) {
+  try {
+    const text = JSON.stringify({v:1, research, logos});
+    if (text.length > limit) {storage.removeItem(SNAPSHOT); return false;}
+    storage.setItem(SNAPSHOT, text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/* Saved roles keep their own record, so one that leaves the feed is still on the shortlist. */
+export const STATUSES = ['Saved', 'Applied', 'Interviewing', 'Offer', 'Closed'];
+const text = (value, length) => typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, length) : '';
+
+function safeUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password ? url.href : '';
+  } catch {
+    return '';
+  }
+}
+
+export function snapshotOf(job) {
+  return {title:text(job.title, 200), company:text(job.company, 120), location:text(job.location, 200), url:safeUrl(job.url), fit:Number(job.fit?.total) || 0, lane:job.lane === 'international' ? 'international' : 'primary'};
+}
+
+// Anything read back from storage is checked field by field; a damaged record is dropped, never trusted.
+export function loadTracker(storage) {
+  let stored;
+  try {stored = JSON.parse(storage.getItem('mr.x.tracker') || '{}');} catch {return {};}
+  if (!stored || typeof stored !== 'object' || Array.isArray(stored)) return {};
+  const tracker = {};
+  for (const [id, record] of Object.entries(stored)) {
+    const snapshot = record?.snapshot;
+    if (!snapshot || typeof snapshot !== 'object' || !text(snapshot.title, 200) || !text(snapshot.company, 120)) continue;
+    tracker[id] = {
+      savedAt:Number.isFinite(Date.parse(record.savedAt)) ? record.savedAt : null,
+      status:STATUSES.includes(record.status) ? record.status : 'Saved',
+      note:text(record.note, 160),
+      lastSeenAt:Number.isFinite(Date.parse(record.lastSeenAt)) ? record.lastSeenAt : null,
+      snapshot:{title:text(snapshot.title, 200), company:text(snapshot.company, 120), location:text(snapshot.location, 200), url:safeUrl(snapshot.url), fit:Number(snapshot.fit) || 0, lane:snapshot.lane === 'international' ? 'international' : 'primary'},
+    };
+  }
+  return tracker;
+}
+
+export function track(tracker, job, now = new Date()) {
+  const earlier = tracker[job.id];
+  return {...tracker, [job.id]:{savedAt:earlier?.savedAt || now.toISOString(), status:earlier?.status || 'Saved', note:earlier?.note || '', lastSeenAt:job.lastConfirmedOpenAt || earlier?.lastSeenAt || null, snapshot:snapshotOf(job)}};
+}
+
+export function untrack(tracker, id) {
+  const next = {...tracker};
+  delete next[id];
+  return next;
+}
+
+// Brings the records in line with the saved ids and the fresh data: ids saved before records existed gain one,
+// listed roles refresh their snapshot and last-seen time, and a record whose role is no longer saved goes.
+export function syncTracker(tracker, saved, jobs, now = new Date()) {
+  const next = {};
+  const listed = new Map(jobs.filter(job => isFresh(job, now)).map(job => [job.id, job]));
+  for (const id of Object.keys(saved)) {
+    const job = listed.get(id);
+    if (job) next[id] = track(tracker, job, now)[id];
+    else if (tracker[id]) next[id] = tracker[id];
+  }
+  return next;
+}
+
+// Saved roles that the fresh data no longer lists, most recently seen first. Not listed is not closed.
+export function unlisted(tracker, jobs, now = new Date()) {
+  const listed = new Set(jobs.filter(job => isFresh(job, now)).map(job => job.id));
+  return Object.entries(tracker).filter(([id]) => !listed.has(id)).map(([id, record]) => ({id, ...record}))
+    .sort((a, b) => (Date.parse(b.lastSeenAt) || 0) - (Date.parse(a.lastSeenAt) || 0) || a.snapshot.title.localeCompare(b.snapshot.title));
+}
+
+export function statusCounts(tracker) {
+  const counts = Object.fromEntries(STATUSES.map(status => [status, 0]));
+  for (const record of Object.values(tracker)) counts[STATUSES.includes(record.status) ? record.status : 'Saved']++;
+  return counts;
+}
+
+export function setStatus(tracker, id, status) {
+  return tracker[id] && STATUSES.includes(status) ? {...tracker, [id]:{...tracker[id], status}} : tracker;
+}
+
+export function setNote(tracker, id, note) {
+  return tracker[id] ? {...tracker, [id]:{...tracker[id], note:text(note, 160)}} : tracker;
+}
+
+// One line per role, in the order given: title, company, status, link.
+export function copyList(tracker, ids = Object.keys(tracker)) {
+  return ids.filter(id => tracker[id]).map(id => {
+    const {snapshot, status} = tracker[id];
+    return [snapshot.title, snapshot.company, status, snapshot.url].filter(Boolean).join(' · ');
+  }).join('\n');
+}
+
+/* Links: every view and role file has an address. */
+const ROUTES = {jobs:'', international:'global', saved:'saved', profile:'profile', sources:'sources'};
+export function parseRoute(hash) {
+  const path = String(hash || '').replace(/^#/, '');
+  if (!path.startsWith('/')) return null;
+  const [head, id, ...rest] = path.slice(1).split('/');
+  if (head === 'role') {
+    try {return id && !rest.length ? {role:decodeURIComponent(id)} : null;} catch {return null;}
+  }
+  if (head === 'review') return {view:id === 'global' ? 'international' : 'jobs', deck:true};
+  const view = Object.keys(ROUTES).find(name => ROUTES[name] === head);
+  return view && id === undefined ? {view} : null;
+}
+
+export function routeHash(view, role = null, deck = false) {
+  if (role) return `#/role/${encodeURIComponent(role)}`;
+  if (deck) return `#/review${view === 'international' ? '/global' : ''}`;
+  return `#/${ROUTES[view] ?? ''}`;
+}
+
+export function pageTitle(view, job = null) {
+  if (job) return `mr.x · ${job.title} at ${job.company}`;
+  return `mr.x · ${{jobs:'Discover', international:'Global remote', saved:'Saved', profile:'Profile', sources:'Sources'}[view] || 'Discover'}`;
+}

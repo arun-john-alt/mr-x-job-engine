@@ -101,13 +101,18 @@ def build():
         shutil.rmtree(target)
     shutil.copytree(source, target)
     # Imported modules also need stable content versions.
+    # The page preloads the same versioned addresses, so each module is downloaded once.
     app = (target / 'app.js').read_text()
+    index = (target / 'index.html').read_text()
     for module in ['model.js','reader.js','map.js','motion.js','field3d.js']:
         version = hashlib.sha256((target / module).read_bytes()).hexdigest()[:12]
-        app = app.replace(f"'./{module}'", f"'./{module}?v={version}'")
+        specifier, preload = f"'./{module}'", f'<link rel="modulepreload" href="{module}">'
+        if app.count(specifier) != 1 or index.count(preload) != 1:
+            raise ValueError(f'{module} must be imported once by app.js and preloaded once by index.html')
+        app = app.replace(specifier, f"'./{module}?v={version}'")
+        index = index.replace(preload, f'<link rel="modulepreload" href="{module}?v={version}">')
     (target / 'app.js').write_text(app)
     # Changed assets receive new URLs so browser caches cannot retain old copy.
-    index = (target / 'index.html').read_text()
     for filename, attribute in [('app.js', 'src'), ('styles.css', 'href')]:
         version = hashlib.sha256((target / filename).read_bytes()).hexdigest()[:12]
         index = index.replace(f'{attribute}="{filename}"', f'{attribute}="{filename}?v={version}"')

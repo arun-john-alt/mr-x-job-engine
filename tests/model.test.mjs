@@ -103,3 +103,87 @@ test('triage progress counts every fresh role in the lane and a decision replace
   assert.deepEqual(loadPassed(null),{});
   assert.deepEqual(loadPassed({getItem(){throw new Error('blocked');}}),{});
 });
+
+import {sourceState, ago, readSnapshot, writeSnapshot, STATUSES, loadTracker, track, untrack, syncTracker, unlisted, statusCounts, setStatus, setNote, copyList, parseRoute, routeHash, pageTitle} from '../site/model.js';
+const memory = (initial = {}) => {const data = new Map(Object.entries(initial)); return {getItem:key => data.has(key) ? data.get(key) : null, setItem:(key, value) => {data.set(key, String(value));}, removeItem:key => {data.delete(key);}};};
+const listedRole = {...role, url:'https://jobs.ashbyhq.com/employer/1', lane:'primary'};
+
+test('only a feed read to the end counts as read; queued and deferred are neither read nor failed',()=>{
+  assert.equal(sourceState('Complete'),'read');
+  assert.equal(sourceState('Search complete'),'read');
+  assert.equal(sourceState('Queued; not read yet'),'waiting');
+  assert.equal(sourceState('Deferred to the next scan; absence is not closure'),'waiting');
+  assert.equal(sourceState('Rate limited; absence is not closure'),'failed');
+  assert.equal(sourceState('Partial career search; absence is not closure'),'failed');
+  assert.equal(sourceState('HTTP 500'),'failed');
+  assert.equal(sourceState(undefined),'failed');
+});
+test('last-read times are short and never invented',()=>{
+  assert.equal(ago('2026-12-07T09:59:40Z',now),'just now');
+  assert.equal(ago('2026-12-07T09:48:00Z',now),'12m ago');
+  assert.equal(ago('2026-12-07T08:00:00Z',now),'2h ago');
+  assert.equal(ago('2026-12-04T09:00:00Z',now),'3d ago');
+  assert.equal(ago(null,now),'');
+  assert.equal(ago('nonsense',now),'');
+  assert.equal(ago('2026-12-08T09:00:00Z',now),'');
+});
+test('the snapshot round-trips, refuses foreign or oversized payloads and survives blocked storage',()=>{
+  const storage = memory();
+  const research = {candidate:'mr.x',checkedAt:now.toISOString(),jobs:[listedRole],sources:[],profile:{name:'mr.x'}};
+  assert.equal(writeSnapshot(storage,research,{Employer:'employer.png'}),true);
+  assert.deepEqual(readSnapshot(storage),{research,logos:{Employer:'employer.png'}});
+  assert.equal(writeSnapshot(storage,research,{},10),false);
+  assert.equal(readSnapshot(storage),null);
+  assert.equal(readSnapshot(memory({'mr.x.snapshot':JSON.stringify({v:1,research:{...research,candidate:'someone'}})})),null);
+  assert.equal(readSnapshot(memory({'mr.x.snapshot':'{broken'})),null);
+  assert.equal(readSnapshot({getItem(){throw new Error('blocked');}}),null);
+  assert.equal(writeSnapshot({setItem(){throw new Error('full');}},research),false);
+});
+test('saving creates a record and saving again keeps its status, note and date',()=>{
+  const first = track({},listedRole,now);
+  assert.deepEqual(first.a,{savedAt:now.toISOString(),status:'Saved',note:'',lastSeenAt:listedRole.lastConfirmedOpenAt,snapshot:{title:listedRole.title,company:'Employer',location:'Bangalore, India',url:'https://jobs.ashbyhq.com/employer/1',fit:75,lane:'primary'}});
+  const edited = setNote(setStatus(first,'a','Applied'),'a','  called \n Tuesday ');
+  assert.equal(edited.a.status,'Applied'); assert.equal(edited.a.note,'called Tuesday');
+  assert.equal(setStatus(edited,'a','Hired'),edited);
+  assert.equal(setStatus(edited,'zz','Applied'),edited);
+  const again = track(edited,{...listedRole,title:'Renamed'},new Date('2026-12-08T10:00:00Z'));
+  assert.equal(again.a.status,'Applied'); assert.equal(again.a.savedAt,now.toISOString()); assert.equal(again.a.snapshot.title,'Renamed');
+  assert.deepEqual(untrack(again,'a'),{});
+});
+test('existing saved ids gain records and a role that leaves the feed stays on the shortlist',()=>{
+  const migrated = syncTracker({},{a:true,gone:true},[listedRole],now);
+  assert.deepEqual(Object.keys(migrated),['a']);
+  const later = new Date('2026-12-10T10:00:00Z');
+  const kept = syncTracker(setStatus(migrated,'a','Interviewing'),{a:true},[listedRole],later);
+  assert.equal(kept.a.status,'Interviewing');
+  assert.equal(kept.a.lastSeenAt,listedRole.lastConfirmedOpenAt);
+  assert.deepEqual(unlisted(kept,[listedRole],later).map(item => item.id),['a']);
+  assert.deepEqual(unlisted(kept,[],now).map(item => item.id),['a']);
+  assert.deepEqual(unlisted(kept,[listedRole],now),[]);
+  assert.deepEqual(syncTracker(kept,{},[listedRole],now),{});
+});
+test('tracker records from storage are validated, and a damaged one is dropped',()=>{
+  const stored = {good:{savedAt:now.toISOString(),status:'Offer',note:'x',lastSeenAt:'bad',snapshot:{title:'T',company:'C',location:'L',url:'javascript:alert(1)',fit:'61',lane:'elsewhere'}},bad:{status:'Saved'},worse:'text'};
+  const tracker = loadTracker(memory({'mr.x.tracker':JSON.stringify(stored)}));
+  assert.deepEqual(Object.keys(tracker),['good']);
+  assert.deepEqual(tracker.good,{savedAt:now.toISOString(),status:'Offer',note:'x',lastSeenAt:null,snapshot:{title:'T',company:'C',location:'L',url:'',fit:61,lane:'primary'}});
+  assert.deepEqual(loadTracker(memory({'mr.x.tracker':'[1]'})),{});
+  assert.deepEqual(loadTracker({getItem(){throw new Error('blocked');}}),{});
+});
+test('status counts cover all five states and the copied list is plain text',()=>{
+  let tracker = track(track({},listedRole,now),{...listedRole,id:'b',title:'Head of Growth',company:'Other',url:'https://jobs.lever.co/other/2'},now);
+  tracker = setStatus(tracker,'b','Applied');
+  assert.deepEqual(statusCounts(tracker),{Saved:1,Applied:1,Interviewing:0,Offer:0,Closed:0});
+  assert.equal(STATUSES.length,5);
+  assert.equal(copyList(tracker,['b','a','missing']),'Head of Growth · Other · Applied · https://jobs.lever.co/other/2\nGrowth Marketing Manager · Employer · Saved · https://jobs.ashbyhq.com/employer/1');
+});
+test('routes parse and print both ways, and anything else is left alone',()=>{
+  for (const view of ['jobs','international','saved','profile','sources']) assert.deepEqual(parseRoute(routeHash(view)),{view});
+  assert.equal(routeHash('jobs'),'#/'); assert.equal(routeHash('international'),'#/global');
+  assert.deepEqual(parseRoute(routeHash('saved','ab12')),{role:'ab12'});
+  assert.deepEqual(parseRoute(routeHash('international',null,true)),{view:'international',deck:true});
+  assert.deepEqual(parseRoute('#/review'),{view:'jobs',deck:true});
+  assert.equal(parseRoute('#main'),null); assert.equal(parseRoute(''),null); assert.equal(parseRoute('#/nowhere'),null); assert.equal(parseRoute('#/role/'),null); assert.equal(parseRoute('#/saved/extra'),null);
+  assert.equal(pageTitle('saved'),'mr.x · Saved');
+  assert.equal(pageTitle('jobs',listedRole),'mr.x · Growth Marketing Manager at Employer');
+});
