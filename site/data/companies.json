@@ -4076,6 +4076,722 @@
         }
       ],
       "news": []
+    },
+    "Datadog": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Datadog sells a cloud-based observability and security platform that monitors applications, infrastructure and cloud services. The company describes itself as an observability and security platform for the AI era.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Datadog Q3 2026 results release (GlobeNewswire via Finviz), 4 November 2026",
+              "url": "https://finviz.com/news/415232/datadog-announces-third-quarter-2026-financial-results"
+            },
+            {
+              "label": "Wikipedia, Datadog",
+              "url": "https://en.wikipedia.org/wiki/Datadog"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Third-quarter 2026 revenue was about US$1.20 billion, up 35% year on year, with GAAP net income of US$118.3 million. The company guided full-year 2026 revenue to US$4.515 billion to US$4.525 billion; quarterly figures are unaudited.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Datadog Q3 2026 results release (GlobeNewswire via Finviz), 4 November 2026",
+              "url": "https://finviz.com/news/415232/datadog-announces-third-quarter-2026-financial-results"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Publicly listed on Nasdaq as DDOG since its September 2019 IPO, which raised about US$648 million. The company reported about US$5.2 billion of cash, cash equivalents and marketable securities at 30 September 2026; no new offering in 2026 was found.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Wikipedia, Datadog",
+              "url": "https://en.wikipedia.org/wiki/Datadog"
+            },
+            {
+              "label": "Datadog Q3 2026 results release (GlobeNewswire via Finviz), 4 November 2026",
+              "url": "https://finviz.com/news/415232/datadog-announces-third-quarter-2026-financial-results"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "Datadog said it had about 4,860 customers with annual recurring revenue of US$100,000 or more at 30 September 2026, up about 20% from about 4,060 a year earlier. It guided fourth-quarter 2026 revenue to US$1.19 billion to US$1.20 billion.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Datadog Q3 2026 results release (GlobeNewswire via Finviz), 4 November 2026",
+              "url": "https://finviz.com/news/415232/datadog-announces-third-quarter-2026-financial-results"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 4.0 out of 5 from roughly 1,600 reviews (a search-result snapshot), with about 75% recommending it. Reviewers praise culture, growth opportunities and benefits; the main concerns are management quality and uneven experience between teams.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor Datadog reviews",
+              "url": "https://www.glassdoor.com/Reviews/Datadog-Reviews-E762009.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review, including a search for reports through December 2026. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-11-30",
+          "text": "Datadog announced new Bits AI capabilities for autonomous detection, investigation and remediation, and a new AI Control Plane product for monitoring and governing AI agents.",
+          "source": "Datadog (press release)",
+          "url": "https://www.datadoghq.com/newsroom/press-releases/datadog-makes-operations-fully-autonomous-with-new-bits-ai-capabilities-and-ai-control-plane/"
+        },
+        {
+          "date": "2026-11-04",
+          "text": "Datadog reported third-quarter 2026 revenue of about US$1.20 billion, up 35% year on year, and guided full-year revenue to about US$4.52 billion.",
+          "source": "Datadog (GlobeNewswire release via Finviz)",
+          "url": "https://finviz.com/news/415232/datadog-announces-third-quarter-2026-financial-results"
+        }
+      ],
+      "reviewedAt": "2026-12-22"
+    },
+    "MariaDB plc": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "MariaDB plc sells the MariaDB Enterprise Platform, a commercial database platform built on the open source MariaDB server, plus the MariaDB Cloud managed service. It says the platform runs transactions, analytics and AI workloads on premises or in any cloud.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "MariaDB press release on Enterprise Platform 2027, 4 November 2026",
+              "url": "https://mariadb.com/newsroom/press-releases/mariadb-launches-into-the-agentic-era-with-an-agent-ready-platform-and-a-bold-new-brand/"
+            },
+            {
+              "label": "Wikipedia, MariaDB Corporation",
+              "url": "https://en.wikipedia.org/wiki/MariaDB_Corporation"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "MariaDB plc has been privately held since 2024 and no current revenue figure was found in this review. Older figures from its time as a listed company are not used here because they predate the change of ownership.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "Not venture funded today: K1 Investment Management took full ownership in 2024 at US$0.55 a share, a deal reported at around US$37 million, and the shares were delisted from the New York Stock Exchange in August 2024. No external funding round since then was found.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "TechCrunch on K1 closing the MariaDB acquisition, 10 September 2024",
+              "url": "https://techcrunch.com/2024/09/10/mariadb-goes-private-with-new-ceo-as-k1-closes-acquisition"
+            },
+            {
+              "label": "Wikipedia, MariaDB Corporation",
+              "url": "https://en.wikipedia.org/wiki/MariaDB_Corporation"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "MariaDB completed its acquisition of GridGain Systems in March 2026 (terms not disclosed), after buying Codership and reacquiring SkySQL in 2025, and released Enterprise Platform 2027 in November 2026. It has not published revenue or customer growth figures.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "MariaDB press release on completing the GridGain acquisition, 24 March 2026",
+              "url": "https://mariadb.com/newsroom/press-releases/mariadb-completes-gridgain-acquisition-to-power-the-next-generation-of-agentic-ai/"
+            },
+            {
+              "label": "MariaDB press release on Enterprise Platform 2027, 4 November 2026",
+              "url": "https://mariadb.com/newsroom/press-releases/mariadb-launches-into-the-agentic-era-with-an-agent-ready-platform-and-a-bold-new-brand/"
+            },
+            {
+              "label": "Wikipedia, MariaDB Corporation",
+              "url": "https://en.wikipedia.org/wiki/MariaDB_Corporation"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 3.8 out of 5 from roughly 50 to 60 reviews (a search-result snapshot), with 65% recommending it. Reviewers praise colleagues, flexibility and remote work; the main concerns are leadership turnover and uncertainty about the company's finances.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor MariaDB reviews",
+              "url": "https://www.glassdoor.com/Reviews/MariaDB-Reviews-E1172907.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "The last layoffs found were in October 2023, when MariaDB plc restructured and cut staff before the K1 buyout; the number is not given in the source. No layoff report from 2025 or 2026 was found, which does not establish that none occurred.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "Wikipedia, MariaDB Corporation",
+              "url": "https://en.wikipedia.org/wiki/MariaDB_Corporation"
+            }
+          ]
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-11-11",
+          "text": "MariaDB said it was named a Leader in the first IDC MarketScape assessment of worldwide operational databases.",
+          "source": "MariaDB (press release)",
+          "url": "https://mariadb.com/newsroom/press-releases/mariadb-named-a-leader-in-inaugural-idc-marketscape-for-worldwide-operational-databases-2026/"
+        },
+        {
+          "date": "2026-11-04",
+          "text": "MariaDB released Enterprise Platform 2027, which bundles Enterprise Server 12.3 with AI agent tooling, and introduced a new brand identity.",
+          "source": "MariaDB (press release)",
+          "url": "https://mariadb.com/newsroom/press-releases/mariadb-launches-into-the-agentic-era-with-an-agent-ready-platform-and-a-bold-new-brand/"
+        }
+      ],
+      "reviewedAt": "2026-12-22"
+    },
+    "Payoneer": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Payoneer runs a cross-border payments platform that lets businesses, especially in emerging markets, get paid internationally and manage funds in multiple currencies. It describes itself as a global financial technology company for cross-border business.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Payoneer Q3 2026 results release (PR Newswire via Finviz), 5 November 2026",
+              "url": "https://finviz.com/news/416809/payoneer-reports-third-quarter-2026-financial-results"
+            },
+            {
+              "label": "Nuvei and Payoneer deal announcement (PR Newswire via Finviz), 15 June 2026",
+              "url": "https://finviz.com/news/361669/nuvei-to-acquire-payoneer-for-275-billion-creating-a-leading-global-platform-for-local-and-cross-border-commerce"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Third-quarter 2026 revenue was US$276.9 million, up 2% year on year, or US$222.2 million excluding interest income, up 5%. Net income was US$14.9 million; quarterly figures are unaudited.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Payoneer Q3 2026 results release (PR Newswire via Finviz), 5 November 2026",
+              "url": "https://finviz.com/news/416809/payoneer-reports-third-quarter-2026-financial-results"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Listed on Nasdaq as PAYO. Nuvei agreed in June 2026 to buy Payoneer for US$7.40 a share in cash, about US$2.75 billion; shareholders approved it in September 2026, but the deal had not closed as of the 5 November 2026 results release, which targets mid-2027, subject to regulatory approvals.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Nuvei and Payoneer deal announcement (PR Newswire via Finviz), 15 June 2026",
+              "url": "https://finviz.com/news/361669/nuvei-to-acquire-payoneer-for-275-billion-creating-a-leading-global-platform-for-local-and-cross-border-commerce"
+            },
+            {
+              "label": "Payoneer Q3 2026 results release (PR Newswire via Finviz), 5 November 2026",
+              "url": "https://finviz.com/news/416809/payoneer-reports-third-quarter-2026-financial-results"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "Payment volume in the third quarter of 2026 was US$25.3 billion, up 13% year on year, and B2B volume rose 59% to US$5.0 billion. Adjusted EBITDA fell 4% to US$68.3 million as interest income on customer balances declined.",
+          "status": "Employer announcement",
+          "sources": [
+            {
+              "label": "Payoneer Q3 2026 results release (PR Newswire via Finviz), 5 November 2026",
+              "url": "https://finviz.com/news/416809/payoneer-reports-third-quarter-2026-financial-results"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 3.6 out of 5 from roughly 1,000 reviews (a search-result snapshot), with 70% recommending it. The snapshot showed mixed comments on culture and workload rather than a clear main praise or concern; AmbitionBox had only four reviews.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor Payoneer reviews",
+              "url": "https://www.glassdoor.ca/Reviews/Payoneer-Reviews-E268252.htm"
+            },
+            {
+              "label": "AmbitionBox Payoneer overview",
+              "url": "https://ambitionbox.com/overview/payoneer-overview"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "Ctech reported in December 2025 that Payoneer cut about 30 employees in Israel, with further cuts expected abroad; the company confirmed structural changes to its product and technology teams but not the numbers. No layoff report from 2026 was found in this review.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Ctech (Calcalist), 8 December 2025",
+              "url": "https://www.calcalistech.com/ctechnews/article/s1fu4c4zzg"
+            }
+          ]
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-11-05",
+          "text": "Payoneer reported third-quarter 2026 revenue of US$276.9 million, up 2%, and said it was working toward a mid-2027 close of its sale to Nuvei.",
+          "source": "Payoneer (PR Newswire release via Finviz)",
+          "url": "https://finviz.com/news/416809/payoneer-reports-third-quarter-2026-financial-results"
+        }
+      ],
+      "reviewedAt": "2026-12-22"
+    },
+    "Paytm": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Paytm is the brand of One 97 Communications, a Noida-based listed fintech company. It offers digital payments, merchant payment tools such as QR codes and payment devices, and distribution of financial services such as loans.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Wikipedia, Paytm",
+              "url": "https://en.wikipedia.org/wiki/Paytm"
+            },
+            {
+              "label": "Entrackr on Paytm Q2 FY27 results, 26 October 2026",
+              "url": "https://entrackr.com/fintrackr/paytm-reports-rs-2648-cr-revenue-in-q2-fy27-profit-jumps-107x-12755092"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "One 97 Communications reported operating revenue of INR 2,648 crore for the quarter ended September 2026 (Q2 FY27), up 28.5% year on year, and net profit of INR 225 crore against INR 21 crore a year earlier. These are unaudited quarterly figures filed with the stock exchange.",
+          "status": "Reported, unaudited",
+          "sources": [
+            {
+              "label": "Entrackr on Paytm Q2 FY27 results, 26 October 2026",
+              "url": "https://entrackr.com/fintrackr/paytm-reports-rs-2648-cr-revenue-in-q2-fy27-profit-jumps-107x-12755092"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Publicly listed on the NSE and BSE since November 2021 through its parent One 97 Communications; the IPO raised about INR 18,300 crore. No new fundraising by the company was found for 2026; reported 2026 block deals, including one planned on 9 December, were existing shareholders selling shares.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Wikipedia, Paytm",
+              "url": "https://en.wikipedia.org/wiki/Paytm"
+            },
+            {
+              "label": "Business Today (citing Bloomberg) on a planned Paytm block deal, 9 December 2026",
+              "url": "https://www.businesstoday.in/markets/stocks/story/paytm-block-deal-today-up-to-1-17-crore-shares-on-offer-says-report-572045-2026-12-09"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "In the quarter ended September 2026, payment services revenue was INR 1,434 crore, up more than 25%, and financial services distribution revenue was INR 912 crore. First-half FY27 operating revenue was INR 5,096 crore with net profit of INR 491 crore; figures are unaudited.",
+          "status": "Reported, unaudited",
+          "sources": [
+            {
+              "label": "Entrackr on Paytm Q2 FY27 results, 26 October 2026",
+              "url": "https://entrackr.com/fintrackr/paytm-reports-rs-2648-cr-revenue-in-q2-fy27-profit-jumps-107x-12755092"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "AmbitionBox shows about 3.3 out of 5 from roughly 7,800 reviews (a search-result snapshot). The snapshot flags job security (2.7), promotions and company culture as the weakest areas; it did not show a clear main praise.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "AmbitionBox Paytm overview",
+              "url": "https://ambitionbox.com/overview/paytm-overview"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "People Matters, citing Bloomberg, reported in June 2026 that Paytm was cutting about 400 employees, around 1% of staff, in performance-linked cuts after its appraisal cycle. The article did not show Paytm confirming the number; the company said it planned about 4,000 hires through March 2027.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "People Matters, June 2026",
+              "url": "https://www.peoplematters.in/amp/news/strategic-hr/paytm-to-lay-off-1percent-of-workforce-while-hiring-4000-employees-50188"
+            }
+          ]
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-12-09",
+          "text": "Business Today, citing Bloomberg, reported that SAIF and Elevation Capital funds planned to sell up to about 1.8% of Paytm for up to INR 2,000 crore in a block deal; completion was not confirmed in the report.",
+          "source": "Business Today",
+          "url": "https://www.businesstoday.in/markets/stocks/story/paytm-block-deal-today-up-to-1-17-crore-shares-on-offer-says-report-572045-2026-12-09"
+        },
+        {
+          "date": "2026-10-27",
+          "text": "One 97 Communications said it would invest up to INR 500 crore in its subsidiary Paytm Cloud Technologies over the next twelve months.",
+          "source": "Free Press Journal",
+          "url": "https://www.freepressjournal.in/business/paytm-parent-one-97-communications-to-infuse-500-crore-into-cloud-subsidiary-outlines-mdr-impact"
+        },
+        {
+          "date": "2026-10-26",
+          "text": "Paytm's parent reported operating revenue of INR 2,648 crore for the September 2026 quarter, up 28.5%, and net profit of INR 225 crore.",
+          "source": "Entrackr",
+          "url": "https://entrackr.com/fintrackr/paytm-reports-rs-2648-cr-revenue-in-q2-fy27-profit-jumps-107x-12755092"
+        }
+      ],
+      "reviewedAt": "2026-12-22"
+    },
+    "Snowflake": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Snowflake sells a cloud-based data platform that combines data warehousing, data lakes, data engineering and data sharing in one service. Recent results coverage also highlights its AI products.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Wikipedia, Snowflake Inc.",
+              "url": "https://en.wikipedia.org/wiki/Snowflake_Inc."
+            },
+            {
+              "label": "IT Brief Australia on Snowflake Q3 FY2027 results, 3 December 2026",
+              "url": "https://itbrief.com.au/story/snowflake-raises-outlook-as-ai-products-drive-growth"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "For the quarter ended 31 October 2026 (Q3 of fiscal 2027), revenue was about US$1.74 billion, up 43% year on year, with product revenue of about US$1.68 billion, up 45%. The GAAP operating loss was reported as US$224.5 million; quarterly figures are unaudited.",
+          "status": "Reported, unaudited",
+          "sources": [
+            {
+              "label": "IT Brief Australia on Snowflake Q3 FY2027 results, 3 December 2026",
+              "url": "https://itbrief.com.au/story/snowflake-raises-outlook-as-ai-products-drive-growth"
+            },
+            {
+              "label": "StockAnalysis on Snowflake Q3 FY2027 results, 2 December 2026",
+              "url": "https://stockanalysis.com/news/snow-q3-fy2027-earnings-forecast-raise/"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Publicly listed on the NYSE as SNOW since its September 2020 IPO, which raised about US$3.4 billion. In September 2026 it priced an upsized private placement of US$3.75 billion of 0% convertible senior notes due 2029 and 2031.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Wikipedia, Snowflake Inc.",
+              "url": "https://en.wikipedia.org/wiki/Snowflake_Inc."
+            },
+            {
+              "label": "Cooley on Snowflake's convertible notes pricing, 29 September 2026",
+              "url": "https://www.cooley.com/news/coverage/2026/2026-09-30-snowflake-announces-upsized-3-75-billion-convertible-senior-notes"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "Net revenue retention was 129% in the October 2026 quarter and 906 customers had trailing twelve-month product revenue above US$1 million, up 32%. Snowflake raised its fiscal 2027 product revenue guidance to about US$6.23 billion, 39% growth.",
+          "status": "Reported, unaudited",
+          "sources": [
+            {
+              "label": "IT Brief Australia on Snowflake Q3 FY2027 results, 3 December 2026",
+              "url": "https://itbrief.com.au/story/snowflake-raises-outlook-as-ai-products-drive-growth"
+            },
+            {
+              "label": "StockAnalysis on Snowflake Q3 FY2027 results, 2 December 2026",
+              "url": "https://stockanalysis.com/news/snow-q3-fy2027-earnings-forecast-raise/"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 3.7 out of 5 from roughly 1,050 to 1,230 reviews (a search-result snapshot; the count varies by regional page), with 66% recommending it. Reviewers praise pay and benefits; the main concerns are middle management, pressure and work-life balance.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor Snowflake reviews",
+              "url": "https://www.glassdoor.com/Reviews/Snowflake-Reviews-E928471.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No layoff report could be confirmed from a primary source. Secondary summaries disagree with each other, so nothing is stated here.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-12-02",
+          "text": "Snowflake reported third-quarter fiscal 2027 product revenue of about US$1.68 billion, up 45%, and raised its full-year product revenue guidance to about US$6.23 billion.",
+          "source": "StockAnalysis",
+          "url": "https://stockanalysis.com/news/snow-q3-fy2027-earnings-forecast-raise/"
+        },
+        {
+          "date": "2026-09-29",
+          "text": "Snowflake priced an upsized private placement of US$3.75 billion of 0% convertible senior notes due 2029 and 2031.",
+          "source": "Cooley",
+          "url": "https://www.cooley.com/news/coverage/2026/2026-09-30-snowflake-announces-upsized-3-75-billion-convertible-senior-notes"
+        }
+      ],
+      "reviewedAt": "2026-12-22"
+    },
+    "Vectra": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Vectra AI sells an AI-based security platform for detecting, investigating and responding to attacks across networks, identities and cloud; it is best known for network detection and response. This profile is for Vectra AI of San Jose, not other companies named Vectra.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Vectra AI press release on its Ascent partner programme, 15 September 2026",
+              "url": "https://www.vectra.ai/about/news/vectra-ai-launches-ascent-to-help-partners-address-the-new-era-of-ai-driven-attacks"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Vectra AI is privately held and does not publish revenue. Sacra estimates it reached US$100 million of annual recurring revenue in March 2025; this is a third-party estimate, not a filed figure.",
+          "status": "Provider estimate",
+          "sources": [
+            {
+              "label": "Sacra, Vectra AI company page",
+              "url": "https://sacra.com/c/vectra-ai"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "The last round confirmed in this review was US$130 million in April 2021, led by Blackstone Growth at a US$1.2 billion post-money valuation; Sacra puts total funding at more than US$350 million. No newer round was confirmed.",
+          "status": "Historical report",
+          "sources": [
+            {
+              "label": "TechCrunch on Vectra AI's US$130 million round, 29 April 2021",
+              "url": "https://techcrunch.com/2021/04/29/vectra-ai-picks-up-130m-at-a-1-2b-valuation-for-its-network-approach-to-threat-detection-and-response"
+            },
+            {
+              "label": "Sacra, Vectra AI company page",
+              "url": "https://sacra.com/c/vectra-ai"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "In September 2026 the company said more than 2,000 organisations use its platform, and its newsroom lists a FedRAMP High authorisation that month. Sacra reports it acquired Netography in October 2025; no revenue or headcount growth figures were found.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "Vectra AI press release on its Ascent partner programme, 15 September 2026",
+              "url": "https://www.vectra.ai/about/news/vectra-ai-launches-ascent-to-help-partners-address-the-new-era-of-ai-driven-attacks"
+            },
+            {
+              "label": "Vectra AI newsroom",
+              "url": "https://www.vectra.ai/about/news"
+            },
+            {
+              "label": "Sacra, Vectra AI company page",
+              "url": "https://sacra.com/c/vectra-ai"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 3.9 out of 5 from roughly 150 reviews (a search-result snapshot), with 71% recommending it. Reviewers praise colleagues, the technology and hybrid work; recent concerns say the company has become more metrics-driven and cite unclear leadership direction.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor Vectra AI reviews",
+              "url": "https://glassdoor.com/Reviews/Vectra-AI-Reviews-E1000547.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review, including a search for reports through December 2026. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [],
+      "reviewedAt": "2026-12-22"
+    },
+    "WIN Home Inspection": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "WIN Home Inspection is a US home inspection franchise founded in 1993; it says it has 276 locations across 45 states and trains franchise owners in more than 35 residential inspection services. Its Built In profile lists job openings in Noida and New Delhi.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "WIN Home Inspection release on its Franchise 500 ranking, 15 January 2026",
+              "url": "https://wini.com/franchise/?p=39661"
+            },
+            {
+              "label": "Built In, WIN Home Inspection company profile",
+              "url": "https://builtin.com/company/win-home-inspection"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "The franchisor is privately held and no company revenue figure was found in this review. Per-franchise averages in its franchise marketing are not company revenue and are not used here.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "No funding round or verified ownership details were found in this review. One data provider lists an investor, but that could not be confirmed against a primary source.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Business growth",
+          "text": "In January 2026 the company said it had 276 locations in 45 states and was ranked first in its category in Entrepreneur's Franchise 500 for a fourth year; Entrepreneur lists it at 241 overall for 2026. These are franchise-system figures; Entrepreneur's directory shows unit growth of -1%, and no revenue growth figure was found.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "WIN Home Inspection release on its Franchise 500 ranking, 15 January 2026",
+              "url": "https://wini.com/franchise/?p=39661"
+            },
+            {
+              "label": "Entrepreneur franchise directory, WIN Home Inspection",
+              "url": "https://www.entrepreneur.com/franchises/directory/win-home-inspection/282960"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "AmbitionBox shows about 3.0 out of 5 from 13 reviews and Glassdoor about 4.1 out of 5 from 48 reviews (search-result snapshots; small samples). Reviewers praise flexible work from home and supportive managers; concerns are work-life balance (2.3 on AmbitionBox) and criticism of management.",
+          "status": "Sparse anonymous reviews",
+          "sources": [
+            {
+              "label": "AmbitionBox WIN Home Inspection overview",
+              "url": "https://ambitionbox.com/overview/win-home-inspection-overview"
+            },
+            {
+              "label": "Glassdoor WIN Home Inspection reviews",
+              "url": "https://www.glassdoor.co.uk/Reviews/WIN-Home-Inspection-Reviews-E320470.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No independently verified recent layoff report found in this review, including a search for reports through December 2026. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [],
+      "reviewedAt": "2026-12-22"
+    },
+    "Wiz": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Wiz makes a cloud and AI security platform. It has been part of Google Cloud since March 2026, keeps its own brand and continues to support AWS, Microsoft Azure, Google Cloud and Oracle Cloud.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Google announcement on completing the Wiz acquisition, 11 March 2026",
+              "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/wiz-acquisition/"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "Wiz does not publish its own revenue. TechCrunch, citing a source, reported that Wiz passed US$1 billion in annual recurring revenue in 2025; no newer figure for Wiz alone was found.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "TechCrunch on Google completing the Wiz acquisition, 11 March 2026",
+              "url": "https://techcrunch.com/2026/03/11/google-completes-32b-acquisition-of-wiz/"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Not independently funded today: Google completed its US$32 billion all-cash acquisition of Wiz on 11 March 2026, a year after the deal was announced. Wiz is now owned by Google and operates within Google Cloud.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Google announcement on completing the Wiz acquisition, 11 March 2026",
+              "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/wiz-acquisition/"
+            },
+            {
+              "label": "TechCrunch on Google completing the Wiz acquisition, 11 March 2026",
+              "url": "https://techcrunch.com/2026/03/11/google-completes-32b-acquisition-of-wiz/"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "At the close of the deal Google said Wiz was used by 50% of the Fortune 100. Wiz announced several products in late 2026, including Wiz for SaaS covering more than 60 platforms; no revenue or headcount growth figures were found.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "Google announcement on completing the Wiz acquisition, 11 March 2026",
+              "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/wiz-acquisition/"
+            },
+            {
+              "label": "Wiz blog on Wiz for SaaS, 2 December 2026",
+              "url": "https://www.wiz.io/blog/introducing-wiz-for-saas-security"
+            },
+            {
+              "label": "Wiz blog on its AWS re:Invent announcements, 30 November 2026",
+              "url": "https://www.wiz.io/blog/wiz-at-reinvent-2026"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor shows about 4.8 out of 5 from roughly 630 to 680 reviews (a search-result snapshot; the count varies by regional page). Reviewers praise transparent leadership; concerns include processes lagging behind fast hiring and, in one review, a cutthroat culture.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor Wiz reviews",
+              "url": "https://www.glassdoor.com.au/Reviews/Wiz-Reviews-E5304442.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "No report of layoffs at Wiz was found, before or after Google completed its acquisition in March 2026.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-12-16",
+          "text": "Wiz said it worked with Google DeepMind on Gemini Titanium, a cybersecurity model for autonomous penetration testing and defence, available to vetted partners.",
+          "source": "Wiz (blog)",
+          "url": "https://www.wiz.io/blog/gemini-titanium-offensive-security-wiz"
+        },
+        {
+          "date": "2026-12-02",
+          "text": "Wiz launched Wiz for SaaS, which adds more than 60 SaaS platforms and the AI agents built in them to its security graph.",
+          "source": "Wiz (blog)",
+          "url": "https://www.wiz.io/blog/introducing-wiz-for-saas-security"
+        },
+        {
+          "date": "2026-11-30",
+          "text": "At AWS re:Invent, Wiz made its Green Agent for automated remediation generally available and put its Workstation Sensor into public preview.",
+          "source": "Wiz (blog)",
+          "url": "https://www.wiz.io/blog/wiz-at-reinvent-2026"
+        }
+      ],
+      "reviewedAt": "2026-12-22"
     }
   },
   "careerChecks": [
