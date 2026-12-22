@@ -1,4 +1,4 @@
-import {isFresh, visibleJobs, loadSaved, availabilityNotice, postedTime, newSinceLastVisit, loadPassed, triageProgress, decide, sourceState, ago, readSnapshot, writeSnapshot} from './model.js';
+import {isFresh, visibleJobs, loadSaved, availabilityNotice, postedTime, newSinceLastVisit, loadPassed, triageProgress, decide, sourceState, ago, readSnapshot, writeSnapshot, STATUSES, loadTracker, track, untrack, syncTracker, unlisted, statusCounts, setStatus, setNote, copyList, parseRoute, routeHash, pageTitle} from './model.js';
 import {loadListing, safeDescription, clearReaderCache, ListingUnavailableError} from './reader.js';
 import {SECTORS, FIELD, radiusFor, layout, wedges} from './map.js';
 import {createField} from './field3d.js';
@@ -22,11 +22,15 @@ let storage;
 try {storage = window.localStorage;} catch {storage = null;}
 let saved = storage ? loadSaved(storage) : {};
 let passed = loadPassed(storage);
+// One record per saved role, so a role that leaves the feed stays on the shortlist with its status and note.
+let tracker = storage ? loadTracker(storage) : {};
 let showPassed = false;
 let logos = {};
 let lastDecision = null;
 let newRoles = new Set();
 let fileId = null;
+// The ids of the list the open file came from, in its order, for Previous and Next.
+let fileList = [];
 let deckLane = 'primary';
 const caughtUp = new Set();
 const renderedViews = new Set();
@@ -62,7 +66,8 @@ function persist(next) {
     if (!storage) throw new Error('Storage unavailable');
     storage.setItem('mr.x.saved', JSON.stringify(next.saved));
     storage.setItem('mr.x.passed', JSON.stringify(next.passed));
-    saved = next.saved; passed = next.passed; updateCounts();
+    storage.setItem('mr.x.tracker', JSON.stringify(next.tracker));
+    saved = next.saved; passed = next.passed; tracker = next.tracker; updateCounts();
     return true;
   } catch {
     toast('This browser could not keep that decision. Check storage permissions.');
@@ -72,10 +77,41 @@ function persist(next) {
 
 // One place for every decision, so undo always restores the exact previous state.
 function commit(id, decision) {
-  const before = {saved:{...saved},passed:{...passed}};
-  if (!persist(decide(saved, passed, id, decision))) return false;
+  const before = {saved:{...saved}, passed:{...passed}, record:tracker[id], order:Object.keys(tracker)};
+  const job = known(id);
+  const next = decide(saved, passed, id, decision);
+  next.tracker = decision === 'save' && job ? track(tracker, job) : untrack(tracker, id);
+  if (!persist(next)) return false;
   lastDecision = {id, before};
   return true;
+}
+
+// Status and note changes are kept as they are made; they are not decisions, so Undo leaves them alone.
+function keepTracker(next) {
+  try {
+    if (!storage) throw new Error('Storage unavailable');
+    storage.setItem('mr.x.tracker', JSON.stringify(next));
+    tracker = next;
+    return true;
+  } catch {
+    toast('This browser could not keep that. Check storage permissions.');
+    return false;
+  }
+}
+
+// After every load: saved ids from before records existed gain one, and listed roles refresh what is remembered of them.
+function adoptTracker() {
+  const next = syncTracker(tracker, saved, research.jobs);
+  if (JSON.stringify(next) === JSON.stringify(tracker)) return;
+  tracker = next;
+  try {storage?.setItem('mr.x.tracker', JSON.stringify(next));} catch {}
+}
+
+function trackControls(id) {
+  const record = tracker[id];
+  if (!record) return '';
+  const name = escape(`${record.snapshot.title} at ${record.snapshot.company}`);
+  return `<span class="track"><label class="track-status"><span class="sr-only">Status of ${name}</span><select data-status="${escape(id)}">${STATUSES.map(status => `<option${status === record.status ? ' selected' : ''}>${status}</option>`).join('')}</select></label><label class="track-note"><span class="sr-only">Note on ${name}</span><input type="text" data-note-for="${escape(id)}" maxlength="160" placeholder="Add a note" autocomplete="off" value="${escape(record.note)}"></label></span>`;
 }
 
 function monogram(company) {
@@ -100,7 +136,7 @@ function updateCounts() {
   const fresh = research.jobs.filter(job => isFresh(job));
   $('#nav-count').textContent = fresh.filter(job => (job.lane || 'primary') === 'primary').length;
   $('#international-count').textContent = fresh.filter(job => job.lane === 'international').length;
-  $('#saved-count').textContent = fresh.filter(job => saved[job.id]).length || '';
+  $('#saved-count').textContent = Object.keys(tracker).length || '';
 }
 
 // Six segments, one per match component, each as wide as its weight and filled by its points.
@@ -146,6 +182,9 @@ const ICON = {
   pay:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>',
   yes:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
   check:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 3 20h18zM12 10v5M12 17.5v.5"/></svg>',
+  out:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg>',
+  prev:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>',
+  next:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>',
 };
 const TOOL_NAMES = {hubspot:'HubSpot', ga4:'GA4', 'google analytics 4':'GA4', 'google tag manager':'GTM', sql:'SQL', capi:'CAPI', 'conversions api':'Conversions API', 'genai saas':'GenAI SaaS', 'consumer saas':'Consumer SaaS'};
 const SHORT_MATCH = {'Paid acquisition':'paid', 'Organic acquisition':'organic', 'Demand and lifecycle':'demand', 'Commercial strategy':'strategy', 'Measurement':'measurement', 'Leadership':'leadership'};
@@ -188,7 +227,22 @@ function row(job) {
   const gaps = job.fit.gaps;
   // Two short signals at most: what lines up and the first thing to check. The role file has the rest.
   const signals = `${shown ? `<span class="fit-yes">${ICON.yes}Matches ${escape(shown)}${matches.length > 3 ? ` +${matches.length - 3}` : ''}</span>` : ''}${gaps[0] ? `<span class="fit-check" title="${escape(gaps.join(' · '))}">${ICON.check}${escape(shortCheck(gaps[0]))}${gaps.length > 1 ? ` +${gaps.length - 1}` : ''}</span>` : ''}`;
-  return `<article class="row${isPassed ? ' is-passed' : ''}" id="role-${escape(job.id)}" data-job-id="${escape(job.id)}">${logo(job.company)}<div class="row-main"><p class="availability-note" role="status"${notice ? '' : ' hidden'}>${escape(notice)}</p><h3><button class="role-open" data-open="${escape(job.id)}" aria-haspopup="dialog" aria-label="Open ${escape(job.title)} at ${escape(job.company)}">${escape(job.title)}</button>${tag}</h3><p class="row-company">${escape(job.company)}</p><ul class="row-facts">${facts}</ul>${signals ? `<p class="row-signals">${signals}</p>` : ''}</div><div class="row-fit"><span class="score" aria-label="${escape(job.fit.total)} percent evidence match">${escape(job.fit.total)}<small>%</small></span><span class="score-label">match</span></div>${decisionButtons(job, view !== 'saved')}</article>`;
+  return `<article class="row${isPassed ? ' is-passed' : ''}" id="role-${escape(job.id)}" data-job-id="${escape(job.id)}">${logo(job.company)}<div class="row-main"><p class="availability-note" role="status"${notice ? '' : ' hidden'}>${escape(notice)}</p><h3><button class="role-open" data-open="${escape(job.id)}" aria-haspopup="dialog" aria-label="Open ${escape(job.title)} at ${escape(job.company)}">${escape(job.title)}</button>${tag}</h3><p class="row-company">${escape(job.company)}</p><ul class="row-facts">${facts}</ul>${signals ? `<p class="row-signals">${signals}</p>` : ''}${view === 'saved' ? trackControls(job.id) : ''}</div><div class="row-fit"><span class="score" aria-label="${escape(job.fit.total)} percent evidence match">${escape(job.fit.total)}<small>%</small></span><span class="score-label">match</span></div>${decisionButtons(job, view !== 'saved')}</article>`;
+}
+
+// A saved role the fresh data no longer lists: what was remembered of it, its status, and the way out to the employer.
+function unlistedRow(item) {
+  const {id, snapshot} = item;
+  const name = `${escape(snapshot.title)} at ${escape(snapshot.company)}`;
+  const seen = item.lastSeenAt ? new Date(item.lastSeenAt).toLocaleDateString('en-IN', {timeZone:'Asia/Kolkata', day:'numeric', month:'short', year:'numeric'}) : '';
+  const link = snapshot.url ? `<a class="pass" href="${escape(snapshot.url)}" target="_blank" rel="noopener noreferrer" aria-label="Employer page for ${name}">Employer page ${ICON.out}</a>` : '';
+  return `<article class="row unlisted" id="role-${escape(id)}">${logo(snapshot.company)}<div class="row-main"><h3>${escape(snapshot.title)}</h3><p class="row-company">${escape(snapshot.company)}</p><ul class="row-facts"><li>${ICON.age}${seen ? `Last seen ${escape(seen)}` : 'Last seen date not kept'}</li>${snapshot.location ? `<li>${ICON.place}<span class="sr-only">Location: </span>${escape(shortPlace(snapshot.location))}</li>` : ''}</ul>${trackControls(id)}</div><span class="decision">${link}<button class="save" data-save="${escape(id)}" aria-label="Remove ${name}">Remove</button></span></article>`;
+}
+
+function savedIntro() {
+  const counts = statusCounts(tracker);
+  const chips = STATUSES.filter(status => counts[status]).map(status => `<li><b>${counts[status]}</b>${status}</li>`).join('');
+  return chips ? `<ul class="status-chips">${chips}</ul>` : '';
 }
 
 /* The field */
@@ -230,7 +284,7 @@ function renderHero(progress, lane, undecided) {
   const intro = {
     jobs:`<div class="stats">${stat(progress.total, 'roles')}${stat(feeds, 'employers')}${fresh ? stat(fresh, 'new') : ''}</div>`,
     international:`<div class="stats">${stat(progress.total, 'remote, open to India')}${stat(feeds, 'employers')}${fresh ? stat(fresh, 'new') : ''}</div>`,
-    saved:'', profile:'', sources:'',
+    saved:savedIntro(), profile:'', sources:'',
   };
   $('#intro').innerHTML = intro[view];
   $('#freshness').textContent = `Checked ${date(research.checkedAt)} IST`;
@@ -260,10 +314,14 @@ function renderJobs() {
   if (lane) renderMap(visibleJobs(research.jobs, {...filters, showPassed:true}, saved), lane);
   const fresh = jobs.filter(job => newRoles.has(job.id)).length;
   const allDone = !jobs.length && progress.done && !filtered && view !== 'saved';
-  const summary = `<div class="summary" role="status"><strong>${allDone ? `All ${plural(progress.total, 'role')} reviewed` : plural(jobs.length, view === 'saved' ? 'saved role' : 'role')}</strong></div>`;
+  // Saved also lists what the fresh data no longer carries; the search box reaches those by title and company.
+  const query = filters.query.trim().toLowerCase();
+  const gone = view === 'saved' ? unlisted(tracker, research.jobs).filter(item => `${item.snapshot.company} ${item.snapshot.title}`.toLowerCase().includes(query)) : [];
+  const summary = `<div class="summary"><strong role="status">${allDone ? `All ${plural(progress.total, 'role')} reviewed` : view === 'saved' ? `${jobs.length + gone.length} saved` : plural(jobs.length, 'role')}</strong>${view === 'saved' && jobs.length + gone.length ? '<button class="quiet-button" data-copy-list>Copy list</button>' : ''}</div>`;
   const hidden = progress.skipped && !showPassed && view !== 'saved';
-  const empty = `<div class="empty"><h2>${view === 'saved' ? 'Your shortlist starts here' : 'Nothing matches these filters'}</h2><p>${view === 'saved' ? 'Save a role from Discover and it waits here with its evidence and employer listing.' : hidden ? `${plural(progress.skipped, 'passed role')} ${progress.skipped === 1 ? 'is' : 'are'} hidden and may match. Try a broader title, remove a filter or show passed roles.` : 'Try a broader title or remove the match filter. Only roles confirmed within the last 48 hours appear here.'}</p><div class="caught-up-actions">${hidden ? '<button class="quiet-button" data-show-passed aria-pressed="false">Show passed roles</button>' : ''}<button class="quiet-button" data-reset>${view === 'saved' ? 'Browse current roles' : 'Clear filters'}</button></div></div>`;
-  $('#content').innerHTML = summary + (allDone ? donePanel(progress, lane, arriving) : jobs.length ? `<div class="roles">${jobs.map(row).join('')}</div>` : empty);
+  const shortlistEmpty = view === 'saved' && !Object.keys(tracker).length;
+  const empty = `<div class="empty"><h2>${shortlistEmpty ? 'Your shortlist starts here' : 'Nothing matches these filters'}</h2><p>${shortlistEmpty ? 'Save a role from Discover and it waits here with its evidence and employer listing.' : hidden ? `${plural(progress.skipped, 'passed role')} ${progress.skipped === 1 ? 'is' : 'are'} hidden and may match. Try a broader title, remove a filter or show passed roles.` : 'Try a broader title or remove the match filter. Only roles confirmed within the last 48 hours appear here.'}</p><div class="caught-up-actions">${hidden ? '<button class="quiet-button" data-show-passed aria-pressed="false">Show passed roles</button>' : ''}<button class="quiet-button" data-reset>${shortlistEmpty ? 'Browse current roles' : 'Clear filters'}</button></div></div>`;
+  $('#content').innerHTML = summary + (allDone ? donePanel(progress, lane, arriving) : jobs.length || gone.length ? `${jobs.length ? `<div class="roles">${jobs.map(row).join('')}</div>` : ''}${gone.length ? `<h2 class="group-title">No longer listed</h2><div class="roles">${gone.map(unlistedRow).join('')}</div>` : ''}` : empty);
   if (allDone && arriving) burst($('#content .done-mark'));
   arrive();
 }
@@ -333,11 +391,29 @@ function companyContext(job) {
 function compensationContent(job) {
   const terms = job.compensation;
   const tile = (label, value, stated) => `<div class="tile${stated ? ' stated' : ''}"><dt>${label}</dt><dd>${value}</dd></div>`;
-  return `<dl class="tiles">${tile('Pay', terms?.pay?.length ? escape(terms.pay.join(' · ')) : 'Not published', terms?.pay?.length)}${tile('Equity', terms?.equity?.length ? terms.equity.map(item => escape(item.label)).join(' · ') : 'Not stated', terms?.equity?.length)}</dl>`;
+  if (!terms?.pay?.length && !terms?.equity?.length) return '<p class="quiet-line">Pay and equity not published</p>';
+  return `<h3>Pay and equity</h3><dl class="tiles">${tile('Pay', terms?.pay?.length ? escape(terms.pay.join(' · ')) : 'Not published', terms?.pay?.length)}${tile('Equity', terms?.equity?.length ? terms.equity.map(item => escape(item.label)).join(' · ') : 'Not stated', terms?.equity?.length)}</dl>`;
 }
 
 function fileActions(job) {
-  return decisionButtons(job, true);
+  return `${decisionButtons(job, true)}<a class="apply" href="${escape(job.url)}" target="_blank" rel="noopener noreferrer">Employer page ${ICON.out}</a>`;
+}
+
+// Previous and Next walk the list the file was opened from.
+function fileSteps(id) {
+  const ids = fileList.filter(item => known(item));
+  const index = ids.indexOf(id);
+  const step = (delta, label, icon, key) => `<button class="quiet-button step" data-file-step="${delta}" aria-label="${label}"${ids[index + delta] ? '' : ' disabled'}>${ICON[icon]}<kbd>${key}</kbd></button>`;
+  if (ids.length < 2) return '<span></span>';
+  return `<div class="file-steps">${step(-1, 'Previous', 'prev', 'K')}${step(1, 'Next', 'next', 'J')}<span class="file-position">${index + 1} of ${ids.length}</span></div>`;
+}
+
+function stepFile(delta, viaButton = false) {
+  const ids = fileList.filter(item => known(item));
+  const next = ids[ids.indexOf(fileId) + delta];
+  if (!next) return;
+  openFile(next);
+  if (viaButton) (file.querySelector(`[data-file-step="${delta}"]:not(:disabled)`) || file.querySelector('[data-file-step]:not(:disabled)'))?.focus({preventScroll:true});
 }
 
 // The role file is four short panels behind tabs; only one is on screen at a time.
@@ -366,35 +442,47 @@ function fileContent(job) {
   const checks = job.fit.gaps.map(gap => `<li>${ICON.check}<span>${escape(gap)}</span></li>`).join('');
   const tabs = FILE_TABS.map(([key, label], index) => `<button role="tab" id="file-tab-${key}" data-file-tab="${key}" aria-controls="file-panel-${key}" aria-selected="${key === fileTab}" tabindex="${key === fileTab ? 0 : -1}">${label}<kbd>${index + 1}</kbd></button>`).join('');
   const panel = (key, content) => `<section role="tabpanel" id="file-panel-${key}" data-file-panel="${key}" aria-labelledby="file-tab-${key}"${key === fileTab ? '' : ' hidden'}>${content}</section>`;
-  return `<header class="file-top"><a class="quiet-button" href="${escape(job.url)}" target="_blank" rel="noopener noreferrer">Employer page <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a><button class="quiet-button" data-close-file>Close <kbd>Esc</kbd></button></header><div class="file-body" tabindex="-1"><div class="file-head">${logo(job.company)}<p class="file-company">${escape(job.company)}${job.lane === 'international' ? '<span class="tag">Global remote</span>' : ''}</p><h2 id="file-title">${escape(job.title)}</h2><ul class="row-facts">${facts}</ul><p class="availability-note" data-note="${escape(job.id)}" role="status"${notice ? '' : ' hidden'}>${escape(notice)}</p></div><div class="file-tabs" role="tablist" aria-label="Role file sections">${tabs}</div>${
-    panel('overview', `<div class="file-fit"><span class="score">${escape(job.fit.total)}<small>% match</small></span>${strip(job)}</div>${matches ? `<h3>Matches</h3><ul class="chips">${matches}</ul>` : ''}${checks ? `<h3>Check first</h3><ul class="checks">${checks}</ul>` : ''}<h3>Pay and equity</h3>${compensationContent(job)}`)}${
+  return `<header class="file-top">${fileSteps(job.id)}<button class="quiet-button" data-close-file>Close <kbd>Esc</kbd></button></header><div class="file-body" tabindex="-1"><div class="file-head">${logo(job.company)}<p class="file-company">${escape(job.company)}${job.lane === 'international' ? '<span class="tag">Global remote</span>' : ''}</p><h2 id="file-title">${escape(job.title)}</h2><ul class="row-facts">${facts}</ul><p class="availability-note" data-note="${escape(job.id)}" role="status"${notice ? '' : ' hidden'}>${escape(notice)}</p><div class="file-track">${trackControls(job.id)}</div></div><div class="file-tabs" role="tablist" aria-label="Role file sections">${tabs}</div>${
+    panel('overview', `<div class="file-fit"><span class="score">${escape(job.fit.total)}<small>% match</small></span>${strip(job)}</div>${matches ? `<h3>Matches</h3><ul class="chips">${matches}</ul>` : ''}${checks ? `<h3>Check first</h3><ul class="checks">${checks}</ul>` : ''}${compensationContent(job)}`)}${
     panel('match', `<dl class="breakdown">${breakdown}</dl>`)}${
     panel('listing', `<div id="reader-${escape(job.id)}" class="listing-reader">${readerContent(job)}</div>`)}${
     panel('company', companyContext(job))}<p class="evidence-date file-stamp">Confirmed open ${escape(date(job.lastConfirmedOpenAt))} IST</p></div><footer class="file-actions">${fileActions(job)}</footer>`;
 }
 
 let fileOpener = null;
-function openFile(id) {
-  const job = jobById(id);
+function openFile(id, record = true) {
+  const job = known(id);
   if (!job) return;
-  fileOpener = deck.open ? null : document.activeElement;
-  const source = deck.open ? deck.querySelector('.card .logo') : document.querySelector(`#role-${CSS.escape(id)} .logo`);
   const opening = !file.open;
+  if (opening) {
+    fileOpener = deck.open ? null : document.activeElement;
+    const ids = deck.open ? deckQueue().map(item => item.id) : [...document.querySelectorAll('#content .row[data-job-id]')].map(item => item.dataset.jobId);
+    fileList = ids.includes(id) ? ids : [id];
+    fileTab = 'overview';
+  }
+  const source = !opening ? null : deck.open ? deck.querySelector('.card .logo') : document.querySelector(`#role-${CSS.escape(id)} .logo`);
   fileId = id; fileJob = job;
-  if (opening) fileTab = 'overview';
   file.innerHTML = fileContent(job);
   if (!file.open) file.showModal();
-  if (opening) {carry(source, file.querySelector('.file-head .logo')); fillBars(file); countUp(file.querySelector('.file-fit .score'));}
+  if (opening) {carry(source, file.querySelector('.file-head .logo')); countUp(file.querySelector('.file-fit .score'));}
+  fillBars(file);
   file.querySelector('.file-body').scrollTop = 0;
   file.querySelector('.file-body').focus({preventScroll:true});
   ensureReader(job);
+  // Opening adds one history entry; walking to the next role rewrites it, so Back always closes the file in one step.
+  if (record) settled(() => {
+    if (history.state?.role) history.replaceState({...history.state, role:id}, '', routeHash(view, id));
+    else history.pushState({view, role:id, deck:deck.open, pushed:true}, '', routeHash(view, id));
+  });
+  syncTitle();
 }
 
 // Runs once per close, whether the browser's close event or the button got there first.
 function afterFileClose() {
   if (fileId === null) return;
   const id = fileId;
-  fileId = null;
+  fileId = null; fileJob = null;
+  leave('role');
   if (deck.open) {renderDeck(); return;}
   if (LIST_VIEWS.includes(view)) renderJobs();
   const target = id && document.querySelector(`#role-${CSS.escape(id)} .role-open`);
@@ -402,6 +490,8 @@ function afterFileClose() {
 }
 file.addEventListener('close', afterFileClose);
 function closeFile() {if (file.open) file.close(); afterFileClose();}
+// Escape arrives as a cancel request. Closing here keeps the list, the address and focus in step even where the browser does not follow up with a close event.
+file.addEventListener('cancel', event => {event.preventDefault(); closeFile();});
 
 /* The review deck */
 function deckQueue() {
@@ -427,11 +517,12 @@ function renderDeck(arriving = false) {
   else {fillBars($('#deck-card')); countUp(deck.querySelector('.card .score'));}
 }
 
-function openDeck() {
+function openDeck(record = true) {
   if (!research || !laneOf(view)) return;
   deckLane = laneOf(view);
   renderDeck();
   if (!deck.open) deck.showModal();
+  if (record && !deckActive) settled(() => history.pushState({view, deck:true, pushed:true}, '', routeHash(view)));
   deckActive = true;
   deck.querySelector('[data-deck="save"]')?.focus({preventScroll:true});
 }
@@ -451,12 +542,14 @@ let deckActive = false;
 function afterDeckClose() {
   if (!deckActive) return;
   deckActive = false;
+  leave('deck');
   if (LIST_VIEWS.includes(view)) renderJobs();
   ($('[data-review]') || $('#heading')).focus({preventScroll:true});
 }
 deck.addEventListener('close', afterDeckClose);
 dragCard($('#deck-card'), decision => deckDecide(decision));
 function closeDeck() {if (deck.open) deck.close(); afterDeckClose();}
+deck.addEventListener('cancel', event => {event.preventDefault(); closeDeck();});
 
 /* Profile and sources */
 function weightSummary() {
@@ -495,7 +588,76 @@ function renderSources() {
   $('#content').innerHTML = `<section class="document"><div class="stats paper-stats">${stat(read, read === research.sources.length ? 'feeds read hourly' : `of ${research.sources.length} feeds read`)}${waiting ? stat(waiting, 'queued') : ''}${stat(failed, 'failed')}${stat(research.sources.reduce((sum, source) => sum + source.examined, 0).toLocaleString('en-IN'), 'postings read')}${researched ? stat(researched, 'listed employers researched') : ''}</div></section><div class="table-wrap"><table class="sources-table"><thead><tr><th scope="col">Employer</th><th scope="col">Last read</th><th scope="col">Postings</th><th scope="col">Listed</th></tr></thead><tbody>${sources.map(source => `<tr${shown(source) ? '' : ` class="quiet-source"${sourcesExpanded ? '' : ' hidden'}`}><th scope="row"><span>${logo(source.company, true)}${escape(source.company)}</span></th>${check(source)}<td>${escape(source.examined)}</td><td>${escape(source.relevant)}</td></tr>`).join('')}</tbody></table></div>${quiet && !sourcesExpanded ? `<p class="more-sources"><button type="button" class="quiet" id="all-sources" aria-expanded="false">Show ${quiet} more with nothing listed</button></p>` : ''}${careerChecks ? `<section class="document"><h2>Checked by hand</h2><ul class="career-checks">${careerChecks}</ul></section>` : ''}`;
 }
 
-function switchView(next) {
+/* Links and Back: every view and role file has an address, and the browser's Back closes what was opened last. */
+let routing = false;   // true while the address is being followed rather than written
+let backing = false;   // true between history.back() and the popstate that answers it
+const queued = [];
+const settled = run => {if (backing) queued.push(run); else try {run();} catch {}};
+function syncTitle() {document.title = pageTitle(view, file.open ? fileJob : null);}
+
+// A dialog the visitor closed gives its history entry back. One that was landed on directly has nothing beneath it, so the address is rewritten instead.
+function leave(kind) {
+  if (!routing) {
+    const state = history.state;
+    if (kind === 'role' ? state?.role : state?.deck && !state.role) {
+      if (state.pushed) {backing = true; history.back();}
+      else try {history.replaceState({view}, '', routeHash(view));} catch {}
+    }
+  }
+  syncTitle();
+}
+
+function follow(run) {
+  const was = routing;
+  routing = true;
+  try {run();} finally {routing = was;}
+}
+
+// Back, Forward or an edited address: bring the page to what the address says.
+function applyRoute() {
+  const state = history.state, parsed = parseRoute(location.hash);
+  if (!research || (!state?.view && !parsed)) return;
+  const want = state?.view ? state : parsed.role ? {view, role:parsed.role} : parsed;
+  follow(() => {
+    if (file.open && want.role !== fileId) closeFile();
+    if (deck.open && !want.deck) closeDeck();
+    if (want.view !== view) switchView(want.view, false);
+    if (want.deck && !deck.open) openDeck(false);
+    if (want.role && !file.open) {
+      const job = jobById(want.role);
+      if (job && isFresh(job)) openFile(want.role, false);
+      else {toast('No longer listed'); try {history.replaceState({view}, '', routeHash(view));} catch {}}
+    }
+  });
+  syncTitle();
+}
+window.addEventListener('popstate', () => {
+  if (backing) {backing = false; syncTitle(); queued.splice(0).forEach(run => {try {run();} catch {}}); return;}
+  applyRoute();
+});
+
+// A link straight to a role opens its file over the list it belongs to, once there is data to find it in.
+let landingRole = null;
+function resolveLanding(final) {
+  if (!landingRole || !research) return;
+  const job = jobById(landingRole);
+  if (job && isFresh(job)) {
+    const id = landingRole, home = job.lane === 'international' ? 'international' : 'jobs';
+    landingRole = null;
+    if (view !== home) {view = home; render();}
+    follow(() => openFile(id, false));
+    try {history.replaceState({view, role:id}, '', routeHash(view, id));} catch {}
+  } else if (final) {
+    landingRole = null;
+    try {history.replaceState({view}, '', routeHash(view));} catch {}
+    toast('No longer listed');
+  }
+  syncTitle();
+}
+
+function switchView(next, record = true) {
+  follow(() => {closeFile(); closeDeck();});
+  const leaving = view;
   if (LIST_VIEWS.includes(view)) viewFilters.set(view,{query:$('#search').value,location:$('#location').value,minimum:$('#minimum').value,sort:$('#sort').value});
   view = next;
   const filters = viewFilters.get(view) || {query:'',location:'all',minimum:'0',sort:'match'};
@@ -506,6 +668,13 @@ function switchView(next) {
     window.scrollTo({top:0,behavior:'instant'});
     $('#heading').tabIndex = -1; $('#heading').focus({preventScroll:true});
   });
+  // A view change adds an entry, unless it replaces a dialog's entry or goes nowhere.
+  if (record) settled(() => {
+    const state = history.state;
+    if (state?.role || state?.deck) history.replaceState({view}, '', routeHash(view));
+    else if (leaving !== view) history.pushState({view}, '', routeHash(view));
+  });
+  syncTitle();
 }
 
 function render() {
@@ -584,17 +753,20 @@ async function load(event) {
     const changed = newer || JSON.stringify(nextLogos) !== JSON.stringify(logos);
     if (!first && newer) {readerGeneration++; readerStates.clear(); clearReaderCache();}
     research = incoming; logos = nextLogos;
+    adoptTracker();
     newRoles = new Set([...newRoles, ...newSinceLastVisit(storage, incoming.jobs.filter(job => isFresh(job)).map(job => job.id))]);
     if (storage) writeSnapshot(storage, research, logos);
     $('#status').innerHTML = '';
     // The copy kept on this device is already on screen; redraw only when the employer check is a newer one.
     if (first) render(); else if (changed) renderQuietly();
     if (event) toast(newer ? `Updated. Checked ${date(research.checkedAt)} IST.` : 'Nothing new since the last check.');
+    resolveLanding(true);
   } catch {
     $('#status').innerHTML = research
       ? `<p class="notice error">The latest research could not be loaded, so this is the copy checked ${escape(date(research.checkedAt))} IST. Choose Refresh to retry.</p>`
       : '<p class="notice error">The published research could not be loaded. Check your connection and choose Refresh to retry.</p>';
     if (!research) {$('#content').innerHTML = ''; $('#intro').textContent = 'Research unavailable.'; $('#freshness').textContent = '';}
+    resolveLanding(true);
   } finally {
     clearTimeout(timeout);
     $('#reload').disabled = false;
@@ -606,10 +778,15 @@ async function load(event) {
 
 // A repeat visit draws the copy kept on this device at once, then checks for a newer one.
 function start() {
+  const landing = parseRoute(location.hash);
+  if (landing?.view) view = landing.view;
+  landingRole = landing?.role || null;
+  try {if (landing) history.replaceState({view}, '', landingRole ? location.hash : routeHash(view)); else history.replaceState({view}, '');} catch {}
+  syncTitle();
   const kept = storage && readSnapshot(storage);
   if (kept && kept.research.jobs.some(job => isFresh(job))) {
     research = kept.research; logos = kept.logos;
-    render(); releaseLoader(); enableControls();
+    adoptTracker(); render(); releaseLoader(); enableControls(); resolveLanding(false);
   }
   load();
 }
@@ -626,7 +803,7 @@ function renderInPlace(id, focusNext = false, control = '.role-open') {
   const target = candidates.map(item => document.getElementById(item)).find(Boolean);
   if (target) {
     if (index >= 0) window.scrollBy({top: target.getBoundingClientRect().top - top, behavior:'instant'});
-    (target.querySelector(focusNext ? '.role-open' : control) || target.querySelector('.role-open')).focus({preventScroll:true});
+    (target.querySelector(focusNext ? '.role-open' : control) || target.querySelector('.role-open, [data-save]'))?.focus({preventScroll:true});
     target.scrollIntoView({block:'nearest', behavior:'instant'});
   } else {
     const panel = document.querySelector('#content .caught-up h2, #content .empty h2');
@@ -636,7 +813,20 @@ function renderInPlace(id, focusNext = false, control = '.role-open') {
 
 function refreshFile() {
   const job = known(fileId);
-  if (job && file.open) file.querySelector('.file-actions').innerHTML = fileActions(job);
+  if (!job || !file.open) return;
+  file.querySelector('.file-actions').innerHTML = fileActions(job);
+  file.querySelector('.file-track').innerHTML = trackControls(job.id);
+}
+
+async function copySaved() {
+  const ids = [...document.querySelectorAll('#content .row')].map(item => item.id.replace(/^role-/, '')).filter(id => tracker[id]);
+  const text = copyList(tracker, ids);
+  try {
+    await navigator.clipboard.writeText(text);
+    toast(`Copied ${ids.length} to the clipboard.`);
+  } catch {
+    toast('This browser did not allow copying.');
+  }
 }
 
 function pass(id) {
@@ -670,13 +860,16 @@ function undo() {
   if (!lastDecision) return;
   const {id, before} = lastDecision;
   lastDecision = null;
-  if (!persist(before)) return;
+  // Only this role's record goes back, in its old place; statuses and notes changed on others since then stay.
+  const records = {...untrack(tracker, id), ...(before.record ? {[id]:before.record} : {})};
+  const restored = Object.fromEntries([...before.order, ...Object.keys(records)].filter(key => records[key]).map(key => [key, records[key]]));
+  if (!persist({saved:before.saved, passed:before.passed, tracker:restored})) return;
   if (file.open) refreshFile();
   else if (deck.open) {renderDeck(); deck.querySelector('[data-deck="save"]')?.focus({preventScroll:true});}
   else if (LIST_VIEWS.includes(view)) {
     renderJobs();
     const current = document.getElementById(`role-${id}`);
-    if (current) {current.scrollIntoView({block:'center', behavior:'instant'}); current.querySelector('.role-open').focus({preventScroll:true});}
+    if (current) {current.scrollIntoView({block:'center', behavior:'instant'}); current.querySelector('.role-open, [data-save]')?.focus({preventScroll:true});}
   }
   toast('Decision undone.');
 }
@@ -698,6 +891,7 @@ document.addEventListener('keydown', event => {
     const tabIndex = FILE_TABS.findIndex(([name]) => name === fileTab);
     if (/^[1-4]$/.test(key)) {event.preventDefault(); showFileTab(FILE_TABS[Number(key) - 1][0]);}
     if (event.target.closest?.('[role="tab"]') && (event.key === 'ArrowRight' || event.key === 'ArrowLeft')) {event.preventDefault(); showFileTab(FILE_TABS[(tabIndex + (event.key === 'ArrowRight' ? 1 : FILE_TABS.length - 1)) % FILE_TABS.length][0], true);}
+    if (key === 'j' || key === 'k') {event.preventDefault(); stepFile(key === 'j' ? 1 : -1);}
     if (key === 's') {event.preventDefault(); toggleSave(fileId);}
     if (key === 'x') {event.preventDefault(); if (passed[fileId] && !saved[fileId]) restore(fileId); else pass(fileId);}
     return;
@@ -748,8 +942,10 @@ document.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
   const data = button.dataset;
-  if (data.view) {closeDeck(); switchView(data.view);}
-  if ('reset' in data) {if (view === 'saved') view = 'jobs'; $('#search').value = ''; $('#minimum').value = '0'; $('#location').value = 'all'; $('#sort').value = 'match'; showPassed = false; render();}
+  if (data.view) switchView(data.view);
+  if ('reset' in data) {$('#search').value = ''; $('#minimum').value = '0'; $('#location').value = 'all'; $('#sort').value = 'match'; showPassed = false; if (view === 'saved' && !Object.keys(tracker).length) switchView('jobs'); else render();}
+  if ('copyList' in data) copySaved();
+  if (data.fileStep) stepFile(Number(data.fileStep), true);
   if ('undo' in data) undo();
   if (button.id === 'all-sources') {sourcesExpanded = true; document.querySelectorAll('.quiet-source').forEach(row => {row.hidden = false;}); button.parentElement.remove();}
   if ('review' in data) openDeck();
@@ -774,6 +970,18 @@ document.addEventListener('click', event => {
   }
 });
 
+// Status and note are kept as they change. Nothing is redrawn under the field being typed in.
+document.addEventListener('change', event => {
+  const id = event.target.dataset?.status;
+  if (!id || !keepTracker(setStatus(tracker, id, event.target.value))) return;
+  for (const other of document.querySelectorAll(`select[data-status="${CSS.escape(id)}"]`)) other.value = tracker[id].status;
+  if (view === 'saved') $('#intro').innerHTML = savedIntro();
+});
+document.addEventListener('input', event => {
+  const id = event.target.dataset?.noteFor;
+  if (id) keepTracker(setNote(tracker, id, event.target.value));
+});
+
 /* Field interactions: a pointer convenience; the list below carries the same roles for keyboards and screen readers. */
 const tip = $('#map-tip');
 const field3d = createField($('#map'), {
@@ -787,8 +995,8 @@ const field3d = createField($('#map'), {
   },
 });
 // Pointing at a role in the list lights its mark on the field.
-$('#content').addEventListener('pointerover', event => {const row = event.target.closest('.row'); if (row && !row.contains(event.relatedTarget)) field3d.light(row.dataset.jobId);});
-$('#content').addEventListener('pointerout', event => {const row = event.target.closest('.row'); if (row && !row.contains(event.relatedTarget)) field3d.light(null);});
+$('#content').addEventListener('pointerover', event => {const row = event.target.closest('.row[data-job-id]'); if (row && !row.contains(event.relatedTarget)) field3d.light(row.dataset.jobId);});
+$('#content').addEventListener('pointerout', event => {const row = event.target.closest('.row[data-job-id]'); if (row && !row.contains(event.relatedTarget)) field3d.light(null);});
 window.addEventListener('resize', () => placeMarker($('nav')));
 
 $('.brand').addEventListener('click', event => {event.preventDefault(); if (research) switchView('jobs');});

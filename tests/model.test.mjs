@@ -181,8 +181,7 @@ test('routes parse and print both ways, and anything else is left alone',()=>{
   for (const view of ['jobs','international','saved','profile','sources']) assert.deepEqual(parseRoute(routeHash(view)),{view});
   assert.equal(routeHash('jobs'),'#/'); assert.equal(routeHash('international'),'#/global');
   assert.deepEqual(parseRoute(routeHash('saved','ab12')),{role:'ab12'});
-  assert.deepEqual(parseRoute(routeHash('international',null,true)),{view:'international',deck:true});
-  assert.deepEqual(parseRoute('#/review'),{view:'jobs',deck:true});
+  assert.equal(parseRoute('#/role/%E0%A4%A'),null);
   assert.equal(parseRoute('#main'),null); assert.equal(parseRoute(''),null); assert.equal(parseRoute('#/nowhere'),null); assert.equal(parseRoute('#/role/'),null); assert.equal(parseRoute('#/saved/extra'),null);
   assert.equal(pageTitle('saved'),'mr.x · Saved');
   assert.equal(pageTitle('jobs',listedRole),'mr.x · Growth Marketing Manager at Employer');

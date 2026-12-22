@@ -259,14 +259,12 @@ export function parseRoute(hash) {
   if (head === 'role') {
     try {return id && !rest.length ? {role:decodeURIComponent(id)} : null;} catch {return null;}
   }
-  if (head === 'review') return {view:id === 'global' ? 'international' : 'jobs', deck:true};
   const view = Object.keys(ROUTES).find(name => ROUTES[name] === head);
   return view && id === undefined ? {view} : null;
 }
 
-export function routeHash(view, role = null, deck = false) {
+export function routeHash(view, role = null) {
   if (role) return `#/role/${encodeURIComponent(role)}`;
-  if (deck) return `#/review${view === 'international' ? '/global' : ''}`;
   return `#/${ROUTES[view] ?? ''}`;
 }
 
