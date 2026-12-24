@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-07T14:19:23+00:00",
+  "reviewedAt": "2026-12-24",
   "newsWindowDays": 90,
   "methodology": "Manual public-source review. Each employer shows its own review date; recent news covers the 90 days before that date and older context is dated separately. Financial estimates, employer claims and anonymous employee reviews are labelled. Review ratings are public snapshots, may be cached, are self-selected and may not represent the India or marketing team. Missing reports do not establish safety or absence of layoffs. Company research does not affect evidence-match percentages. Hourly vacancy scans do not refresh this research.",
   "companies": {
@@ -65,12 +65,19 @@
       ],
       "news": [
         {
-          "date": "2026-08-04",
-          "text": "Expanded its offering to healthcare foundations. Older than the 90-day news window.",
+          "date": "2026-12-21",
+          "text": "Almabase introduced AI-powered peer-to-peer fundraising for giving days, included in its Almabase Giving product, with early access open.",
           "source": "Almabase",
-          "url": "https://www.almabase.com/blog-categories/announcement"
+          "url": "https://www.almabase.com/blog/ai-peer-to-peer-fundraising"
+        },
+        {
+          "date": "2026-11-05",
+          "text": "Almabase introduced Text-to-Give, which lets donors text a keyword and receive a giving link with the fund and amount filled in.",
+          "source": "Almabase",
+          "url": "https://www.almabase.com/blog/almabase-text-to-give"
         }
-      ]
+      ],
+      "reviewedAt": "2026-12-24"
     },
     "Portcast": {
       "facts": [
@@ -134,11 +141,18 @@
       "news": [
         {
           "date": "2026-10-21",
-          "text": "Company blog features a Loadstar discussion with Metro about freight-forwarder margins and AI. This is product-market activity, not proof of revenue growth.",
+          "text": "Portcast's enterprise solutions director Emma Crumpton joined Metro's Ian Powell on The Loadstar podcast to discuss where freight forwarders lose margin and how AI can help protect it.",
           "source": "Portcast blog",
-          "url": "https://www.portcast.io/de/blog"
+          "url": "https://www.portcast.io/blog/loadstar-podcast-freight-forwarder-margin"
+        },
+        {
+          "date": "2026-10-09",
+          "text": "Portcast launched Order Intelligence, a feature for ocean shipments that shows purchase orders alongside shipment tracking and delay risk.",
+          "source": "Portcast blog",
+          "url": "https://www.portcast.io/blog/purchase-order-tracking"
         }
-      ]
+      ],
+      "reviewedAt": "2026-12-24"
     },
     "Xsolla": {
       "facts": [
@@ -206,7 +220,8 @@
           "source": "Xsolla newsroom",
           "url": "https://launcher-installer-cdn.xsolla.com/newsroom"
         }
-      ]
+      ],
+      "reviewedAt": "2026-12-22"
     },
     "JumpCloud": {
       "facts": [
@@ -272,7 +287,8 @@
           ]
         }
       ],
-      "news": []
+      "news": [],
+      "reviewedAt": "2026-12-22"
     },
     "Sarvam": {
       "facts": [
@@ -500,7 +516,15 @@
           "sources": []
         }
       ],
-      "news": []
+      "news": [
+        {
+          "date": "2026-11-24",
+          "text": "Plotline announced its Fall Release 2026, six product updates that include an AI Director which picks each customer's next step from their behaviour and history, messaging across push, SMS, email and WhatsApp, and product analytics.",
+          "source": "Plotline blog",
+          "url": "https://www.plotline.so/blog/fall-release-2026/"
+        }
+      ],
+      "reviewedAt": "2026-12-24"
     },
     "Spector.ai": {
       "facts": [
@@ -560,7 +584,8 @@
           "sources": []
         }
       ],
-      "news": []
+      "news": [],
+      "reviewedAt": "2026-12-24"
     },
     "Sprinto": {
       "facts": [
@@ -682,7 +707,8 @@
           "sources": []
         }
       ],
-      "news": []
+      "news": [],
+      "reviewedAt": "2026-12-24"
     },
     "Glomopay": {
       "facts": [
@@ -738,14 +764,8 @@
           "sources": []
         }
       ],
-      "news": [
-        {
-          "date": "2026-07",
-          "text": "July 2026 newsroom coverage describes Visa acquiring membership. Day is not specified; older than the 90-day window.",
-          "source": "Glomo newsroom",
-          "url": "https://glomo.one/newsroom"
-        }
-      ]
+      "news": [],
+      "reviewedAt": "2026-12-24"
     },
     "Future Media": {
       "facts": [
@@ -791,7 +811,8 @@
           "sources": []
         }
       ],
-      "news": []
+      "news": [],
+      "reviewedAt": "2026-12-24"
     },
     "Rwazi": {
       "facts": [
@@ -860,7 +881,6 @@
       "reviewedAt": "2026-12-22"
     },
     "2070Health": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -918,10 +938,10 @@
           "sources": []
         }
       ],
-      "news": []
+      "news": [],
+      "reviewedAt": "2026-12-24"
     },
     "A2MAC1": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -989,7 +1009,8 @@
           "sources": []
         }
       ],
-      "news": []
+      "news": [],
+      "reviewedAt": "2026-12-24"
     },
     "Apna": {
       "facts": [
@@ -1328,7 +1349,7 @@
       "reviewedAt": "2026-12-22"
     },
     "Brillio": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "reviewedAt": "2026-12-22",
       "facts": [
         {
           "label": "Product scope",
@@ -1412,14 +1433,7 @@
           "sources": []
         }
       ],
-      "news": [
-        {
-          "date": "2026-09-14",
-          "text": "Brillio announced it had joined Salesforce's invitation-only Forward Deployed Engineering Partner Network to work on Agentforce deployments.",
-          "source": "UNI (PR Newswire release)",
-          "url": "https://www.uniindia.com/prnewswire/brillio-joins-salesforces-forward-deployed-engineering-partner-network-302877639/179678"
-        }
-      ]
+      "news": []
     },
     "Bureau": {
       "facts": [
@@ -1504,7 +1518,6 @@
       "reviewedAt": "2026-12-22"
     },
     "CertifyOS": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -1573,15 +1586,22 @@
       ],
       "news": [
         {
-          "date": "2026-09-24",
-          "text": "CertifyOS launched a national programme letting providers complete credentialing with several health plans through one submission, with UnitedHealthcare, Cigna and Centene as first participants.",
-          "source": "MedCity News",
-          "url": "https://medcitynews.com/2026/09/uhc-cigna-and-centene-sign-on-to-new-national-shared-credentialing-program/"
+          "date": "2026-11-01",
+          "text": "UnitedHealthcare told its providers in Alabama, Montana, North Dakota, South Dakota and Wyoming that it is moving credentialing activities from Onboard Pro to CertifyOS, with applications through the CertifyOS portal from 16 November 2026.",
+          "source": "UnitedHealthcare",
+          "url": "https://www.uhcprovider.com/en/resource-library/news/2026/certifyos-transition.html"
+        },
+        {
+          "date": "2026-09-28",
+          "text": "LeadingAge reported that CertifyOS's shared credentialing service was due to start on 1 November 2026, letting providers in certain managed care plans submit credentialing information through one portal, with UnitedHealthcare, Cigna and Centene as founding partners.",
+          "source": "LeadingAge",
+          "url": "https://leadingage.org/new-national-shared-credentialing-process-for-health-plans-to-begin-november-1/"
         }
-      ]
+      ],
+      "reviewedAt": "2026-12-24"
     },
     "Chapters": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "reviewedAt": "2026-12-22",
       "facts": [
         {
           "label": "Product scope",
@@ -2128,7 +2148,6 @@
       "reviewedAt": "2026-12-22"
     },
     "Gushwork": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -2200,10 +2219,10 @@
           "sources": []
         }
       ],
-      "news": []
+      "news": [],
+      "reviewedAt": "2026-12-24"
     },
     "Hevo Data": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -2279,7 +2298,15 @@
           "sources": []
         }
       ],
-      "news": []
+      "news": [
+        {
+          "date": "2026-11-26",
+          "text": "Hevo Data introduced fixed annual pricing per pipeline with unlimited data volume on its Enterprise plan, while its Starter and Professional plans stay usage-based.",
+          "source": "Hevo Data",
+          "url": "https://hevodata.com/learn/hevo-introducing-fixed-pricing/"
+        }
+      ],
+      "reviewedAt": "2026-12-24"
     },
     "InMobi": {
       "facts": [
@@ -2387,7 +2414,7 @@
       "reviewedAt": "2026-12-22"
     },
     "Interview Kickstart": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "reviewedAt": "2026-12-22",
       "facts": [
         {
           "label": "Product scope",
@@ -2462,7 +2489,6 @@
       "news": []
     },
     "JoVE": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -2529,7 +2555,8 @@
           "sources": []
         }
       ],
-      "news": []
+      "news": [],
+      "reviewedAt": "2026-12-24"
     },
     "Lokal": {
       "facts": [
@@ -2623,7 +2650,6 @@
       "reviewedAt": "2026-12-22"
     },
     "Meesho": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -2702,27 +2728,27 @@
       ],
       "news": [
         {
-          "date": "2026-10-28",
-          "text": "Meesho reported Q2 FY27 revenue of Rs 4,131.58 crore, up about 34% year on year, and a net loss of Rs 132.44 crore, down about 68%.",
-          "source": "YourStory",
-          "url": "https://yourstory.com/2026/10/meesho-reduces-losses-by-68-while-revenues-rises-34-in-q2-of-fy27"
-        },
-        {
-          "date": "2026-11-13",
-          "text": "A SoftBank affiliate sold about 1.65% of Meesho (roughly 7.64 crore shares) for about Rs 1,885 crore through a block deal.",
-          "source": "Trade Brains",
-          "url": "https://tradebrains.in/indian-markets/softbank-offloads-stake-in-meesho-worth-1885-crore-via-block-deal-as-global-institutional-buyers-step-in-12805507"
-        },
-        {
-          "date": "2026-11-30",
-          "text": "Peak XV nominee Mohit Bhatnagar and lead independent director Rohit Bhagat resigned from Meesho's board, effective 30 November 2026.",
+          "date": "2026-12-10",
+          "text": "Early investors Elevation Capital and Peak XV Partners each sold 3.5 crore Meesho shares at Rs 266.51 a share through block deals worth about Rs 1,865.6 crore.",
           "source": "Inc42",
-          "url": "https://inc42.com/buzz/peak-xvs-mohit-bhatnagar-rohit-bhagat-resign-from-meeshos-board/"
+          "url": "https://inc42.com/buzz/meesho-bulk-deals-elevation-capital-peak-xv-partners-sell-shares-worth-%E2%82%B91866-cr/"
+        },
+        {
+          "date": "2026-12-10",
+          "text": "Meesho named Sidharth Ananthakrishnan, previously its senior director of human resources, as chief human resources officer with effect from 10 December 2026.",
+          "source": "Storyboard18",
+          "url": "https://www.storyboard18.com/brand-makers/meesho-appoints-sidharth-ananthakrishnan-as-new-chro-ws-l-116520.htm"
+        },
+        {
+          "date": "2026-12-02",
+          "text": "SoftBank affiliate SVF II Meerkat sold 7.35 crore Meesho shares, a 1.58% stake, for Rs 1,881.60 crore through a block deal, cutting SoftBank's holding to 5.26% from 6.84%.",
+          "source": "The Hans India",
+          "url": "https://www.thehansindia.com/business/market-compass/softbank-cashes-out-rs-1882-cr-of-meesho-sells-158-stake-1147880"
         }
-      ]
+      ],
+      "reviewedAt": "2026-12-24"
     },
     "Meraki Labs": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -2779,10 +2805,17 @@
           "sources": []
         }
       ],
-      "news": []
+      "news": [
+        {
+          "date": "2026-12-15",
+          "text": "Meraki Labs joined an $8.3 million funding round, led by Elevation Capital, for ASTRM Intelligence Labs, a Bengaluru defence-technology startup.",
+          "source": "Entrackr",
+          "url": "https://entrackr.com/snippets/astrm-intelligence-labs-raises-83-mn-led-by-elevation-capital-12910817"
+        }
+      ],
+      "reviewedAt": "2026-12-24"
     },
     "Mitsogo": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -2859,10 +2892,10 @@
       ],
       "news": [
         {
-          "date": "2026-09-11",
-          "text": "At its HexCon26 conference Hexnode announced Synapse, an invite-only beta layer linking endpoint, identity and threat signals, along with a mobile admin app and patching and Windows Server management updates.",
-          "source": "Hexnode Blog",
-          "url": "https://www.hexnode.com/blogs/hexcon26-product-feature-announcements/"
+          "date": "2026-11-12",
+          "text": "Hexnode expanded its Linux support with patch management in its endpoint management product and cloud identity-based device login through Hexnode Access.",
+          "source": "Hexnode press release",
+          "url": "https://www.prnewswire.com/news-releases/hexnode-expands-enterprise-controls-for-linux-with-patch-management-and-cloud-identity-login-302937488.html"
         },
         {
           "date": "2026-10-01",
@@ -2870,7 +2903,8 @@
           "source": "IT Brief UK",
           "url": "https://itbrief.co.uk/story/hexnode-adds-macos-support-new-xdr-response-tools"
         }
-      ]
+      ],
+      "reviewedAt": "2026-12-24"
     },
     "Omniscient Digital": {
       "facts": [
@@ -3123,12 +3157,6 @@
           "text": "Reuters, citing a source, reported that PhonePe has restarted its IPO process and is seeking a valuation of USD 12 billion to 15 billion.",
           "source": "The Star (Reuters)",
           "url": "https://www.thestar.com.my/tech/tech-news/2026/11/25/walmart-backed-phonepe-restarts-ipo-process-eyes-up-to-15-billion-valuation-in-market-debut-source-says"
-        },
-        {
-          "date": "2026-09-24",
-          "text": "PhonePe announced plans to hire more than 20,000 on-roll frontline sales staff and deploy over 50 lakh payment devices over the next year, about half in rural India.",
-          "source": "PhonePe press release",
-          "url": "https://www.phonepe.com/press/phonepe-announces-big-rural-merchant-expansion-plans-to-hire-20-000-additional-on-roll-sales-employees-in-rural-india-and-deploy-50-lakh-payment-devices"
         }
       ],
       "reviewedAt": "2026-12-22"
@@ -3323,7 +3351,6 @@
       "reviewedAt": "2026-12-22"
     },
     "Rocketlane": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
       "facts": [
         {
           "label": "Product scope",
@@ -3386,7 +3413,15 @@
           "sources": []
         }
       ],
-      "news": []
+      "news": [
+        {
+          "date": "2026-12-23",
+          "text": "Rocketlane announced Propel27, the sixth edition of its professional services conference, for 12-13 May 2027 in San Francisco, and said more than 900 companies now use its platform.",
+          "source": "Rocketlane press release",
+          "url": "https://www.prnewswire.com/news-releases/rocketlane-unveils-propel27-to-take-professional-services-delivery-from-craft-to-factory-302974358.html"
+        }
+      ],
+      "reviewedAt": "2026-12-24"
     },
     "Swiggy": {
       "facts": [
@@ -3573,7 +3608,7 @@
       "reviewedAt": "2026-12-22"
     },
     "Virallens": {
-      "reviewedAt": "2026-12-10T17:45:07+00:00",
+      "reviewedAt": "2026-12-22",
       "facts": [
         {
           "label": "Product scope",
@@ -3714,7 +3749,7 @@
       "reviewedAt": "2026-12-22"
     },
     "WPP Media": {
-      "reviewedAt": "2026-12-11T03:34:58+00:00",
+      "reviewedAt": "2026-12-22",
       "facts": [
         {
           "label": "Product scope",

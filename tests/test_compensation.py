@@ -106,6 +106,27 @@ class CompanyResearchTests(unittest.TestCase):
         with self.assertRaises(ValueError):validate_companies(data)
 
 
+class ResearchGapTests(unittest.TestCase):
+    def test_gaps_name_missing_stale_and_aged_out_research(self):
+        import datetime as dt
+        from scripts.research_gaps import gaps
+        today = dt.date(2026, 12, 23)
+        job = lambda company, state='confirmed': dict(company=company, availability=state)
+        research = dict(jobs=[job('Fresh'), job('Old'), job('Undated'), job('New'), job('Gone', 'unconfirmed')])
+        companies = dict(newsWindowDays=90, reviewedAt='2026-11-01', companies={
+            'Fresh': dict(reviewedAt='2026-12-22', news=[dict(date='2026-12-01')]),
+            'Old': dict(reviewedAt='2026-12-01', news=[dict(date='2026-08-04')]),
+            'Undated': dict(news=[dict(date='2026-07')]),
+            'Gone': dict(reviewedAt='2026-12-22', news=[]),
+        })
+        found = gaps(research, companies, today)
+        self.assertEqual((found['listed'], found['researched']), (4, 3))
+        self.assertEqual(found['missing'], ['New'])
+        self.assertEqual(found['stale'], ['Old', 'Undated'])
+        self.assertEqual(found['oldNews'], ['Old', 'Undated'])
+        self.assertEqual(found['unlisted'], ['Gone'])
+
+
 class LogoBuildTests(unittest.TestCase):
     def setUp(self):
         import shutil, tempfile
