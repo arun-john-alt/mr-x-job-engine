@@ -6303,6 +6303,149 @@
         }
       ],
       "reviewedAt": "2026-12-23"
+    },
+    "Valtech": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Valtech is a global digital agency and consultancy, founded in 1993, that calls itself \"the experience innovation company\" and sells experience design, commerce, enterprise transformation, marketing and data services. It says it works at the intersection of data, AI, creativity and technology for brands such as Mars, P&G, Dolby and Volkswagen; its office list includes Bengaluru.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Valtech website, About",
+              "url": "https://www.valtech.com/about/"
+            },
+            {
+              "label": "Valtech website, Offices",
+              "url": "https://www.valtech.com/about/offices/"
+            },
+            {
+              "label": "Valtech Marketing Manager (Bengaluru) advert on Greenhouse, read 24 December 2026",
+              "url": "https://job-boards.eu.greenhouse.io/valtech/jobs/5086816101"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "No current group revenue figure was found: Valtech is privately held, and its last statement found, from April 2024, said buying Kin + Carta would bring it close to US$1 billion in revenue. For Germany only, the trade Internetagentur-Ranking 2026 lists Valtech's 2025 fee revenue at about €89 million, down 8.9% on the year.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Valtech press release, 29 April 2024",
+              "url": "https://www.valtech.com/newsroom/valtech-completes-acquisition-of-kin-carta/"
+            },
+            {
+              "label": "iBusiness Internetagentur-Ranking 2026 (Germany), Valtech entry",
+              "url": "https://www.ibusiness.de/internetagentur-ranking/ranking_2026/alle.html"
+            },
+            {
+              "label": "BVDW trend analysis of the 2026 ranking (figures reported for 2025)",
+              "url": "https://www.bvdw.org/wp-content/uploads/2026/05/Internetagentur-Ranking-2026-Trendanalyse.pdf"
+            }
+          ]
+        },
+        {
+          "label": "Funding",
+          "text": "Valtech is privately held: private-equity firm BC Partners invested in 2021 at a US$1.4 billion valuation, taking sole control according to the European Commission, and a January 2024 takeover document listed GIC, Verlinvest and Kharis as co-shareholders of its BC Partners-controlled holding company. BC Partners still listed the investment as unrealised in July 2026; no later ownership change or funding round was found.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Valtech press release, 13 July 2021",
+              "url": "https://www.valtech.com/newsroom/valtech-receives-new-investment/"
+            },
+            {
+              "label": "European Commission merger decision M.10386, 17 September 2021",
+              "url": "https://ec.europa.eu/competition/mergers/cases1/202139/M_10386_7932768_62_3.pdf"
+            },
+            {
+              "label": "Kin and Carta scheme document, 15 January 2024 (FCA National Storage Mechanism)",
+              "url": "https://data.fca.org.uk/artefacts/NSM/Portal/NI-000088618/NI-000088618.pdf"
+            },
+            {
+              "label": "BC Partners portfolio page for Valtech (Internet Archive copy, 12 July 2026)",
+              "url": "https://web.archive.org/web/20260712212951/https://www.bcpartners.com/portfolio/valtech/"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "The rounded workforce figure in Valtech's press-release boilerplate has fallen from 8,000 in February 2025, after it bought Kin + Carta, to 7,000 in late 2025 and 6,000 since February 2026; the releases give no reason. Its job board listed 138 openings on 24 December 2026, including 31 in India (28 in Bengaluru and 3 remote).",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "Valtech press release, 19 February 2025",
+              "url": "https://www.valtech.com/newsroom/leica-camera-ag-chooses-valtech/"
+            },
+            {
+              "label": "Valtech press release, 2 December 2025",
+              "url": "https://www.valtech.com/newsroom/valtech-recognized-as-a-visionary-2025-gartner-magic-quadrant/"
+            },
+            {
+              "label": "Valtech press release, 5 February 2026",
+              "url": "https://www.valtech.com/newsroom/valtech-recognized-2026-google-public-sector-data-analytics-partner/"
+            },
+            {
+              "label": "Valtech press release, 9 December 2026",
+              "url": "https://www.valtech.com/newsroom/valtech-launches-ignite-os/"
+            },
+            {
+              "label": "Valtech job board on Greenhouse, read 24 December 2026",
+              "url": "https://job-boards.eu.greenhouse.io/valtech"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Glassdoor's Bengaluru page shows about 3.7 to 3.9 out of 5 from roughly 250 reviews (a search-result snapshot, India-specific), and AmbitionBox (India) shows 3.7 from about 54 reviews in an early-2025 snapshot. Glassdoor's global figure is lower, about 3.3 to 3.4 from 1,000 to 1,500 reviews with about 55% recommending; reviewers praise flexibility, and concerns include pay, management and layoffs.",
+          "status": "Anonymous reviews",
+          "sources": [
+            {
+              "label": "Glassdoor Valtech reviews in Bengaluru",
+              "url": "https://www.glassdoor.co.in/Reviews/Valtech-Bengaluru-Reviews-EI_IE12266.0,7_IL.8,17_IC2940587.htm"
+            },
+            {
+              "label": "AmbitionBox Valtech overview",
+              "url": "https://ambitionbox.com/overview/valtech-overview"
+            },
+            {
+              "label": "Glassdoor Valtech reviews",
+              "url": "https://www.glassdoor.co.in/Reviews/Valtech-Reviews-E12266.htm"
+            }
+          ]
+        },
+        {
+          "label": "Layoffs",
+          "text": "According to Investing.com's summary of an April 2025 company statement, 154 full-time-equivalent roles at Valtech's Kin + Carta unit, about 10% of that unit's workforce, were made redundant after it lost work from its largest client. No named report of India layoffs was found.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Investing.com, 28 April 2025",
+              "url": "https://www.investing.com/news/company-news/valtech-kc-limited-confirms-compliance-with-takeover-rules-93CH-4006990"
+            }
+          ]
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-12-10",
+          "text": "Valtech and the Student Awards Agency Scotland, which funds about 160,000 higher-education students, said work is set to begin on replacing the agency's core digital systems, with Valtech appointed to deliver them.",
+          "source": "Valtech (press release)",
+          "url": "https://www.valtech.com/newsroom/student-awards-agency-scotland-appoints-valtech-to-modernise-core-digital-systems/"
+        },
+        {
+          "date": "2026-12-09",
+          "text": "Valtech launched Ignite OS, which it describes as an AI-native way of working built on smaller senior teams, short delivery loops and a shared live record; it said this is not a product clients buy and does not replace people.",
+          "source": "Valtech (press release)",
+          "url": "https://www.valtech.com/newsroom/valtech-launches-ignite-os/"
+        },
+        {
+          "date": "2026-11-10",
+          "text": "Valtech published an interview with Roger Lay, its Managing Director for Germany, Austria and Switzerland, who said he wants to run the region as one business with fewer handovers and AI built into how it sells and delivers.",
+          "source": "Valtech (newsroom interview)",
+          "url": "https://www.valtech.com/newsroom/roger-lay-managing-director-dach/"
+        }
+      ],
+      "reviewedAt": "2026-12-24"
     }
   },
   "careerChecks": [
