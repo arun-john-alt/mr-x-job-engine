@@ -1,4 +1,4 @@
-import {isFresh, visibleJobs, loadSaved, availabilityNotice, postedTime, newSinceLastVisit, loadPassed, triageProgress, decide, sourceState, ago, readSnapshot, writeSnapshot, drawable, recoverSaved, STATUSES, loadTracker, track, untrack, syncTracker, unlisted, statusCounts, setStatus, setNote, copyList, parseRoute, routeHash, pageTitle, stampLabel, recentNews} from './model.js';
+import {isFresh, visibleJobs, loadSaved, availabilityNotice, postedTime, newSinceLastVisit, loadPassed, triageProgress, decide, sourceState, ago, staleness, readSnapshot, writeSnapshot, drawable, recoverSaved, STATUSES, loadTracker, track, untrack, syncTracker, unlisted, statusCounts, setStatus, setNote, copyList, parseRoute, routeHash, pageTitle, stampLabel, recentNews} from './model.js';
 import {loadListing, safeDescription, clearReaderCache, ListingUnavailableError} from './reader.js';
 import {SECTORS, FIELD, radiusFor, arrange, wedges} from './map.js';
 import {createField} from './field3d.js';
@@ -32,6 +32,8 @@ let fileId = null;
 // The ids of the list the open file came from, in its order, for Previous and Next.
 let fileList = [];
 let deckLane = 'primary';
+// The role on the review card.
+let deckJob = null;
 const caughtUp = new Set();
 const renderedViews = new Set();
 const mapShown = new Set();
@@ -46,8 +48,8 @@ let entrance = true;
 const deck = $('#deck');
 const file = $('#file');
 const jobById = id => research?.jobs.find(job => job.id === id);
-// The open file keeps its role even if a background refresh no longer lists it.
-const known = id => jobById(id) || (fileJob?.id === id ? fileJob : null);
+// The open file and the card under review keep their role even if a background refresh no longer lists it.
+const known = id => jobById(id) || (fileJob?.id === id ? fileJob : null) || (deckJob?.id === id ? deckJob : null);
 const laneOf = current => current === 'international' ? 'international' : current === 'saved' ? null : 'primary';
 const placeName = lane => lane === 'international' ? 'Global remote' : 'Discover';
 
@@ -283,6 +285,14 @@ function renderMap(pool, lane) {
   $('#map-tip').hidden = true;
 }
 
+// When the employers were last checked, how long ago that is, and a plain word when the next check is late.
+function renderFreshness() {
+  const {level, label} = staleness(research.checkedAt);
+  const words = {late:' · the next check is overdue', expired:' · checks have stopped'}[level] || '';
+  $('#freshness').textContent = `Checked ${stampLabel(research.checkedAt)}${label ? ` · ${label}` : ''}${words}`;
+  $('#freshness').classList.toggle('is-late', Boolean(words));
+}
+
 function renderHero(progress, lane, undecided) {
   const hero = $('#hero');
   const titles = {jobs:'X marks <em>the spot</em>', international:'Further <em>afield</em>', saved:'Worth a <em>second look</em>', profile:'The x <em>factor</em>', sources:'Show your <em>working</em>'};
@@ -299,7 +309,7 @@ function renderHero(progress, lane, undecided) {
     saved:savedIntro(), profile:'', sources:'',
   };
   $('#intro').innerHTML = intro[view];
-  $('#freshness').textContent = `Checked ${stampLabel(research.checkedAt)}`;
+  renderFreshness();
   $('#hero-triage').innerHTML = !lane || !progress.total ? '' : `<div class="triage"><div class="hero-cta">${undecided ? `<button class="cta" data-review>${progress.reviewed ? `Continue review · ${undecided} left` : `Review ${plural(undecided, 'role')}`} <kbd>R</kbd></button>` : progress.kept ? `<button class="cta" data-view="saved">Open ${plural(progress.kept, 'saved role')}</button>` : ''}<div class="triage-count"><progress max="${progress.total}" value="${progress.reviewed}" aria-label="Roles reviewed in ${placeName(lane)}">${progress.reviewed} of ${progress.total}</progress><span><strong>${progress.reviewed} of ${progress.total}</strong> reviewed${progress.kept ? ` · ${progress.kept} saved` : ''}${progress.skipped ? ` · <button class="text-button" data-show-passed aria-pressed="${showPassed}">${showPassed ? 'hide passed' : `${progress.skipped} passed`}</button>` : ''}</span></div></div></div>`;
 }
 
@@ -309,6 +319,13 @@ function currentFilters() {
 
 function donePanel(progress, lane, arriving) {
   return `<div class="caught-up${arriving ? ' arrive' : ''}"><svg class="done-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="m15 25 6 6 12-13"/></svg><h2>That’s every one in ${placeName(lane)}</h2><p>${progress.kept} saved for a closer look, ${progress.skipped} passed. Employers are checked every hour; anything new comes back here marked New.</p><div class="caught-up-actions">${progress.kept ? `<button class="quiet-button" data-view="saved">Open ${plural(progress.kept, 'saved role')}</button>` : ''}<button class="quiet-button" data-show-passed aria-pressed="false">Show passed roles</button></div></div>`;
+}
+
+// A collection with nothing in it is not the filters' doing: say what is known and offer what can help.
+function nothingConfirmed(lane) {
+  const anywhere = research.jobs.some(job => isFresh(job));
+  const age = ago(research.checkedAt);
+  return `<div class="empty"><h2>${anywhere ? `Nothing confirmed in ${placeName(lane)} right now` : 'No confirmed roles right now'}</h2><p>No ${anywhere ? 'role here' : 'role'} has been confirmed by an employer feed in the last 48 hours. Employers were last checked ${escape(stampLabel(research.checkedAt))}${age ? `, ${age}` : ''}; roles return after the next check that finds them.</p><div class="caught-up-actions"><button class="quiet-button" data-reload>Refresh</button><button class="quiet-button" data-view="sources">See the sources</button></div></div>`;
 }
 
 function renderJobs() {
@@ -332,7 +349,7 @@ function renderJobs() {
   const summary = `<div class="summary"><strong role="status">${allDone ? `All ${plural(progress.total, 'role')} reviewed` : view === 'saved' ? `${jobs.length + gone.length} saved` : plural(jobs.length, 'role')}</strong>${view === 'saved' && jobs.length + gone.length ? '<button class="quiet-button" data-copy-list>Copy list</button>' : ''}</div>`;
   const hidden = progress.skipped && !showPassed && view !== 'saved';
   const shortlistEmpty = view === 'saved' && !Object.keys(tracker).length;
-  const empty = `<div class="empty"><h2>${shortlistEmpty ? 'Your shortlist starts here' : 'Nothing matches these filters'}</h2><p>${shortlistEmpty ? 'Save a role from Discover and it waits here with its evidence and employer listing.' : hidden ? `${plural(progress.skipped, 'passed role')} ${progress.skipped === 1 ? 'is' : 'are'} hidden and may match. Try a broader title, remove a filter or show passed roles.` : 'Try a broader title or remove the match filter. Only roles confirmed within the last 48 hours appear here.'}</p><div class="caught-up-actions">${hidden ? '<button class="quiet-button" data-show-passed aria-pressed="false">Show passed roles</button>' : ''}<button class="quiet-button" data-reset>${shortlistEmpty ? 'Browse current roles' : 'Clear filters'}</button></div></div>`;
+  const empty = lane && !progress.total ? nothingConfirmed(lane) : `<div class="empty"><h2>${shortlistEmpty ? 'Your shortlist starts here' : 'Nothing matches these filters'}</h2><p>${shortlistEmpty ? 'Save a role from Discover and it waits here with its evidence and employer listing.' : hidden ? `${plural(progress.skipped, 'passed role')} ${progress.skipped === 1 ? 'is' : 'are'} hidden and may match. Try a broader title, remove a filter or show passed roles.` : 'Try a broader title or remove the match filter. Only roles confirmed within the last 48 hours appear here.'}</p><div class="caught-up-actions">${hidden ? '<button class="quiet-button" data-show-passed aria-pressed="false">Show passed roles</button>' : ''}<button class="quiet-button" data-reset>${shortlistEmpty ? 'Browse current roles' : 'Clear filters'}</button></div></div>`;
   $('#content').innerHTML = summary + (allDone ? donePanel(progress, lane, arriving) : jobs.length || gone.length ? `${jobs.length ? `<div class="roles">${jobs.map(row).join('')}</div>` : ''}${gone.length ? `<h2 class="group-title">No longer listed</h2><div class="roles">${gone.map(unlistedRow).join('')}</div>` : ''}` : empty);
   if (allDone && arriving) burst($('#content .done-mark'));
   arrive();
@@ -526,12 +543,18 @@ function card(job) {
   return `<article class="card" data-card="${escape(job.id)}"><div class="card-head">${logo(job.company)}<span>${escape(job.company)}</span>${newRoles.has(job.id) ? '<span class="tag new-tag">New</span>' : ''}</div><h3>${escape(job.title)}</h3><p class="card-meta">${escape([shortPlace(job.location), shortAge(job), yearsAsked(job)].filter(Boolean).join(' · '))}</p><div class="card-fit"><span class="score">${escape(job.fit.total)}<small>%</small></span><div>${strip(job)}</div></div><dl class="card-facts">${job.fit.supported.length ? `<div><dt>Matches</dt><dd>${escape(job.fit.supported.slice(0,4).join(' · '))}</dd></div>` : ''}${job.compensation?.pay?.length ? `<div><dt>Pay</dt><dd>${escape(job.compensation.pay.join(' · '))}</dd></div>` : ''}${job.fit.gaps[0] ? `<div><dt>Check first</dt><dd>${escape(job.fit.gaps[0])}</dd></div>` : ''}</dl></article>`;
 }
 
-function renderDeck(arriving = false) {
-  const queue = deckQueue();
+function renderDeckProgress() {
   const progress = triageProgress(research.jobs, deckLane, saved, passed);
   $('#deck-progress').textContent = `${progress.reviewed} of ${progress.total} reviewed`;
   $('#deck-bar').max = Math.max(1, progress.total);
   $('#deck-bar').value = progress.reviewed;
+  return progress;
+}
+
+function renderDeck(arriving = false) {
+  const queue = deckQueue();
+  const progress = renderDeckProgress();
+  deckJob = queue[0] || null;
   $('#deck-actions').hidden = !queue.length;
   $('#deck-card').innerHTML = queue.length ? card(queue[0]) : progress.done
     ? donePanel(progress, deckLane, arriving).replace('<button class="quiet-button" data-show-passed aria-pressed="false">Show passed roles</button>', '<button class="quiet-button" data-close-deck>Back to the field</button>')
@@ -555,7 +578,7 @@ function deckDecide(decision) {
   if (!current || current.classList.contains('out-pass') || current.classList.contains('out-save')) return;
   const id = current.dataset.card;
   if (!commit(id, decision)) return;
-  const title = jobById(id)?.title || 'role';
+  const title = known(id)?.title || 'role';
   toast(decision === 'save' ? `Saved ${title}.` : `Passed on ${title}.`, true);
   const next = () => renderDeck(true);
   if (motion()) {current.classList.add(decision === 'save' ? 'out-save' : 'out-pass'); setTimeout(next, 250);} else next();
@@ -564,7 +587,7 @@ function deckDecide(decision) {
 let deckActive = false;
 function afterDeckClose() {
   if (!deckActive) return;
-  deckActive = false;
+  deckActive = false; deckJob = null;
   leave('deck');
   if (LIST_VIEWS.includes(view)) renderJobs();
   ($('[data-review]') || $('#heading')).focus({preventScroll:true});
@@ -599,7 +622,7 @@ function renderSources() {
   const shown = source => source.relevant || sourceState(source.status) === 'failed';
   const quiet = sources.filter(source => !shown(source)).length;
   const listed = [...new Set(research.jobs.filter(job => isFresh(job)).map(job => job.company))];
-  const researched = companyResearch ? `${listed.filter(name => companyResearch.companies[name]).length}/${listed.length}` : companyState === 'loading' ? '…' : '';
+  const researched = !listed.length ? '' : companyResearch ? `${listed.filter(name => companyResearch.companies[name]).length}/${listed.length}` : companyState === 'loading' ? '…' : '';
   // The check column says when the feed was last read; a feed that was not read says why, never "closed".
   const check = source => {
     const state = sourceState(source.status), when = ago(source.checkedAt);
@@ -760,6 +783,10 @@ function renderQuietly() {
     if (typeof editing.start === 'number') try {field.setSelectionRange(editing.start, editing.end);} catch {}
   } else if (focused) document.getElementById(focused)?.querySelector(control)?.focus({preventScroll:true});
   if (file.open && fileJob) {refreshFile(); ensureReader(known(fileId));}
+  // The card moves on only if its role is gone; one on its way out after a decision is replaced by that decision.
+  if (deck.open && deckJob && !deck.querySelector('.card.out-save, .card.out-pass')) {
+    if (deckQueue().some(job => job.id === deckJob.id)) renderDeckProgress(); else renderDeck();
+  }
 }
 
 // Company research never holds up the roles; whatever is waiting on it is patched when it lands.
@@ -815,7 +842,10 @@ async function load(event) {
     $('#status').innerHTML = research
       ? `<p class="notice error">The latest research could not be loaded, so this is the copy checked ${escape(stampLabel(research.checkedAt))}. Choose Refresh to retry.</p>`
       : '<p class="notice error">The published research could not be loaded. Check your connection and choose Refresh to retry.</p>';
-    if (!research) {$('#content').innerHTML = ''; $('#intro').textContent = 'Research unavailable.'; $('#freshness').textContent = '';}
+    // With no radar to draw, the hero gives its room to the notice below it, so the first screen says what happened.
+    if (!research) {$('#hero').classList.add('solo'); $('#content').innerHTML = ''; $('#intro').textContent = 'Research unavailable.'; $('#freshness').textContent = '';}
+    // The notice sits at the top of the list, which may be off screen; whoever pressed Refresh is told where they are.
+    if (event) toast(research ? `Could not refresh. Showing the copy checked ${stampLabel(research.checkedAt)}.` : 'Could not load the research. Check your connection.');
     resolveLanding(true);
   } finally {
     clearTimeout(timeout);
@@ -1011,6 +1041,7 @@ document.addEventListener('click', event => {
   const data = button.dataset;
   if (data.view) switchView(data.view);
   if ('reset' in data) {$('#search').value = ''; $('#minimum').value = '0'; $('#location').value = 'all'; $('#sort').value = 'match'; showPassed = false; if (view === 'saved' && !Object.keys(tracker).length) switchView('jobs'); else render();}
+  if ('reload' in data) load(event);
   if ('copyList' in data) copySaved();
   if (data.fileStep) stepFile(Number(data.fileStep), true);
   if ('undo' in data) undo();

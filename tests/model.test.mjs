@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {isFresh,visibleJobs,loadSaved,reliability,groupJobs,availabilityNotice,postedLabel,newSinceLastVisit,loadPassed,triageProgress,decide} from '../site/model.js';
+import {isFresh,visibleJobs,loadSaved,reliability,groupJobs,availabilityNotice,postedLabel,newSinceLastVisit,loadPassed,triageProgress,decide,staleness} from '../site/model.js';
 const now = new Date('2026-12-07T10:00:00Z');
 const role = {id:'a',company:'Employer',title:'Growth Marketing Manager',location:'Bangalore, India',lastConfirmedOpenAt:'2026-12-07T09:00:00Z',fit:{total:75,supported:['Paid acquisition']}};
 const filters = {query:'',location:'all',minimum:0,savedOnly:false};
@@ -238,4 +238,17 @@ test('news is shown for its window, counted from today, and then left out',async
   assert.deepEqual(recentNews(news,30,at).map(item=>item.date),['2026-12-10']);
   assert.deepEqual(recentNews(news,90,new Date('2026-12-31T00:00:00Z')).map(item=>item.date),['2026-12-10']);
   assert.deepEqual(recentNews(undefined,90,at),[]);
+});
+
+test('the page knows how old the employer check is: current, late from 12 hours, expired from 48',()=>{
+  const checked='2026-12-30T10:10:59Z',at=hours=>staleness(checked,new Date(Date.parse(checked)+hours*3600000));
+  assert.deepEqual(at(0.05),{level:'current',label:'3m ago'});
+  assert.deepEqual(at(5),{level:'current',label:'5h ago'});
+  assert.equal(at(11.9).level,'current');
+  assert.deepEqual(at(12),{level:'late',label:'12h ago'});
+  assert.equal(at(47.9).level,'late');
+  assert.deepEqual(at(48),{level:'expired',label:'2d ago'});
+  assert.deepEqual(at(-0.1),{level:'unknown',label:''});
+  assert.deepEqual(staleness('nonsense'),{level:'unknown',label:''});
+  assert.deepEqual(staleness(undefined),{level:'unknown',label:''});
 });

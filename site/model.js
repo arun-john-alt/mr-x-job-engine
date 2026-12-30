@@ -147,6 +147,14 @@ export function ago(stamp, now = new Date()) {
   return `${Math.floor(minutes / 1440)}d ago`;
 }
 
+/* How old the published employer check is. The schedule is best effort, so the page says so itself: 'late' once the
+   check is half a day old, 'expired' once nothing it confirmed can still be inside the 48-hour window. */
+export function staleness(checkedAt, now = new Date()) {
+  const age = now.getTime() - Date.parse(checkedAt);
+  if (!Number.isFinite(age) || age < 0) return {level:'unknown', label:''};
+  return {level: age >= 48 * 3600000 ? 'expired' : age >= 12 * 3600000 ? 'late' : 'current', label:ago(checkedAt, now)};
+}
+
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 // A calendar date with no time of day, as hand-written research is dated.
 export const dayOnly = stamp => typeof stamp === 'string' && DAY.test(stamp);
