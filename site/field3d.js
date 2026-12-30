@@ -140,15 +140,18 @@ export function createField(canvas, {onOpen, onHover}) {
       const rim = data.outer + (SIZE === TALL ? 22 : 30);
       const point = project(Math.cos(angle) * rim, 0, Math.sin(angle) * rim);
       context.font = `600 ${Math.round(13 * SIZE.text * point.size)}px Archivo, sans-serif`;
-      // A name that would run off the side fades out until the turn brings it back.
-      const room = Math.min(point.x, SIZE.width - point.x) - context.measureText(text).width / 2;
-      context.globalAlpha = eased * (point.depth > 0 ? 0.5 : 1) * Math.max(0, Math.min(1, (room - 2) / 14));
-      context.fillStyle = palette.ink; context.fillText(text, point.x, point.y);
+      // A name that would run off the side fades out until the turn brings it back. A field that holds still
+      // never turns, so there every name is kept at full strength and inside the canvas.
+      const half = context.measureText(text).width / 2;
+      const room = Math.min(point.x, SIZE.width - point.x) - half;
+      context.globalAlpha = still() ? eased : eased * (point.depth > 0 ? 0.75 : 1) * Math.max(0, Math.min(1, (room - 2) / 14));
+      const x = still() ? Math.max(half + 4, Math.min(SIZE.width - half - 4, point.x)) : point.x;
+      context.fillStyle = palette.ink; context.fillText(text, x, point.y);
     }
     context.font = `500 ${Math.round(11 * SIZE.text)}px Archivo, sans-serif`; context.fillStyle = palette.faint;
     for (const {radius, label} of data.rings) {
       const point = project(radius, 0, 0);
-      context.globalAlpha = eased * (point.depth > 0 ? 0.45 : 0.9); context.fillText(label, point.x, point.y - 9);
+      context.globalAlpha = eased * (still() ? 1 : point.depth > 0 ? 0.75 : 0.9); context.fillText(label, point.x, point.y - 9);
     }
 
     // Employers and the mr.x core share one depth order, far to near.
