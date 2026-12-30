@@ -80,32 +80,9 @@ progress::-moz-progress-bar{background:var(--signal);border-radius:2px}
 
 .field{position:relative;justify-self:end;width:100%;max-width:560px}
 #map{display:block;width:100%;height:auto;overflow:visible;stroke:none}
-.zone{fill:var(--surface)}
-.zone.mid{fill:var(--deep)}
-.ring{fill:none;stroke:var(--line);stroke-width:1}
-.ring.best{stroke:var(--hot);stroke-width:2}
-.ring.outer{stroke:var(--line-soft)}
-.spoke{stroke:var(--line-soft);stroke-width:1}
-.ring-label,.sector-label{fill:var(--faint);font:500 11px var(--sans);font-variant-numeric:tabular-nums}
-.sector-label{fill:var(--ink);font-size:13px;font-weight:600}
-.you{fill:var(--hot)}
-.you-halo{fill:none;stroke:var(--signal);stroke-width:2}
-.you-label{fill:var(--hot-ink);font:800 17px var(--sans);font-stretch:62%}
-.node{cursor:pointer}
-.node-body{transform-box:fill-box;transform-origin:center}
-.node-bg{fill:#fff}
-.node.monogram .node-bg{fill:var(--raised)}
-.node text{fill:var(--ink);font:650 11px var(--sans);text-anchor:middle;dominant-baseline:central}
-.node-ring{fill:none;stroke:var(--deep);stroke-width:1.5}
-.node.is-saved .node-ring{stroke:var(--signal);stroke-width:3}
-.node.is-new .node-flag{fill:var(--hot);stroke:var(--night);stroke-width:2}
-.node-flag{fill:none}
-.node.is-passed{opacity:.28}
-.node:hover .node-ring{stroke:var(--hot);stroke-width:3}
 #map-tip{position:absolute;z-index:2;pointer-events:none;transform:translate(-50%,calc(-100% - 26px));min-width:150px;max-width:260px;padding:10px 12px;border-radius:10px;background:var(--paper);color:var(--paper-ink);font-size:13px;line-height:1.4;box-shadow:0 10px 30px -8px #0006}
 #map-tip strong{display:block;font-weight:650}
 #map-tip span{color:var(--paper-muted);font-variant-numeric:tabular-nums}
-.field-key{margin-top:6px;text-align:center;font-size:12px;color:var(--faint)}
 
 /* Filters */
 .filters{position:sticky;top:69px;z-index:10;display:flex;gap:10px;padding:14px 0;background:var(--night);border-bottom:1px solid var(--line-soft)}
@@ -132,14 +109,9 @@ select{border:1px solid var(--line);border-radius:12px;background:var(--surface)
 .role-open{font:inherit;letter-spacing:inherit;text-align:left;padding:0;border:0;background:none}
 .role-open::after{content:"";position:absolute;inset:0;border-radius:14px}
 .role-open:focus-visible{outline:0}
-.row-meta{margin-top:4px;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
-.row-meta b{color:var(--ink);font-weight:550}
-.row-why{margin-top:8px;font-size:13px;color:var(--faint);max-width:70ch;overflow-wrap:anywhere}
-.row-why .check{color:var(--amber)}
 .availability-note{margin-bottom:8px;font-size:13px;color:var(--amber)}
 .tag{display:inline-block;vertical-align:2px;margin-left:8px;padding:2px 8px;border-radius:6px;background:var(--raised);color:var(--muted);font-size:11px;font-weight:600;letter-spacing:0}
 .tag.new-tag{background:var(--hot);color:var(--hot-ink)}
-.tag.equity-tag{background:none;border:1px solid var(--muted);color:var(--ink)}
 .row-fit{text-align:right}
 .score{font-stretch:62%;font-weight:800;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
 .score small{font-stretch:100%;font-weight:500;font-size:12px;color:var(--muted);margin-left:3px}
@@ -261,7 +233,6 @@ html:has(dialog[open]){overflow:hidden}
 .file-head .logo.monogram{background:var(--paper-raised);color:var(--paper-ink);border-color:var(--paper-line)}
 .file-company{font-size:16px;font-weight:600}
 .file h2{grid-column:1/-1;margin-top:14px;font-family:var(--sans);font-stretch:62%;font-weight:800;font-size:clamp(34px,5vw,48px);line-height:.98;letter-spacing:-.005em;text-wrap:balance}
-.file-meta{grid-column:1/-1;font-size:15px;color:var(--paper-muted);margin-top:4px}
 .file .availability-note{grid-column:1/-1;color:var(--hot-text);margin:8px 0 0;font-size:14px}
 .file section{margin-top:34px;padding-top:26px;border-top:1px solid var(--paper-line)}
 .file h3{font-size:13px;font-weight:650;letter-spacing:.01em;margin-bottom:14px;color:var(--paper-muted)}
@@ -280,7 +251,7 @@ html:has(dialog[open]){overflow:hidden}
 .breakdown .bar .track{fill:var(--paper-line)}
 .breakdown .bar .fill{fill:var(--night)}
 .breakdown dd{grid-column:1/-1;margin:0;font-size:13px;line-height:1.5;color:var(--paper-muted);overflow-wrap:anywhere}
-.file .evidence-date,.file .reader-provenance,.file .research-date,.file .research-method,.file .research-sources{font-size:13px;color:var(--paper-muted)}
+.file .evidence-date,.file .research-date,.file .research-sources{font-size:13px;color:var(--paper-muted)}
 .file .evidence-date{margin-top:14px}
 .listing-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin:0 0 18px}
 .listing-facts dt{font-size:13px;color:var(--paper-muted)}
@@ -291,9 +262,6 @@ html:has(dialog[open]){overflow:hidden}
 .reader-status{color:var(--paper-muted)}
 .file .notice{background:var(--paper-raised);border-color:var(--paper-line);color:var(--paper-ink)}
 .file .notice.error{color:var(--hot-text);border-color:var(--hot-text)}
-.company-research summary{cursor:pointer;font-size:16px;font-weight:600;padding:6px 0;list-style-position:outside;margin-left:18px}
-.company-research summary span{display:block}
-.company-research .research-summary{font-size:13px;font-weight:400;color:var(--paper-muted)}
 .company-context{padding-top:14px}
 .company-context h3{display:none}
 .company-context h4{font-size:15px;font-weight:650;margin:26px 0 8px}
@@ -403,10 +371,7 @@ html:has(dialog[open]){overflow:hidden}
 }
 
 @media(prefers-reduced-motion:no-preference){
-  button,a,.row,.node-ring{transition:background-color .16s ease-out,color .16s ease-out,border-color .16s ease-out,stroke .16s ease-out}
-  .node{transition:opacity .4s ease-out}
-  .node-body{transition:transform .25s var(--ease)}
-  .node:hover .node-body{transform:scale(1.12)}
+  button,a,.row{transition:background-color .16s ease-out,color .16s ease-out,border-color .16s ease-out,stroke .16s ease-out}
   progress::-webkit-progress-value{transition:width .45s var(--ease)}
   .file[open]{animation:file-in .34s var(--ease)}
   @keyframes file-in{from{transform:translateX(48px);opacity:0}}
@@ -430,10 +395,6 @@ html:has(dialog[open]){overflow:hidden}
   .mast{background:var(--night);backdrop-filter:none;-webkit-backdrop-filter:none}
   .filters{position:static}
   .filters>label:has(#sort){flex-basis:100%}
-  .sector-label{font-size:19px}
-  .ring-label{font-size:16px}
-  .you-label{font-size:24px}
-  .field-key{font-size:13px}
 }
 @media(max-width:860px){
   .row{align-items:start}
@@ -455,7 +416,6 @@ html:has(dialog[open]){overflow:hidden}
 @media(max-width:860px){
   .sheet{margin:0 -16px;padding:4px 16px 24px;border-radius:24px 24px 0 0}
   h1{font-size:clamp(52px,15vw,84px)}
-  .you-label{font-size:22px}
 }
 
 /* Listing rows, after the pattern job boards share: title, employer, a line of icon facts, then two short signals. */
@@ -484,9 +444,6 @@ html:has(dialog[open]){overflow:hidden}
 /* Motion support: states the motion module animates between. Content is complete without any of it. */
 .word{display:inline-block;overflow:hidden;vertical-align:top;padding:.1em 0 .16em;margin:-.1em 0 -.16em}
 .word>span{display:inline-block}
-.zone,.ring,.you,.you-halo,.you-label,.node-body{transform-box:fill-box;transform-origin:center}
-.beam{stroke:var(--hot);stroke-width:2.5;stroke-linecap:round;transform-box:view-box;transform-origin:300px 300px;pointer-events:none}
-.node.is-lit .node-ring{stroke:var(--hot);stroke-width:3}
 .bar .fill,.strip .fill{transform-box:fill-box;transform-origin:left center}
 .flyer{position:fixed;left:0;top:0;z-index:60;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--signal);pointer-events:none}
 .flyer.hot{background:var(--hot)}
@@ -535,7 +492,6 @@ nav{position:relative}
   button:active{scale:.97}
   .logo{transition:transform .25s var(--ease)}
   .row:has(.role-open:hover) .logo{transform:scale(1.07)}
-  .node.is-lit .node-body{transform:scale(1.4)}
   #toast.visible{animation:toast-in .32s var(--ease)}
   @keyframes toast-in{from{opacity:0;translate:0 14px}}
   .card[data-lean]::after{transition:opacity .1s linear}
@@ -548,7 +504,7 @@ nav{position:relative}
   }
 }
 
-/* The 3D field is a canvas; the flat SVG rules above no longer apply to it. */
+/* The 3D field is a canvas. */
 #map{display:block;width:100%;height:auto;aspect-ratio:600/520;touch-action:pan-y;cursor:grab}
 #map.pointing{cursor:pointer}
 #map:active{cursor:grabbing}
