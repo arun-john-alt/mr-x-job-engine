@@ -163,7 +163,7 @@ function decisionButtons(job, allowPass = true) {
   const passButton = !allowPass ? '' : isPassed
     ? `<button class="pass" data-restore="${escape(job.id)}" aria-label="Restore ${name}">Restore</button>`
     : `<button class="pass" data-pass="${escape(job.id)}" aria-label="Pass on ${name}">Pass</button>`;
-  return `<span class="decision">${passButton}<button class="save" data-save="${escape(job.id)}" aria-pressed="${isSaved}" aria-label="${isSaved ? 'Unsave' : 'Save'} ${name}">${isSaved ? 'Saved' : 'Save'}</button></span>`;
+  return `<span class="decision">${passButton}<button class="save" data-save="${escape(job.id)}" aria-pressed="${isSaved}" aria-label="${isSaved ? 'Saved:' : 'Save'} ${name}">${isSaved ? 'Saved' : 'Save'}</button></span>`;
 }
 
 // Short forms for the list; the role file keeps the employer's full wording.
@@ -369,12 +369,14 @@ function arrive() {
 }
 
 /* The role file */
+// A calendar day reads like every other date on the page and keeps its ISO form for machines; any other text is shown as it is.
+const dated = value => dayOnly(value) ? `<time datetime="${escape(value)}">${escape(stampLabel(value))}</time>` : escape(value);
 function readerContent(job) {
   const state = readerStates.get(job.id);
   if (!state || state.status === 'loading') return '<p class="reader-status" role="status">Loading the complete employer listing…</p>';
-  if (state.status === 'error') return `<p class="notice error">${state.unavailable ? 'This exact listing is missing from the current employer feed. Availability is unconfirmed; the vacancy is not marked closed.' : 'The employer listing could not be loaded here. Retry the request or check the employer page. A failed request does not establish closure.'} Your last verified match remains above.</p><button class="quiet-button" data-reader-retry="${escape(job.id)}">Retry employer listing</button>`;
+  if (state.status === 'error') return `<p class="notice error">${state.unavailable ? 'This exact listing is missing from the current employer feed. Availability is unconfirmed; the vacancy is not marked closed.' : 'The employer listing could not be loaded here. Retry the request or check the employer page. A failed request does not establish closure.'} Your last verified match is on the Overview and Match tabs.</p><button class="quiet-button" data-reader-retry="${escape(job.id)}">Retry employer listing</button>`;
   const details = state.content;
-  return `<dl class="listing-facts">${details.facts.map(([label,value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl><div class="employer-description">${safeDescription(details.html,details.plain)}</div>${job.capturedDescription ? `<p class="evidence-date">Employer text checked ${escape(stampLabel(job.lastConfirmedOpenAt))}</p>` : `<p class="evidence-date">Loaded from the employer ${escape(stampLabel(state.loadedAt))}</p><button class="quiet-button" data-reader-retry="${escape(job.id)}">Refresh employer text</button>`}`;
+  return `<dl class="listing-facts">${details.facts.map(([label,value]) => `<div><dt>${escape(label)}</dt><dd>${dated(value)}</dd></div>`).join('')}</dl><div class="employer-description">${safeDescription(details.html,details.plain)}</div>${job.capturedDescription ? `<p class="evidence-date">Employer text checked ${escape(stampLabel(job.lastConfirmedOpenAt))}</p>` : `<p class="evidence-date">Loaded from the employer ${escape(stampLabel(state.loadedAt))}</p><button class="quiet-button" data-reader-retry="${escape(job.id)}">Refresh employer text</button>`}`;
 }
 
 async function ensureReader(job, restoreFocus = false) {
@@ -420,7 +422,7 @@ function companyContext(job) {
   // Older items stay in the file until the next review; the page stops calling them recent.
   const news = recentNews(company.news, companyResearch.newsWindowDays);
   const stale = !Number.isFinite(age) || age < 0 || age >= 7 * 86400000;
-  return `<div class="company-context"><dl class="company-facts">${company.facts.map(fact => `<div><dt>${escape(fact.label)} <span>${escape(fact.status)}</span></dt><dd><p>${escape(fact.text)}</p>${fact.sources.length ? `<div class="research-sources">${sourceLinks(fact.sources)}</div>` : ''}</dd></div>`).join('')}</dl>${news.length ? `<h4>Recent news</h4><ul class="company-news">${news.map(item => `<li><time datetime="${escape(item.date)}">${escape(item.date)}</time><p>${escape(item.text)}</p>${sourceLinks([{label:item.source,url:item.url}])}</li>`).join('')}</ul>` : ''}<h4>Ask the recruiter</h4><ul class="ask"><li>Hiring entity and reporting line</li><li>Funded headcount and team turnover</li><li>Working hours</li><li>Equity: instrument, grant, vesting, exercise cost</li></ul><p class="evidence-date">Public sources, reviewed ${escape(stampLabel(reviewed))}${stale ? ' · over 7 days old' : ''}</p><details class="research-methodology"><summary>How this was researched</summary><p>${escape(companyResearch.methodology)}</p></details></div>`;
+  return `<div class="company-context"><dl class="company-facts">${company.facts.map(fact => `<div><dt>${escape(fact.label)} <span>${escape(fact.status)}</span></dt><dd><p>${escape(fact.text)}</p>${fact.sources.length ? `<div class="research-sources">${sourceLinks(fact.sources)}</div>` : ''}</dd></div>`).join('')}</dl>${news.length ? `<h4>Recent news</h4><ul class="company-news">${news.map(item => `<li>${dated(item.date)}<p>${escape(item.text)}</p>${sourceLinks([{label:item.source,url:item.url}])}</li>`).join('')}</ul>` : ''}<h4>Ask the recruiter</h4><ul class="ask"><li>Hiring entity and reporting line</li><li>Funded headcount and team turnover</li><li>Working hours</li><li>Equity: instrument, grant, vesting, exercise cost</li></ul><p class="evidence-date">Public sources, reviewed ${escape(stampLabel(reviewed))}${stale ? ' · over 7 days old' : ''}</p><details class="research-methodology"><summary>How this was researched</summary><p>${escape(companyResearch.methodology)}</p></details></div>`;
 }
 
 function compensationContent(job) {
@@ -603,6 +605,8 @@ let deckActive = false;
 function afterDeckClose() {
   if (!deckActive) return;
   deckActive = false; deckJob = null;
+  // The last decision's Undo stays on screen for its full time.
+  if (deck.contains($('#toast'))) document.body.append($('#toast'));
   leave('deck');
   field3d?.hold?.(file.open || deck.open);
   if (listStale && LIST_VIEWS.includes(view)) renderJobs();
@@ -631,7 +635,7 @@ function renderProfile() {
 function renderSources() {
   const count = state => research.sources.filter(source => sourceState(source.status) === state).length;
   const [read, waiting, failed] = [count('read'), count('waiting'), count('failed')];
-  const careerChecks = (companyResearch?.careerChecks || []).map(check => `<li><h3>${escape(check.company)} <span>${escape(check.status)}</span></h3><p>${escape(check.note)}</p><p class="research-date">${escape(check.checkedAt)} · ${sourceLinks([{label:'Career page',url:check.url}])}</p></li>`).join('');
+  const careerChecks = (companyResearch?.careerChecks || []).map(check => `<li><h3>${escape(check.company)} <span>${escape(check.status)}</span></h3><p>${escape(check.note)}</p><p class="research-date">${dated(check.checkedAt)} · ${sourceLinks([{label:'Career page',url:check.url}])}</p></li>`).join('');
   const sources = [...research.sources].sort((a, b) => b.relevant - a.relevant || a.company.localeCompare(b.company));
   const stat = (number, label) => `<div><b>${escape(number)}</b><span>${label}</span></div>`;
   // Employers with a role listed, or a failed check, come first; the rest open on request.
@@ -647,7 +651,7 @@ function renderSources() {
     if (state === 'waiting') return `<td class="source-check source-waiting">${ICON.age}${reason}${when ? ` · read ${when}` : ''}</td>`;
     return `<td class="source-check source-problem">${ICON.check}${reason}${when ? ` · ${when}` : ''}</td>`;
   };
-  $('#content').innerHTML = `<section class="document"><div class="stats paper-stats">${stat(read, read === research.sources.length ? `feeds read, ${cadence(research.observations)}` : `of ${research.sources.length} feeds read`)}${waiting ? stat(waiting, 'queued') : ''}${stat(failed, 'failed')}${stat(research.sources.reduce((sum, source) => sum + source.examined, 0).toLocaleString('en-IN'), 'postings read')}${researched ? stat(researched, 'listed employers researched') : ''}</div></section><div class="table-wrap"><table class="sources-table"><thead><tr><th scope="col">Employer</th><th scope="col">Last read</th><th scope="col">Postings</th><th scope="col">Listed</th></tr></thead><tbody>${sources.map(source => `<tr${shown(source) ? '' : ` class="quiet-source"${sourcesExpanded ? '' : ' hidden'}`}><th scope="row"><span>${logo(source.company, true)}${escape(source.company)}</span></th>${check(source)}<td>${escape(source.examined)}</td><td>${escape(source.relevant)}</td></tr>`).join('')}</tbody></table></div>${quiet && !sourcesExpanded ? `<p class="more-sources"><button type="button" class="quiet" id="all-sources" aria-expanded="false">Show ${quiet} more with nothing listed</button></p>` : ''}${careerChecks ? `<section class="document"><h2>Checked by hand</h2><ul class="career-checks">${careerChecks}</ul></section>` : ''}`;
+  $('#content').innerHTML = `<section class="document"><div class="stats paper-stats">${stat(read, read === research.sources.length ? `feeds read, ${cadence(research.observations)}` : `of ${research.sources.length} feeds read`)}${waiting ? stat(waiting, 'queued') : ''}${stat(failed, 'failed')}${stat(research.sources.reduce((sum, source) => sum + source.examined, 0).toLocaleString('en-IN'), 'postings read')}${researched ? stat(researched, 'listed employers researched') : ''}</div></section><div class="table-wrap"><table class="sources-table"><thead><tr><th scope="col">Employer</th><th scope="col">Last read</th><th scope="col">Postings</th><th scope="col">Listed</th></tr></thead><tbody>${sources.map(source => `<tr${shown(source) ? '' : ` class="quiet-source"${sourcesExpanded ? '' : ' hidden'}`}><th scope="row"><span>${logo(source.company, true)}${escape(source.company)}</span></th>${check(source)}<td>${escape(source.examined)}</td><td>${escape(source.relevant)}</td></tr>`).join('')}</tbody></table></div>${quiet && !sourcesExpanded ? `<p class="more-sources"><button type="button" class="quiet" id="all-sources">Show ${quiet} more with nothing listed</button></p>` : ''}${careerChecks ? `<section class="document"><h2>Checked by hand</h2><ul class="career-checks">${careerChecks}</ul></section>` : ''}`;
 }
 
 /* Links and Back: every view and role file has an address, and the browser's Back closes what was opened last. */
@@ -684,7 +688,8 @@ function applyRoute() {
   // an open file or the review, the entry beneath is not a list, so closing it rewrites the address to the list instead,
   // and Back still returns to what was open before.
   const want = state?.view ? state : parsed?.role ? {view, role:parsed.role, pushed:!file.open && !deck.open} : parsed?.view ? {view:parsed.view} : {view};
-  if (!state?.view) try {history.replaceState(want, '');} catch {}
+  // An address under #/ that names nothing becomes the current view's own; other fragments, such as #main, are left alone.
+  if (!state?.view) try {if (!parsed && location.hash.startsWith('#/')) history.replaceState(want, '', routeHash(view)); else history.replaceState(want, '');} catch {}
   follow(() => {
     if (file.open && want.role !== fileId) closeFile();
     if (deck.open && !want.deck) closeDeck();
@@ -782,8 +787,9 @@ function renderQuietly() {
   const anchor = [...document.querySelectorAll('#content .row')].find(row => row.getBoundingClientRect().bottom > 0);
   const top = anchor?.getBoundingClientRect().top, y = window.scrollY;
   const active = document.activeElement;
-  const focused = active?.closest?.('#content .row')?.id;
-  const control = active?.matches?.('[data-save]') ? '[data-save]' : active?.matches?.('[data-pass], [data-restore]') ? '[data-pass], [data-restore]' : '.role-open, [data-save]';
+  const focusedRow = active?.closest?.('#content .row'), focused = focusedRow?.id;
+  const nearby = focusedRow ? rowsAround(focusedRow) : [];
+  const control = active?.matches?.('[data-save]') ? '[data-save]' : active?.matches?.('[data-pass], [data-restore]') ? '[data-pass], [data-restore]' : active?.matches?.('a.pass') ? 'a.pass' : '.role-open';
   // A note or status being edited keeps its focus, its text and its caret: typing must never fall through to the shortcuts.
   const editing = active?.matches?.('[data-note-for], select[data-status]') && !file.contains(active)
     ? {selector:active.dataset.noteFor !== undefined ? `[data-note-for="${CSS.escape(active.dataset.noteFor)}"]` : `select[data-status="${CSS.escape(active.dataset.status)}"]`, value:active.value, start:active.selectionStart, end:active.selectionEnd}
@@ -797,7 +803,12 @@ function renderQuietly() {
     field.value = editing.value;
     field.focus({preventScroll:true});
     if (typeof editing.start === 'number') try {field.setSelectionRange(editing.start, editing.end);} catch {}
-  } else if (focused) document.getElementById(focused)?.querySelector(control)?.focus({preventScroll:true});
+  } else if (focused) {
+    // The same control, else the row's title or its link out: never one that decides something. A row that is gone hands
+    // focus to the row now in its place.
+    const row = [focused, ...nearby].map(id => document.getElementById(id)).find(Boolean);
+    ((row?.id === focused && row.querySelector(control)) || row?.querySelector('.role-open') || row?.querySelector('a.pass') || $('#heading')).focus({preventScroll:true});
+  }
   if (file.open && fileJob) {refreshFile(); ensureReader(known(fileId));}
   // The card moves on only if its role is gone; one on its way out after a decision is replaced by that decision.
   if (deck.open && deckJob && !deck.querySelector('.card.out-save, .card.out-pass')) {
@@ -834,7 +845,12 @@ async function loadCompanies() {
   if (view === 'sources' && research) {const y = window.scrollY; renderSources(); window.scrollTo({top:y, behavior:'instant'});}
 }
 
-async function load(event) {
+let loadingNow = false, lastLook = 0;
+async function load(event, quiet = false) {
+  if (loadingNow) return;
+  loadingNow = true; lastLook = Date.now();
+  // A disabled button loses focus, so a keyboard visitor gets it back afterwards.
+  const pressed = document.activeElement === $('#reload');
   $('#reload').disabled = true;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15000);
@@ -872,7 +888,7 @@ async function load(event) {
     if (event) toast(newer ? `Updated. Checked ${stampLabel(research.checkedAt)}.` : 'Nothing new since the last check.');
     resolveLanding(true);
   } catch {
-    $('#status').innerHTML = research
+    if (!quiet) $('#status').innerHTML = research
       ? `<p class="notice error">The latest research could not be loaded, so this is the copy checked ${escape(stampLabel(research.checkedAt))}. Choose Refresh to retry.</p>`
       : '<p class="notice error">The published research could not be loaded. Check your connection and choose Refresh to retry.</p>';
     // With no radar to draw, the hero gives its room to the notice below it, so the first screen says what happened.
@@ -882,7 +898,9 @@ async function load(event) {
     resolveLanding(true);
   } finally {
     clearTimeout(timeout);
+    loadingNow = false;
     $('#reload').disabled = false;
+    if (pressed && (document.activeElement === document.body || !document.activeElement)) $('#reload').focus({preventScroll:true});
     releaseLoader();
     enableControls();
   }
@@ -898,7 +916,7 @@ function start() {
   let earlier = null;
   try {earlier = history.state;} catch {}
   landingPushed = Boolean(landingRole && earlier?.pushed && earlier.role === landingRole);
-  try {if (landing) history.replaceState({view}, '', landingRole ? location.hash : routeHash(view)); else history.replaceState({view}, '');} catch {}
+  try {if (landing) history.replaceState({view}, '', landingRole ? location.hash : routeHash(view)); else if (location.hash.startsWith('#/')) history.replaceState({view}, '', routeHash(view)); else history.replaceState({view}, '');} catch {}
   syncTitle();
   // A kept copy that cannot be drawn is thrown away; nothing here may stop the fresh load below.
   try {
@@ -1085,7 +1103,25 @@ document.addEventListener('toggle', event => {
   if (id) {if (event.target.open) companyExpanded.add(id); else companyExpanded.delete(id);}
 }, true);
 
+// A tab left open catches up when it is looked at again: the age of the check at once, newer data at most every ten
+// minutes. A look that fails says nothing, because the page is as right as it was.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || !research) return;
+  renderFreshness();
+  if (Date.now() - lastLook >= 10 * 60000) load(null, true);
+});
+
+// A press and release beside the role file closes it. Selecting text that ends out there does not.
+let pressedBeside = false;
+const beside = event => {
+  if (event.target !== file) return false;
+  const box = file.getBoundingClientRect();
+  return event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
+};
+document.addEventListener('pointerdown', event => {pressedBeside = beside(event);});
+
 document.addEventListener('click', event => {
+  if (pressedBeside && beside(event)) {closeFile(); return;}
   const button = event.target.closest('button');
   if (!button) return;
   const data = button.dataset;
@@ -1095,7 +1131,7 @@ document.addEventListener('click', event => {
   if ('copyList' in data) copySaved();
   if (data.fileStep) stepFile(Number(data.fileStep), true);
   if ('undo' in data) undo();
-  if (button.id === 'all-sources') {sourcesExpanded = true; document.querySelectorAll('.quiet-source').forEach(row => {row.hidden = false;}); button.parentElement.remove();}
+  if (button.id === 'all-sources') {sourcesExpanded = true; document.querySelectorAll('.quiet-source').forEach(row => {row.hidden = false;}); button.parentElement.remove(); const first = document.querySelector('.quiet-source th'); if (first) {first.tabIndex = -1; first.focus({preventScroll:true});}}
   if ('review' in data) openDeck();
   if ('closeDeck' in data) closeDeck();
   if ('closeFile' in data) closeFile();
