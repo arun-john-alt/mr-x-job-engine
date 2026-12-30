@@ -314,6 +314,17 @@ html:has(dialog[open]){overflow:hidden}
 .toast-action{display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:var(--paper-ink);font-weight:650;font-size:14px;text-decoration:underline;text-underline-offset:4px;min-height:44px;min-width:44px;padding:0 4px;margin:-8px -4px}
 .toast-action kbd{color:var(--paper-muted);border-color:var(--paper-line)}
 
+/* Inside a dialog the toast never covers an action. The role file raises it just above its action bar;
+   the review deck shows it over the progress in the top bar, clear of Close, the card and the buttons. */
+.file #toast{left:auto;right:clamp(18px,4vw,36px);bottom:calc(85px + env(safe-area-inset-bottom,0px));transform:none;width:max-content;max-width:calc(min(760px,100vw) - 2 * clamp(18px,4vw,36px))}
+.deck #toast{top:12px;bottom:auto;width:max-content;max-width:calc(100vw - 2 * (clamp(16px,4vw,40px) + 124px))}
+#toast>span{min-width:0;overflow-wrap:anywhere}
+.deck #toast>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+@media(max-width:860px){
+  .file #toast{left:16px;right:16px;bottom:calc(81px + env(safe-area-inset-bottom,0px));width:auto;max-width:none}
+  .deck #toast{top:8px;left:12px;right:calc(clamp(16px,4vw,40px) + 82px);bottom:auto;width:auto;max-width:none;gap:10px;padding:8px 14px}
+}
+
 @media(max-width:1080px){
   /* Two columns hold down to 900px with a narrower radar; below that the hero stacks. */
   .hero{grid-template-columns:minmax(0,1fr) minmax(300px,42%);gap:clamp(20px,3vw,40px)}
@@ -359,7 +370,6 @@ html:has(dialog[open]){overflow:hidden}
   .card-fit .score{font-size:60px}
   .card-facts>div{grid-template-columns:1fr;gap:2px}
   #toast{left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:none;justify-content:space-between;border-radius:16px}
-  dialog #toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
   #reload span{display:none}
 }
 
