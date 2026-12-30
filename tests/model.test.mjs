@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {isFresh,visibleJobs,loadSaved,reliability,groupJobs,availabilityNotice,postedLabel,newSinceLastVisit,loadPassed,triageProgress,decide,staleness} from '../site/model.js';
+import {isFresh,visibleJobs,loadSaved,reliability,groupJobs,availabilityNotice,postedLabel,newSinceLastVisit,loadPassed,triageProgress,decide,staleness,typicalInterval,cadence} from '../site/model.js';
 const now = new Date('2026-12-07T10:00:00Z');
 const role = {id:'a',company:'Employer',title:'Growth Marketing Manager',location:'Bangalore, India',lastConfirmedOpenAt:'2026-12-07T09:00:00Z',fit:{total:75,supported:['Paid acquisition']}};
 const filters = {query:'',location:'all',minimum:0,savedOnly:false};
@@ -251,4 +251,14 @@ test('the page knows how old the employer check is: current, late from 12 hours,
   assert.deepEqual(at(-0.1),{level:'unknown',label:''});
   assert.deepEqual(staleness('nonsense'),{level:'unknown',label:''});
   assert.deepEqual(staleness(undefined),{level:'unknown',label:''});
+});
+
+test('how often employers are checked is worked out from the recorded checks, never claimed',()=>{
+  const now=new Date('2026-12-30T12:00:00Z'),every=(hours,count)=>Array.from({length:count},(_,index)=>({checkedAt:new Date(now-index*hours*3600000).toISOString()}));
+  assert.equal(typicalInterval(every(4,12),now),4);
+  assert.equal(cadence(every(4,12),now),'about every 4 hours');
+  assert.equal(cadence(every(0.9,12),now),'about every hour');
+  // One long outage does not change what is typical; checks older than a week do not count.
+  assert.equal(typicalInterval([...every(4,12),{checkedAt:'2026-12-20T00:00:00Z'},{checkedAt:'nonsense'},null],now),4);
+  for (const few of [every(4,5),[],undefined,null]) {assert.equal(typicalInterval(few,now),null);assert.equal(cadence(few,now),'several times a day');}
 });

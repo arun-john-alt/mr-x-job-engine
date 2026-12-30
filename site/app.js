@@ -1,4 +1,4 @@
-import {isFresh, visibleJobs, loadSaved, availabilityNotice, postedTime, newSinceLastVisit, loadPassed, triageProgress, decide, sourceState, ago, staleness, readSnapshot, writeSnapshot, drawable, recoverSaved, STATUSES, loadTracker, track, untrack, syncTracker, unlisted, statusCounts, setStatus, setNote, copyList, parseRoute, routeHash, pageTitle, stampLabel, recentNews} from './model.js';
+import {isFresh, visibleJobs, loadSaved, availabilityNotice, postedTime, newSinceLastVisit, loadPassed, triageProgress, decide, sourceState, ago, staleness, cadence, readSnapshot, writeSnapshot, drawable, recoverSaved, STATUSES, loadTracker, track, untrack, syncTracker, unlisted, statusCounts, setStatus, setNote, copyList, parseRoute, routeHash, pageTitle, stampLabel, recentNews} from './model.js';
 import {loadListing, safeDescription, clearReaderCache, ListingUnavailableError} from './reader.js';
 import {SECTORS, FIELD, radiusFor, arrange, wedges} from './map.js';
 import {createField} from './field3d.js';
@@ -307,8 +307,8 @@ function renderHero(progress, lane, undecided) {
   const stat = (number, label) => `<div><b class="count">${escape(number)}</b><span>${label}</span></div>`;
   // Three numbers instead of a sentence; the detail lives in Profile and Sources.
   const intro = {
-    jobs:`<div class="stats">${stat(progress.total, 'roles')}${stat(feeds, 'employers')}${fresh ? stat(fresh, 'new') : ''}</div>`,
-    international:`<div class="stats">${stat(progress.total, 'remote, open to India')}${stat(feeds, 'employers')}${fresh ? stat(fresh, 'new') : ''}</div>`,
+    jobs:`<div class="stats">${stat(progress.total, 'roles')}${stat(feeds, 'employers checked')}${fresh ? stat(fresh, 'new') : ''}</div>`,
+    international:`<div class="stats">${stat(progress.total, 'remote, open to India')}${stat(feeds, 'employers checked')}${fresh ? stat(fresh, 'new') : ''}</div>`,
     saved:savedIntro(), profile:'', sources:'',
   };
   $('#intro').innerHTML = intro[view];
@@ -321,7 +321,7 @@ function currentFilters() {
 }
 
 function donePanel(progress, lane, arriving) {
-  return `<div class="caught-up${arriving ? ' arrive' : ''}"><svg class="done-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="m15 25 6 6 12-13"/></svg><h2>That’s every one in ${placeName(lane)}</h2><p>${progress.kept} saved for a closer look, ${progress.skipped} passed. Employers are checked every hour; anything new comes back here marked New.</p><div class="caught-up-actions">${progress.kept ? `<button class="quiet-button" data-view="saved">Open ${plural(progress.kept, 'saved role')}</button>` : ''}<button class="quiet-button" data-show-passed aria-pressed="false">Show passed roles</button></div></div>`;
+  return `<div class="caught-up${arriving ? ' arrive' : ''}"><svg class="done-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="m15 25 6 6 12-13"/></svg><h2>That’s every one in ${placeName(lane)}</h2><p>${progress.kept} saved for a closer look, ${progress.skipped} passed. Employers are checked ${cadence(research.observations)}; anything new comes back here marked New.</p><div class="caught-up-actions">${progress.kept ? `<button class="quiet-button" data-view="saved">Open ${plural(progress.kept, 'saved role')}</button>` : ''}<button class="quiet-button" data-show-passed aria-pressed="false">Show passed roles</button></div></div>`;
 }
 
 // A collection with nothing in it is not the filters' doing: say what is known and offer what can help.
@@ -646,7 +646,7 @@ function renderSources() {
     if (state === 'waiting') return `<td class="source-check source-waiting">${ICON.age}${reason}${when ? ` · read ${when}` : ''}</td>`;
     return `<td class="source-check source-problem">${ICON.check}${reason}${when ? ` · ${when}` : ''}</td>`;
   };
-  $('#content').innerHTML = `<section class="document"><div class="stats paper-stats">${stat(read, read === research.sources.length ? 'feeds read hourly' : `of ${research.sources.length} feeds read`)}${waiting ? stat(waiting, 'queued') : ''}${stat(failed, 'failed')}${stat(research.sources.reduce((sum, source) => sum + source.examined, 0).toLocaleString('en-IN'), 'postings read')}${researched ? stat(researched, 'listed employers researched') : ''}</div></section><div class="table-wrap"><table class="sources-table"><thead><tr><th scope="col">Employer</th><th scope="col">Last read</th><th scope="col">Postings</th><th scope="col">Listed</th></tr></thead><tbody>${sources.map(source => `<tr${shown(source) ? '' : ` class="quiet-source"${sourcesExpanded ? '' : ' hidden'}`}><th scope="row"><span>${logo(source.company, true)}${escape(source.company)}</span></th>${check(source)}<td>${escape(source.examined)}</td><td>${escape(source.relevant)}</td></tr>`).join('')}</tbody></table></div>${quiet && !sourcesExpanded ? `<p class="more-sources"><button type="button" class="quiet" id="all-sources" aria-expanded="false">Show ${quiet} more with nothing listed</button></p>` : ''}${careerChecks ? `<section class="document"><h2>Checked by hand</h2><ul class="career-checks">${careerChecks}</ul></section>` : ''}`;
+  $('#content').innerHTML = `<section class="document"><div class="stats paper-stats">${stat(read, read === research.sources.length ? `feeds read, ${cadence(research.observations)}` : `of ${research.sources.length} feeds read`)}${waiting ? stat(waiting, 'queued') : ''}${stat(failed, 'failed')}${stat(research.sources.reduce((sum, source) => sum + source.examined, 0).toLocaleString('en-IN'), 'postings read')}${researched ? stat(researched, 'listed employers researched') : ''}</div></section><div class="table-wrap"><table class="sources-table"><thead><tr><th scope="col">Employer</th><th scope="col">Last read</th><th scope="col">Postings</th><th scope="col">Listed</th></tr></thead><tbody>${sources.map(source => `<tr${shown(source) ? '' : ` class="quiet-source"${sourcesExpanded ? '' : ' hidden'}`}><th scope="row"><span>${logo(source.company, true)}${escape(source.company)}</span></th>${check(source)}<td>${escape(source.examined)}</td><td>${escape(source.relevant)}</td></tr>`).join('')}</tbody></table></div>${quiet && !sourcesExpanded ? `<p class="more-sources"><button type="button" class="quiet" id="all-sources" aria-expanded="false">Show ${quiet} more with nothing listed</button></p>` : ''}${careerChecks ? `<section class="document"><h2>Checked by hand</h2><ul class="career-checks">${careerChecks}</ul></section>` : ''}`;
 }
 
 /* Links and Back: every view and role file has an address, and the browser's Back closes what was opened last. */

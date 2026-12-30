@@ -155,6 +155,23 @@ export function staleness(checkedAt, now = new Date()) {
   return {level: age >= 48 * 3600000 ? 'expired' : age >= 12 * 3600000 ? 'late' : 'current', label:ago(checkedAt, now)};
 }
 
+/* The cadence the data itself shows: the median hours between the checks of the last seven days, or null with too few to say. */
+export function typicalInterval(observations, now = new Date()) {
+  const times = (Array.isArray(observations) ? observations : []).map(sample => Date.parse(sample?.checkedAt))
+    .filter(time => Number.isFinite(time) && now.getTime() - time >= 0 && now.getTime() - time < 7 * 86400000).sort((a, b) => a - b);
+  const gaps = times.slice(1).map((time, index) => time - times[index]).sort((a, b) => a - b);
+  if (gaps.length < 5) return null;
+  const middle = gaps.length >> 1;
+  return (gaps.length % 2 ? gaps[middle] : (gaps[middle - 1] + gaps[middle]) / 2) / 3600000;
+}
+
+// "about every 4 hours", in whole hours; "several times a day" when the data cannot say.
+export function cadence(observations, now = new Date()) {
+  const hours = typicalInterval(observations, now);
+  if (hours === null) return 'several times a day';
+  return Math.round(hours) <= 1 ? 'about every hour' : `about every ${Math.round(hours)} hours`;
+}
+
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 // A calendar date with no time of day, as hand-written research is dated.
 export const dayOnly = stamp => typeof stamp === 'string' && DAY.test(stamp);
