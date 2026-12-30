@@ -55,6 +55,18 @@ def india_code(location):
     if len(re.findall(r'(?:^|;)\s*(?:A[LKZR]|C[AOT]|DE|FL|GA|HI|I[DLA]|K[SY]|LA|M[EDAINSOT]|N[EVHJMYCD]|O[HKR]|PA|RI|S[CD]|T[NX]|UT|V[TA]|W[AVIY])\s*[-\u2013]',location))>=1:return '; '.join(part.strip() for part in location.split(';'))
     return '; '.join(part.strip() if INDIANA.search(part) else re.sub(r'(?<=[,(/\-] )IN\b|(?<=,)IN\b|^IN$|^IN(?=\s*[-\u2013\u2014:]\s*\S)|^IN(?=\s+[A-Z][a-z])','India',part.strip()) for part in location.split(';'))
 
+COUNTRIES=re.compile(r'\b(?:ukraine|romania|georgia|bulgaria|egypt|serbia|azerbaijan|indonesia|germany|kazakhstan|united states|usa|spain|netherlands|armenia|hungary|portugal|moldova|philippines|poland|united kingdom|canada|australia|singapore|france|italy|ireland|brazil|mexico|argentina|colombia|chile|peru|turkey|israel|united arab emirates|nigeria|kenya|south africa|pakistan|bangladesh|sri lanka|nepal|vietnam|thailand|malaysia|japan|china|south korea|new zealand|sweden|norway|denmark|finland|switzerland|austria|belgium|czechia|czech republic|greece|croatia|estonia|latvia|lithuania|slovakia|slovenia|cyprus|malta|luxembourg)\b',re.I)
+
+def several_countries(location):
+    """True when a location names India among at least two other countries: a role open in many countries, not an India role."""
+    return bool(re.search(r'\bindia\b',re.sub(r'\(fully remote India\)','',location),re.I)) and len({name.lower() for name in COUNTRIES.findall(location)})>=2
+
+def remote_label(location,remote):
+    """Say in the location what the feed's remote flag says, so the place rules can read it."""
+    if remote and re.search(r'\bindia\b',location,re.I) and not several_countries(location):return location+' (fully remote India)'
+    if remote and not re.search(r'remote',location,re.I):return location+' (remote)'
+    return location
+
 def own_page_posting(url,ident):
     """True when an employer's own careers address carries exactly this Greenhouse posting's id."""
     try:u=urllib.parse.urlsplit(url)
@@ -124,11 +136,18 @@ def normalize(board,row,scan):
         postal=address.get('postalAddress') if isinstance(address.get('postalAddress'),dict) else {}
         country=postal.get('addressCountry') if kind=='ashby' else row.get('country') if kind=='lever' else None
         if isinstance(country,str) and country.strip():loc=f"Remote ({'India' if country.strip().upper() in ('IN','IND') else country.strip()})"
-    loc=india_code(loc)
-    if remote and re.search(r'\bindia\b',loc,re.I):loc+=' (fully remote India)'
-    elif remote and not re.search(r'remote',loc,re.I):loc+=' (remote)'
+    loc=remote_label(india_code(loc),remote)
     if not ident or not title or not scan.valid_url(url,JOB_HOSTS):return None
-    return dict(id=ident,title=title.strip(),company=company,location=loc,remote=remote,description=desc,url=url,requisition=str(req),posted=posted[:10],api=api_url(kind,slug,ident),kind=kind,slug=slug,department=('; '.join(x.get('name','') for x in (row.get('departments') or []) if isinstance(x,dict)) if kind=='greenhouse' else row.get('department') if kind=='ashby' else (row.get('function') or {}).get('label') if kind=='smart' else row.get('categories',{}).get('department')) or '',compensation=compensation_terms(row,desc))
+    return dict(id=ident,title=title.strip(),company=company,location=loc,remote=remote,description=desc,url=url,requisition=str(req),posted=posted[:10],api=api_url(kind,slug,ident),kind=kind,slug=slug,department=department_of(kind,row),compensation=compensation_terms(row,desc))
+
+def department_of(kind,row):
+    """The employer's own department for the posting, in whichever field its feed uses; the team stands in where no department is given."""
+    label=lambda value:str(value.get('label') or '') if isinstance(value,dict) else value if isinstance(value,str) else ''
+    if kind=='greenhouse':return '; '.join(str(x.get('name') or '') for x in (row.get('departments') or []) if isinstance(x,dict))
+    if kind=='ashby':return label(row.get('department')) or label(row.get('team'))
+    if kind=='smart':return '; '.join(filter(None,[label(row.get('function')),label(row.get('department'))]))
+    categories=row.get('categories') if isinstance(row.get('categories'),dict) else {}
+    return label(categories.get('department')) or label(categories.get('team'))
 
 def relevant(row,scan):
     if not scan.ROLE.search(row['title']):return False
@@ -237,8 +256,7 @@ def collect_workable(board, fetcher, scan):
         places = [place for place in row.get('locations') or [] if isinstance(place, dict) and not place.get('hidden')]
         location = '; '.join(', '.join(str(place[key]) for key in ('city','region','country') if place.get(key)) for place in places) or ', '.join(str(row[key]) for key in ('city','state','country') if row.get(key))
         remote = row.get('telecommuting') is True
-        if remote and re.search(r'\bindia\b', location, re.I): location += ' (fully remote India)'
-        elif remote and not re.search(r'remote', location, re.I): location += ' (remote)'
+        location = remote_label(location, remote)
         html = str(row.get('description') or '')
         description = scan.plain(html)
         posted = str(row.get('published_on') or row.get('created_at') or '')[:10]

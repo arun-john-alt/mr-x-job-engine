@@ -191,10 +191,17 @@ def level_text(title):
     return re.sub(r'\bassistant\s+manager\b', ' ', level, flags=re.I)
 
 
+# A project manager runs projects, whichever team's projects they are: "Marketing Project Manager" is project management.
+# Programme managers are left as they were: "Program Manager, Influencer Marketing" runs a marketing programme.
+PROJECT_TITLE = re.compile(r'\bprojects?\s+(?:manager|management|lead|leader|director|head|coordinator|specialist)\b|\b(?:manager|lead|head|director)\s*(?:[,\u2013\u2014-]|of)\s*projects?\b', re.I)
+
+
 def title_eligible(title):
     """Manager level or above, in a marketing function, by the title alone."""
     title = clean_title(title)
     level = level_text(title)
+    if PROJECT_TITLE.search(title):
+        return False
     # A marketing word inside a product name ("Salesforce Marketing Cloud") does not name the function.
     if (not ROLE.search(PRODUCT_NAMES.sub(' ', title)) or not SENIORITY.search(level) or JUNIOR.search(title) or FUTURE.search(title)
             or re.search(r'\bassistant\b', level, re.I) or re.search(r'\bproduct\s+(?:manager|management)\b', title, re.I)):
@@ -212,7 +219,7 @@ def near_miss(title):
     """A title that fails only for want of a level word or a marketing word; the employer's text may supply it."""
     title = clean_title(title)
     level = level_text(title)
-    if JUNIOR.search(title) or re.search(r'\bassistant\b', level, re.I) or re.search(r'\bproduct\s+(?:manager|management)\b', title, re.I):
+    if JUNIOR.search(title) or re.search(r'\bassistant\b', level, re.I) or re.search(r'\bproduct\s+(?:manager|management)\b', title, re.I) or PROJECT_TITLE.search(title):
         return False
     if re.search(r'employer brand|talent|recruit', title, re.I) or FUTURE.search(title):
         return False
@@ -291,7 +298,7 @@ def contributor_title(title):
     title = level_text(clean_title(title))
     if not ROLE.search(title) or SENIORITY.search(title) or JUNIOR.search(title) or FUTURE.search(title) or re.search(r'employer brand|talent|recruit', title, re.I):
         return False
-    if re.search(r'\bproduct\s+(?:manager|management)\b', title, re.I) or CONTRIBUTOR_OUT.search(title) and not SENIOR_WORD.search(title):
+    if re.search(r'\bproduct\s+(?:manager|management)\b', title, re.I) or PROJECT_TITLE.search(title) or CONTRIBUTOR_OUT.search(title) and not SENIOR_WORD.search(title):
         return False
     # An associate grade is a junior grade even with "senior" before it; "Associate Director" carries a level word and never reaches here.
     if re.search(r'\bassociate\b', title, re.I):
@@ -312,6 +319,9 @@ def eligible(title, location, description, profile, role_name=None):
     if any(contains(location, city) or city == 'Bengaluru' and contains(location, 'Bangalore') for city in local_cities):
         return True
     if 'Fully remote India' not in profile['locations']:
+        return False
+    # A remote role open in many countries, India among them, is not an India role; the international lane holds it.
+    if connectors.several_countries(location):
         return False
     if not re.search(r'\bindia\b', location, re.I) or not re.search(r'remote', location, re.I):
         return False
@@ -345,8 +355,18 @@ def sentence_of(description, match):
     return description[starts[-1] if starts else 0:end.start() if end else len(description)]
 
 
+# The employer's own location line: "Location: US Remote", "Remote (US)", "Remote - United States", "US-based remote".
+ELSEWHERE = '(?:(?-i:\\bUSA?\\b|\\bU\\.S\\.(?:A\\.)?|\\bUK\\b|\\bEU\\b|\\bEMEA\\b|\\bLATAM\\b)|United States|United Kingdom|North America|Europe|Canada)'
+LOCATION_LINE = re.compile('\\blocation[ \\t]*:[ \\t]*(?:remote[ \\t]*[(\\-\\u2013,]?[ \\t]*(?:in[ \\t]+)?(?:the[ \\t]+)?)?' + ELSEWHERE +
+                           '|\\bremote[ \\t]*[(\\-\\u2013][ \\t]*' + ELSEWHERE + '|' + ELSEWHERE + '[- ]based,?[ \\t]+remote\\b', re.I)
+
+
 def restricted_elsewhere(description):
     """True when the employer's text limits where the person may live or work to places that do not include India."""
+    for match in LOCATION_LINE.finditer(description):
+        # "Remote (US, India or Europe)" and "Location: Remote - Worldwide" keep India in; the rest of the line decides.
+        if not re.search(r'india|asia|apac|worldwide|global|anywhere', description[match.start():match.end() + 30].split('\n')[0], re.I):
+            return True
     for pattern in (RESTRICTION, RESTRICT_PLACE):
         for match in pattern.finditer(description):
             # India has to be named in the sentence that holds the limit, not somewhere nearby.
@@ -361,7 +381,7 @@ def international_eligible(title, location, description, remote, profile, role_n
         return False
     if re.search(r'\bhybrid\b|\bon.?site\b', location, re.I):
         return False
-    scope = bool(SCOPE.search(location))
+    scope = bool(SCOPE.search(location)) or connectors.several_countries(location)
     if not scope:
         return False
     # A global company or a regional remit does not override a residency restriction.
@@ -387,11 +407,20 @@ def international_eligible(title, location, description, remote, profile, role_n
     return True
 
 
+CLIENT_DEPARTMENT = re.compile(r'\bclient (?:services?|servicing|success|partner\w*)\b|\baccount (?:management|services?)\b|\bcustomer success\b|\bsales\b|\bbusiness development\b', re.I)
+
+
 def search_lane(posting, profile):
     posting = dict(posting, title=clean_title(posting['title']))
     # A role name stored with a listed job stands in for the hiring sentence when only its excerpt is left.
     role_name = posting.get('roleName')
-    if re.search(r'\b(?:sales|engineering|recruiting|talent|human resources|people|product|business|design)\b', posting.get('department', ''), re.I) and not MARKETING_TITLE.search(posting['title']):
+    department = posting.get('department', '') or ''
+    # A department that itself names marketing ("Sales & Marketing", "Product Marketing") is a marketing department.
+    names_marketing = bool(re.search(r'\bmarketing\b', department, re.I))
+    # Filed by the employer under client servicing or selling: the role serves accounts, whatever marketing word its title holds.
+    if CLIENT_DEPARTMENT.search(department) and not names_marketing:
+        return None
+    if re.search(r'\b(?:sales|engineering|recruiting|talent|human resources|people|product|business|design)\b', department, re.I) and not names_marketing and not MARKETING_TITLE.search(posting['title']):
         return None
     if re.search(r'\b(?:regional|enterprise|account|commercial)\b', posting['title'], re.I) and not MARKETING_TITLE.search(posting['title']):
         return None

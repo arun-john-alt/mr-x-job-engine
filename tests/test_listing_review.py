@@ -53,6 +53,55 @@ class MustNotBeListedTests(unittest.TestCase):
             self.assertIsNotNone(result, title)
             self.assertFalse(any('calls this' in gap for gap in result['gaps']), title)
 
+    def test_a3_a_client_servicing_or_sales_department_is_not_a_marketing_role(self):
+        posting = lambda title, department: dict(title=title, department=department, location='Bengaluru', description=description(), remote=False)
+        for title, department in [('APAC Brand Manager', 'Client Services/Account Management '), ('Director of AEO & SEO', 'Client Success'), ('Marketing Manager', 'Customer Success'),
+                                  ('Growth Marketing Manager', 'Sales'), ('Marketing Manager', 'Business Development')]:
+            self.assertIsNone(search_lane(posting(title, department), CURRENT), (title, department))
+        # A department that itself names marketing is a marketing department, whatever stands beside it.
+        for title, department in [('Marketing Manager', 'Marketing'), ('Growth Marketing Manager', 'Sales & Marketing'), ('Head of Growth', 'Sales & Marketing'), ('Marketing Manager', '')]:
+            self.assertEqual(search_lane(posting(title, department), CURRENT), 'primary', (title, department))
+
+    def test_a3_each_connector_carries_the_employers_department(self):
+        lever = dict(id='abc', text='Marketing Manager', categories=dict(location='Bengaluru', team='Client Services'), description='Employer description', hostedUrl='https://jobs.lever.co/acme/abc')
+        self.assertEqual(connectors.normalize(dict(kind='lever', slug='acme', company='Acme'), lever, network)['department'], 'Client Services')
+        ashby = dict(id='1', title='Director of SEO', location='Remote', department='Client Success', team='Organic Strategy', jobUrl='https://jobs.ashbyhq.com/acme/1', publishedAt='2026-12-01')
+        self.assertEqual(connectors.normalize(dict(kind='ashby', slug='acme', company='Acme'), ashby, network)['department'], 'Client Success')
+        green = dict(id=1, title='Brand Manager', location=dict(name='Bengaluru'), departments=[dict(name='Client Services/Account Management ')], absolute_url='https://job-boards.greenhouse.io/acme/jobs/1', content='x')
+        self.assertIn('Account Management', connectors.normalize(dict(kind='greenhouse', slug='acme', company='Acme'), green, network)['department'])
+        smart = dict(id='1', name='Marketing Manager', location=dict(city='Bengaluru', country='in'), function=dict(label='Sales'), department=dict(label='Enterprise'), releasedDate='2026-12-01')
+        self.assertIn('Sales', connectors.normalize(dict(kind='smart', slug='acme', company='Acme'), smart, network)['department'])
+
+    def test_a4_a_marketing_project_manager_is_project_management(self):
+        for title in ['Marketing Project Manager', 'Project Manager - Marketing', 'Senior Project Manager, Brand Marketing', 'Marketing Project Lead']:
+            self.assertFalse(title_eligible(title) or contributor_title(title), title)
+            self.assertIsNone(search_lane(dict(title=title, department='Marketing', location='Bengaluru', description=description('We are hiring a Marketing Manager to run projects.'), remote=False), CURRENT), title)
+        for title in ['Marketing Program Manager', 'Program Manager, Influencer Marketing', 'Marketing Operations Manager', 'Marketing Manager']:
+            self.assertTrue(title_eligible(title), title)
+
+    def test_a5_the_employers_own_location_line_restricts_a_role_the_board_calls_global(self):
+        world = dict(title='Content Marketing Lead', location='Remote (Global)', remote=True)
+        text = lambda line: description() + '\n\nWHAT ELSE YOU SHOULD KNOW\n\n - ' + line + '\n\n - Contract: Full-time'
+        for line in ['Location: US Remote', 'Location: Remote (US)', 'Location: Remote - United States', 'This is a US-based remote role.', 'Location: UK Remote', 'Location: Remote (Europe)']:
+            self.assertIsNone(search_lane(dict(world, description=text(line)), CURRENT), line)
+        for line in ['Location: Remote', 'Location: Remote (Global)', 'Location: Remote (US, India or Europe)', 'Location: Remote - Worldwide', 'Our customers are in the US and Europe.']:
+            self.assertEqual(search_lane(dict(world, description=text(line)), CURRENT), 'international', line)
+
+    def test_a6_a_remote_role_open_in_many_countries_is_international_not_fully_remote_india(self):
+        places = ['Ukraine', 'Romania', 'Georgia', 'India', 'Indonesia', 'Germany', 'United States', 'Poland']
+        board = dict(kind='ashby', slug='acme', company='Acme')
+        row = dict(id='1', title='Senior Performance Marketing Lead', location=places[0], secondaryLocations=[dict(location=place) for place in places[1:]], workplaceType='Remote', isRemote=True,
+                   descriptionPlain=description(), jobUrl='https://jobs.ashbyhq.com/acme/1', publishedAt='2026-12-01', department='Marketing')
+        item = connectors.normalize(board, row, network)
+        self.assertNotIn('fully remote India', item['location'])
+        self.assertEqual(search_lane(item, CURRENT), 'international')
+        self.assertTrue(any('confirm India engagement' in gap for gap in assess(dict(item, lane='international'), CURRENT)['gaps']))
+        # A listing stored under the old label moves lanes too.
+        self.assertEqual(search_lane(dict(item, location='; '.join(places) + ' (fully remote India)'), CURRENT), 'international')
+        # One country beside India, or several Indian cities, is still a remote-India role.
+        for location in ['India and the Philippines (Remote)', 'Bengaluru, India; Pune, India', 'India']:
+            self.assertEqual(search_lane(connectors.normalize(board, dict(row, location=location, secondaryLocations=[]), network), CURRENT), 'primary', location)
+
 
 if __name__ == '__main__':
     unittest.main()

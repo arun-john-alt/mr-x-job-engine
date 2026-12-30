@@ -654,7 +654,8 @@ class ReviewFindingsTests(unittest.TestCase):
         # A project manager whose only marketing word is 'acquisition' runs customer projects; a shared remit still counts.
         self.assertFalse(title_eligible('IN_RBAI_EMS Acquisition & Customer Project Manager_IN'))
         self.assertTrue(title_eligible('Pre-Sales and Marketing Manager'))
-        for title in ['Marketing Project Manager', 'Marketing Cloud Marketing Manager', 'Medical Marketing Manager', 'Creative Marketing Manager', 'Head of Marketing', 'CMO', 'Director of Marketing Operations', 'Cluster Marketing Manager']:
+        # 'Marketing Project Manager' left this list in December 2026: the listing review found it is project management (tests/test_listing_review.py, A4).
+        for title in ['Marketing Cloud Marketing Manager', 'Medical Marketing Manager', 'Creative Marketing Manager', 'Head of Marketing', 'CMO', 'Director of Marketing Operations', 'Cluster Marketing Manager']:
             self.assertTrue(title_eligible(title), title)
 
     def test_19_only_a_residency_requirement_restricts_where_the_person_may_live(self):
