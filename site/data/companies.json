@@ -6428,6 +6428,114 @@
         }
       ],
       "reviewedAt": "2026-12-24"
+    },
+    "Reo.Dev": {
+      "facts": [
+        {
+          "label": "Product scope",
+          "text": "Reo.Dev sells sales-intelligence software to companies whose buyers are developers and engineering teams. It gathers signals such as GitHub, documentation and Docker activity to show which accounts may be ready to buy and whom to contact.",
+          "status": "Employer description",
+          "sources": [
+            {
+              "label": "Reo.Dev website",
+              "url": "https://www.reo.dev/"
+            },
+            {
+              "label": "Reo.Dev job board on Ashby, read 30 December 2026",
+              "url": "https://jobs.ashbyhq.com/reo-dev"
+            }
+          ]
+        },
+        {
+          "label": "Revenue",
+          "text": "No revenue figure for Reo.Dev, from the company, a filing or a news report, was found in this review.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Funding",
+          "text": "Reo.Dev announced an $11.3 million Series A led by Elevation Capital in July 2026, after a $4 million seed round led by Heavybit in October 2025. The company puts total funding at $15.3 million, which equals those two rounds; Indian Startup News reports $16.5 million, which matches the total once a $1.2 million pre-seed round from February 2024 is added.",
+          "status": "Reported",
+          "sources": [
+            {
+              "label": "Reo.Dev press release on PR Newswire, 17 July 2026",
+              "url": "https://prnewswire.com/news-releases/reodev-raises-11-3-million-series-a-to-scale-ai-signals-for-companies-selling-to-engineering-teams-302828436.html"
+            },
+            {
+              "label": "Inc42, 16 July 2026",
+              "url": "https://inc42.com/?p=564804"
+            },
+            {
+              "label": "Indian Startup News, 18 July 2026",
+              "url": "https://indianstartupnews.com/funding/ai-gtm-startup-reodev-raises-113-million-series-a-funding-led-by-elevation-capital-12176181"
+            },
+            {
+              "label": "Entrackr, 9 October 2025",
+              "url": "https://entrackr.com/snippets/reodev-raises-4-mn-in-seed-round-led-by-heavybit-10543976"
+            },
+            {
+              "label": "Reo.Dev press release on PR Newswire, 27 February 2024",
+              "url": "https://prnewswire.com/news-releases/reodev-announces-1-2m-pre-seed-to-help-developer-focused-companies-accelerate-their-sales-302072501.html"
+            }
+          ]
+        },
+        {
+          "label": "Business growth",
+          "text": "Reo.Dev said in July 2026 that more than 200 companies use its product, up from the more than 100 reported in October 2025. Inc42 reported about 75 employees in July 2026, mostly in India, and the company's job board listed 9 openings, all in Bengaluru, on 30 December 2026.",
+          "status": "Employer claim",
+          "sources": [
+            {
+              "label": "Reo.Dev press release on PR Newswire, 17 July 2026",
+              "url": "https://prnewswire.com/news-releases/reodev-raises-11-3-million-series-a-to-scale-ai-signals-for-companies-selling-to-engineering-teams-302828436.html"
+            },
+            {
+              "label": "Entrackr, 9 October 2025",
+              "url": "https://entrackr.com/snippets/reodev-raises-4-mn-in-seed-round-led-by-heavybit-10543976"
+            },
+            {
+              "label": "Inc42, 16 July 2026",
+              "url": "https://inc42.com/?p=564804"
+            },
+            {
+              "label": "Reo.Dev job board on Ashby, read 30 December 2026",
+              "url": "https://jobs.ashbyhq.com/reo-dev"
+            }
+          ]
+        },
+        {
+          "label": "Employee sentiment",
+          "text": "Too few public employee reviews were found to say anything reliable: one review listing with two or three ratings appeared in search results and could not be confirmed as this company.",
+          "status": "Not verified",
+          "sources": []
+        },
+        {
+          "label": "Layoffs",
+          "text": "No report of layoffs at Reo.Dev was found in searches through December 2026. This does not establish that no layoffs occurred.",
+          "status": "Not verified",
+          "sources": []
+        }
+      ],
+      "news": [
+        {
+          "date": "2026-12-08",
+          "text": "Reo.Dev said its Reo Agents can now build a ranked list of people to contact across matching accounts from a written description, and released a redesigned account profile the same day.",
+          "source": "Reo.Dev changelog",
+          "url": "https://changelog.reo.dev/go-from-one-prompt-to-a-ready-to-work-buyer-list-353180"
+        },
+        {
+          "date": "2026-11-23",
+          "text": "Reo.Dev added a Notification Center that gathers alerts on imports, enrichments, agent runs, shared lists and billing in one place.",
+          "source": "Reo.Dev changelog",
+          "url": "https://changelog.reo.dev/introducing-notification-center-353173"
+        },
+        {
+          "date": "2026-11-18",
+          "text": "Reo.Dev released Enrichment APIs that let customers pull its company, contact and hiring data into their own CRM and workflows.",
+          "source": "Reo.Dev changelog",
+          "url": "https://changelog.reo.dev/get-reo%27s-intel-on-any-company-or-person-with-enrichment-apis-353171"
+        }
+      ],
+      "reviewedAt": "2026-12-30"
     }
   },
   "careerChecks": [
