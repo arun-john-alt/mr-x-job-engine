@@ -340,7 +340,7 @@ def eligible(title, location, description, profile, role_name=None):
 # A remote-India role that asks the person to live in India, or to know MS Office, is still a remote-India role.
 TIES = re.compile(r'must|only|required to|need to', re.I)
 PLACE_WORDS = re.compile(r'reside|relocat|office', re.I)
-IN_INDIA = re.compile(r'\s+(?:anywhere\s+)?(?:with)?in\s+India\b(?!\s*(?:[,(/-]\s*)?(?:(?:in|near|at|preferably)\s+)?(?-i:[A-Z]))', re.I)
+IN_INDIA = re.compile(r'\s+(?:anywhere\s+)?(?:with)?in\s+India\b(?![ \t]*(?:[,(/-][ \t]*(?:(?:in|near|at|preferably)[ \t]+)?|(?:in|near|at|preferably)[ \t]+)(?!Remote\b|IST\b)(?-i:[A-Z]))', re.I)
 OFFICE_SOFTWARE = re.compile(r'\b(?:MS|Microsoft|Google|Open|Libre)[\s-]?$', re.I)
 
 
@@ -566,7 +566,7 @@ def role_alignment(title, profile):
 
 
 # Every gap is bounded so a long run of whitespace cannot make the search slow; "120 years" is not "20 years".
-YEARS = re.compile(r'(?<![\d.])(\d{1,2})\s{0,3}\+?\s{0,3}(?:(?:[-–—]|to)\s{0,3}(\d{1,2})\s{0,3}(\+)?)?\s{0,3}(?:years?|yrs?)\b(?!\s{0,3}(?:ago|back|old|in business|of (?:history|age|heritage|excellence)))', re.I)
+YEARS = re.compile(r'(?<![\d.])(\d{1,2})(?:\.\d)?\s{0,3}\+?\s{0,3}(?:(?:[-–—]|to)\s{0,3}(\d{1,2})(?:\.\d)?\s{0,3}(\+)?)?\s{0,3}(?:years?|yrs?)\b(?!\s{0,3}(?:ago|back|old|in business|of (?:history|age|heritage|excellence)))', re.I)
 
 
 HISTORY_BEFORE = re.compile(r'(?:for|in|over|nearly|almost|after)\s+(?:more than|over|nearly|almost|the (?:last|past))\s*$|(?:nearly|almost|last|past)\s*$', re.I)

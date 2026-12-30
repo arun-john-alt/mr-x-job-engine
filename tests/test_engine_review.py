@@ -107,6 +107,10 @@ class ExperienceTests(unittest.TestCase):
             self.assertEqual(experience_range(text), expected, text)
         self.assertIsNone(fit(description('Stock options vest over 4 years. 2+ years of experience in paid media.'), 'Performance Marketing Specialist'))
 
+    def test_e1_a_half_year_in_the_ask_is_read_as_its_whole_years(self):
+        for text, expected in {'2.5+ years of experience in SEO.': (2, 0), '3.5 to 5.5 years of experience.': (3, 5), 'We grew 4.5 times. 6+ years of experience.': (6, 0)}.items():
+            self.assertEqual(experience_range(text), expected, text)
+
 
 class TitleTests(unittest.TestCase):
     def test_e3_another_functions_title_with_a_marketing_part_is_not_a_marketing_contributor(self):
@@ -219,10 +223,10 @@ class ScopeTests(unittest.TestCase):
 class PlaceTests(unittest.TestCase):
     def test_e7_living_in_india_or_knowing_ms_office_does_not_exclude_a_remote_india_role(self):
         place = 'India (fully remote India)'
-        for text in ['This is a fully remote role. You must reside in India.', 'You must reside in India and have a stable connection.', 'Must be proficient in Google Workspace and MS Office.', 'You only need a laptop; there is no office.']:
+        for text in ['This is a fully remote role. You must reside in India.', 'You must reside in India and have a stable connection.', 'You must reside in India\nStrong communication skills.', 'You must reside in India (Remote).', 'Must be proficient in Google Workspace and MS Office.', 'You only need a laptop; there is no office.']:
             self.assertTrue(eligible('Growth Marketing Manager', place, description(text), CURRENT), text)
         for text in ['Must relocate to our office.', 'You must reside in Mumbai and attend the office twice a week.', 'You must reside in India and attend the office twice a week.', 'You must reside in India, Mumbai preferred.',
-                     'You must reside in India (Pune).', 'Must know MS Office and come to the office on Mondays.', 'You are required to relocate to Delhi.', 'This is a hybrid role.']:
+                     'You must reside in India (Pune).', 'You must reside in India near Pune.', 'Must know MS Office and come to the office on Mondays.', 'You are required to relocate to Delhi.', 'This is a hybrid role.']:
             self.assertFalse(eligible('Growth Marketing Manager', place, description(text), CURRENT), text)
 
     def lane(self, text='', location='Remote - Worldwide', title='Marketing Manager'):
