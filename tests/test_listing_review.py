@@ -103,5 +103,25 @@ class MustNotBeListedTests(unittest.TestCase):
             self.assertEqual(search_lane(connectors.normalize(board, dict(row, location=location, secondaryLocations=[]), network), CURRENT), 'primary', location)
 
 
+class WrongFactsTests(unittest.TestCase):
+    def test_b7_years_in_a_team_biography_or_company_history_are_not_the_ask(self):
+        bio = ('Alex Doe [CEO]\n\n• 10+ years in Tech Executive Leadership\n\n• Co-Founder of two startups\n\nSam Roe [Co-founder & CTO]\n\n• 10+ years as CTO / COO, 3 years in AI/LLM\n\n'
+               'Mara Poe [CFO/Legal]\n\n• 25+ years in Finance, Strategy, M&A\n\nYOUR QUALIFICATIONS\n\nMUST-HAVES\n\n - 4–10+ years in performance marketing or user acquisition\n')
+        self.assertEqual(experience_range(bio), (4, 0))
+        for text, expected in {'60 Million Users in 3 years — help us reach 100M. You have 5+ years of experience.': (5, 0),
+                               'Our founders bring 25+ years of experience building consumer apps. You have 3+ years in paid social.': (3, 0),
+                               'Profit share after 1 year of employment. 6+ years in SEO.': (6, 0),
+                               'Stock options vest over 4 years. 2+ years of experience in SEO.': (2, 0),
+                               'In just 6 years, Acme has grown to 400 people. 2+ years of experience.': (2, 0),
+                               '5+ years of growth marketing experience': (5, 0), '3-5 years of growth marketing experience': (3, 5),
+                               '8+ years in B2B marketing or growth, including 3+ years leading a function': (8, 0),
+                               'After 20 years of growth, we serve 2,500 customers. 5+ years of experience.': (5, 0)}.items():
+            self.assertEqual(experience_range(text), expected, text)
+        # The role is judged on its real ask: a performance marketer asked for four years or more is a senior contributor.
+        result = fit(bio, 'Performance Marketer (Remote - Worldwide)')
+        self.assertTrue(part(result, 'Experience and scope')['evidence'].endswith('employer asks for: 4+ years'))
+        self.assertFalse(any('exceeds' in gap for gap in result['gaps']))
+
+
 if __name__ == '__main__':
     unittest.main()

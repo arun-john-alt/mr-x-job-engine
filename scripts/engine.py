@@ -483,7 +483,14 @@ YEARS = re.compile(r'(?<![\d.])(\d{1,2})\s{0,3}\+?\s{0,3}(?:(?:[-–—]|to)\s{0
 
 
 HISTORY_BEFORE = re.compile(r'(?:for|in|over|nearly|almost|after)\s+(?:more than|over|nearly|almost|the (?:last|past))\s*$|(?:nearly|almost|last|past)\s*$', re.I)
-HISTORY_AFTER = re.compile(r'\s*(?:later\b|,?\s*(?:we|our)\b|of (?:innovation|history|service|growth|heritage|excellence|age|experience in business)\b)', re.I)
+# "20 years of growth" is history; "5 years of growth marketing experience" is an ask.
+HISTORY_AFTER = re.compile(r'\s*(?:later\b|,?\s*(?:we|our)\b|of (?:innovation|history|heritage|excellence|age|experience in business|employment|tenure)\b'
+                           r'|of (?:service|growth)\b(?!\s+(?:marketing|experience|hacking|leadership|strategy|roles?|and\b|or\b|/)))', re.I)
+# A team or founder biography: "Jane Doe [CFO/Legal] • 25+ years in Finance", "Our founders bring 25+ years", "10+ years as CTO".
+BIOGRAPHY_BEFORE = re.compile(r"\[[^\]\n]{2,40}\][\s\u2022*\u2013\u2014-]*$|\b(?:co-?founders?|founders?|founding team|leadership team)\s+(?:[\w']+\s+){0,3}$", re.I)
+BIOGRAPHY_AFTER = re.compile(r'\s*as\s+(?:an?\s+|the\s+)?(?:co-?founder|founder|chief|(?-i:C[A-Z]O\b))', re.I)
+# Company figures and benefits: "60 million users in 3 years", "in just 6 years", "vest over 4 years".
+FIGURE_BEFORE = re.compile(r'\b(?:users|customers|clients|downloads|revenue|arr|countries|employees|people)\s+in\s+(?:just\s+|only\s+|under\s+)?$|\bin\s+(?:just|only|under|less than)\s+$|\bvest(?:s|ing|ed)?\s+(?:\w+\s+)?over\s+$', re.I)
 ENTRY_LEVEL = re.compile(r'\b[0-2]\s{0,3}(?:[-–—]|to)\s{0,3}[1-3]\s{0,3}\+?\s{0,3}(?:years?|yrs?)\b', re.I)
 CHANNELS = re.compile(r'\bcampaigns?\b|\bpaid (?:media|social|search)\b|\bseo\b|\bsem\b|\bppc\b|\bdemand gen(?:eration)?\b|\blead gen(?:eration)?\b|\bcontent marketing\b|\bemail\b|\blifecycle\b|\bfunnel\b|\bcac\b|\broas\b|\bad spend\b|\bperformance marketing\b|\bsocial media\b|\borganic\b|\bbrand\b', re.I)
 SALES_WORK = re.compile(r'\b(?:field sales|b2b sales|inside sales|sales targets?|sales quota|own(?:ing)? (?:a )?quota|territory|cold call|business development|new business|consultative sell|revenue targets?|RFPs?\b|pitch(?:es|ing)? (?:to|for) (?:clients|prospects|new)|clos(?:e|ing) (?:deals|new (?:clients|business|accounts)))', re.I)
@@ -563,9 +570,18 @@ def marketing_work(title, description):
 def experience_range(description):
     """The employer's main experience ask: the largest stated minimum, with that range's upper bound if given."""
     best = (0, 0)
+    biography = (0, 0)
     for match in YEARS.finditer(description):
+        before, after = description[max(0, match.start() - 60):match.start()], description[match.end():match.end() + 24]
         # "For more than 25 years, we have..." is the employer's history, not an ask.
-        if HISTORY_BEFORE.search(description[max(0, match.start() - 24):match.start()]) or HISTORY_AFTER.match(description[match.end():match.end() + 24]):
+        if HISTORY_BEFORE.search(before[-24:]) or HISTORY_AFTER.match(after) or FIGURE_BEFORE.search(before):
+            continue
+        # Years in a biography of the team or the founders are theirs; the rest of a short biography line is too.
+        if BIOGRAPHY_BEFORE.search(before) or BIOGRAPHY_AFTER.match(after):
+            line_end = description.find('\n', match.end())
+            biography = (match.start(), line_end if 0 <= line_end - match.start() <= 200 else match.end())
+            continue
+        if biography[0] <= match.start() < biography[1]:
             continue
         # "3-5+ years" is an open-ended ask, not a range that tops out at five.
         low, high = int(match.group(1)), 0 if match.group(3) else int(match.group(2) or 0)
