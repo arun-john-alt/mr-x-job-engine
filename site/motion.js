@@ -61,7 +61,8 @@ export function revealRows(container) {
       play(entry.target, [{opacity:0, transform:'translateY(18px)'}, {opacity:1, transform:'none'}], {duration:520, delay:Math.min(order++, 7) * 55, fill:'backwards'});
     }
     setTimeout(() => {order = 0;}, 120);
-  }, {rootMargin:'0px 0px -6% 0px'});
+  // From the first pixel on screen, so a row is never shown, blanked and then faded in.
+  }, {rootMargin:'0px'});
   container.querySelectorAll('.row').forEach(row => rowWatcher.observe(row));
 }
 
