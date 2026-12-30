@@ -88,6 +88,15 @@ class BudgetAndAlertTests(unittest.TestCase):
         self.assertEqual(decide(ahead, dict(ahead), [], NOW)[0], 'scan')
 
 
+class StuckRunTests(unittest.TestCase):
+    def test_a_run_stuck_in_an_active_state_stops_blocking_after_six_hours(self):
+        self.assertEqual(decide(research(3), None, [recovery(5 * 60, status='queued')], NOW)[0], 'wait')
+        self.assertEqual(decide(research(3), None, [recovery(6 * 60, status='queued')], NOW)[0], 'scan')
+        self.assertEqual(decide(research(3), None, [recovery(3 * 24 * 60, status='waiting')], NOW)[0], 'scan')
+        # A run whose start cannot be read is still treated as active.
+        self.assertEqual(decide(research(3), None, [dict(recovery(10, status='in_progress'), created_at=None)], NOW)[0], 'wait')
+
+
 class UnreadableTimeTests(unittest.TestCase):
     def test_an_unreadable_check_time_is_stale_not_a_crash(self):
         for bad in ('not a date', '', 20261230, 12.5, None, [], {}, '2026-12-30T11:00:00', '2026-13-45T00:00:00Z', b'2026-12-30T11:00:00Z'):

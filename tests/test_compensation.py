@@ -94,7 +94,7 @@ class CompanyResearchTests(unittest.TestCase):
 
     def test_research_is_separate_sourced_and_not_assumed_for_new_employers(self):
         validate_companies(self.payload)
-        self.assertIn('Hourly vacancy scans do not refresh',self.payload['methodology'])
+        self.assertIn('Vacancy scans do not refresh',self.payload['methodology'])
         self.assertIn('self-selected',self.payload['methodology'])
 
     def test_claims_need_sources_and_links_cannot_run_code(self):

@@ -12,6 +12,7 @@ STALE_AFTER = 2 * 3600   # a recovery scan is due once the committed check is th
 ALERT_AFTER = 12 * 3600  # older than an ordinary day produces; the run fails for this and for nothing else
 BUDGET = 8               # recovery dispatches in a rolling 24 hours
 COOLDOWN = 25 * 60       # between two recovery dispatches
+ACTIVE_FOR = 6 * 3600    # the longest a job can run; an older run still marked active is stuck
 
 
 def timestamp(stamp):
@@ -36,7 +37,8 @@ def overdue(repository, live, now):
 
 
 def decide(repository, live, runs, now):
-    if any(run['status'] in ACTIVE for run in runs):
+    # A run left queued or waiting for longer than a job can last is stuck, and must not block recovery for ever.
+    if any(run['status'] in ACTIVE and (age(run.get('created_at'), now) is None or age(run.get('created_at'), now) < ACTIVE_FOR) for run in runs):
         return 'wait', 'Engine already active; no duplicate dispatch.'
     attempts = (age(run.get('created_at'), now) for run in runs if run.get('display_title', '').startswith('Recovery ·'))
     recovery = [seconds for seconds in attempts if seconds is not None and 0 <= seconds < 86400]

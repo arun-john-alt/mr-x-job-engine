@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "reviewedAt": "2026-12-24",
   "newsWindowDays": 90,
-  "methodology": "Manual public-source review. Each employer shows its own review date. Recent news lists items from the last 90 days; older context is dated separately. Financial estimates, employer claims and anonymous employee reviews are labelled. Review ratings are public snapshots, may be cached, are self-selected and may not represent the India or marketing team. Missing reports do not establish safety or absence of layoffs. Company research does not affect evidence-match percentages. Hourly vacancy scans do not refresh this research.",
+  "methodology": "Manual public-source review. Each employer shows its own review date. Recent news lists items from the last 90 days; older context is dated separately. Financial estimates, employer claims and anonymous employee reviews are labelled. Review ratings are public snapshots, may be cached, are self-selected and may not represent the India or marketing team. Missing reports do not establish safety or absence of layoffs. Company research does not affect evidence-match percentages. Vacancy scans do not refresh this research.",
   "companies": {
     "Almabase": {
       "facts": [
