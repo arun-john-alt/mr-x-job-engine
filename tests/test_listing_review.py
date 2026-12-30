@@ -150,6 +150,18 @@ class WrongFactsTests(unittest.TestCase):
         self.assertEqual([gap for gap in fit('Hands-on experience with HubSpot or Zoho CRM is required.')['gaps'] if gap.startswith('Asks for')], [])
 
 
+class ProductSourceTests(unittest.TestCase):
+    def test_a_tool_the_employers_product_reads_from_is_not_a_tool_the_role_asks_for(self):
+        from scripts.engine import tool_named
+        blurb = 'We capture and analyze a wide array of developer activity data from Github, Docs, Docker Installs, Communities and other sources.'
+        self.assertIsNone(tool_named(blurb, 'github'))
+        self.assertIsNone(tool_named('Our platform turns signals from GitHub and Slack into a ranked list of accounts.', 'github'))
+        # What the candidate is asked to use still counts.
+        self.assertIsNotNone(tool_named('You are comfortable with GitHub and pull requests.', 'github'))
+        self.assertIsNotNone(tool_named('You will pull campaign data from BigQuery into weekly dashboards.', 'bigquery'))
+        self.assertIsNotNone(tool_named('We expect you to build reports from data in BigQuery and Looker Studio.', 'bigquery'))
+
+
 class PipelineTests(unittest.TestCase):
     def test_a_failed_detail_request_is_not_a_complete_read_and_never_removes_a_role(self):
         import datetime as dt, shutil, tempfile

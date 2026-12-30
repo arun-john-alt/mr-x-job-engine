@@ -744,6 +744,8 @@ EXCEL_VERB_AFTER = re.compile(r'\s+(?:at|in|as|on|when|where|under)\b', re.I)
 EXCEL_PRODUCT_BEFORE = re.compile(r'\b(?:ms|microsoft|advanced|in|using|with|of)\s+$', re.I)
 # "Salesforce Ventures" is an investor; a tool named in a list of backers or customers is a company, not a requirement.
 COMPANY_NAME_AFTER = re.compile(r'\s+(?:Ventures|Capital|Tower|Foundation|Labs|Park)\b')
+# "We capture developer activity data from GitHub, docs and Docker installs": what the employer's product reads, not a tool for the role.
+PRODUCT_SOURCE_BEFORE = re.compile(r'\b(?:we|our (?:platform|product|tool|software|app|system))\b[^.;\n]{0,120}\b(?:data|signals?|activity|events?)\b[^.;\n]{0,40}\bfrom\b[^.;\n]{0,80}$', re.I)
 BACKERS_BEFORE = re.compile(r'\b(?:backed by|investors?(?: include| like| such as)?|funded by|funding from|raised from|customers (?:include|like)|clients (?:include|like)|trusted by)\b[^.;\n]{0,160}$', re.I)
 
 
@@ -758,7 +760,7 @@ def tool_named(text, term):
         # "Our customers keep prompting us to move faster": the verb with its object.
         if term == 'prompting' and re.match(r'\s+(?:us|me|you|them|users?|customers?|people|teams?|an?|the|our|their)\b', after, re.I):
             continue
-        if COMPANY_NAME_AFTER.match(after) or BACKERS_BEFORE.search(before):
+        if COMPANY_NAME_AFTER.match(after) or BACKERS_BEFORE.search(before) or PRODUCT_SOURCE_BEFORE.search(before):
             continue
         return match
     return None
@@ -989,7 +991,7 @@ def scan(root=ROOT, minimum_read=0.0):
     previous = json.loads(path.read_text()) if path.exists() else dict(jobs=[], observations=[])
     now = dt.datetime.now(dt.timezone.utc)
     stamp = now.isoformat(timespec='seconds')
-    configuration_hash = hashlib.sha256(json.dumps([profile, boards, 'listing-qa-v28'], sort_keys=True).encode()).hexdigest()
+    configuration_hash = hashlib.sha256(json.dumps([profile, boards, 'listing-qa-v29'], sort_keys=True).encode()).hexdigest()
     last = timestamp(previous.get('checkedAt'))
     if last and previous.get('configurationHash') == configuration_hash and 0 <= (now - last).total_seconds() < 25 * 60:
         print('Employer scan cooldown: existing evidence retained.')

@@ -1110,6 +1110,12 @@ document.addEventListener('visibilitychange', () => {
   renderFreshness();
   if (Date.now() - lastLook >= 10 * 60000) load(null, true);
 });
+// A tab that stays in view does the same by the clock: the age every minute, newer data every half hour.
+setInterval(() => {
+  if (document.visibilityState !== 'visible' || !research) return;
+  renderFreshness();
+  if (Date.now() - lastLook >= 30 * 60000) load(null, true);
+}, 60000);
 
 // A press and release beside the role file closes it. Selecting text that ends out there does not.
 let pressedBeside = false;

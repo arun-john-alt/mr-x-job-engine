@@ -124,6 +124,14 @@ try {
     collect(page); await page.close();
   }
 
+  // 4b. A tab left open: the age of the check keeps up without a reload (the page's own one-minute timer).
+  page = await fresh({width: 375, height: 812, mobile: true});
+  await page.goto(`${base}/#/`); await ready(page);
+  await page.eval(`(() => { const R = Date, shift = 13 * 3600e3; class F extends R { constructor(...a) { if (a.length) super(...a); else super(R.now() + shift); } static now() { return R.now() + shift; } } window.Date = F; })()`);
+  const kept = await page.waitFor(`/overdue/.test(document.getElementById('freshness').innerText) && document.getElementById('freshness').innerText`, 75000, 1000).catch(() => null);
+  say(Boolean(kept), 'an open tab keeps the check age current', String(kept || await page.eval(`document.getElementById('freshness').innerText`)));
+  collect(page); await page.close();
+
   // 5. First load fails with nothing kept.
   page = await fresh({width: 375, height: 812, mobile: true});
   await page.send('Storage.clearDataForOrigin', {origin, storageTypes: 'local_storage'});
