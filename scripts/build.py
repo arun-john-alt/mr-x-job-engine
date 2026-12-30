@@ -10,6 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = {'index.html', 'styles.css', 'app.js', 'model.js', 'reader.js', 'map.js', 'motion.js', 'field3d.js', 'favicon.svg', 'fonts/archivo.woff2', 'fonts/archivo-ext.woff2', 'fonts/Archivo-OFL.txt', 'data/jobs.json', 'data/companies.json', 'data/descriptions.json'}
 LOGO = re.compile(r'logos/[a-z0-9-]+\.png')
 BLOCKED = {'email', 'phone', 'resume', 'master', 'contact', 'currentCtcLpa', 'employmentHistory', 'education', 'privateNotes'}
+# The profile fields that are published. A new field has to be added here on purpose before it can reach the site.
+PROFILE = {'name', 'profileAsOf', 'experienceYears', 'roleFocus', 'locations', 'locationPreferenceConfirmed', 'minimumTotalCtcLpa', 'employerPreference', 'responsibilities', 'tools', 'unconfirmedTools', 'disclosure', 'leadershipLevel', 'minimumRoleLevel', 'marketExperience', 'marketsConfirmed', 'includeIndividualContributors'}
+CONTACT = re.compile(r'[\w.+-]+@[\w-]+\.[A-Za-z]{2,}|(?<![\d.])\+?\d[\d\s().-]{8,}\d(?![\d.])')
 
 
 def validate(payload):
@@ -29,6 +32,23 @@ def validate(payload):
                 check(child)
 
     check(payload)
+    profile = payload.get('profile', {})
+    if set(profile) - PROFILE:
+        raise ValueError('Unlisted profile fields cannot enter the public build')
+
+    def strings(node):
+        if isinstance(node, str):
+            yield node
+        elif isinstance(node, dict):
+            for key, child in node.items():
+                yield str(key)
+                yield from strings(child)
+        elif isinstance(node, list):
+            for child in node:
+                yield from strings(child)
+
+    if any(CONTACT.search(text) for text in strings(profile)):
+        raise ValueError('The public profile cannot carry contact details')
     for job in payload['jobs']:
         url = urlsplit(job['url'])
         hosts = {'jobs.ashbyhq.com', 'jobs.lever.co', 'jobs.smartrecruiters.com', 'job-boards.greenhouse.io', 'job-boards.eu.greenhouse.io', 'boards.greenhouse.io', 'careers.kula.ai', 'apply.workable.com'}

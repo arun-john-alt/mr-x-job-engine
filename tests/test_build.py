@@ -80,3 +80,26 @@ class BuildTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ProfilePrivacyTest(unittest.TestCase):
+    """What the build refuses to publish in the candidate profile."""
+
+    def payload(self, **profile):
+        return dict(schemaVersion=1, candidate='mr.x', profile=dict(name='mr.x', **profile), jobs=[])
+
+    def test_todays_profile_passes(self):
+        builder.validate(json.loads((SITE / 'data/jobs.json').read_text()))
+        builder.validate(self.payload(experienceYears=7.5, profileAsOf='2026-12', locations=['Chennai', 'Bengaluru'], disclosure='Seven and a half years, confirmed in December 2026.'))
+
+    def test_a_profile_field_that_is_not_listed_is_refused(self):
+        for field in ('nickname', 'currentEmployer', 'linkedin', 'Email'):
+            with self.assertRaisesRegex(ValueError, 'Unlisted profile fields'):
+                builder.validate(self.payload(**{field: 'anything'}))
+
+    def test_contact_details_inside_a_listed_field_are_refused(self):
+        for text in ('Reach me at someone@example.com', 'Call +91 98765 43210', '044-2345-6789 after six'):
+            with self.assertRaisesRegex(ValueError, 'contact details'):
+                builder.validate(self.payload(disclosure=text))
+            with self.assertRaisesRegex(ValueError, 'contact details'):
+                builder.validate(self.payload(tools={'Reporting': [text]}))

@@ -283,7 +283,7 @@ export function createField(canvas, {onOpen, onHover}) {
   canvas.addEventListener('pointercancel', release);
   canvas.addEventListener('pointerleave', () => {if (!dragging) {hoverKey = null; lean = 0; tilt = 0; canvas.classList.remove('pointing'); onHover(null); if (still()) draw(performance.now());}});
 
-  if ('IntersectionObserver' in window) new IntersectionObserver(entries => {visible = entries[0].isIntersecting; schedule();}).observe(canvas);
+  if ('IntersectionObserver' in window) new IntersectionObserver(entries => {visible = entries.at(-1).isIntersecting; schedule();}).observe(canvas);
   document.addEventListener('visibilitychange', () => {if (document.visibilityState === 'visible') resume(); else pause();});
   window.addEventListener('resize', () => draw(performance.now()));
   document.fonts?.ready.then(() => draw(performance.now()));
