@@ -501,7 +501,9 @@ function afterFileClose() {
   const target = id && document.querySelector(`#role-${CSS.escape(id)} .role-open`);
   (target || (fileOpener?.isConnected ? fileOpener : $('#heading')))?.focus({preventScroll:true});
 }
-file.addEventListener('close', afterFileClose);
+// A close event is queued, so it can arrive after the dialog has been opened again for another role. closeFile() has
+// already finished that close; only a close the browser made on its own still needs finishing here.
+file.addEventListener('close', () => {if (!file.open) afterFileClose();});
 function closeFile() {if (file.open) file.close(); afterFileClose();}
 // Escape arrives as a cancel request. Closing here keeps the list, the address and focus in step even where the browser does not follow up with a close event.
 file.addEventListener('cancel', event => {event.preventDefault(); closeFile();});
@@ -559,7 +561,7 @@ function afterDeckClose() {
   if (LIST_VIEWS.includes(view)) renderJobs();
   ($('[data-review]') || $('#heading')).focus({preventScroll:true});
 }
-deck.addEventListener('close', afterDeckClose);
+deck.addEventListener('close', () => {if (!deck.open) afterDeckClose();});
 dragCard($('#deck-card'), decision => deckDecide(decision));
 function closeDeck() {if (deck.open) deck.close(); afterDeckClose();}
 deck.addEventListener('cancel', event => {event.preventDefault(); closeDeck();});
@@ -630,9 +632,11 @@ function follow(run) {
 function applyRoute() {
   const state = history.state, parsed = parseRoute(location.hash);
   if (!research) return;
-  // An address without a state was typed, or is an in-page anchor such as the skip link. A typed role sits on top of
-  // the entry it was typed over, so closing it goes back; anything unknown is the current view with nothing open.
-  const want = state?.view ? state : parsed?.role ? {view, role:parsed.role, pushed:true} : parsed?.view ? {view:parsed.view} : {view};
+  // An address without a state was typed, or is an in-page anchor such as the skip link; anything unknown is the current
+  // view with nothing open. A role typed over a plain view sits on that view's entry, so closing it goes back. Typed over
+  // an open file or the review, the entry beneath is not a list, so closing it rewrites the address to the list instead,
+  // and Back still returns to what was open before.
+  const want = state?.view ? state : parsed?.role ? {view, role:parsed.role, pushed:!file.open && !deck.open} : parsed?.view ? {view:parsed.view} : {view};
   if (!state?.view) try {history.replaceState(want, '');} catch {}
   follow(() => {
     if (file.open && want.role !== fileId) closeFile();
@@ -884,8 +888,8 @@ async function copySaved() {
 }
 
 function pass(id) {
-  if (!commit(id, 'pass')) return;
-  const title = known(id).title;
+  const title = known(id)?.title;
+  if (!title || !commit(id, 'pass')) return;
   if (file.open) {closeFile(); toast(`Passed on ${title}.`, true); return;}
   const current = document.getElementById(`role-${id}`);
   const finish = () => {renderInPlace(id, true); toast(`Passed on ${title}.`, true);};
@@ -899,6 +903,7 @@ function restore(id) {
 }
 
 function toggleSave(id) {
+  if (!id) return;
   const saving = !saved[id];
   if (!commit(id, saving ? 'save' : 'clear')) return;
   if (file.open) {refreshFile(); file.querySelector('[data-save]')?.focus();}
