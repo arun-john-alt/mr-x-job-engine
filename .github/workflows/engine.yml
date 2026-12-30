@@ -49,15 +49,36 @@ jobs:
         run: python scripts/engine.py
       - name: Public-only build
         run: python scripts/build.py
+      - name: Verify the scanned data before it is committed
+        if: github.event_name == 'schedule' || inputs.scan == 'true'
+        run: |
+          python -m unittest discover -s tests
+          node --test tests/*.test.mjs
       - name: Commit public research
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add site/data/jobs.json site/data/descriptions.json
-          if ! git diff --cached --quiet; then
-            git commit -m 'Refresh public employer research'
-            git push origin HEAD:main
-          fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Refresh public employer research'
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main
+            if git diff --quiet HEAD~1 FETCH_HEAD -- site/data/jobs.json site/data/descriptions.json; then
+              # The push that got in first left the scan output alone: replay this scan on top of it.
+              git rebase FETCH_HEAD
+            else
+              echo '::warning::main received its own scan while this one ran; this scan is dropped and the pushed version is published.'
+              git reset --hard FETCH_HEAD
+            fi
+            # What is deployed must be what main now holds, checked the same way.
+            python -m unittest discover -s tests
+            node --test tests/*.test.mjs
+            python scripts/build.py
+            if git diff --quiet FETCH_HEAD HEAD; then exit 0; fi
+          done
+          echo '::error::Could not push the refreshed research after three attempts.'
+          exit 1
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

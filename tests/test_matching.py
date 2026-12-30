@@ -350,7 +350,7 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(decide(self.research, None, runs, NOW)[0], 'scan')
 
     def test_three_per_24_hours_and_cooldown(self):
-        self.assertEqual(decide(self.research,None,[self.run_record(30),self.run_record(60),self.run_record(90)],NOW)[0], 'alert')
+        self.assertEqual(decide(self.research,None,[self.run_record(30),self.run_record(60),self.run_record(90)],NOW)[0], 'scan')
         self.assertEqual(decide(self.research,None,[self.run_record(24)],NOW)[0], 'wait')
         self.assertEqual(decide(self.research,None,[self.run_record(25)],NOW)[0], 'scan')
         self.assertEqual(decide(self.research,None,[self.run_record(1440),self.run_record(60),self.run_record(90)],NOW)[0], 'scan')

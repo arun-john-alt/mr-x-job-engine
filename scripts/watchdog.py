@@ -8,24 +8,48 @@ import urllib.error
 import urllib.request
 
 ACTIVE = {'queued', 'in_progress', 'pending', 'waiting', 'requested'}
+STALE_AFTER = 2 * 3600   # a recovery scan is due once the committed check is this old
+ALERT_AFTER = 12 * 3600  # older than an ordinary day produces; the run fails for this and for nothing else
+BUDGET = 8               # recovery dispatches in a rolling 24 hours
+COOLDOWN = 25 * 60       # between two recovery dispatches
 
 
 def timestamp(stamp):
-    parsed = dt.datetime.fromisoformat(stamp.replace('Z', '+00:00'))
+    """A zone-aware time, or None for anything that cannot be read as one."""
+    try:
+        parsed = dt.datetime.fromisoformat(stamp.replace('Z', '+00:00'))
+    except (AttributeError, TypeError, ValueError):
+        return None
     return parsed if parsed.tzinfo else None
+
+
+def age(stamp, now):
+    """Seconds since the stamp, negative when it lies in the future; None when it is missing or unreadable."""
+    moment = timestamp(stamp)
+    return (now - moment).total_seconds() if moment else None
+
+
+def overdue(repository, live, now):
+    """Whether the committed check, or the published one when it could be read, is older than ALERT_AFTER or has no readable time."""
+    stamps = [repository.get('checkedAt')] + ([live.get('checkedAt')] if isinstance(live, dict) else [])
+    return any(seconds is None or seconds >= ALERT_AFTER for seconds in (age(stamp, now) for stamp in stamps))
 
 
 def decide(repository, live, runs, now):
     if any(run['status'] in ACTIVE for run in runs):
         return 'wait', 'Engine already active; no duplicate dispatch.'
-    recovery = [run for run in runs if run.get('display_title', '').startswith('Recovery ·') and 0 <= (now - timestamp(run['created_at'])).total_seconds() < 86400]
-    last = timestamp(repository['checkedAt']) if repository.get('checkedAt') else None
-    due = not last or not 0 <= (now - last).total_seconds() < 2 * 3600
+    attempts = (age(run.get('created_at'), now) for run in runs if run.get('display_title', '').startswith('Recovery ·'))
+    recovery = [seconds for seconds in attempts if seconds is not None and 0 <= seconds < 86400]
+    checked = age(repository.get('checkedAt'), now)
+    # A check time that is missing, unreadable or in the future is treated as stale.
+    due = checked is None or not 0 <= checked < STALE_AFTER
     needed = 'scan' if due else 'publish' if repository != live else None
     if needed:
-        if len(recovery) >= 3:
-            return 'alert', 'Three recovery attempts in 24 hours; budget preserved.'
-        if any((now - timestamp(run['created_at'])).total_seconds() < 25 * 60 for run in recovery):
+        if len(recovery) >= BUDGET:
+            if overdue(repository, live, now):
+                return 'alert', f'Research is more than {ALERT_AFTER // 3600} hours old and the {BUDGET} recovery attempts of the last 24 hours are used.'
+            return 'wait', f'{BUDGET} recovery attempts in 24 hours; research is not yet {ALERT_AFTER // 3600} hours old.'
+        if any(seconds < COOLDOWN for seconds in recovery):
             return 'wait', 'Recovery cooldown: 25 minutes.'
         return needed, 'Employer discovery is stale or missing.' if needed == 'scan' else 'Publish committed evidence without another scan.'
     return 'healthy', 'Live research matches the repository and is current.'
@@ -35,16 +59,20 @@ def gh(*arguments):
     return subprocess.check_output(['gh', *arguments], text=True, timeout=35)
 
 
-def main():
+def engine_runs(repo):
+    """The newest page of engine runs. Only active runs and the last 24 hours are used, and 100 runs reach well past a day."""
+    return json.loads(gh('api', f'repos/{repo}/actions/workflows/engine.yml/runs?per_page=100'))['workflow_runs']
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument('--repo', required=True)
     parser.add_argument('--dry-run', action='store_true')
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if not re.fullmatch(r'[A-Za-z0-9_.-]+/mr-x-job-engine', args.repo):
         raise SystemExit('Expected the mr.x engine repository')
     repository = json.loads(gh('api', f'repos/{args.repo}/contents/site/data/jobs.json?ref=main', '-H', 'Accept: application/vnd.github.raw+json'))
-    history = json.loads(gh('api', '--paginate', '--slurp', f'repos/{args.repo}/actions/workflows/engine.yml/runs?per_page=100'))
-    runs = [run for page in history for run in page['workflow_runs']]
+    runs = engine_runs(args.repo)
     pages = json.loads(gh('api', f'repos/{args.repo}/pages'))
     if not re.fullmatch(r'https://[A-Za-z0-9_.-]+\.github\.io/mr-x-job-engine/', pages['html_url']):
         raise SystemExit('Unexpected Pages URL')
@@ -54,13 +82,16 @@ def main():
     except (urllib.error.URLError, ValueError, TimeoutError) as error:
         print('Live research unavailable:', type(error).__name__)
         live = None
-    action, reason = decide(repository, live, runs, dt.datetime.now(dt.timezone.utc))
+    now = dt.datetime.now(dt.timezone.utc)
+    action, reason = decide(repository, live, runs, now)
     print(json.dumps(dict(action=action, reason=reason)))
     if not args.dry_run and action in ('scan', 'publish'):
         gh('workflow', 'run', 'engine.yml', '--repo', args.repo, '-f', f'scan={str(action == "scan").lower()}', '-f', 'recovery=true')
         print('Recovery dispatch accepted.')
-    if action == 'alert':
-        raise SystemExit(1)
+    # The run fails for one reason only: research that is overdue, whether or not a recovery could still be dispatched.
+    if action == 'alert' or overdue(repository, live, now):
+        published = live.get('checkedAt') if isinstance(live, dict) else 'unavailable'
+        raise SystemExit(f'Employer research is overdue: committed check {repository.get("checkedAt")}, published check {published}.')
 
 
 if __name__ == '__main__':
