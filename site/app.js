@@ -460,8 +460,13 @@ function showFileTab(name, focus = false) {
     if (on && focus) tab.focus({preventScroll:true});
   });
   file.querySelectorAll('[data-file-panel]').forEach(panel => {panel.hidden = panel.dataset.filePanel !== fileTab;});
-  const body = file.querySelector('.file-body');
-  if (body) body.scrollTop = 0;
+  // The top of the file, unless its header fills most of a small screen: then the tab strip leads, with the chosen panel under it.
+  const body = file.querySelector('.file-body'), strip = file.querySelector('.file-tabs');
+  if (body) {
+    body.scrollTop = 0;
+    const above = strip.getBoundingClientRect().top - body.getBoundingClientRect().top;
+    if (above > body.clientHeight / 2) body.scrollTop = above;
+  }
   if (fileTab === 'match') fillBars(file.querySelector('[data-file-panel="match"]'));
 }
 
@@ -719,7 +724,7 @@ function switchView(next, record = true) {
   const arrive = () => {
     render();
     window.scrollTo({top:0,behavior:'instant'});
-    $('#heading').tabIndex = -1; $('#heading').focus({preventScroll:true});
+    $('#heading').focus({preventScroll:true});
   };
   // Following the address draws at once, so a role file opened in the same step finds its own list on the page.
   if (record) changeView(arrive); else arrive();
@@ -883,16 +888,25 @@ function start() {
 /* Decisions from the list */
 // Re-render the list, keeping the viewport anchored and focus on the same or the next role.
 function renderInPlace(id, focusNext = false, control = '.role-open') {
-  const rows = [...document.querySelectorAll('.row')];
   const current = document.getElementById(`role-${id}`);
-  const index = rows.indexOf(current);
-  const top = current ? current.getBoundingClientRect().top : 0;
-  const candidates = focusNext ? [...rows.slice(index + 1), ...rows.slice(0, Math.max(index, 0)).reverse()].map(item => item.id) : [`role-${id}`];
+  const top = current ? current.getBoundingClientRect().top : null;
+  const candidates = focusNext ? rowsAround(current) : [`role-${id}`];
   renderJobs();
-  const target = candidates.map(item => document.getElementById(item)).find(Boolean);
+  focusRow(candidates, focusNext ? '.role-open' : control, top);
+}
+
+// Where to go when a row leaves the list: the ones after it, then the ones before it, nearest first.
+function rowsAround(row) {
+  const rows = [...document.querySelectorAll('#content .row')], index = rows.indexOf(row);
+  return [...rows.slice(index + 1), ...rows.slice(0, Math.max(index, 0)).reverse()].map(item => item.id);
+}
+
+// Focus the first of these rows still on the page, or the panel that has taken the list's place.
+function focusRow(ids, control = '.role-open', top = null) {
+  const target = ids.map(item => document.getElementById(item)).find(Boolean);
   if (target) {
-    if (index >= 0) window.scrollBy({top: target.getBoundingClientRect().top - top, behavior:'instant'});
-    (target.querySelector(focusNext ? '.role-open' : control) || target.querySelector('.role-open, [data-save]'))?.focus({preventScroll:true});
+    if (top !== null) window.scrollBy({top: target.getBoundingClientRect().top - top, behavior:'instant'});
+    (target.querySelector(control) || target.querySelector('.role-open, [data-save]'))?.focus({preventScroll:true});
     target.scrollIntoView({block:'nearest', behavior:'instant'});
   } else {
     const panel = document.querySelector('#content .caught-up h2, #content .empty h2');
@@ -928,7 +942,14 @@ async function copySaved() {
 function pass(id) {
   const title = known(id)?.title;
   if (!title || !commit(id, 'pass')) return;
-  if (file.open) {closeFile(); toast(`Passed on ${title}.`, true); return;}
+  if (file.open) {
+    const next = rowsAround(document.getElementById(`role-${id}`));
+    closeFile();
+    // Over the review the next card takes over; over the list, focus carries on from the row after the one passed.
+    if (!deck.open) focusRow(next);
+    toast(`Passed on ${title}.`, true);
+    return;
+  }
   const current = document.getElementById(`role-${id}`);
   const finish = () => {renderInPlace(id, true); toast(`Passed on ${title}.`, true);};
   if (current && motion() && !showPassed) foldAway(current, finish); else finish();
@@ -1099,6 +1120,8 @@ $('#content').addEventListener('pointerover', event => {const row = event.target
 $('#content').addEventListener('pointerout', event => {const row = event.target.closest('.row[data-job-id]'); if (row && !row.contains(event.relatedTarget)) field3d.light(null);});
 window.addEventListener('resize', () => placeMarker($('nav')));
 
+// The headline takes focus when there is no better place for it, from the first visit on.
+$('#heading').tabIndex = -1;
 $('.brand').addEventListener('click', event => {event.preventDefault(); if (research) switchView('jobs');});
 $('#reload').addEventListener('click', load);
 $('#shortcuts-toggle').addEventListener('click', () => toggleShortcuts());
