@@ -805,3 +805,7 @@ nav{position:relative}
 
 /* The toast is paper wherever it sits, so its focus ring is ink. */
 #toast :focus-visible{outline-color:var(--paper-ink)}
+
+/* Fields and file controls on paper are outlined at 3:1 or better. */
+.sheet select,.sheet .search-label:not(:focus-within),.sheet .track-note:not(:focus-within),.file .track select,.file .track-note:not(:focus-within),.file .quiet-button,.file .pass{border-color:#8f8468}
+.file .step[aria-disabled="true"]:hover{border-color:#8f8468}
