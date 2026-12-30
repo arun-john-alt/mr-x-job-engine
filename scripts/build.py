@@ -83,8 +83,46 @@ def validate_logos(source, actual):
     return files
 
 
-def build():
-    source = ROOT / 'site'
+# What the page reads, and nothing else. A field the scripts start to use has to be added here; tests/test_build.py
+# compares these lists with the scripts, so a forgotten one fails there instead of going missing on the site.
+PAGE_FIELDS = {
+    'research': ('schemaVersion', 'candidate', 'checkedAt'),
+    'profile': ('name', 'minimumRoleLevel', 'experienceYears', 'profileAsOf', 'locations', 'marketExperience', 'employerPreference', 'minimumTotalCtcLpa', 'responsibilities', 'tools'),
+    'job': ('id', 'title', 'company', 'location', 'url', 'sourceUrl', 'lane', 'publishedAt', 'lastConfirmedOpenAt', 'refreshState', 'capturedDescription'),
+    'fit': ('total', 'supported', 'gaps', 'categories'),
+    'source': ('company', 'status', 'checkedAt', 'examined', 'relevant'),
+}
+
+
+def page_payload(research):
+    """The scan's dataset cut down to what the page draws: about a third of the download."""
+    def keep(node, name):
+        return {field: node[field] for field in PAGE_FIELDS[name] if field in node}
+
+    def role(job):
+        slim = {**keep(job, 'job'), 'fit': keep(job['fit'], 'fit')}
+        terms = job.get('compensation')
+        if terms:
+            slim['compensation'] = {'pay': terms.get('pay', []), 'equity': [{'label': item['label']} for item in terms.get('equity', [])]}
+        return slim
+
+    return {**keep(research, 'research'), 'profile': keep(research['profile'], 'profile'), 'jobs': [role(job) for job in research['jobs']],
+            'sources': [keep(source, 'source') for source in research['sources']],
+            # The page works out how often employers are checked from the times of past checks.
+            'observations': [{'checkedAt': sample['checkedAt']} for sample in research.get('observations', [])]}
+
+
+def compact(payload):
+    return json.dumps(payload, ensure_ascii=False, separators=(',', ':'))
+
+
+def replace_once(text, old, new, where):
+    if text.count(old) != 1:
+        raise ValueError(f'{where} must contain {old} exactly once')
+    return text.replace(old, new)
+
+
+def build(source=ROOT / 'site', target=ROOT / 'dist'):
     actual = {path.relative_to(source).as_posix() for path in source.rglob('*') if path.is_file()}
     logos = validate_logos(source, actual)
     if actual != ALLOWED | logos | {'logos/index.json'} or any(path.is_symlink() for path in source.rglob('*')):
@@ -96,7 +134,6 @@ def build():
     for path in source.rglob('*'):
         if path.is_file() and path.suffix not in ('.png', '.woff2') and re.search(r'gh[pousr]_[A-Za-z0-9]{20,}|-----BEGIN .*PRIVATE KEY', path.read_text()):
             raise ValueError('Credential-like text in public output')
-    target = ROOT / 'dist'
     if target.exists():
         shutil.rmtree(target)
     shutil.copytree(source, target)
@@ -104,6 +141,13 @@ def build():
     # The page preloads the same versioned addresses, so each module is downloaded once.
     app = (target / 'app.js').read_text()
     index = (target / 'index.html').read_text()
+    # The published page reads its own smaller file. data/jobs.json stays exactly as the scan wrote it: the watchdog
+    # compares it with the repository, and the next scan reads it.
+    (target / 'data/roles.json').write_text(compact(page_payload(research)))
+    app = replace_once(app, "'data/jobs.json'", "'data/roles.json'", 'app.js')
+    index = replace_once(index, '<link rel="preload" as="fetch" crossorigin href="data/jobs.json">', '<link rel="preload" as="fetch" crossorigin href="data/roles.json">', 'index.html')
+    for name in ['data/companies.json', 'data/descriptions.json', 'logos/index.json']:
+        (target / name).write_text(compact(json.loads((target / name).read_text())))
     for module in ['model.js','reader.js','map.js','motion.js','field3d.js']:
         version = hashlib.sha256((target / module).read_bytes()).hexdigest()[:12]
         specifier, preload = f"'./{module}'", f'<link rel="modulepreload" href="{module}">'
