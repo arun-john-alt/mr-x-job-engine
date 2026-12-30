@@ -293,6 +293,9 @@ def contributor_title(title):
         return False
     if re.search(r'\bproduct\s+(?:manager|management)\b', title, re.I) or CONTRIBUTOR_OUT.search(title) and not SENIOR_WORD.search(title):
         return False
+    # An associate grade is a junior grade even with "senior" before it; "Associate Director" carries a level word and never reaches here.
+    if re.search(r'\bassociate\b', title, re.I):
+        return False
     # Without a level word there is less to go on, so any other function's word keeps the title out.
     return title_function(title) in ('marketing', 'weak') and not NOT_MARKETING.search(title)
 
@@ -466,7 +469,13 @@ INDIVIDUAL = re.compile(r'\bindividual[- ]contributor\b|\bno direct reports\b|\b
 # "This is not an individual contributor role", "starting as an individual contributor", "moved from individual contributor".
 NOT_INDIVIDUAL = re.compile(r"(?:\b(?:not|never|from|beyond|start(?:s|ing|ed)? (?:out )?as|began as|more than|rather than)\b|n['\u2019]t\b)[^.;\n]{0,30}$", re.I)
 # The employer's text names the role at a lower level than its title: "As a Performance Marketing Specialist, you will".
-LOWER_LEVEL = re.compile(r"(?:\b(?:job title|role|position|designation)[ \t]*[:\u2013-][ \t]*|\b(?:looking for|hiring|seeking|join (?:us|our team) as|as)[ \t]+(?:a|an|our)[ \t]+)(?:(?!(?:to|of|with)\b)[\w&/-]+[ \t]+){0,5}?(specialist|analyst|executive|associate|coordinator)\b(?=\s*(?:[,.:;\n]|$|\s(?:to|who|you|with)\b))", re.I)
+# Group 1 is the whole name, group 2 its level word. Adjectives may stand before the name ("a detail-oriented and analytical Senior ... Specialist").
+LOWER_LEVEL = re.compile(r"(?:\b(?:job title|role|position|designation)[ \t]*[:\u2013-][ \t]*|\b(?:looking for|hiring|seeking|join (?:us|our team) as|as)[ \t]+(?:a|an|our)[ \t]+)((?:(?!(?:to|of|with)\b)[\w&/-]+[ \t]+){0,8}?(specialist|analyst|executive|associate|coordinator))\b(?=\s*(?:[,.:;\n]|$|\s(?:to|who|you|with)\b))", re.I)
+# The employer may also name the role as the subject of its own summary: "The Marketing Operations Analyst acts as a bridge ...".
+# The verb must describe what the role does; "The Data Analyst will support you" describes a colleague.
+OWN_NAME = re.compile(r"\bThe[ \t]+((?:[A-Z][\w&/-]*[ \t]+){1,5}(Specialist|Analyst|Executive|Associate|Coordinator))[ \t]+(?:acts|owns|leads|drives|manages|plays|ensures|works|partners|is responsible|will (?:own|lead|drive|manage|be responsible|act|play|work|partner))\b")
+# At director level and above, "a seasoned marketing executive" is a senior leader, and a specialist named in the text is someone on the team.
+DIRECTOR_UP = re.compile(r'\bdirector\b|\bhead\b|\b[ase]?vp\b|vice[- ]president|\bpresident\b|\bchief\b|\bcmo\b', re.I)
 # Country and zone codes are matched in capitals only, so the pronoun in "help us shift budget" is not a country.
 HOURS = re.compile(r"\b(?:night|evening|rotational|(?-i:US|UK|EST|PST))\s+shifts?\b(?!\s+(?:(?:are|is)\s+not\s+required|not\s+required|in|to|towards?|from|away)\b)|\bshift (?:timings?|hours)\b"
                    r"|\b\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?\s*(?:to|[-\u2013\u2014])\s*\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?\s*(?:IST|EST|ET|PST|PT|GMT|BST|CET)\b"
@@ -485,6 +494,29 @@ def heading(sentence):
 def individual_role(description):
     """True when the employer calls the role an individual-contributor one, and not when it says the opposite."""
     return any(not NOT_INDIVIDUAL.search(description[max(0, match.start() - 40):match.start()]) for match in INDIVIDUAL.finditer(description))
+
+
+def lower_level_name(title, description):
+    """The lower-level name the employer's text gives this role: (level word, name, whether the name is the role's own).
+    The name is the role's own when it ends in the function words of the posting title: "Marketing Operations Analyst" for the
+    posting "Marketing Operations Manager". Any other match stays a caution, as before."""
+    title = clean_title(title)
+    senior = bool(DIRECTOR_UP.search(title))
+    wanted = {token for token in title_tokens(title) if token not in LEVEL_TOKENS and token not in QUALIFIERS and token not in JOINERS}
+    caution = None
+    for pattern in (OWN_NAME, LOWER_LEVEL):
+        for match in pattern.finditer(description):
+            words, level = match.group(1).split(), match.group(2).lower()
+            # "a Marketing Manager and a content specialist" names a manager; a level word the title itself carries is no lower name.
+            if SENIORITY.search(' '.join(words[:-1])) or re.search(level, title, re.I) or level == 'executive' and senior:
+                continue
+            while len(words) > 1 and not words[0][:1].isupper() and words[0].lower() not in wanted and words[0].lower() not in QUALIFIERS:
+                words.pop(0)
+            if not senior and wanted and wanted <= set(title_tokens(' '.join(words[:-1]))):
+                return level, ' '.join(words), True
+            if pattern is LOWER_LEVEL and not caution:
+                caution = (level, ' '.join(words), False)
+    return caution
 
 
 def marketing_work(title, description):
@@ -591,8 +623,12 @@ def assess(posting, profile):
         return None
     if is_adjacent_level:
         requirements.append('The title is below manager level; the employer states the scope extends to manager' if stated_scope else 'Individual-contributor title, below manager level' if contributor else 'Analyst/associate title may be below the confirmed manager-level scope')
-    named_lower = LOWER_LEVEL.search(description)
-    named_lower = named_lower.group(1).lower() if named_lower and not re.search(named_lower.group(1), posting['title'], re.I) else None
+    lower = lower_level_name(posting['title'], description)
+    # The employer's own name for the role decides its level: under the contributor rule an analyst, or a specialist who is
+    # not senior, is not listed whatever the posting title says.
+    if lower and lower[2] and profile.get('includeIndividualContributors') and not (contributor_title(lower[1]) and contributor_level(lower[1], minimum)):
+        return None
+    named_lower = lower[0] if lower else None
     if named_lower:
         requirements.append(f'The description calls this {"an" if named_lower[0] in "aeiou" else "a"} {named_lower} role; it may sit below the confirmed manager-level scope')
     if HOURS.search(description):
