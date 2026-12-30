@@ -612,7 +612,21 @@ DIRECTOR_UP = re.compile(r'\bdirector\b|\bhead\b|\b[ase]?vp\b|vice[- ]president|
 # Country and zone codes are matched in capitals only, so the pronoun in "help us shift budget" is not a country.
 HOURS = re.compile(r"\b(?:night|evening|rotational|(?-i:US|UK|EST|PST))\s+shifts?\b(?!\s+(?:(?:are|is)\s+not\s+required|not\s+required|in|to|towards?|from|away)\b)|\bshift (?:timings?|hours)\b"
                    r"|\b\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?\s*(?:to|[-\u2013\u2014])\s*\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?\s*(?:IST|EST|ET|PST|PT|GMT|BST|CET)\b"
-                   r"|(?<!\bno )\boverlap(?:ping)?\b[^.\n]{0,60}(?:(?-i:\b(?:EST|ET|PST|PT|CET|GMT|BST)\b)|\b(?:(?-i:US|UK)|Eastern|Pacific|European)\b[^.\n]{0,20}?\b(?:time|hours|team|teams|time ?zones?|mornings?|afternoons?|evenings?|working day)\b)", re.I)
+                   # Stated working hours without a zone code: "Work Timings: 5:30am to 2:30pm".
+                   r"|\b(?:work(?:ing)?|shift|office|job|business)\s+(?:timings?|hours|time)\b[^.\n]{0,25}?\b\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?\s*(?:to|[-\u2013\u2014])\s*\d{1,2}(?::\d\d)?\s*[ap]\.?m\b"
+                   # "US timings", "EST hours", "the US time zone".
+                   r"|(?-i:\b(?:US|UK|EST|PST|EMEA)\b)\s+(?:timings?|(?:working |business )?hours|time ?zones?)\b"
+                   r"|\bworking[- ]hours?\s+overlap\b"
+                   r"|(?<!\bno )\boverlap(?:ping)?\b[^.\n]{0,60}(?:(?-i:\b(?:EST|ET|PST|PT|CET|GMT|BST)\b)|\b(?:(?-i:US|UK)|Eastern|Pacific|European|American)\b[^.\n]{0,30}?\b(?:time|hours|team|teams|leadership|leaders|colleagues|counterparts|time ?zones?|mornings?|afternoons?|evenings?|working day)\b)", re.I)
+# Travel the person is asked to do, not travel as an industry, a benefit or a company slogan.
+TRAVEL = re.compile(r"\b\d{1,2}\s?%\s+(?:of (?:the|your) time\s+)?(?:(?:domestic|international|regional|overnight|business)\s+)?travel\b(?!\s+(?:industry|discount|allowance|insurance|brands?|compan\w+|tech\w*))"
+                    r"|\btravel(?:l?ing)?\s*(?::|is|of|for|will be|requirements?:?)?\s*(?:roughly|about|around|approximately|up to|~|less than)\s*\d{1,2}\s?%"
+                    r"|\b(?:periodic|occasional|frequent|regular|extensive|some)\s+(?:(?:domestic|international|regional|overnight|business)\s+)?travel\b(?!\s+(?:industry|discount|allowance|insurance|brands?|compan\w+|tech\w*|may not|(?:is )?not))"
+                    r"|\b(?:willing(?:ness)?|able|ability|required|expected|need|ready|open|flexibility)\s+to\s+travel\b|\btravel(?:l?ing)?\s+(?:is\s+|may be\s+|will be\s+)?required\b", re.I)
+NO_TRAVEL = re.compile(r"\b(?:no|not|never|without|don['\u2019]t)\b[^.;\n]{0,25}$", re.I)
+# A limited or contract engagement of this role. "Contract roles are not eligible for benefits" is a general notice.
+CONTRACT = re.compile(r"\bfixed[- ]term\b|\b(?:\d{1,2}|three|six|nine|twelve|eighteen)[- ]months?['\u2019]?\s+contract\b|\bcontract(?:ual)?\s+(?:role|position|basis|engagement)\b|\bcontract[- ]to[- ]hire\b|\b(?:contract|employment|engagement) type\s*:\s*(?:contract\b|temporary\b|[^.\n]{0,20}(?-i:B2B)\b)", re.I)
+CONTRACT_FIELD = re.compile(r"\bcontract(?:or|ual)?\b|\btemporary\b|\bfixed[- ]?term\b", re.I)
 OPTIONAL_HEADING = re.compile(r"nice[- ]to[- ]have|good[- ]to[- ]have|bonus points?|preferred (?:qualifications|skills|experience)|would be (?:a plus|great)|brownie points|plus points", re.I)
 STRICT_HEADING = re.compile(r'non[- ]negotiables?|must[- ]haves?', re.I)
 # A heading that ends a list of requirements.
@@ -750,12 +764,69 @@ def tool_named(text, term):
     return None
 
 
+# "Project lifecycle", "invoice lifecycle", "creator lifecycle" are other work; "lifecycle stages" and "lifecycle definitions" are CRM fields.
+OTHER_LIFECYCLE = re.compile(r'\b(?:projects?|vendors?|suppliers?|invoices?|creators?|products?|assets?|contracts?|employees?|talent|launch|campaigns?|content|software|development|deals?|procurement|risk|data|brand)[\s-]+$', re.I)
+LIFECYCLE_FIELD = re.compile(r'[\s-]+(?:stages?|definitions?|status(?:es)?|fields?|propert(?:y|ies))\b', re.I)
+CUSTOMER_LIFECYCLE = re.compile(r'\b(?:customers?|users?|subscribers?|buyers?|players?|members?|based on|behaviou?r(?:al)?,?)[\s-]+(?:the\s+)?$', re.I)
+
+
+def lifecycle_marketing(text):
+    """True when "lifecycle" names lifecycle marketing somewhere in the text."""
+    for match in re.finditer(r'(?<!\w)lifecycle(?!\w)', text, re.I):
+        before = text[max(0, match.start() - 30):match.start()]
+        if re.match(r'\s+(?:marketing|emails?|campaigns?|communications?|messaging|journeys?)\b', text[match.end():match.end() + 20], re.I):
+            return True
+        if not OTHER_LIFECYCLE.search(before) and (CUSTOMER_LIFECYCLE.search(before) or not LIFECYCLE_FIELD.match(text, match.end())):
+            return True
+    return False
+
+
+def names_responsibility(text, term):
+    return lifecycle_marketing(text) if term == 'lifecycle' else contains(text, term)
+
+
+# What the employer makes or is. An AI tool the team uses, a CRM platform in a requirement or a client's industry says nothing about it.
+SOFTWARE_EMPLOYER = re.compile(r"\bsaas\b|\bsoftware\b|\b(?:our|the company.s|an?|its) (?:[\w-]+ ){0,3}platform\b|\bplatform (?:company|that|for|to)\b|(?<!conversions )\bapis?\b|(?<!marketing )(?<!sales )(?<!service )\bcloud\b|\bfintech\b"
+                               r"|\bAI.(?:platform|company)|\bAI.(?:powered|native|driven)\s+(?!(?:automations?|innovation|workflows?|tools?|or|and|growth|search|marketing|creative|project|insights?|content|teams?|thinkers?)\b)(?=\w)|technology company|tech company|product company", re.I)
+TOOL_PLATFORM = re.compile(r'\b(?:automation|crm|esp|cdp|analytics tool|single|innovation|advertising|ads?)\s+platform$', re.I)
+CLIENTS_BEFORE = re.compile(r'\b(?:for|to|with|helps?|serv(?:es?|ing))\s+(?:[\w-]+\s+){0,2}$', re.I)
+CLIENTS_AFTER = re.compile(r'\s+(?:companies|brands|clients|firms|businesses|startups)\b', re.I)
+SECTOR_LIST = re.compile(r'\b(?:insurance|e-?commerce|d2c|fmcg|healthtech|marketplace|consumer technology),?\s+$', re.I)
+
+
+def software_employer(description):
+    """True when the text describes the employer as a software or technology product company."""
+    for match in SOFTWARE_EMPLOYER.finditer(description):
+        word, before, after = match.group(0), description[max(0, match.start() - 60):match.start()], description[match.end():match.end() + 30]
+        if TOOL_PLATFORM.search(word) or word.lower() in ('saas', 'software', 'fintech') and CLIENTS_BEFORE.search(before) and CLIENTS_AFTER.match(after):
+            continue
+        # "FMCG, D2C, fintech, e-commerce": the sectors a candidate may come from.
+        if word.lower() == 'fintech' and SECTOR_LIST.search(before):
+            continue
+        return True
+    return False
+
+
+SOFTWARE_EVIDENCE = 'SaaS/software context in the description'
+
+
+def align_industry(jobs):
+    """One employer is one industry: when one of its postings describes a software company, its other listings say so too."""
+    software = {job['company'] for job in jobs for part in job['fit'].get('categories', []) if part['name'] == 'Industry' and part['evidence'] == SOFTWARE_EVIDENCE}
+    for job in jobs:
+        for part in job['fit'].get('categories', []):
+            if part['name'] == 'Industry' and job['company'] in software and part['points'] < part['weight']:
+                job['fit']['total'] += part['weight'] - part['points']
+                part.update(points=part['weight'], evidence="SaaS/software context in the employer's other listings")
+    return jobs
+
+
 def assess(posting, profile):
     description = posting['description']
     international = posting.get('lane') == 'international'
     if len(description.split()) < 100:
         return None
-    matched = {label: [term for term in terms if contains(description, term)] for label, terms in profile['responsibilities'].items()}
+    matched = {label: [term for term in terms if names_responsibility(description, term)] for label, terms in profile['responsibilities'].items()}
     matched = {label: terms for label, terms in matched.items() if terms}
     if not matched:
         return None
@@ -840,8 +911,12 @@ def assess(posting, profile):
         requirements.append(f'The description calls this {"an" if named_lower[0] in "aeiou" else "a"} {named_lower} role; it may sit below the confirmed manager-level scope')
     if HOURS.search(description):
         requirements.append('Working hours or a time-zone overlap are specified; check the shift before pursuing')
+    if any(not NO_TRAVEL.search(description[max(0, match.start() - 30):match.start()]) for match in TRAVEL.finditer(description)):
+        requirements.append('Travel is part of the role; check how often and where before pursuing')
     if re.search(r'independent contractor|contractor engagement', description, re.I):
         requirements.append('Independent-contractor engagement is stated; employment terms and benefits need confirmation')
+    elif CONTRACT.search(description) or CONTRACT_FIELD.search(posting.get('employment') or '') and not re.search(r'permanent', posting.get('employment') or '', re.I):
+        requirements.append('A fixed-term or contract engagement is stated; confirm the length, renewal and benefits')
     market = re.search(r'(?i:experience (?:with|in|marketing to) (?:the )?|marketing to |demand generation for (?:the )?)(US\b|U\.S\.|United States\b|North America[n]?\b|European\b|EMEA\b|UK\b)[^.\n]{0,12}(?:market|buyers|audience|customers)?', description)
     market_match = None
     if market:
@@ -860,7 +935,7 @@ def assess(posting, profile):
     if international:
         requirements.append('Worldwide/APAC remote scope is stated; confirm India engagement, working hours and location-specific pay before pursuing')
     names_tools = bool(tools or missing or any(tool_named(description, name) for name in ('hubspot', 'marketo', 'salesforce', 'ga4', 'google analytics', 'semrush', 'ahrefs', 'google ads', 'meta ads', 'linkedin ads', 'tableau', 'looker', 'sql')))
-    industry = bool(re.search(r'\bsaas\b|\bsoftware\b|\b(?:our|the company.s|an?|its) (?:[\w-]+ ){0,3}platform\b|\bplatform (?:company|that|for|to)\b|\bapis?\b|\bcloud\b|\bfintech\b|\bAI.(?:powered|native|driven|platform|company)|technology company|tech company|product company', description, re.I))
+    industry = software_employer(description)
     alignment, alignment_evidence = role_alignment(role_name or posting['title'], profile)
     if stated_scope:
         alignment_evidence += '; the employer\'s text states that the scope extends to manager level'
@@ -872,7 +947,7 @@ def assess(posting, profile):
         # A listing that names no tools at all is neutral, not a mismatch.
         dict(name='Tools and analysis', weight=15, points=max(0, min(15, len(tools) * 4) - min(6, len(missing) * 2)) if names_tools else 6, evidence=(', '.join(tools) or 'Named tools are not established by the CV') + (f'; asks for {", ".join(missing)}' if missing else '') if names_tools else 'The listing names no specific tools; neutral'),
         dict(name='Experience and scope', weight=20, points=max(3, math.floor(0.5 + 18 - max(0, minimum - profile['experienceYears']) * 3 - (0 if has_leadership else 3) - (3 if contributor else 5 if is_adjacent_level or named_lower else 0) - (3 if below_level else 0))), evidence=f'{profile["experienceYears"]} documented years through {profile["profileAsOf"]}; manager-equivalent scope confirmed; employer asks for: {(str(minimum) + (f" to {ceiling}" if ceiling else "+") + " years") if minimum else "not stated"}'),
-        dict(name='Industry', weight=10, points=10 if industry else 3, evidence='SaaS/software context in the description' if industry else 'Product/SaaS context needs confirmation'),
+        dict(name='Industry', weight=10, points=10 if industry else 3, evidence=SOFTWARE_EVIDENCE if industry else 'Product/SaaS context needs confirmation'),
         dict(name='Location', weight=10, points=8 if international else 10, evidence=posting['location']),
     ]
     return dict(total=sum(category['points'] for category in categories), categories=categories, supported=list(matched) + tools + ([market_match] if market_match else []), gaps=list(dict.fromkeys(requirements)), salary='Not verified; target not set' if profile['minimumTotalCtcLpa'] is None else 'Annual total CTC not verified')
@@ -960,7 +1035,7 @@ def scan(root=ROOT, minimum_read=0.0):
         complete = {source['company'] for source in sources if source['status'] in ('Complete', 'Search complete')} - unread
         selected = {job['url'] for job in confirmed}
         in_scope = [job for job in in_scope if job['url'] in selected or job['company'] not in complete]
-    jobs = reconcile(in_scope, confirmed, now, unread)
+    jobs = reconcile(in_scope, align_industry(confirmed), now, unread)
     # Employer text captured at scan time is published beside the roles, not inside them, so the first load stays light.
     descriptions_path = root / 'site/data/descriptions.json'
     kept = json.loads(descriptions_path.read_text()).get('descriptions', {}) if descriptions_path.exists() else {}

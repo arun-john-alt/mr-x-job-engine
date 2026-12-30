@@ -71,6 +71,12 @@ def remote_label(location,remote):
     if remote and not re.search(r'remote',location,re.I):return location+' (remote)'
     return location
 
+# Ashby sets isRemote on every hybrid posting, so there the employer's own sentence decides: "This is a remote, India-based role".
+SAYS_REMOTE=re.compile(r'\b(?:this is an?|(?:this|the) (?:role|position|job) is(?: an?)?)\s+(?:fully |100% |completely )?remote\b(?![- ](?:first|friendly))|\bfully[- ]remote (?:role|position|job)\b',re.I)
+
+def says_remote(text):
+    return bool(SAYS_REMOTE.search(text)) and not re.search(r'\bhybrid\b',text,re.I)
+
 def own_page_posting(url,ident):
     """True when an employer's own careers address carries exactly this Greenhouse posting's id."""
     try:u=urllib.parse.urlsplit(url)
@@ -116,7 +122,7 @@ def normalize(board,row,scan):
         req=row.get('refNumber','');posted=row.get('releasedDate','')
         company=board['company']
     elif kind=='ashby':
-        loc='; '.join(dict.fromkeys([row.get('location','')] + [item.get('location','') for item in row.get('secondaryLocations',[]) if isinstance(item,dict)]));remote=row.get('workplaceType')=='Remote' or row.get('workplaceType') not in ('Hybrid','OnSite') and (row.get('isRemote') is True or bool(re.search(r'\bremote\b|home.based',loc+' '+str(title),re.I)) or bool(board.get('remoteOnlyEvidence')))
+        loc='; '.join(dict.fromkeys([row.get('location','')] + [item.get('location','') for item in row.get('secondaryLocations',[]) if isinstance(item,dict)]));remote=row.get('workplaceType')=='Remote' or row.get('workplaceType')=='Hybrid' and row.get('isRemote') is True and says_remote(row.get('descriptionPlain') or scan.plain(row.get('descriptionHtml',''))) or row.get('workplaceType') not in ('Hybrid','OnSite') and (row.get('isRemote') is True or bool(re.search(r'\bremote\b|home.based',loc+' '+str(title),re.I)) or bool(board.get('remoteOnlyEvidence')))
         desc=row.get('descriptionPlain') or scan.plain(row.get('descriptionHtml',''))
         url=row.get('jobUrl','');req=ident;posted=row.get('publishedAt','');company=board['company']
         if row.get('isListed') is False:return None
@@ -142,7 +148,7 @@ def normalize(board,row,scan):
         if isinstance(country,str) and country.strip():loc=f"Remote ({'India' if country.strip().upper() in ('IN','IND') else country.strip()})"
     loc=remote_label(india_code(loc),remote)
     if not ident or not title or not scan.valid_url(url,JOB_HOSTS):return None
-    return dict(id=ident,title=title.strip(),company=company,location=loc,remote=remote,description=desc,url=url,requisition=str(req),posted=posted[:10],api=api_url(kind,slug,ident),kind=kind,slug=slug,department=department_of(kind,row),compensation=compensation_terms(row,desc))
+    return dict(id=ident,title=title.strip(),company=company,location=loc,remote=remote,description=desc,url=url,requisition=str(req),posted=posted[:10],api=api_url(kind,slug,ident),kind=kind,slug=slug,department=department_of(kind,row),employment=employment_of(kind,row),compensation=compensation_terms(row,desc))
 
 def department_of(kind,row):
     """The employer's own department for the posting, in whichever field its feed uses; the team stands in where no department is given."""
@@ -152,6 +158,15 @@ def department_of(kind,row):
     if kind=='smart':return '; '.join(filter(None,[label(row.get('function')),label(row.get('department'))]))
     categories=row.get('categories') if isinstance(row.get('categories'),dict) else {}
     return label(categories.get('department')) or label(categories.get('team'))
+
+def employment_of(kind,row):
+    """The employer's own employment type ("Contract", "Full-time") in whichever field its feed uses."""
+    label=lambda value:str(value.get('label') or '') if isinstance(value,dict) else value if isinstance(value,str) else ''
+    if kind=='greenhouse':return '; '.join(label(x.get('value')) for x in (row.get('metadata') or []) if isinstance(x,dict) and re.fullmatch(r'(?:employment|contract|worker) type',str(x.get('name') or '').strip(),re.I))
+    if kind=='ashby':return label(row.get('employmentType'))
+    if kind=='smart':return label(row.get('typeOfEmployment'))
+    categories=row.get('categories') if isinstance(row.get('categories'),dict) else {}
+    return label(categories.get('commitment'))
 
 def relevant(row,scan):
     if not scan.ROLE.search(row['title']):return False
@@ -219,7 +234,7 @@ def collect_kula(board, fetcher, scan):
         posting = dict(id=ident, title=row.get('title','').strip(), company=board['company'],
                        location=location, remote=row.get('jobLocationType')=='TELECOMMUTE',
                        description=description, url=url, api=url, posted=row.get('datePosted','')[:10],
-                       kind='kula', slug=board['slug'], department='',
+                       kind='kula', slug=board['slug'], department='', employment=str(row.get('employmentType') or ''),
                        compensation=compensation_terms(row,description),
                        employerDescription=dict(html=row.get('description',''), plain=description,
                            facts=[['Location',location],['Employment',row.get('employmentType','')],
@@ -266,7 +281,7 @@ def collect_workable(board, fetcher, scan):
         posted = str(row.get('published_on') or row.get('created_at') or '')[:10]
         posting = dict(id=code, title=str(row.get('title', '')).strip(), company=board['company'], location=location, remote=remote,
                        description=description, url=link, api=link, requisition=code, posted=posted, kind='workable', slug=slug,
-                       department=str(row.get('department') or ''), compensation=compensation_terms(row, description),
+                       department=str(row.get('department') or ''), employment=str(row.get('employment_type') or ''), compensation=compensation_terms(row, description),
                        employerDescription=dict(html=html, plain=description, facts=[['Location', location], ['Employment', str(row.get('employment_type') or '')], ['Published', posted], ['Description checked', today]]))
         if posting['title'] and description and relevant(posting, scan):
             selected.append(posting)

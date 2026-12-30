@@ -156,6 +156,30 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(part(fit(text), 'Tools and analysis')['evidence'], 'Google Ads; asks for hubspot, marketo')
         self.assertEqual(part(fit(text), 'Tools and analysis')['points'], 0)
 
+    def test_lifecycle_counts_only_as_lifecycle_marketing(self):
+        base = 'Own the roadmap and the calendar for a software company, with budget and ROI. ' * 12
+        credited = lambda text: 'Demand and lifecycle' in part(fit(base + text), 'Responsibilities')['evidence']
+        for text in ['Embed sustainability through every stage of the project lifecycle.', 'Vendor Lifecycle & Risk Management.', 'Track the invoice lifecycle.', 'You will oversee the complete creator lifecycle.', 'Own the product lifecycle.',
+                     'Manage HubSpot properties, lists, lifecycle stages and data quality.', 'Set data standards such as naming, tagging and lifecycle definitions.']:
+            self.assertFalse(credited(text), text)
+        for text in ['Own lifecycle marketing.', 'Product lifecycle marketing experience.', 'Growth across the customer lifecycle.', 'Segments based on behavior, customer lifecycle stage and value.', 'Own the email and lifecycle strategy.', 'Lead lifecycle campaigns.', 'Lead lifecycle clarity.']:
+            self.assertTrue(credited(text), text)
+
+    def test_industry_describes_the_employer_and_is_one_reading_per_employer(self):
+        base = 'Own demand generation, SEO and the pipeline with the team. ' * 20
+        points = lambda text: part(fit(base + text), 'Industry')['points']
+        for text in ['You will drive the adoption of AI-powered automation.', 'A global brand through AI-driven innovation.', 'Knowledge of a CRM and a marketing automation platform.', 'We build growth systems for B2B software companies.',
+                     'Judge the combined result, not a single platform metric.', 'Experience in healthtech, FMCG, D2C, fintech or e-commerce.', 'Set up the Conversions API and Marketing Cloud.']:
+            self.assertEqual(points(text), 3, text)
+        for text in ['Acme is a B2B SaaS company.', 'Our AI-powered platform helps teams.', 'Acme builds software for schools.', 'We are a fintech powerhouse.', 'Acme is a technology company.', 'AI-driven agents that help plant operators.', '5+ years in B2B SaaS marketing.']:
+            self.assertEqual(points(text), 10, text)
+        jobs = [dict(company=name, fit=fit(base + text)) for name, text in [('A', 'Acme is a B2B SaaS company.'), ('A', ''), ('B', '')]]
+        before = [job['fit']['total'] for job in jobs]
+        engine.align_industry(jobs)
+        self.assertEqual([part(job['fit'], 'Industry')['points'] for job in jobs], [10, 10, 3])
+        self.assertEqual([job['fit']['total'] for job in jobs], [before[0], before[1] + 7, before[2]])
+        self.assertTrue(all(job['fit']['total'] == sum(category['points'] for category in job['fit']['categories']) for job in jobs))
+
 
 class PlaceTests(unittest.TestCase):
     def test_e7_living_in_india_or_knowing_ms_office_does_not_exclude_a_remote_india_role(self):
@@ -199,6 +223,46 @@ class PlaceTests(unittest.TestCase):
             self.assertEqual(self.lane(text), 'international', text)
         for text in ['Based within UTC+6 to UTC+10.', 'Based within UTC-3:30 to UTC+5:00.']:
             self.assertIsNone(self.lane(text), text)
+
+
+class CautionTests(unittest.TestCase):
+    HOURS = 'Working hours or a time-zone overlap are specified; check the shift before pursuing'
+    TRAVEL = 'Travel is part of the role; check how often and where before pursuing'
+    CONTRACT = 'A fixed-term or contract engagement is stated; confirm the length, renewal and benefits'
+
+    def test_e19_working_hours_wording(self):
+        for text in ['Shift: US timings.', 'Should be comfortable working in the US time zone.', 'This role works EST hours.', 'Work Timings: 5:30am to 2:30pm', 'Working hours: 2 PM - 11 PM', 'Comfort with an agreed working-hour overlap.',
+                     'Expect overlap with US leadership.', 'Some overlap with European and American working hours comes with the job.']:
+            self.assertIn(self.HOURS, fit(description(text))['gaps'], text)
+        for text in ['Collaborate across time zones.', 'Join us at 5pm to 6pm for a webinar.', 'Help us with timing and hours of content.', 'No overlap with US teams is needed.']:
+            self.assertNotIn(self.HOURS, fit(description(text))['gaps'], text)
+
+    def test_stated_travel_is_a_caution(self):
+        for text in ['You should expect to travel roughly 20% of the time.', 'About 20% travel.', 'Occasional travel up to 10% for team gatherings.', 'A remote role with periodic travel for conferences.', 'Willingness to travel for events across India.', 'Travel: up to 30%', 'Travel is required.']:
+            self.assertIn(self.TRAVEL, fit(description(text))['gaps'], text)
+        for text in ['Simplifying the experience of travel for everyone.', 'Travel Policy and insurance.', 'Familiarity with the travel tech industry.', 'No travel is required.', 'You are not required to travel.', 'Bookings in the travel industry grew 20%.', 'Get a 20% travel discount.']:
+            self.assertNotIn(self.TRAVEL, fit(description(text))['gaps'], text)
+
+    def test_a_contract_engagement_is_a_caution(self):
+        for text in ['PS: This a 12-month fixed term contract position.', 'This is a contract role.', 'Hired on a contract basis for six months.', 'Contract Type: We prefer B2B, but are flexible.']:
+            self.assertIn(self.CONTRACT, fit(description(text))['gaps'], text)
+        for text in ['Contract roles are not eligible for benefits.', 'Grow annual contract value.', 'Support contract negotiation.']:
+            self.assertNotIn(self.CONTRACT, fit(description(text))['gaps'], text)
+        self.assertIn(self.CONTRACT, fit(description(), employment='Contract')['gaps'])
+        self.assertNotIn(self.CONTRACT, fit(description(), employment='Full-time')['gaps'])
+        for kind, row in [('ashby', dict(employmentType='Contract')), ('lever', dict(categories=dict(commitment='Contract'))), ('smart', dict(typeOfEmployment=dict(label='Contract'))), ('greenhouse', dict(metadata=[dict(name='Employment Type', value='Contract')]))]:
+            self.assertEqual(connectors.employment_of(kind, row), 'Contract', kind)
+
+
+class ConnectorTests(unittest.TestCase):
+    def test_a_hybrid_flag_with_a_remote_sentence_is_a_remote_role(self):
+        row = dict(id='1', title='Marketing Manager', location='Bengaluru', secondaryLocations=[dict(location='India')], workplaceType='Hybrid', isRemote=True, jobUrl='https://jobs.ashbyhq.com/acme/1')
+        read = lambda text, **extra: connectors.normalize(dict(kind='ashby', slug='acme', company='Acme'), dict(row, descriptionPlain=text, **extra), network)
+        item = read('This is a remote, India-based role with periodic travel.')
+        self.assertEqual((item['remote'], item['location']), (True, 'Bengaluru; India (fully remote India)'))
+        # Ashby sets isRemote on every hybrid posting; without the employer's own word the role stays a city role.
+        for text in ['Work from our Bengaluru office three days a week.', 'We are a remote-first company.', 'This role is remote two days a week in a hybrid setup.']:
+            self.assertFalse(read(text)['remote'], text)
 
 
 if __name__ == '__main__':
