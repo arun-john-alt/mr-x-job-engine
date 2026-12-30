@@ -776,7 +776,7 @@ def collect(board, profile):
     return connectors.safe_collect(board, cfg, network)
 
 
-def scan(root=ROOT):
+def scan(root=ROOT, minimum_read=0.0):
     profile = json.loads((root / 'config/profile.json').read_text())
     boards = json.loads((root / 'config/sources.json').read_text())['boards']
     network.is_relevant = lambda title, location, description: eligible(title, location, description, profile) or international_eligible(title, location, description, bool(re.search(r'remote',location,re.I)), profile)
@@ -787,7 +787,7 @@ def scan(root=ROOT):
     previous = json.loads(path.read_text()) if path.exists() else dict(jobs=[], observations=[])
     now = dt.datetime.now(dt.timezone.utc)
     stamp = now.isoformat(timespec='seconds')
-    configuration_hash = hashlib.sha256(json.dumps([profile, boards, 'listing-qa-v27'], sort_keys=True).encode()).hexdigest()
+    configuration_hash = hashlib.sha256(json.dumps([profile, boards, 'listing-qa-v28'], sort_keys=True).encode()).hexdigest()
     last = timestamp(previous.get('checkedAt'))
     if last and previous.get('configurationHash') == configuration_hash and 0 <= (now - last).total_seconds() < 25 * 60:
         print('Employer scan cooldown: existing evidence retained.')
@@ -818,6 +818,12 @@ def scan(root=ROOT):
             confirmed.append(dict(id=hashlib.sha256(posting['url'].encode()).hexdigest()[:16], company=posting['company'], lane=posting['lane'], remote=posting['remote'], title=posting['title'], location=posting['location'], url=posting['url'], sourceUrl=posting['api'], descriptionHash=hashlib.sha256(posting['description'].encode()).hexdigest(), excerpt=' '.join(re.sub(r'\[https?://[^\]\s]+\]', ' ', network.plain(posting['description'])).split()[:80]), fit=fit, compensation=dict(posting.get('compensation',dict(pay=[],equity=[])),checkedAt=stamp), lastConfirmedOpenAt=stamp, refreshState='Exact employer application evidence checked', publishedAt=posting['posted'], **({'roleName': role_name} if role_name else {}), **({'capturedDescription': True} if posting.get('employerDescription') else {})))
             if posting.get('employerDescription'):
                 captured[confirmed[-1]['id']] = posting['employerDescription']
+    # A scan that could not reach the employers is not a check. Nothing is written, so the last real check keeps its
+    # time, and the run fails so the watchdog retries and, after its budget, alerts.
+    tried = [source for source in sources if source['company'] not in unread]
+    read = sum(source['status'] in ('Complete', 'Search complete') for source in tried)
+    if tried and read < minimum_read * len(tried):
+        raise SystemExit(f'Only {read} of {len(tried)} employer feeds could be read; existing evidence retained.')
     # Search-scope changes remove excluded roles from results, without declaring closure.
     # The hiring sentence that admitted a role often lies beyond its excerpt, so the role name confirmed then is kept with the job.
     for job in previous.get('jobs', []):
@@ -860,4 +866,6 @@ def scan(root=ROOT):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--root', type=Path, default=ROOT)
-    scan(parser.parse_args().root)
+    parser.add_argument('--minimum-read', type=float, default=0.8)
+    arguments = parser.parse_args()
+    scan(arguments.root, arguments.minimum_read)

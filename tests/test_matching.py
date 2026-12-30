@@ -124,7 +124,7 @@ class MatchingTests(unittest.TestCase):
 
     def test_listing_quality_checks(self):
         base = dict(title='Growth Marketing Manager', location='Bengaluru')
-        posting = dict(base, description=description('Experience with the US market is required. Hands-on experience with Marketo and HubSpot is required.'), posted='2025-08-04')
+        posting = dict(base, description=description('Experience with the US market is required. Hands-on experience with Marketo and HubSpot is required.'), posted=(dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=500)).isoformat())
         fit = assess(posting, PROFILE)
         # The user confirmed international and US market work, so the ask is overlap rather than a caution.
         self.assertIn('US-market experience', fit['supported'])
@@ -436,7 +436,7 @@ class ReviewFindingsTests(unittest.TestCase):
         (root / 'config').mkdir()
         (root / 'config/profile.json').write_text(json.dumps(PROFILE))
         (root / 'config/sources.json').write_text(json.dumps(dict(boards=[dict(kind='ashby', slug='a', company='Read')])))
-        found = lambda number, title, text: dict(url=f'https://jobs.ashbyhq.com/read/{number}', api='https://api.ashbyhq.com/posting-api/job-board/read', company='Read', title=title, location='Bengaluru', remote=False, posted='2026-12-01', description=description(text))
+        found = lambda number, title, text: dict(url=f'https://jobs.ashbyhq.com/read/{number}', api='https://api.ashbyhq.com/posting-api/job-board/read', company='Read', title=title, location='Bengaluru', remote=False, posted=dt.datetime.now(dt.timezone.utc).date().isoformat(), description=description(text))
         postings = [found(1, 'Organic Marketing', 'We are hiring an Organic Marketing Lead to own SEO and content.'), found(2, 'Growth Marketing Manager', ''),
                     found(3, 'Performance Marketing Specialist', 'The scope will flex as Specialist or Manager depending on experience.')]
         with patch.object(engine, 'collect', lambda board, profile: (board, postings, postings, 'Complete')):
