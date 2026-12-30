@@ -113,6 +113,10 @@ def title_function(title):
     """'marketing', 'weak' (growth or acquisition only), 'other', or None when the title does not say."""
     parts, position = title_parts(title)
     if position is None:
+        # "Senior Data Scientist, Marketing": the part that names the occupation decides, not the marketing word that follows it.
+        # Read together, "scientist marketing" would look like the marketing of something to scientists.
+        if any(any(token in FIXED_TOKENS for token in part) and phrase_function(part) == 'other' for part in parts):
+            return 'other'
         return phrase_function([token for part in parts for token in part])
     later = [[token for token in part if token not in LEVEL_TOKENS] for part in parts[position + 1:]]
     earlier = [part for part in reversed(parts[:position])]
@@ -501,11 +505,14 @@ SALES_WORK = re.compile(r'\b(?:field sales|b2b sales|inside sales|sales targets?
 
 
 # The people named must be the object of the verb: "managing budgets and reporting to finance managers" manages no one.
-PEOPLE = re.compile(r"\b(?:managing|mentor(?:s|ing)?|coach(?:es|ing)?)\s+(?:(?:or|and)\s+\w+\s+)?(?:(?!\b(?:to|for|with|including|alongside|between|from)\b)[^.,;\n]){0,80}?\b(?:marketers|specialists|managers)\b"
-                    r"|\b(?:manag(?:e|es|ing)|lead(?:s|ing)?|build(?:s|ing)?|grow(?:s|ing)?|hir(?:e|es|ing)|mentor(?:s|ing)?|coach(?:es|ing)?|develop(?:s|ing)?)\s+(?:and\s+\w+\s+){0,2}(?:a|an|the|your|our)\s+(?:[\w-]+\s+){0,3}teams?\b(?!\s+(?:meeting|player|spirit))"
-                    r"|\b(?:manag(?:e|ed|ing)|lead(?:ing)?|led|mentor(?:ing)?|coach(?:ing)?)\s+(?:(?!(?:with|to|for|of|from|and|or|gen|generation)\b)[\w-]+\s+){0,2}teams\b(?!\s+(?:meetings?|players?))"
-                    r"|\bteam of \w+ (?:marketers|people|specialists|managers)|\bpeople (?:management|manager|leader)|\bdirect reports?\b|\bmanaging (?:people|marketers|a team)|\bline manage", re.I)
-INDIVIDUAL = re.compile(r'\bindividual[- ]contributor\b|\bno direct reports\b|\bIC role\b', re.I)
+# A verb inside a compound ("technology-led agency teams") is no verb, and "a product that teams enjoy" is not a team someone builds.
+PEOPLE = re.compile(r"(?<![-\w])(?:managing|mentor(?:s|ing)?|coach(?:es|ing)?)\s+(?:(?:or|and)\s+\w+\s+)?(?:(?!\b(?:to|for|with|including|alongside|between|from)\b)[^.,;\n]){0,80}?\b(?:marketers|specialists|managers)\b"
+                    r"|(?<![-\w])(?:manag(?:e|es|ing)|lead(?:s|ing)?|build(?:s|ing)?|grow(?:s|ing)?|hir(?:e|es|ing)|mentor(?:s|ing)?|coach(?:es|ing)?|develop(?:s|ing)?|supervis(?:e|es|ing)|handl(?:e|es|ed|ing))\s+(?:and\s+\w+\s+){0,2}(?:a|an|the|your|our)\s+(?:(?!(?:that|which|who|for|so|where|with|our|your|their|its)\b)[\w-]+\s+){0,3}teams?\b(?!\s+(?:meeting|player|spirit))"
+                    r"|(?<![-\w])(?:manag(?:e|ed|ing)|lead(?:ing)?|led|mentor(?:ing)?|coach(?:ing)?)\s+(?:(?!(?:with|to|for|of|from|and|or|gen|generation)\b)[\w-]+\s+){0,2}teams\b(?!\s+(?:meetings?|players?))"
+                    r"|\b(?:team|pod|squad) of \w+ (?:marketers|people|specialists|managers)|\bteam[- ]handling\b|\bpeople (?:management|manager|leader)|\bdirect reports?\b|\bmanaging (?:people|marketers|a team)|\bline manage", re.I)
+# "You will not have direct reports" is a denial; "not only manage a team" is not.
+DENIED = re.compile(r"(?:\b(?:no|not(?!\s+(?:only|just)\b)|never|without)\b|n['\u2019]t\b)[^.,;:\n]{0,30}$", re.I)
+INDIVIDUAL = re.compile(r"\bindividual[- ]contributor\b|\bno (?:direct reports|(?:people|line|team)[- ]management)\b|\bnot have (?:any )?direct reports\b|\bwithout (?:any )?direct reports\b|\bIC role\b", re.I)
 # "This is not an individual contributor role", "starting as an individual contributor", "moved from individual contributor".
 NOT_INDIVIDUAL = re.compile(r"(?:\b(?:not|never|from|beyond|start(?:s|ing|ed)? (?:out )?as|began as|more than|rather than)\b|n['\u2019]t\b)[^.;\n]{0,30}$", re.I)
 # The employer's text names the role at a lower level than its title: "As a Performance Marketing Specialist, you will".
@@ -537,6 +544,11 @@ def heading(sentence):
 def individual_role(description):
     """True when the employer calls the role an individual-contributor one, and not when it says the opposite."""
     return any(not NOT_INDIVIDUAL.search(description[max(0, match.start() - 40):match.start()]) for match in INDIVIDUAL.finditer(description))
+
+
+def leads_people(description):
+    """True when the employer's text gives the role people to manage, and does not say so only to deny it."""
+    return any(not DENIED.search(description[max(0, match.start() - 40):match.start()]) for match in PEOPLE.finditer(description))
 
 
 def lower_level_name(title, description):
@@ -713,7 +725,7 @@ def assess(posting, profile):
     if below_level:
         requirements.append(f'Advertised range tops out at {ceiling} years; the role may sit below the confirmed manager-level scope')
     individual = individual_role(description)
-    has_leadership = bool(PEOPLE.search(description)) and not individual
+    has_leadership = leads_people(description) and not individual
     if individual:
         requirements.append('The employer describes an individual-contributor role; no team to manage')
     elif not has_leadership:

@@ -66,7 +66,7 @@ class MustNotBeListedTests(unittest.TestCase):
     def test_a3_each_connector_carries_the_employers_department(self):
         lever = dict(id='abc', text='Marketing Manager', categories=dict(location='Bengaluru', team='Client Services'), description='Employer description', hostedUrl='https://jobs.lever.co/acme/abc')
         self.assertEqual(connectors.normalize(dict(kind='lever', slug='acme', company='Acme'), lever, network)['department'], 'Client Services')
-        ashby = dict(id='1', title='Director of SEO', location='Remote', department='Client Success', team='Organic Strategy', jobUrl='https://jobs.ashbyhq.com/acme/1', publishedAt='2026-12-01')
+        ashby = dict(id='1', title='Director of SEO', location='Remote', department='Client Success', team='Organic Strategy', jobUrl='https://jobs.ashbyhq.com/acme/1', publishedAt=dt.datetime.now(dt.timezone.utc).date().isoformat())
         self.assertEqual(connectors.normalize(dict(kind='ashby', slug='acme', company='Acme'), ashby, network)['department'], 'Client Success')
         green = dict(id=1, title='Brand Manager', location=dict(name='Bengaluru'), departments=[dict(name='Client Services/Account Management ')], absolute_url='https://job-boards.greenhouse.io/acme/jobs/1', content='x')
         self.assertIn('Account Management', connectors.normalize(dict(kind='greenhouse', slug='acme', company='Acme'), green, network)['department'])
@@ -92,7 +92,7 @@ class MustNotBeListedTests(unittest.TestCase):
         places = ['Ukraine', 'Romania', 'Georgia', 'India', 'Indonesia', 'Germany', 'United States', 'Poland']
         board = dict(kind='ashby', slug='acme', company='Acme')
         row = dict(id='1', title='Senior Performance Marketing Lead', location=places[0], secondaryLocations=[dict(location=place) for place in places[1:]], workplaceType='Remote', isRemote=True,
-                   descriptionPlain=description(), jobUrl='https://jobs.ashbyhq.com/acme/1', publishedAt='2026-12-01', department='Marketing')
+                   descriptionPlain=description(), jobUrl='https://jobs.ashbyhq.com/acme/1', publishedAt=dt.datetime.now(dt.timezone.utc).date().isoformat(), department='Marketing')
         item = connectors.normalize(board, row, network)
         self.assertNotIn('fully remote India', item['location'])
         self.assertEqual(search_lane(item, CURRENT), 'international')

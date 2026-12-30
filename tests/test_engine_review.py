@@ -76,5 +76,27 @@ class ExperienceTests(unittest.TestCase):
             self.assertIsNone(fit(description(text), 'Head of Marketing'), text)
 
 
+class TitleTests(unittest.TestCase):
+    def test_e3_another_functions_title_with_a_marketing_part_is_not_a_marketing_contributor(self):
+        for title in ['Senior Analyst, Marketing', 'Senior Analyst (Marketing)', 'Senior Data Scientist, Marketing', 'Senior Data Scientist - Marketing Analytics', 'Senior Counsel, Marketing', 'Senior Accountant - Marketing',
+                      'Senior Consultant - Marketing', 'Senior Content Writer - Marketing', 'Senior Video Editor - Marketing', 'Senior Architect - Marketing Technology']:
+            self.assertFalse(contributor_title(title), title)
+            self.assertIsNone(search_lane(dict(title=title, location='Bengaluru', remote=False, description=description('5+ years of experience.')), CURRENT), title)
+        for title in ['Performance Marketing Specialist', 'Specialist, Performance Marketing', 'Senior Growth Marketer']:
+            self.assertTrue(contributor_title(title), title)
+
+
+class ScopeTests(unittest.TestCase):
+    def test_e5_teams_that_use_a_product_and_denied_reports_are_not_people_management(self):
+        def established(text):
+            return not any('People-management' in gap or 'no team to manage' in gap for gap in fit(BASE + text)['gaps'])
+        for text in ['We are focused on building a product that teams enjoy using.', 'The agency sets up technology-led agency teams for its clients.', 'You will work with our product-led growth teams.',
+                     'We are building the platform that helps teams plan campaigns.', 'This role has no people management responsibilities.', 'You will not have direct reports.', 'You will not manage a team.']:
+            self.assertFalse(established(text), text)
+        for text in ['You will manage a team of four performance marketers.', 'Build and lead a high-performing growth team.', 'You will have three direct reports.', 'Lead the product marketing team.', 'You will not only manage a team but also run campaigns.',
+                     'Team handling experience is a must.', 'Should have handled a team of 5+.', 'Lead a pod of 3 marketers.']:
+            self.assertTrue(established(text), text)
+
+
 if __name__ == '__main__':
     unittest.main()
