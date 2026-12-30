@@ -34,6 +34,9 @@ try:
 except ModuleNotFoundError:
     from career_microdata import read as read_microdata
 
+# Where one of these starts or ends, the text starts a new line: a heading, a list item and a paragraph are not one sentence.
+BLOCK_TAGS={'p','li','ul','ol','div','br','tr','table','section','article','header','h1','h2','h3','h4','h5','h6'}
+
 class Page(HTMLParser):
     def __init__(self):
         super().__init__();self.text=[];self.links=[];self.jsonld=[];self.capture=False;self.buf=[];self.skip=0
@@ -43,11 +46,13 @@ class Page(HTMLParser):
         if node:self.jsonld.append(node)
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
+        if tag in BLOCK_TAGS and not self.capture and not self.skip:self.text.append('\n')
         if tag=='script':
             self.capture=a.get('type','').lower()=='application/ld+json';self.buf=[];self.skip+=1
         elif tag in ('style','noscript'):self.skip+=1
         elif tag=='a' and a.get('href'):self.links.append(a['href'])
     def handle_endtag(self,tag):
+        if tag in BLOCK_TAGS and not self.capture and not self.skip:self.text.append('\n')
         if tag=='script':
             if self.capture:
                 try:self.jsonld.append(json.loads(''.join(self.buf)))
@@ -61,7 +66,7 @@ class Page(HTMLParser):
 
 def plain(value):
     if not isinstance(value,str):return ''
-    p=Page();p.feed(value);return ' '.join(p.text)
+    p=Page();p.feed(value);return re.sub(r' ?\n[ \n]*','\n',' '.join(p.text)).strip()
 
 def canonical(url):
     u=urllib.parse.urlsplit(url)

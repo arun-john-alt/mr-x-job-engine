@@ -117,7 +117,7 @@ def normalize(board,row,scan):
         l=row.get('location',{});loc=re.sub(r'(?:,\s*)+,', ',', l.get('fullLocation') or ', '.join(str(l[k]) for k in ['city','region','country'] if l.get(k))).strip(', ')
         remote=l.get('remote') is True
         sections=row.get('jobAd',{}).get('sections',{})
-        desc=' '.join(scan.plain(v.get('text','')) for v in sections.values() if isinstance(v,dict))
+        desc='\n'.join(scan.plain(v.get('text','')) for v in sections.values() if isinstance(v,dict))
         url=f'https://jobs.smartrecruiters.com/{slug}/{ident}'
         req=row.get('refNumber','');posted=row.get('releasedDate','')
         company=board['company']
@@ -128,7 +128,8 @@ def normalize(board,row,scan):
         if row.get('isListed') is False:return None
     elif kind=='lever':
         loc=row.get('categories',{}).get('location','');remote=row.get('workplaceType')=='remote'
-        desc=scan.plain(row.get('description',''))+' '+' '.join(scan.plain(x.get('content','')) for x in row.get('lists',[]))+' '+scan.plain(row.get('additional',''))
+        # A Lever list keeps its heading ("Requirements", "Nice to have") beside its content; both belong to the text.
+        desc='\n'.join(filter(None,[scan.plain(row.get('description',''))]+[scan.plain(x.get(part) or '') for x in (row.get('lists') or []) if isinstance(x,dict) for part in ('text','content')]+[scan.plain(row.get('additional',''))]))
         url=row.get('hostedUrl','');req=ident;posted=lever_date(row.get('createdAt'));company=board['company']
     else:
         loc=(row.get('location') or {}).get('name') or '';remote=bool(re.search(r'\bremote\b|home.based',loc+' '+str(title),re.I)) or bool(board.get('remoteOnlyEvidence'))

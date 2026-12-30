@@ -270,6 +270,18 @@ class ConnectorTests(unittest.TestCase):
         for text in ['Work from our Bengaluru office three days a week.', 'We are a remote-first company.', 'This role is remote two days a week in a hybrid setup.']:
             self.assertFalse(read(text)['remote'], text)
 
+    def test_e11_list_headings_survive_so_nice_to_have_tools_are_not_asks_and_required_ones_are(self):
+        intro = '<div>Acme is a B2B SaaS software company. You will own paid media, SEO, demand generation, pricing, analytics and budget for the India market. </div>' * 6
+        row = dict(id='11111111-2222-3333-4444-555555555555', text='Growth Marketing Manager', categories=dict(location='Bengaluru'), description=intro,
+                   lists=[dict(text='Requirements', content='<li>6+ years in B2B growth marketing</li><li>Hands-on experience with Google Ads</li>'), dict(text='Nice to have', content='<li>Experience with HubSpot and Marketo</li>')],
+                   hostedUrl='https://jobs.lever.co/acme/11111111-2222-3333-4444-555555555555')
+        item = connectors.normalize(dict(kind='lever', slug='acme', company='Acme'), row, network)
+        self.assertIn('Nice to have\nExperience with HubSpot', item['description'])
+        self.assertFalse(any('hubspot' in gap for gap in assess(dict(item, lane='primary'), CURRENT)['gaps']))
+        html = '<p>' + 'Own paid media, SEO, demand generation, pricing, analytics and budget for a B2B SaaS software company. ' * 8 + '</p><h3>Nice to have</h3><ul><li>MBA</li><li>Startup background</li></ul><h3>Requirements</h3><ul><li>6+ years in growth marketing</li><li>Hands-on experience with HubSpot and Salesforce</li></ul>'
+        self.assertTrue(any('hubspot' in gap and 'salesforce' in gap for gap in fit(network.plain(html), 'Growth Marketing Manager')['gaps']))
+        self.assertEqual(network.plain('<p>One <b>bold</b> word</p><ul><li>First</li><li>Second</li></ul>'), 'One bold word\nFirst\nSecond')
+
 
 if __name__ == '__main__':
     unittest.main()
