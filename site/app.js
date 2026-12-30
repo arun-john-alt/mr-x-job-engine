@@ -1,4 +1,4 @@
-import {isFresh, visibleJobs, loadSaved, availabilityNotice, postedTime, newSinceLastVisit, loadPassed, triageProgress, decide, sourceState, ago, staleness, cadence, readSnapshot, writeSnapshot, drawable, recoverSaved, STATUSES, loadTracker, track, untrack, syncTracker, unlisted, statusCounts, setStatus, setNote, copyList, parseRoute, routeHash, pageTitle, stampLabel, recentNews} from './model.js';
+import {isFresh, visibleJobs, loadSaved, availabilityNotice, postedTime, newSinceLastVisit, loadPassed, triageProgress, decide, sourceState, ago, staleness, cadence, readSnapshot, writeSnapshot, drawable, recoverSaved, STATUSES, loadTracker, track, untrack, syncTracker, unlisted, safeUrl, dayOnly, statusCounts, setStatus, setNote, copyList, parseRoute, routeHash, pageTitle, stampLabel, recentNews} from './model.js';
 import {loadListing, safeDescription, clearReaderCache, ListingUnavailableError} from './reader.js';
 import {SECTORS, FIELD, radiusFor, arrange, wedges} from './map.js';
 import {createField} from './field3d.js';
@@ -431,7 +431,8 @@ function compensationContent(job) {
 }
 
 function fileActions(job) {
-  return `${decisionButtons(job, true)}<a class="apply" href="${escape(job.url)}" target="_blank" rel="noopener noreferrer">Employer page ${ICON.out}</a>`;
+  const url = safeUrl(job.url);
+  return `${decisionButtons(job, true)}${url ? `<a class="apply" href="${escape(url)}" target="_blank" rel="noopener noreferrer">Employer page ${ICON.out}</a>` : ''}`;
 }
 
 // Previous and Next walk the list the file was opened from.
@@ -842,11 +843,13 @@ async function load(event) {
     // The browser revalidates its own copy, so an unchanged file costs one short conditional request.
     const response = await fetch('data/jobs.json', {signal:controller.signal, cache:'no-cache'});
     if (!response.ok) throw new Error('Employer research could not be loaded');
-    const incoming = await response.json();
+    let incoming = await response.json();
     if (!drawable(incoming)) throw new Error('Unexpected research dataset');
     const index = await logoRequest;
     const nextLogos = index && typeof index === 'object' && !Array.isArray(index) ? index : logos;
     const first = !research;
+    // A server that has not caught up can answer with an earlier check than the one on screen; the later one stays.
+    if (!first && Date.parse(incoming.checkedAt) < Date.parse(research.checkedAt)) incoming = research;
     const newer = first || research.checkedAt !== incoming.checkedAt;
     const changed = newer || JSON.stringify(nextLogos) !== JSON.stringify(logos);
     if (!first && newer) {readerGeneration++; readerStates.clear(); clearReaderCache(); companyRequest = null;}

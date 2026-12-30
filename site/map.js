@@ -11,7 +11,9 @@ export const SECTORS = [
 export const FIELD = {size:600, inner:74, outer:232, node:16, smallest:4, start:-120};
 
 export function sectorOf(title) {
-  return SECTORS.findIndex(sector => sector.test.test(title));
+  const index = SECTORS.findIndex(sector => sector.test.test(title));
+  // A title nothing matches, even an empty one, still gets a place.
+  return index < 0 ? SECTORS.length - 1 : index;
 }
 
 export function radiusFor(fit, field = FIELD) {

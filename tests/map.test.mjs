@@ -13,6 +13,7 @@ test('titles land in the wedge of their named specialism',()=>{
   assert.equal(key('Product Marketing Manager - India'),'product');
   assert.equal(key('Growth Marketing Manager'),'growth');
   assert.equal(key('Head of Marketing - India'),'general');
+  assert.equal(key(''),'general');
 });
 
 test('stronger matches sit closer to the centre',()=>{

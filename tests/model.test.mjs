@@ -105,13 +105,13 @@ test('triage progress counts every fresh role in the lane and a decision replace
 });
 
 import {sourceState, ago, readSnapshot, writeSnapshot, STATUSES, loadTracker, track, untrack, syncTracker, unlisted, statusCounts, setStatus, setNote, copyList, parseRoute, routeHash, pageTitle} from '../site/model.js';
-import {drawable, recoverSaved} from '../site/model.js';
+import {drawable, recoverSaved, safeUrl} from '../site/model.js';
 const memory = (initial = {}) => {const data = new Map(Object.entries(initial)); return {getItem:key => data.has(key) ? data.get(key) : null, setItem:(key, value) => {data.set(key, String(value));}, removeItem:key => {data.delete(key);}};};
 const listedRole = {...role, url:'https://jobs.ashbyhq.com/employer/1', lane:'primary'};
 
 const drawn = {...listedRole,fit:{total:75,supported:['Paid acquisition'],gaps:[],categories:[{name:'Location',weight:10,points:10}]}};
 test('a kept copy that the page could not draw is refused',()=>{
-  const good = {candidate:'mr.x',checkedAt:now.toISOString(),profile:{},sources:[{company:'Employer',status:'Complete'}],jobs:[drawn]};
+  const good = {candidate:'mr.x',checkedAt:now.toISOString(),profile:{locations:[],responsibilities:{},tools:{}},sources:[{company:'Employer',status:'Complete'}],jobs:[drawn]};
   assert.equal(drawable(good),true);
   const {fit,...unscored} = drawn;
   for (const bad of [{...good,jobs:[null]},{...good,jobs:[unscored]},{...good,jobs:[{id:'x',lastConfirmedOpenAt:now.toISOString()}]},{...good,sources:[null]},{...good,jobs:[{...drawn,fit:{...drawn.fit,categories:[null]}}]},{...good,checkedAt:'soon'},{...good,candidate:'someone'},null,[]]) {
@@ -127,7 +127,9 @@ test('an unreadable saved list is rebuilt from the records instead of being take
     assert.deepEqual(syncTracker(tracker,saved,[],now),tracker);
   }
   assert.deepEqual(recoverSaved(memory({'mr.x.saved':'{"b":true}'}),tracker),{b:true});
-  assert.deepEqual(recoverSaved(memory(),tracker),{});
+  // A missing list with records still here lost its key, not its roles.
+  assert.deepEqual(recoverSaved(memory(),tracker),{a:true});
+  assert.deepEqual(recoverSaved(memory(),{}),{});
   assert.deepEqual(recoverSaved({getItem(){throw new Error('blocked');}},tracker),{});
 });
 test('only a feed read to the end counts as read; a queued feed is neither read nor failed',()=>{
@@ -151,7 +153,7 @@ test('last-read times are short and never invented',()=>{
 });
 test('the snapshot round-trips, refuses foreign or oversized payloads and survives blocked storage',()=>{
   const storage = memory();
-  const research = {candidate:'mr.x',checkedAt:now.toISOString(),jobs:[drawn],sources:[{company:'Employer',status:'Complete'}],profile:{name:'mr.x'}};
+  const research = {candidate:'mr.x',checkedAt:now.toISOString(),jobs:[drawn],sources:[{company:'Employer',status:'Complete'}],profile:{name:'mr.x',locations:[],responsibilities:{},tools:{}}};
   assert.equal(writeSnapshot(storage,research,{Employer:'employer.png'}),true);
   assert.deepEqual(readSnapshot(storage),{research,logos:{Employer:'employer.png'}});
   assert.equal(writeSnapshot(storage,research,{},10),false);
@@ -261,4 +263,27 @@ test('how often employers are checked is worked out from the recorded checks, ne
   // One long outage does not change what is typical; checks older than a week do not count.
   assert.equal(typicalInterval([...every(4,12),{checkedAt:'2026-12-20T00:00:00Z'},{checkedAt:'nonsense'},null],now),4);
   for (const few of [every(4,5),[],undefined,null]) {assert.equal(typicalInterval(few,now),null);assert.equal(cadence(few,now),'several times a day');}
+});
+
+test('a role that stays listed is never new again, however many ids are remembered',()=>{
+  const values={'mr.x.seen':JSON.stringify(Array.from({length:2000},(_,index)=>`old-${index}`))};
+  const storage={getItem:key=>values[key]??null,setItem:(key,value)=>{values[key]=value;}};
+  const listed=['old-0','old-1','old-2'];
+  assert.deepEqual([...newSinceLastVisit(storage,[...listed,'fresh-1'])],['fresh-1']);
+  assert.deepEqual([...newSinceLastVisit(storage,[...listed,'fresh-1'])],[]);
+  assert.equal(JSON.parse(values['mr.x.seen']).length,2000);
+});
+
+test('a payload is refused when its weights are not numbers or its profile lacks the lists the page draws',()=>{
+  const job={id:'a',title:'T',company:'C',location:'L',url:'https://example.com/',fit:{total:50,supported:[],gaps:[],categories:[{name:'Tools',weight:15,points:3,evidence:''}]}};
+  const payload={candidate:'mr.x',checkedAt:'2026-12-30T00:00:00Z',profile:{locations:[],responsibilities:{},tools:{}},jobs:[job],sources:[]};
+  const weigh=change=>({...payload,jobs:[{...job,fit:{...job.fit,categories:[{...job.fit.categories[0],...change}]}}]});
+  assert.equal(drawable(payload),true);
+  for (const change of [{weight:'"/><img src=x>'},{points:'3'},{weight:undefined},{points:NaN}]) assert.equal(drawable(weigh(change)),false);
+  for (const field of ['locations','responsibilities','tools']) assert.equal(drawable({...payload,profile:{...payload.profile,[field]:undefined}}),false);
+});
+
+test('only an https address without credentials becomes a link',()=>{
+  assert.equal(safeUrl('https://jobs.ashbyhq.com/x'),'https://jobs.ashbyhq.com/x');
+  for (const value of ['javascript:alert(1)','data:text/html,x','http://example.com/','https://user:pass@example.com/','',null]) assert.equal(safeUrl(value),'');
 });

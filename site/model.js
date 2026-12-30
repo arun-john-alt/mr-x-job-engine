@@ -55,7 +55,9 @@ export function newSinceLastVisit(storage, ids) {
     if (Array.isArray(stored)) previous = new Set(stored);
   } catch {}
   try {
-    storage?.setItem('mr.x.seen', JSON.stringify([...new Set([...(previous || []), ...ids])].slice(-2000)));
+    // Listed roles go last, so the cap only ever forgets roles that are no longer listed.
+    const current = new Set(ids);
+    storage?.setItem('mr.x.seen', JSON.stringify([...[...(previous || [])].filter(id => !current.has(id)), ...current].slice(-2000)));
   } catch {}
   return new Set(previous ? ids.filter(id => !previous.has(id)) : []);
 }
@@ -69,13 +71,13 @@ export function loadSaved(storage, key = 'mr.x.saved') {
   }
 }
 
-// A saved list that cannot be read is not an empty one: the records, which carry everything needed, stand in for it.
+// A saved list that is missing or cannot be read is not an empty one: the records, which carry everything needed, stand
+// in for it. On a first visit there are no records either, so nothing is saved.
 export function recoverSaved(storage, tracker = {}) {
   let raw = null;
   try {raw = storage.getItem('mr.x.saved');} catch {return {};}
-  if (raw === null) return {};
   try {
-    const saved = JSON.parse(raw);
+    const saved = raw === null ? null : JSON.parse(raw);
     if (saved && typeof saved === 'object' && !Array.isArray(saved)) return saved;
   } catch {}
   return Object.fromEntries(Object.keys(tracker).map(id => [id, true]));
@@ -207,9 +209,9 @@ export function drawable(research) {
   const plain = value => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
   const strings = (...values) => values.every(value => typeof value === 'string');
   return plain(research) && research.candidate === 'mr.x' && typeof research.checkedAt === 'string' && Number.isFinite(Date.parse(research.checkedAt))
-    && plain(research.profile) && Array.isArray(research.jobs) && Array.isArray(research.sources)
+    && plain(research.profile) && Array.isArray(research.profile.locations) && plain(research.profile.responsibilities) && plain(research.profile.tools) && Array.isArray(research.jobs) && Array.isArray(research.sources)
     && research.jobs.every(job => plain(job) && strings(job.id, job.title, job.company, job.location, job.url) && plain(job.fit) && Number.isFinite(job.fit.total)
-      && Array.isArray(job.fit.supported) && Array.isArray(job.fit.gaps) && Array.isArray(job.fit.categories) && job.fit.categories.every(plain))
+      && Array.isArray(job.fit.supported) && Array.isArray(job.fit.gaps) && Array.isArray(job.fit.categories) && job.fit.categories.every(category => plain(category) && Number.isFinite(category.weight) && Number.isFinite(category.points)))
     && research.sources.every(source => plain(source) && strings(source.company, source.status));
 }
 
@@ -240,7 +242,7 @@ export function writeSnapshot(storage, research, logos = {}, limit = 1_500_000) 
 export const STATUSES = ['Saved', 'Applied', 'Interviewing', 'Offer', 'Closed'];
 const text = (value, length) => typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, length) : '';
 
-function safeUrl(value) {
+export function safeUrl(value) {
   try {
     const url = new URL(value);
     return url.protocol === 'https:' && !url.username && !url.password ? url.href : '';
