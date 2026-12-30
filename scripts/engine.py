@@ -3,6 +3,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import math
 import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -21,7 +22,7 @@ ROLE = re.compile(r'\bmarketing\b|\bmarketers?\b|\bgrowth\b|\bdemand[- ]gen(?:er
 # General manager grades (GM, AGM, DGM) and assistant vice president sit above manager in Indian companies.
 SENIORITY = re.compile(r'\bmanager\b|\bdirector\b|\bhead\b|\b[ase]?vp\b|vice[- ]president|\bpresident\b|\b[ad]?gm\b|chief marketing|\bchief (?:growth|brand|digital|revenue) officer\b|\bcmo\b|\blead\b(?!\s*gen)|\bleader\b', re.I)
 NOT_MARKETING = re.compile(r'\b(?:sales|engineering|engineer|developer|software|tech(?:nical)? lead|recruitment|recruiting|talent|customer success|client|account (?:manager|management|executive|director)|business development|partnerships?|community|employer brand(?:ing)?|designer|program manager|project manager)\b', re.I)
-MARKETING_TITLE = re.compile(r'marketing|\bmarketers?\b|demand|paid media|\bppc\b|\bseo\b|\bsem\b|\babm\b|\baccount[- ]based\b|search engine optimi[sz]ation', re.I)
+MARKETING_TITLE = re.compile(r'marketing|\bmarketers?\b|demand|paid media|\bppc\b|\bseo\b|\bsem\b|\babm\b|\baccount[- ]based\b|search engine optimi[sz]ation|\bcmo\b|\bpaid (?:social|search|acquisition)\b', re.I)
 JUNIOR = re.compile(r'\bfreelance\b|\btranslat|\blinguist|\bintern(?:ship)?\b|\btrainee\b|\bjunior\b|\bentry.level|\bgraduate\b', re.I)
 
 
@@ -173,7 +174,7 @@ DUAL_LEVEL = re.compile(r'\b(?:scope|level|title|designation|grade)\b[^.\n]{0,60
 
 # A notice inviting applications for roles that may open later is not a vacancy. "Evergreen" may also be a product or team name.
 FUTURE = re.compile(r'\bfuture openings?\b|\btalent (?:pool|community|network)\b|\bgeneral application\b|\bexpression of interest\b|\bevergreen\s+(?:req(?:uisition)?|roles?|positions?|posting|openings?|hiring)\b|[(\[-]\s*evergreen\s*[)\]]?\s*$|^\s*evergreen\s*[:\u2013\u2014-]', re.I)
-ABBREVIATIONS = [(re.compile(r'\basst\b\.?\s*', re.I), 'Assistant '), (re.compile(r'\bjr\b\.?\s*', re.I), 'Junior '), (re.compile(r'\bsn?r\b\.?\s*', re.I), 'Senior ')]
+ABBREVIATIONS = [(re.compile(r'\basst\b\.?\s*', re.I), 'Assistant '), (re.compile(r'\bjr\b\.?\s*', re.I), 'Junior '), (re.compile(r'\bsn?r\b\.?\s*', re.I), 'Senior '), (re.compile(r'\bmgr\b\.?', re.I), 'Manager')]
 
 
 def expand(text):
@@ -195,6 +196,8 @@ def level_text(title):
     return re.sub(r'\bassistant\s+manager\b', ' ', level, flags=re.I)
 
 
+# "Art Director, Marketing" leads design; the word directly before the level word is the craft.
+CRAFT_TITLE = re.compile(r'(?<!\band )(?<![&/+] )\b(?:art|editorial|photography|video)\s+(?:director|manager|lead|head)\b', re.I)
 # A project manager runs projects, whichever team's projects they are: "Marketing Project Manager" is project management.
 # Programme managers are left as they were: "Program Manager, Influencer Marketing" runs a marketing programme.
 PROJECT_TITLE = re.compile(r'\bprojects?\s+(?:manager|management|lead|leader|director|head|coordinator|specialist)\b|\b(?:manager|lead|head|director)\s*(?:[,\u2013\u2014-]|of)\s*projects?\b', re.I)
@@ -204,7 +207,7 @@ def title_eligible(title):
     """Manager level or above, in a marketing function, by the title alone."""
     title = clean_title(title)
     level = level_text(title)
-    if PROJECT_TITLE.search(title):
+    if PROJECT_TITLE.search(title) or CRAFT_TITLE.search(title):
         return False
     # A marketing word inside a product name ("Salesforce Marketing Cloud") does not name the function.
     if (not ROLE.search(PRODUCT_NAMES.sub(' ', title)) or not SENIORITY.search(level) or JUNIOR.search(title) or FUTURE.search(title)
@@ -223,7 +226,7 @@ def near_miss(title):
     """A title that fails only for want of a level word or a marketing word; the employer's text may supply it."""
     title = clean_title(title)
     level = level_text(title)
-    if JUNIOR.search(title) or re.search(r'\bassistant\b', level, re.I) or re.search(r'\bproduct\s+(?:manager|management)\b', title, re.I) or PROJECT_TITLE.search(title):
+    if JUNIOR.search(title) or re.search(r'\bassistant\b', level, re.I) or re.search(r'\bproduct\s+(?:manager|management)\b', title, re.I) or PROJECT_TITLE.search(title) or CRAFT_TITLE.search(title):
         return False
     if re.search(r'employer brand|talent|recruit', title, re.I) or FUTURE.search(title):
         return False
@@ -514,6 +517,29 @@ def title_core(title):
     return ' '.join(LEVEL_WORDS.sub(' ', re.sub(r'[^\w&]+', ' ', title.replace('E-mail', 'email').replace('e-mail', 'email'))).split()).lower()
 
 
+# Words after a general marketing title that name a specialism; any other words there are a business unit, a product or a code.
+SPECIALISMS = OTHER_TOKENS | INHERITING_TOKENS | CORE_TOKENS | WEAK_TOKENS | {'field', 'event', 'events', 'partner', 'partners', 'community', 'pr', 'social', 'channel', 'channels', 'influencer', 'influencers', 'creator', 'creators', 'web',
+                                                                             'website', 'customer', 'email', 'retail', 'trade', 'campaign', 'campaigns', 'media', 'copy', 'localization', 'localisation', 'ecommerce', 'commerce', 'video', 'corporate', 'digital', 'b2b', 'b2c',
+                                                                             'crm', 'cro', 'aeo', 'geo', 'plg', 'gtm', 'inbound', 'outbound', 'offline', 'online', 'organic', 'affiliate', 'affiliates', 'retention', 'consumer', 'enterprise', 'industry', 'vertical', 'martech'}
+TITLE_MARKERS = re.compile(r'\((?:[mwfdx]\s*/\s*)+[mwfdx]\)|\b(?:fully[- ])?remote\b|\bhybrid\b|\bcontract\b', re.I)
+
+
+def alignment_title(title):
+    """The title without what does not describe the work: "Head of Global Marketing_MPIN", "Marketing Director, Fermi Test Prep"."""
+    title = TITLE_MARKERS.sub(' ', title)
+    # Requisition formats join their fields with underscores; only the fields with a level or a marketing word are the title.
+    fields = [field for field in title.split('_') if SENIORITY.search(expand(field)) or ROLE.search(field)]
+    title = clean_title(' '.join(fields) or title)
+    code = re.search(r'(?<=marketing)\s+((?-i:[A-Z]{3,6}))$', title, re.I)
+    if code and code.group(1).lower() not in SPECIALISMS:
+        title = title[:code.start()]
+    parts = [part for part in TITLE_SPLIT.split(title) if part and part.strip()]
+    level = next((part for part in parts if SENIORITY.search(part)), None)
+    if level and title_core(level) == 'marketing' and not any(token in SPECIALISMS for part in parts if part is not level for token in title_tokens(part)):
+        return level
+    return title
+
+
 def focus_terms(profile):
     """Specialisations named in the confirmed role focus, e.g. 'growth marketing' and its lead word 'growth'."""
     terms = set()
@@ -526,7 +552,7 @@ def focus_terms(profile):
 
 def role_alignment(title, profile):
     """Title closeness to the confirmed focus. Off-focus specialisms are downranked, never excluded."""
-    core = title_core(title)
+    core = title_core(alignment_title(title))
     acquisition = profile['responsibilities'].get('Paid acquisition', []) + profile['responsibilities'].get('Organic acquisition', [])
     hit = next((term for term in focus_terms(profile) + acquisition if contains(core, term)), None)
     if hit:
@@ -715,6 +741,9 @@ def tool_named(text, term):
             continue
         if term == 'excel' and not EXCEL_PRODUCT_BEFORE.search(before[-12:]) and (EXCEL_VERB_AFTER.match(after) or EXCEL_VERB_BEFORE.search(before[-10:])):
             continue
+        # "Our customers keep prompting us to move faster": the verb with its object.
+        if term == 'prompting' and re.match(r'\s+(?:us|me|you|them|users?|customers?|people|teams?|an?|the|our|their)\b', after, re.I):
+            continue
         if COMPANY_NAME_AFTER.match(after) or BACKERS_BEFORE.search(before):
             continue
         return match
@@ -813,7 +842,7 @@ def assess(posting, profile):
         requirements.append('Working hours or a time-zone overlap are specified; check the shift before pursuing')
     if re.search(r'independent contractor|contractor engagement', description, re.I):
         requirements.append('Independent-contractor engagement is stated; employment terms and benefits need confirmation')
-    market = re.search(r'(?i:experience (?:with|in|marketing to) (?:the )?|marketing to |demand generation for (?:the )?)(US|U\.S\.|United States|North America[n]?|European|EMEA|UK)\b[^.\n]{0,12}(?:market|buyers|audience|customers)?', description)
+    market = re.search(r'(?i:experience (?:with|in|marketing to) (?:the )?|marketing to |demand generation for (?:the )?)(US\b|U\.S\.|United States\b|North America[n]?\b|European\b|EMEA\b|UK\b)[^.\n]{0,12}(?:market|buyers|audience|customers)?', description)
     market_match = None
     if market:
         region = market.group(1).replace('U.S.', 'US')
@@ -832,7 +861,7 @@ def assess(posting, profile):
         requirements.append('Worldwide/APAC remote scope is stated; confirm India engagement, working hours and location-specific pay before pursuing')
     names_tools = bool(tools or missing or any(tool_named(description, name) for name in ('hubspot', 'marketo', 'salesforce', 'ga4', 'google analytics', 'semrush', 'ahrefs', 'google ads', 'meta ads', 'linkedin ads', 'tableau', 'looker', 'sql')))
     industry = bool(re.search(r'\bsaas\b|\bsoftware\b|\b(?:our|the company.s|an?|its) (?:[\w-]+ ){0,3}platform\b|\bplatform (?:company|that|for|to)\b|\bapis?\b|\bcloud\b|\bfintech\b|\bAI.(?:powered|native|driven|platform|company)|technology company|tech company|product company', description, re.I))
-    alignment, alignment_evidence = role_alignment(role_name or clean_title(posting['title']), profile)
+    alignment, alignment_evidence = role_alignment(role_name or posting['title'], profile)
     if stated_scope:
         alignment_evidence += '; the employer\'s text states that the scope extends to manager level'
     elif role_name:
@@ -841,8 +870,8 @@ def assess(posting, profile):
         dict(name='Responsibilities', weight=30, points=round(30 * len(matched) / len(profile['responsibilities'])), evidence=', '.join(matched)),
         dict(name='Role alignment', weight=15, points=alignment, evidence=alignment_evidence),
         # A listing that names no tools at all is neutral, not a mismatch.
-        dict(name='Tools and analysis', weight=15, points=max(0, min(15, len(tools) * 4) - min(6, len(missing) * 2)) if names_tools else 6, evidence=(', '.join(tools) or 'Named tools are not established by the CV') if names_tools else 'The listing names no specific tools; neutral'),
-        dict(name='Experience and scope', weight=20, points=max(3, round(18 - max(0, minimum - profile['experienceYears']) * 3 - (0 if has_leadership else 3) - (3 if contributor else 5 if is_adjacent_level or named_lower else 0) - (3 if below_level else 0))), evidence=f'{profile["experienceYears"]} documented years through {profile["profileAsOf"]}; manager-equivalent scope confirmed; employer asks for: {(str(minimum) + (f" to {ceiling}" if ceiling else "+") + " years") if minimum else "not stated"}'),
+        dict(name='Tools and analysis', weight=15, points=max(0, min(15, len(tools) * 4) - min(6, len(missing) * 2)) if names_tools else 6, evidence=(', '.join(tools) or 'Named tools are not established by the CV') + (f'; asks for {", ".join(missing)}' if missing else '') if names_tools else 'The listing names no specific tools; neutral'),
+        dict(name='Experience and scope', weight=20, points=max(3, math.floor(0.5 + 18 - max(0, minimum - profile['experienceYears']) * 3 - (0 if has_leadership else 3) - (3 if contributor else 5 if is_adjacent_level or named_lower else 0) - (3 if below_level else 0))), evidence=f'{profile["experienceYears"]} documented years through {profile["profileAsOf"]}; manager-equivalent scope confirmed; employer asks for: {(str(minimum) + (f" to {ceiling}" if ceiling else "+") + " years") if minimum else "not stated"}'),
         dict(name='Industry', weight=10, points=10 if industry else 3, evidence='SaaS/software context in the description' if industry else 'Product/SaaS context needs confirmation'),
         dict(name='Location', weight=10, points=8 if international else 10, evidence=posting['location']),
     ]

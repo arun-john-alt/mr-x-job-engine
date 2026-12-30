@@ -96,6 +96,27 @@ class TitleTests(unittest.TestCase):
         for title in ['Performance Marketing Specialist', 'Specialist, Performance Marketing', 'Senior Growth Marketer']:
             self.assertTrue(contributor_title(title), title)
 
+    def test_e13_a_department_that_names_marketing_does_not_veto_a_growth_title(self):
+        lane = lambda title, department: search_lane(dict(title=title, department=department, location='Bengaluru', description=description(), remote=False), CURRENT)
+        for title, department in [('Head of Growth', 'Sales & Marketing'), ('Growth Manager', 'Marketing & Sales'), ('CMO', 'Business'), ('Paid Social Manager', 'Product')]:
+            self.assertEqual(lane(title, department), 'primary', (title, department))
+        for title, department in [('Head of Growth', 'Sales'), ('Growth Manager', 'Product'), ('Head of Growth', 'Business Development')]:
+            self.assertIsNone(lane(title, department), (title, department))
+
+    def test_e14_a_requisition_code_or_business_unit_after_a_general_marketing_title_is_not_a_specialism(self):
+        for title in ['Head of Global Marketing_MPIN', 'Marketing Director, Fermi Test Prep', 'Marketing Manager (m/f/d)', 'Marketing Manager - Remote', 'IN_Bosch Rexroth India_Assistant Manager / Deputy Manager_Marketing']:
+            self.assertEqual(role_alignment(title, CURRENT)[0], 12, title)
+        self.assertEqual(role_alignment(clean_title('Head of Global Marketing_MPIN'), CURRENT)[0], 12)
+        for title in ['Product Marketing Manager - India', 'Marketing Manager, Content', 'Marketing Manager - Events', 'Director of Marketing, Product', 'Marketing Manager - Partner Programs']:
+            self.assertEqual(role_alignment(title, CURRENT)[0], 5, title)
+        self.assertEqual(role_alignment('Marketing Manager, Growth', CURRENT)[0], 15)
+
+    def test_e30_an_art_director_is_design_and_mgr_is_a_manager(self):
+        for title in ['Art Director, Marketing', 'Marketing Art Director', 'Brand Art Director']:
+            self.assertFalse(title_eligible(title) or contributor_title(title), title)
+        for title in ['Sr. Mgr - Marketing', 'Marketing Mgr', 'Video Marketing Manager']:
+            self.assertTrue(title_eligible(title), title)
+
 
 class ScopeTests(unittest.TestCase):
     def test_e5_teams_that_use_a_product_and_denied_reports_are_not_people_management(self):
@@ -107,6 +128,33 @@ class ScopeTests(unittest.TestCase):
         for text in ['You will manage a team of four performance marketers.', 'Build and lead a high-performing growth team.', 'You will have three direct reports.', 'Lead the product marketing team.', 'You will not only manage a team but also run campaigns.',
                      'Team handling experience is a must.', 'Should have handled a team of 5+.', 'Lead a pod of 3 marketers.']:
             self.assertTrue(established(text), text)
+
+    def test_e9_the_verbs_excel_and_prompting_are_not_tools(self):
+        tools = lambda text: part(fit(BASE + text, 'Growth Marketing Manager'), 'Tools and analysis')
+        for text in ['You excel at cross-functional collaboration and thrive in ambiguity.', 'We want people who excel in a fast-paced environment.', 'Our customers keep prompting us to move faster.']:
+            self.assertEqual((tools(text)['points'], tools(text)['evidence']), (6, 'The listing names no specific tools; neutral'), text)
+        self.assertIn('Spreadsheet modelling', tools('Proficiency with Excel or Google Sheets is required.')['evidence'])
+        self.assertIn('AI tools and agents', tools('Strong prompting skills are expected.')['evidence'])
+
+    def test_e15_a_senior_posting_that_calls_the_hire_a_marketing_executive_is_not_below_manager_level(self):
+        for title, text in [('VP Marketing', 'We are seeking a seasoned marketing executive to lead our global team.'), ('Head of Marketing', 'Acme is hiring a senior marketing executive to build the function.')]:
+            self.assertFalse(any('calls this' in gap for gap in fit(description(text), title)['gaps']), title)
+        low = fit(description('As a Performance Marketing Specialist, you will run campaigns. 5+ years of experience.'), 'Performance Marketing Manager')
+        self.assertTrue(any('specialist role' in gap for gap in low['gaps']))
+
+    def test_e20_each_extra_year_asked_costs_the_same_number_of_points(self):
+        points = [part(fit(description(f'{years}+ years in growth marketing.'), 'Growth Marketing Manager'), 'Experience and scope')['points'] for years in (8, 9, 10, 11, 12)]
+        self.assertEqual(points, [17, 14, 11, 8, 5])
+
+    def test_e23_us_market_experience_written_with_full_stops_is_overlap(self):
+        for text in ['Experience marketing to U.S. buyers is required.', 'Experience marketing to US buyers is required.']:
+            self.assertIn('US-market experience', fit(description(text), 'Growth Marketing Manager')['supported'])
+        self.assertFalse(any('market experience' in item for item in fit(description('Experience in user research.'))['supported']))
+
+    def test_e29_the_tools_evidence_names_the_tools_that_cost_points(self):
+        text = BASE + 'Hands-on experience with Google Ads is required. Hands-on experience with HubSpot is required. Hands-on experience with Marketo is required.'
+        self.assertEqual(part(fit(text), 'Tools and analysis')['evidence'], 'Google Ads; asks for hubspot, marketo')
+        self.assertEqual(part(fit(text), 'Tools and analysis')['points'], 0)
 
 
 class PlaceTests(unittest.TestCase):
