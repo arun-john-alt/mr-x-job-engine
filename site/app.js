@@ -1,6 +1,6 @@
 import {isFresh, visibleJobs, loadSaved, availabilityNotice, postedTime, newSinceLastVisit, loadPassed, triageProgress, decide, sourceState, ago, readSnapshot, writeSnapshot, drawable, recoverSaved, STATUSES, loadTracker, track, untrack, syncTracker, unlisted, statusCounts, setStatus, setNote, copyList, parseRoute, routeHash, pageTitle, stampLabel, recentNews} from './model.js';
 import {loadListing, safeDescription, clearReaderCache, ListingUnavailableError} from './reader.js';
-import {SECTORS, FIELD, radiusFor, layout, wedges} from './map.js';
+import {SECTORS, FIELD, radiusFor, arrange, wedges} from './map.js';
 import {createField} from './field3d.js';
 import {riseWords, countUp, revealRows, foldAway, flyTo, bump, carry, fillBars, burst, placeMarker, changeView, dragCard} from './motion.js';
 
@@ -246,6 +246,14 @@ function savedIntro() {
 }
 
 /* The field */
+// Saving, passing and closing a file redraw the same employers, so the last placement is kept until the set changes.
+let placed = {key:null};
+function arranged(points) {
+  const key = JSON.stringify(points);
+  if (key !== placed.key) placed = {key, ...arrange(points)};
+  return placed;
+}
+
 function renderMap(pool, lane) {
   const centre = FIELD.size / 2;
   // The field draws one mark per employer, so each employer is placed once, at its strongest role.
@@ -254,9 +262,9 @@ function renderMap(pool, lane) {
   const points = [...best.values()].map(job => ({id:job.id, title:job.title, fit:job.fit.total}));
   const spans = wedges(points);
   // Marks shrink as the field fills so they keep their own space.
-  const field = {...FIELD, node:points.length > 44 ? 12 : points.length > 30 ? 14 : FIELD.node};
+  const {node:markSize, nodes:places} = arranged(points);
   const radians = degrees => degrees * Math.PI / 180;
-  const centre2 = new Map(layout(points, field).map(place => [best.get(pool.find(item => item.id === place.id).company).company, place]));
+  const centre2 = new Map(places.map(place => [best.get(pool.find(item => item.id === place.id).company).company, place]));
   const nodes = pool.map(job => {
     const place = centre2.get(job.company);
     const x = place.x - centre, z = place.y - centre, top = best.get(job.company).fit.total;
@@ -267,7 +275,7 @@ function renderMap(pool, lane) {
   const first = !mapShown.has(lane);
   mapShown.add(lane);
   field3d.set({
-    nodes, radius:field.node, outer:FIELD.outer + 8, mid:radiusFor(70), core:30,
+    nodes, radius:markSize, outer:FIELD.outer + 8, mid:radiusFor(70), core:30,
     rings:[90,70,50].map(fit => ({radius:radiusFor(fit), best:fit === 90, label:`${fit}%`})),
     spokes:spans.map(({from}) => radians(from)),
     labels:SECTORS.map((sector, index) => ({angle:radians((spans[index].from + spans[index].to) / 2), text:sector.label})),
