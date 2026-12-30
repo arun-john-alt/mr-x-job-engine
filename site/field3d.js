@@ -35,13 +35,14 @@ export function mergeMarks(nodes) {
 
 export function createField(canvas, {onOpen, onHover}) {
   const context = canvas.getContext('2d');
-  const still = () => !window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  const calm = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  const still = () => !calm.matches;
   const images = new Map();
   let data = {nodes:[], rings:[], spokes:[], labels:[], outer:240, mid:150, core:30};
   let marks = [];
   let palette = {};
   let spin = -0.5, beam = 0, lean = 0, tilt = 0;
-  let velocity = 0, hoverKey = null, litId = null, born = 0, last = 0, frame = 0, visible = true, dragging = null, scale = 1;
+  let velocity = 0, hoverKey = null, litId = null, born = 0, last = 0, frame = 0, visible = true, dragging = null, scale = 1, held = false;
 
   const readPalette = () => {
     const style = getComputedStyle(document.documentElement);
@@ -79,9 +80,11 @@ export function createField(canvas, {onOpen, onHover}) {
       images.set(file, entry);
     }
     const entry = images.get(file);
+    if (entry.ready) return entry;
     if (!(entry.picture.complete && entry.picture.naturalWidth && entry.picture.naturalHeight)) return null;
     // Ready before its load event was heard: the fade starts now and is never restarted.
     entry.loadedAt ??= now;
+    entry.ready = true;
     return entry;
   };
   // How far a logo has faded in, 0 to 1. With reduced motion, or with no load time on record, it is simply there.
@@ -90,7 +93,8 @@ export function createField(canvas, {onOpen, onHover}) {
   function draw(now) {
     const width = canvas.clientWidth;
     // Nothing is drawn until the data and the palette have arrived: without colours the disc would be painted black.
-    if (!width || !palette.surface) return;
+    // Nor while something covers the field (hold) or the tab is hidden: it is drawn again when that ends.
+    if (!width || !palette.surface || held || document.visibilityState !== 'visible') return;
     SIZE = phone.matches ? TALL : WIDE;
     const ratio = Math.min(2, window.devicePixelRatio || 1);
     scale = width / SIZE.width;
@@ -224,8 +228,11 @@ export function createField(canvas, {onOpen, onHover}) {
     // One bad frame must never stop the field: the loop is scheduled again whatever the draw does.
     try {draw(now);} finally {schedule();}
   }
-  const running = () => visible && document.visibilityState === 'visible' && !still() && canvas.isConnected;
+  const running = () => visible && !held && document.visibilityState === 'visible' && !still() && canvas.isConnected;
   function schedule() {if (!frame && running()) frame = requestAnimationFrame(tick);}
+  // Back in view: one frame at once, then the loop. tick() caps the elapsed time, so the disc carries on from where it was.
+  const resume = () => {draw(performance.now()); schedule();};
+  const pause = () => {if (frame) cancelAnimationFrame(frame); frame = 0;};
 
   const nearest = event => {
     const box = canvas.getBoundingClientRect();
@@ -276,7 +283,7 @@ export function createField(canvas, {onOpen, onHover}) {
   canvas.addEventListener('pointerleave', () => {if (!dragging) {hoverKey = null; lean = 0; tilt = 0; canvas.classList.remove('pointing'); onHover(null); if (still()) draw(performance.now());}});
 
   if ('IntersectionObserver' in window) new IntersectionObserver(entries => {visible = entries[0].isIntersecting; schedule();}).observe(canvas);
-  document.addEventListener('visibilitychange', schedule);
+  document.addEventListener('visibilitychange', () => {if (document.visibilityState === 'visible') resume(); else pause();});
   window.addEventListener('resize', () => draw(performance.now()));
   document.fonts?.ready.then(() => draw(performance.now()));
 
@@ -292,5 +299,11 @@ export function createField(canvas, {onOpen, onHover}) {
       schedule();
     },
     light(id) {litId = id ?? null; if (still()) draw(performance.now());},
+    // Held while a dialog covers the field: no drawing and no frames until it is released.
+    hold(flag) {
+      if (held === Boolean(flag)) return;
+      held = Boolean(flag);
+      if (held) pause(); else resume();
+    },
   };
 }
