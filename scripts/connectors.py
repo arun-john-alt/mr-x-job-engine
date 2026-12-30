@@ -61,9 +61,13 @@ def several_countries(location):
     """True when a location names India among at least two other countries: a role open in many countries, not an India role."""
     return bool(re.search(r'\bindia\b',re.sub(r'\(fully remote India\)','',location),re.I)) and len({name.lower() for name in COUNTRIES.findall(location)})>=2
 
+def excludes_india(location):
+    """True for "APAC (excluding India)": the one place the location names India to leave out."""
+    return bool(re.search(r'\b(?:excluding|except(?: for)?|excl\.?|outside(?: of)?|not in)\s+india\b',location,re.I))
+
 def remote_label(location,remote):
     """Say in the location what the feed's remote flag says, so the place rules can read it."""
-    if remote and re.search(r'\bindia\b',location,re.I) and not several_countries(location):return location+' (fully remote India)'
+    if remote and re.search(r'\bindia\b',location,re.I) and not several_countries(location) and not excludes_india(location):return location+' (fully remote India)'
     if remote and not re.search(r'remote',location,re.I):return location+' (remote)'
     return location
 

@@ -118,6 +118,40 @@ class PlaceTests(unittest.TestCase):
                      'You must reside in India (Pune).', 'Must know MS Office and come to the office on Mondays.', 'You are required to relocate to Delhi.', 'This is a hybrid role.']:
             self.assertFalse(eligible('Growth Marketing Manager', place, description(text), CURRENT), text)
 
+    def lane(self, text='', location='Remote - Worldwide', title='Marketing Manager'):
+        return search_lane(dict(title=title, location=location, remote=True, description=description(text)), CURRENT)
+
+    def test_e8_other_peoples_locations_and_a_general_work_right_do_not_restrict_a_worldwide_role(self):
+        for text in ['Must be comfortable collaborating with teams located across multiple time zones.', 'You will need to manage agencies based in the US and Europe.',
+                     'Must have experience working with stakeholders based in different regions.', 'Applicants must be authorized to work in their country of residence.',
+                     'We use E-Verify to confirm that new hires are authorized to work in the United States.', 'If you are based in the United States, you will be asked for proof of the right to work in the U.S.',
+                     'Our team works remotely across the US, Canada and Europe.']:
+            self.assertFalse(restricted_elsewhere(text), text)
+            self.assertEqual(self.lane(text), 'international', text)
+        for text in ['Must reside in the United States.', 'Must currently reside in the U.S.', 'You must be located in Europe.', 'Applicants must be authorized to work in the United States.', 'Applicants must be authorized to work in the country.',
+                     'Must be authorized to work in their country of residence and based in Canada.', 'You must join our team based in New York.', 'Only US citizens may apply.', 'You must manage agencies based in the US and live in Germany.',
+                     'If you are not authorized to work in the United States, we cannot consider you.', 'This role is remote in the US.', 'You will work remotely across the US.']:
+            self.assertTrue(restricted_elsewhere(text), text)
+            self.assertIsNone(self.lane(text), text)
+
+    def test_e10_a_country_beside_the_scope_word_or_india_named_in_another_sense_still_limits_the_role(self):
+        for location in ['Remote - Anywhere (US)', 'APAC (excluding India) (remote)', 'Remote - Australia (APAC)', connectors.remote_label('APAC (excluding India)', True)]:
+            self.assertFalse(international_eligible('Marketing Manager', location, description(), True, CURRENT), location)
+            self.assertIsNone(self.lane(location=location), location)
+        for text in ['This role is based in Singapore, our APAC headquarters.', 'You must be located in the US and comfortable working with our offshore team in India.',
+                     'Unfortunately we are unable to hire in India at this time.', "We don't currently hire in India.", 'This position is open to U.S. citizens and lawful permanent residents.', 'You must be based in Southeast Asia.']:
+            self.assertIsNone(self.lane(text), text)
+        for text in ['You must be based in APAC; India preferred.', 'You must be located in India or the UK.', 'You must be based in Asia.']:
+            self.assertEqual(self.lane(text), 'international', text)
+        for location in ['Remote (APAC)', 'Remote - EMEA, APAC', 'Remote (Global)', 'Anywhere (US or India)']:
+            self.assertIsNotNone(self.lane(location=location), location)
+
+    def test_e22_a_time_zone_band_ending_at_indias_own_offset_includes_india(self):
+        for text in ['This role requires you to be based within UTC+2 to UTC+5:30.', 'Work between UTC+5 and UTC+5:30.']:
+            self.assertEqual(self.lane(text), 'international', text)
+        for text in ['Based within UTC+6 to UTC+10.', 'Based within UTC-3:30 to UTC+5:00.']:
+            self.assertIsNone(self.lane(text), text)
+
 
 if __name__ == '__main__':
     unittest.main()
