@@ -180,6 +180,12 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual([job['fit']['total'] for job in jobs], [before[0], before[1] + 7, before[2]])
         self.assertTrue(all(job['fit']['total'] == sum(category['points'] for category in job['fit']['categories']) for job in jobs))
 
+    def test_a_role_whose_only_matched_word_is_read_in_another_sense_stays_with_no_credit(self):
+        text = 'We are looking for an Influencer Marketing Manager to own the complete creator lifecycle across categories. ' * 10
+        result = fit(text, 'Media Planning Manager - Content')
+        self.assertEqual((part(result, 'Responsibilities')['points'], part(result, 'Responsibilities')['evidence']), (0, 'No responsibility from the profile is named'))
+        self.assertIsNone(fit('We are looking for an Influencer Marketing Manager to own creators across categories. ' * 10))
+
 
 class PlaceTests(unittest.TestCase):
     def test_e7_living_in_india_or_knowing_ms_office_does_not_exclude_a_remote_india_role(self):

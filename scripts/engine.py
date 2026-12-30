@@ -828,7 +828,8 @@ def assess(posting, profile):
         return None
     matched = {label: [term for term in terms if names_responsibility(description, term)] for label, terms in profile['responsibilities'].items()}
     matched = {label: terms for label, terms in matched.items() if terms}
-    if not matched:
+    # A word read in another sense ("creator lifecycle") earns no points, but it does not take a marketing role off the list.
+    if not matched and not any(contains(description, term) for terms in profile['responsibilities'].values() for term in terms):
         return None
     tools = [label for label, terms in profile['tools'].items() if any(tool_named(description, term) for term in terms)]
     # "(e.g. Salesforce, Marketo)" is one sentence: the full stops of an abbreviation do not end it.
@@ -942,7 +943,7 @@ def assess(posting, profile):
     elif role_name:
         alignment_evidence += f'; the employer\'s text names the role: {role_name}'
     categories = [
-        dict(name='Responsibilities', weight=30, points=round(30 * len(matched) / len(profile['responsibilities'])), evidence=', '.join(matched)),
+        dict(name='Responsibilities', weight=30, points=round(30 * len(matched) / len(profile['responsibilities'])), evidence=', '.join(matched) or 'No responsibility from the profile is named'),
         dict(name='Role alignment', weight=15, points=alignment, evidence=alignment_evidence),
         # A listing that names no tools at all is neutral, not a mismatch.
         dict(name='Tools and analysis', weight=15, points=max(0, min(15, len(tools) * 4) - min(6, len(missing) * 2)) if names_tools else 6, evidence=(', '.join(tools) or 'Named tools are not established by the CV') + (f'; asks for {", ".join(missing)}' if missing else '') if names_tools else 'The listing names no specific tools; neutral'),
