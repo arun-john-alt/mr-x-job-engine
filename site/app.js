@@ -1,4 +1,4 @@
-import {isFresh, visibleJobs, loadSaved, availabilityNotice, postedTime, newSinceLastVisit, loadPassed, triageProgress, decide, sourceState, ago, readSnapshot, writeSnapshot, drawable, recoverSaved, STATUSES, loadTracker, track, untrack, syncTracker, unlisted, statusCounts, setStatus, setNote, copyList, parseRoute, routeHash, pageTitle} from './model.js';
+import {isFresh, visibleJobs, loadSaved, availabilityNotice, postedTime, newSinceLastVisit, loadPassed, triageProgress, decide, sourceState, ago, readSnapshot, writeSnapshot, drawable, recoverSaved, STATUSES, loadTracker, track, untrack, syncTracker, unlisted, statusCounts, setStatus, setNote, copyList, parseRoute, routeHash, pageTitle, stampLabel, recentNews} from './model.js';
 import {loadListing, safeDescription, clearReaderCache, ListingUnavailableError} from './reader.js';
 import {SECTORS, FIELD, radiusFor, layout, wedges} from './map.js';
 import {createField} from './field3d.js';
@@ -6,7 +6,6 @@ import {riseWords, countUp, revealRows, foldAway, flyTo, bump, carry, fillBars, 
 
 const $ = selector => document.querySelector(selector);
 const escape = text => String(text ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
-const date = stamp => new Date(stamp).toLocaleString('en-IN', {timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
 const motion = () => window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
 const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
 const LIST_VIEWS = ['jobs','international','saved'];
@@ -292,7 +291,7 @@ function renderHero(progress, lane, undecided) {
     saved:savedIntro(), profile:'', sources:'',
   };
   $('#intro').innerHTML = intro[view];
-  $('#freshness').textContent = `Checked ${date(research.checkedAt)} IST`;
+  $('#freshness').textContent = `Checked ${stampLabel(research.checkedAt)}`;
   $('#hero-triage').innerHTML = !lane || !progress.total ? '' : `<div class="triage"><div class="hero-cta">${undecided ? `<button class="cta" data-review>${progress.reviewed ? `Continue review · ${undecided} left` : `Review ${plural(undecided, 'role')}`} <kbd>R</kbd></button>` : progress.kept ? `<button class="cta" data-view="saved">Open ${plural(progress.kept, 'saved role')}</button>` : ''}<div class="triage-count"><progress max="${progress.total}" value="${progress.reviewed}" aria-label="Roles reviewed in ${placeName(lane)}">${progress.reviewed} of ${progress.total}</progress><span><strong>${progress.reviewed} of ${progress.total}</strong> reviewed${progress.kept ? ` · ${progress.kept} saved` : ''}${progress.skipped ? ` · <button class="text-button" data-show-passed aria-pressed="${showPassed}">${showPassed ? 'hide passed' : `${progress.skipped} passed`}</button>` : ''}</span></div></div></div>`;
 }
 
@@ -346,7 +345,7 @@ function readerContent(job) {
   if (!state || state.status === 'loading') return '<p class="reader-status" role="status">Loading the complete employer listing…</p>';
   if (state.status === 'error') return `<p class="notice error">${state.unavailable ? 'This exact listing is missing from the current employer feed. Availability is unconfirmed; the vacancy is not marked closed.' : 'The employer listing could not be loaded here. Retry the request or check the employer page. A failed request does not establish closure.'} Your last verified match remains above.</p><button class="quiet-button" data-reader-retry="${escape(job.id)}">Retry employer listing</button>`;
   const details = state.content;
-  return `<dl class="listing-facts">${details.facts.map(([label,value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl><div class="employer-description">${safeDescription(details.html,details.plain)}</div>${job.capturedDescription ? `<p class="evidence-date">Employer text checked ${escape(date(job.lastConfirmedOpenAt))} IST</p>` : `<p class="evidence-date">Loaded from the employer ${escape(date(state.loadedAt))} IST</p><button class="quiet-button" data-reader-retry="${escape(job.id)}">Refresh employer text</button>`}`;
+  return `<dl class="listing-facts">${details.facts.map(([label,value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl><div class="employer-description">${safeDescription(details.html,details.plain)}</div>${job.capturedDescription ? `<p class="evidence-date">Employer text checked ${escape(stampLabel(job.lastConfirmedOpenAt))}</p>` : `<p class="evidence-date">Loaded from the employer ${escape(stampLabel(state.loadedAt))}</p><button class="quiet-button" data-reader-retry="${escape(job.id)}">Refresh employer text</button>`}`;
 }
 
 async function ensureReader(job, restoreFocus = false) {
@@ -389,8 +388,10 @@ function companyContext(job) {
   // Each employer carries its own review date; older entries fall back to the file's.
   const reviewed = company.reviewedAt || companyResearch.reviewedAt;
   const age = Date.now() - new Date(reviewed).getTime();
+  // Older items stay in the file until the next review; the page stops calling them recent.
+  const news = recentNews(company.news, companyResearch.newsWindowDays);
   const stale = !Number.isFinite(age) || age < 0 || age >= 7 * 86400000;
-  return `<div class="company-context"><dl class="company-facts">${company.facts.map(fact => `<div><dt>${escape(fact.label)} <span>${escape(fact.status)}</span></dt><dd><p>${escape(fact.text)}</p>${fact.sources.length ? `<div class="research-sources">${sourceLinks(fact.sources)}</div>` : ''}</dd></div>`).join('')}</dl>${company.news.length ? `<h4>Recent news</h4><ul class="company-news">${company.news.map(item => `<li><time datetime="${escape(item.date)}">${escape(item.date)}</time><p>${escape(item.text)}</p>${sourceLinks([{label:item.source,url:item.url}])}</li>`).join('')}</ul>` : ''}<h4>Ask the recruiter</h4><ul class="ask"><li>Hiring entity and reporting line</li><li>Funded headcount and team turnover</li><li>Working hours</li><li>Equity: instrument, grant, vesting, exercise cost</li></ul><p class="evidence-date">Public sources, reviewed ${escape(date(reviewed))} IST${stale ? ' · over 7 days old' : ''}</p><details class="research-methodology"><summary>How this was researched</summary><p>${escape(companyResearch.methodology)}</p></details></div>`;
+  return `<div class="company-context"><dl class="company-facts">${company.facts.map(fact => `<div><dt>${escape(fact.label)} <span>${escape(fact.status)}</span></dt><dd><p>${escape(fact.text)}</p>${fact.sources.length ? `<div class="research-sources">${sourceLinks(fact.sources)}</div>` : ''}</dd></div>`).join('')}</dl>${news.length ? `<h4>Recent news</h4><ul class="company-news">${news.map(item => `<li><time datetime="${escape(item.date)}">${escape(item.date)}</time><p>${escape(item.text)}</p>${sourceLinks([{label:item.source,url:item.url}])}</li>`).join('')}</ul>` : ''}<h4>Ask the recruiter</h4><ul class="ask"><li>Hiring entity and reporting line</li><li>Funded headcount and team turnover</li><li>Working hours</li><li>Equity: instrument, grant, vesting, exercise cost</li></ul><p class="evidence-date">Public sources, reviewed ${escape(stampLabel(reviewed))}${stale ? ' · over 7 days old' : ''}</p><details class="research-methodology"><summary>How this was researched</summary><p>${escape(companyResearch.methodology)}</p></details></div>`;
 }
 
 function compensationContent(job) {
@@ -452,7 +453,7 @@ function fileContent(job) {
     panel('overview', `<div class="file-fit"><span class="score">${escape(job.fit.total)}<small>% match</small></span>${strip(job)}</div>${matches ? `<h3>Matches</h3><ul class="chips">${matches}</ul>` : ''}${checks ? `<h3>Check first</h3><ul class="checks">${checks}</ul>` : ''}${compensationContent(job)}`)}${
     panel('match', `<dl class="breakdown">${breakdown}</dl>`)}${
     panel('listing', `<div id="reader-${escape(job.id)}" class="listing-reader">${readerContent(job)}</div>`)}${
-    panel('company', companyContext(job))}<p class="evidence-date file-stamp">Confirmed open ${escape(date(job.lastConfirmedOpenAt))} IST</p></div><footer class="file-actions">${fileActions(job)}</footer>`;
+    panel('company', companyContext(job))}<p class="evidence-date file-stamp">Confirmed open ${escape(stampLabel(job.lastConfirmedOpenAt))}</p></div><footer class="file-actions">${fileActions(job)}</footer>`;
 }
 
 let fileOpener = null;
@@ -796,11 +797,11 @@ async function load(event) {
     }
     // Kept only once it has been drawn.
     if (storage) writeSnapshot(storage, research, logos);
-    if (event) toast(newer ? `Updated. Checked ${date(research.checkedAt)} IST.` : 'Nothing new since the last check.');
+    if (event) toast(newer ? `Updated. Checked ${stampLabel(research.checkedAt)}.` : 'Nothing new since the last check.');
     resolveLanding(true);
   } catch {
     $('#status').innerHTML = research
-      ? `<p class="notice error">The latest research could not be loaded, so this is the copy checked ${escape(date(research.checkedAt))} IST. Choose Refresh to retry.</p>`
+      ? `<p class="notice error">The latest research could not be loaded, so this is the copy checked ${escape(stampLabel(research.checkedAt))}. Choose Refresh to retry.</p>`
       : '<p class="notice error">The published research could not be loaded. Check your connection and choose Refresh to retry.</p>';
     if (!research) {$('#content').innerHTML = ''; $('#intro').textContent = 'Research unavailable.'; $('#freshness').textContent = '';}
     resolveLanding(true);

@@ -2188,12 +2188,6 @@
     },
     {
       "kind": "greenhouse",
-      "slug": "coursera",
-      "company": "Coursera",
-      "ownershipEvidence": "https://job-boards.greenhouse.io/coursera/jobs/6242856004"
-    },
-    {
-      "kind": "greenhouse",
       "slug": "crunchyroll",
       "company": "Crunchyroll",
       "ownershipEvidence": "https://boards.greenhouse.io/crunchyroll/jobs/8250511?gh_jid=8250511"

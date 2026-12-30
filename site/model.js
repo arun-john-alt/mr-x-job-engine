@@ -147,6 +147,34 @@ export function ago(stamp, now = new Date()) {
   return `${Math.floor(minutes / 1440)}d ago`;
 }
 
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+// A calendar date with no time of day, as hand-written research is dated.
+export const dayOnly = stamp => typeof stamp === 'string' && DAY.test(stamp);
+const utcDay = text => {
+  const day = new Date(`${text}T00:00:00Z`);
+  // A date that does not exist (31 February) must not roll over into the next month.
+  return !Number.isNaN(day.getTime()) && day.toISOString().slice(0, 10) === text ? day : null;
+};
+
+/* How a stamp reads on the page. A timestamp shows its India time. A day-only date has no clock time to
+   convert, so it shows the day alone, with the year once that is no longer this year. */
+export function stampLabel(stamp, now = new Date()) {
+  if (!dayOnly(stamp)) return `${new Date(stamp).toLocaleString('en-IN', {timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})} IST`;
+  const day = utcDay(stamp);
+  if (!day) return stamp;
+  return day.toLocaleDateString('en-IN', {timeZone:'UTC', day:'numeric', month:'short', ...(day.getUTCFullYear() === now.getUTCFullYear() ? {} : {year:'numeric'})});
+}
+
+/* News counts as recent for a set number of days after its own date, the rule scripts/research_gaps.py
+   reports on. An item without a full date cannot be placed in the window, so it is left out. */
+export function recentNews(news, windowDays = 90, now = new Date()) {
+  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  return (Array.isArray(news) ? news : []).filter(item => {
+    const day = utcDay(String(item?.date ?? '').slice(0, 10));
+    return day !== null && (today - day.getTime()) / 86400000 <= windowDays;
+  });
+}
+
 /* The last payload shown on this device, so a repeat visit can draw before the network answers. */
 const SNAPSHOT = 'mr.x.snapshot';
 // A payload the page can draw: every role and feed has the fields the views read without checking.

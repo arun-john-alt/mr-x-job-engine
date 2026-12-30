@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "reviewedAt": "2026-12-24",
   "newsWindowDays": 90,
-  "methodology": "Manual public-source review. Each employer shows its own review date; recent news covers the 90 days before that date and older context is dated separately. Financial estimates, employer claims and anonymous employee reviews are labelled. Review ratings are public snapshots, may be cached, are self-selected and may not represent the India or marketing team. Missing reports do not establish safety or absence of layoffs. Company research does not affect evidence-match percentages. Hourly vacancy scans do not refresh this research.",
+  "methodology": "Manual public-source review. Each employer shows its own review date. Recent news lists items from the last 90 days; older context is dated separately. Financial estimates, employer claims and anonymous employee reviews are labelled. Review ratings are public snapshots, may be cached, are self-selected and may not represent the India or marketing team. Missing reports do not establish safety or absence of layoffs. Company research does not affect evidence-match percentages. Hourly vacancy scans do not refresh this research.",
   "companies": {
     "Almabase": {
       "facts": [
@@ -1590,12 +1590,6 @@
           "text": "UnitedHealthcare told its providers in Alabama, Montana, North Dakota, South Dakota and Wyoming that it is moving credentialing activities from Onboard Pro to CertifyOS, with applications through the CertifyOS portal from 16 November 2026.",
           "source": "UnitedHealthcare",
           "url": "https://www.uhcprovider.com/en/resource-library/news/2026/certifyos-transition.html"
-        },
-        {
-          "date": "2026-09-28",
-          "text": "LeadingAge reported that CertifyOS's shared credentialing service was due to start on 1 November 2026, letting providers in certain managed care plans submit credentialing information through one portal, with UnitedHealthcare, Cigna and Centene as founding partners.",
-          "source": "LeadingAge",
-          "url": "https://leadingage.org/new-national-shared-credentialing-process-for-health-plans-to-begin-november-1/"
         }
       ],
       "reviewedAt": "2026-12-24"
@@ -4679,12 +4673,6 @@
           "text": "Snowflake reported third-quarter fiscal 2027 product revenue of about US$1.68 billion, up 45%, and raised its full-year product revenue guidance to about US$6.23 billion.",
           "source": "StockAnalysis",
           "url": "https://stockanalysis.com/news/snow-q3-fy2027-earnings-forecast-raise/"
-        },
-        {
-          "date": "2026-09-29",
-          "text": "Snowflake priced an upsized private placement of US$3.75 billion of 0% convertible senior notes due 2029 and 2031.",
-          "source": "Cooley",
-          "url": "https://www.cooley.com/news/coverage/2026/2026-09-30-snowflake-announces-upsized-3-75-billion-convertible-senior-notes"
         }
       ],
       "reviewedAt": "2026-12-22"
@@ -5302,12 +5290,6 @@
           "text": "Bloomberg reported that ElevenLabs was in early talks to raise money at a US$33 billion valuation, with the process expected to start in early 2027; no deal has been announced.",
           "source": "Yahoo Finance (citing Bloomberg)",
           "url": "https://finance.yahoo.com/technology/ai/articles/elevenlabs-targets-33b-valuation-early-203609169.html"
-        },
-        {
-          "date": "2026-09-30",
-          "text": "ElevenLabs announced a US$300 million employee tender offer led by Wellington and T. Rowe Price that valued the company at US$22 billion.",
-          "source": "ElevenLabs (company blog)",
-          "url": "https://elevenlabs.io/blog/tender-22bn"
         }
       ],
       "reviewedAt": "2026-12-23"
@@ -6490,6 +6472,13 @@
       "status": "Manual check incomplete",
       "note": "The public careers page did not expose the current role list in this check. No vacancy was inferred from the Chennai office address. Manual check; not hourly.",
       "checkedAt": "2026-12-08"
+    },
+    {
+      "company": "Coursera",
+      "url": "https://careers.coursera.com/jobs/search/careers",
+      "status": "No eligible role confirmed",
+      "note": "Coursera's Greenhouse job board is no longer online, so it has left the hourly scan. Its careers site, which says Coursera and Udemy are now one company, listed no open roles in any department in this check. An empty list is not proof that nothing is open, and this site is not scanned hourly.",
+      "checkedAt": "2026-12-30"
     }
   ]
 }

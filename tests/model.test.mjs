@@ -214,3 +214,28 @@ test('routes parse and print both ways, and anything else is left alone',()=>{
   assert.equal(pageTitle('saved'),'mr.x · Saved');
   assert.equal(pageTitle('jobs',listedRole),'mr.x · Growth Marketing Manager at Employer');
 });
+test('a day-only date shows the day and never a clock time or a time zone',async()=>{
+  const {stampLabel,dayOnly} = await import('../site/model.js');
+  const at = new Date('2026-12-30T10:00:00Z');
+  const day = stampLabel('2026-12-24',at);
+  assert.match(day,/24/); assert.match(day,/Dec/);
+  assert.doesNotMatch(day,/\d:\d\d|IST|2026/);
+  // Once the year turns, the day alone would be ambiguous.
+  assert.match(stampLabel('2026-12-24',new Date('2027-01-02T00:00:00Z')),/24.*Dec.*2026/);
+  const timed = stampLabel('2026-12-30T06:19:51Z',at);
+  assert.match(timed,/30/); assert.match(timed,/\d:\d\d/); assert.match(timed,/ IST$/);
+  assert.match(stampLabel(Date.parse('2026-12-30T06:19:51Z'),at),/\d:\d\d.* IST$/);
+  assert.equal(stampLabel('2026-02-31',at),'2026-02-31');
+  assert.equal(dayOnly('2026-12-24'),true); assert.equal(dayOnly('2026-12-24T00:00:00Z'),false); assert.equal(dayOnly(undefined),false);
+});
+test('news is shown for its window, counted from today, and then left out',async()=>{
+  const {recentNews} = await import('../site/model.js');
+  const at = new Date('2026-12-30T10:00:00Z');
+  const news = [{date:'2026-12-10'},{date:'2026-10-01'},{date:'2026-09-30'},{date:'2026-07'},{date:'soon'},{},{date:'2026-02-31'}];
+  // 1 October is 90 days back and stays; 30 September is 91 and goes, as does anything without a full date.
+  assert.deepEqual(recentNews(news,90,at).map(item=>item.date),['2026-12-10','2026-10-01']);
+  assert.deepEqual(recentNews(news,undefined,at).map(item=>item.date),['2026-12-10','2026-10-01']);
+  assert.deepEqual(recentNews(news,30,at).map(item=>item.date),['2026-12-10']);
+  assert.deepEqual(recentNews(news,90,new Date('2026-12-31T00:00:00Z')).map(item=>item.date),['2026-12-10']);
+  assert.deepEqual(recentNews(undefined,90,at),[]);
+});
