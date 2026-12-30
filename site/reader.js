@@ -214,7 +214,8 @@ function capturedDescriptions(fetcher) {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(),25000);
       try {
-        const response = await fetcher(`data/descriptions.json?refresh=${Date.now()}`,{signal:controller.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
+        // Revalidated on every use, so a newer file is always picked up and an unchanged one is not downloaded again.
+        const response = await fetcher('data/descriptions.json',{signal:controller.signal,cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
         if (!response.ok) throw new Error('Captured descriptions request failed');
         const text = await response.text();
         if (text.length > 12_000_000) throw new Error('Captured descriptions exceed the reader limit');

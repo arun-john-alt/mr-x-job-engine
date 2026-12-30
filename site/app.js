@@ -63,13 +63,16 @@ function toast(message, undo = false) {
   toastTimer = setTimeout(() => element.classList.remove('visible'), undo ? 6500 : 2600);
 }
 
+// True when a decision, status or note has changed since the list was drawn. A dialog that closes without one leaves the list as it is.
+let listStale = false;
+
 function persist(next) {
   try {
     if (!storage) throw new Error('Storage unavailable');
     storage.setItem('mr.x.saved', JSON.stringify(next.saved));
     storage.setItem('mr.x.passed', JSON.stringify(next.passed));
     storage.setItem('mr.x.tracker', JSON.stringify(next.tracker));
-    saved = next.saved; passed = next.passed; tracker = next.tracker; updateCounts();
+    saved = next.saved; passed = next.passed; tracker = next.tracker; listStale = true; updateCounts();
     return true;
   } catch {
     toast('This browser could not keep that decision. Check storage permissions.');
@@ -93,7 +96,7 @@ function keepTracker(next) {
   try {
     if (!storage) throw new Error('Storage unavailable');
     storage.setItem('mr.x.tracker', JSON.stringify(next));
-    tracker = next;
+    tracker = next; listStale = true;
     return true;
   } catch {
     toast('This browser could not keep that. Check storage permissions.');
@@ -329,6 +332,7 @@ function nothingConfirmed(lane) {
 }
 
 function renderJobs() {
+  listStale = false;
   const filters = currentFilters();
   const lane = filters.lane;
   const jobs = visibleJobs(research.jobs, filters, saved);
@@ -500,11 +504,14 @@ function openFile(id, record = true) {
   }
   const source = !opening ? null : deck.open ? deck.querySelector('.card .logo') : document.querySelector(`#role-${CSS.escape(id)} .logo`);
   fileId = id; fileJob = job;
+  needCompanies();
   // The toast may be sitting inside this dialog from an earlier decision; rewriting the dialog must not take it along.
   const note = $('#toast');
   if (file.contains(note)) document.body.append(note);
   file.innerHTML = fileContent(job);
   if (!file.open) file.showModal();
+  // Nobody can see the radar behind a dialog, so it stops drawing until the dialog closes.
+  field3d?.hold?.(true);
   if (note.classList.contains('visible')) file.append(note);
   if (opening) {carry(source, file.querySelector('.file-head .logo')); countUp(file.querySelector('.file-fit .score'));}
   fillBars(file);
@@ -526,8 +533,9 @@ function afterFileClose() {
   fileId = null; fileJob = null;
   if (file.contains($('#toast'))) (deck.open ? deck : document.body).append($('#toast'));
   leave('role');
+  field3d?.hold?.(file.open || deck.open);
   if (deck.open) {renderDeck(); return;}
-  if (LIST_VIEWS.includes(view)) renderJobs();
+  if (listStale && LIST_VIEWS.includes(view)) renderJobs();
   const target = id && document.querySelector(`#role-${CSS.escape(id)} .role-open`);
   (target || (fileOpener?.isConnected ? fileOpener : $('#heading')))?.focus({preventScroll:true});
 }
@@ -573,6 +581,7 @@ function openDeck(record = true) {
   deckLane = laneOf(view);
   renderDeck();
   if (!deck.open) deck.showModal();
+  field3d?.hold?.(true);
   if (record && !deckActive) settled(() => history.pushState({view, deck:true, pushed:true}, '', routeHash(view)));
   deckActive = true;
   deck.querySelector('[data-deck="save"]')?.focus({preventScroll:true});
@@ -594,7 +603,8 @@ function afterDeckClose() {
   if (!deckActive) return;
   deckActive = false; deckJob = null;
   leave('deck');
-  if (LIST_VIEWS.includes(view)) renderJobs();
+  field3d?.hold?.(file.open || deck.open);
+  if (listStale && LIST_VIEWS.includes(view)) renderJobs();
   ($('[data-review]') || $('#heading')).focus({preventScroll:true});
 }
 deck.addEventListener('close', () => {if (!deck.open) afterDeckClose();});
@@ -750,7 +760,7 @@ function render() {
   placeMarker($('nav'));
   if (LIST_VIEWS.includes(view)) return renderJobs();
   renderHero({total:0}, null, 0);
-  if (view === 'profile') renderProfile(); else renderSources();
+  if (view === 'profile') renderProfile(); else {needCompanies(); renderSources();}
   arrive();
 }
 
@@ -794,7 +804,18 @@ function renderQuietly() {
   }
 }
 
-// Company research never holds up the roles; whatever is waiting on it is patched when it lands.
+// Company research never holds up the roles: it is fetched when a role file or Sources first needs it, or once the page
+// has settled and the logos have had the connection. Whatever is waiting on it is patched when it lands.
+let companyRequest = null;
+function needCompanies() {
+  if (companyRequest) return;
+  if (!companyResearch) companyState = 'loading';
+  companyRequest = loadCompanies();
+}
+function warmCompanies() {
+  if (file.open || view === 'sources') {needCompanies(); return;}
+  setTimeout(() => window.requestIdleCallback ? requestIdleCallback(needCompanies) : needCompanies(), 3000);
+}
 async function loadCompanies() {
   try {
     const response = await fetch('data/companies.json', {cache:'no-cache'});
@@ -802,7 +823,11 @@ async function loadCompanies() {
     const incoming = await response.json();
     if (incoming.schemaVersion !== 1 || !incoming.companies) throw new Error('Unexpected company research');
     companyResearch = incoming; companyState = 'ready';
-  } catch {if (!companyResearch) companyState = 'failed';}
+  } catch {
+    // The next role file, or Refresh, asks again.
+    companyRequest = null;
+    if (!companyResearch) companyState = 'failed';
+  }
   const panel = document.getElementById('file-panel-company');
   if (file.open && fileJob && panel) panel.innerHTML = companyContext(fileJob);
   if (view === 'sources' && research) {const y = window.scrollY; renderSources(); window.scrollTo({top:y, behavior:'instant'});}
@@ -824,7 +849,7 @@ async function load(event) {
     const first = !research;
     const newer = first || research.checkedAt !== incoming.checkedAt;
     const changed = newer || JSON.stringify(nextLogos) !== JSON.stringify(logos);
-    if (!first && newer) {readerGeneration++; readerStates.clear(); clearReaderCache();}
+    if (!first && newer) {readerGeneration++; readerStates.clear(); clearReaderCache(); companyRequest = null;}
     const earlier = {research, logos};
     research = incoming; logos = nextLogos;
     try {
@@ -858,7 +883,8 @@ async function load(event) {
     releaseLoader();
     enableControls();
   }
-  loadCompanies();
+  if (event) companyRequest = null;
+  warmCompanies();
 }
 
 // A repeat visit draws the copy kept on this device at once, then checks for a newer one.

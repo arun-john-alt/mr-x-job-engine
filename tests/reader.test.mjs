@@ -56,8 +56,8 @@ test('captured descriptions come from one cached same-site file and need fresh, 
   assert.deepEqual(second,first);
   assert.equal((await loadListing(workday(),fetcher)).html,'<p>Workday text</p>');
   assert.equal(seen.length,1);
-  assert.match(seen[0][0],/^data\/descriptions\.json\?refresh=\d+$/);
-  assert.equal(seen[0][1].credentials,'omit');assert.equal(seen[0][1].cache,'no-store');assert.equal(seen[0][1].body,undefined);
+  assert.equal(seen[0][0],'data/descriptions.json');
+  assert.equal(seen[0][1].credentials,'omit');assert.equal(seen[0][1].cache,'no-cache');assert.equal(seen[0][1].body,undefined);
   await assert.rejects(loadListing({...captured(),lastConfirmedOpenAt:'2020-01-01T00:00:00Z'},fetcher),/fresh check/);
   await assert.rejects(loadListing({...captured(),sourceUrl:'https://evil.example/123'},fetcher),/Unapproved/);
   await assert.rejects(loadListing({...captured(),url:'https://evil.example/123',sourceUrl:'https://evil.example/123'},fetcher),/Unapproved/);
