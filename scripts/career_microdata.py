@@ -13,9 +13,11 @@ class Element:
         if self.tag in ('script','style','noscript'): return ''
         return ' '.join(c if isinstance(c,str) else c.text() for c in self.children)
     def walk(self):
-        yield self
-        for c in self.children:
-            if isinstance(c, Element): yield from c.walk()
+        # Iterative: a page with a thousand unclosed tags nests a thousand elements deep.
+        waiting=[self]
+        while waiting:
+            e=waiting.pop(); yield e
+            waiting.extend(c for c in reversed(e.children) if isinstance(c, Element))
 
 class Tree(HTMLParser):
     def __init__(self):

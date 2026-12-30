@@ -398,7 +398,7 @@ def sentence_of(description, match):
 
 # The employer's own location line: "Location: US Remote", "Remote (US)", "Remote - United States", "US-based remote".
 ELSEWHERE = '(?:(?-i:\\bUSA?\\b|\\bU\\.S\\.(?:A\\.)?|\\bUK\\b|\\bEU\\b|\\bEMEA\\b|\\bLATAM\\b)|United States|United Kingdom|North America|Europe|Canada)'
-LOCATION_LINE = re.compile('\\blocation[ \\t]*:[ \\t]*(?:remote[ \\t]*[(\\-\\u2013,]?[ \\t]*(?:in[ \\t]+)?(?:the[ \\t]+)?)?' + ELSEWHERE +
+LOCATION_LINE = re.compile('\\blocation[ \\t]*:[ \\t]*\\n?[ \\t]*(?:remote[ \\t]*[(\\-\\u2013,]?[ \\t]*(?:in[ \\t]+)?(?:the[ \\t]+)?)?' + ELSEWHERE +
                            '|\\bremote[ \\t]*[(\\-\\u2013][ \\t]*' + ELSEWHERE + '|' + ELSEWHERE + '[- ]based,?[ \\t]+remote\\b', re.I)
 
 
@@ -613,7 +613,7 @@ DIRECTOR_UP = re.compile(r'\bdirector\b|\bhead\b|\b[ase]?vp\b|vice[- ]president|
 HOURS = re.compile(r"\b(?:night|evening|rotational|(?-i:US|UK|EST|PST))\s+shifts?\b(?!\s+(?:(?:are|is)\s+not\s+required|not\s+required|in|to|towards?|from|away)\b)|\bshift (?:timings?|hours)\b"
                    r"|\b\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?\s*(?:to|[-\u2013\u2014])\s*\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?\s*(?:IST|EST|ET|PST|PT|GMT|BST|CET)\b"
                    # Stated working hours without a zone code: "Work Timings: 5:30am to 2:30pm".
-                   r"|\b(?:work(?:ing)?|shift|office|job|business)\s+(?:timings?|hours|time)\b[^.\n]{0,25}?\b\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?\s*(?:to|[-\u2013\u2014])\s*\d{1,2}(?::\d\d)?\s*[ap]\.?m\b"
+                   r"|\b(?:work(?:ing)?|shift|office|job|business)\s+(?:timings?|hours|time)\b[^.]{0,25}?\b\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?\s*(?:to|[-\u2013\u2014])\s*\d{1,2}(?::\d\d)?\s*[ap]\.?m\b"
                    # "US timings", "EST hours", "the US time zone".
                    r"|(?-i:\b(?:US|UK|EST|PST|EMEA)\b)\s+(?:timings?|(?:working |business )?hours|time ?zones?)\b"
                    r"|\bworking[- ]hours?\s+overlap\b"
@@ -955,13 +955,17 @@ def assess(posting, profile):
 
 
 def reconcile(previous, confirmed, now, unread=frozenset()):
-    merged = {job['url']: job for job in previous}
+    # One vacancy can be seen under two addresses (boards.greenhouse.io, job-boards.greenhouse.io); its posting id is its identity.
+    identity = lambda job: connectors.exact_key(job['url']) or job['url']
+    merged = {}
+    for job in sorted(previous, key=lambda job: str(job.get('lastConfirmedOpenAt') or '')):
+        merged[identity(job)] = job
     for job in merged.values():
         # A role whose employer was not read in this scan keeps the state of its last read.
         if job['company'] not in unread:
             job['refreshState'] = 'Not returned in this scan; closure unconfirmed'
     for job in confirmed:
-        merged[job['url']] = job
+        merged[identity(job)] = job
     for job in merged.values():
         job['availability'] = 'confirmed' if is_fresh(job, now) else 'unconfirmed'
     return sorted(merged.values(), key=lambda job: (-job['fit']['total'], job['company'], job['title']))
@@ -1013,7 +1017,7 @@ def scan(root=ROOT, minimum_read=0.0):
             if fit is None:
                 continue
             role_name = named_role(posting['title'], posting['description'])
-            confirmed.append(dict(id=hashlib.sha256(posting['url'].encode()).hexdigest()[:16], company=posting['company'], lane=posting['lane'], remote=posting['remote'], title=posting['title'], location=posting['location'], url=posting['url'], sourceUrl=posting['api'], descriptionHash=hashlib.sha256(posting['description'].encode()).hexdigest(), excerpt=' '.join(re.sub(r'\[https?://[^\]\s]+\]', ' ', network.plain(posting['description'])).split()[:80]), fit=fit, compensation=dict(posting.get('compensation',dict(pay=[],equity=[])),checkedAt=stamp), lastConfirmedOpenAt=stamp, refreshState='Exact employer application evidence checked', publishedAt=posting['posted'], **({'roleName': role_name} if role_name else {}), **({'capturedDescription': True} if posting.get('employerDescription') else {})))
+            confirmed.append(dict(id=hashlib.sha256(posting['url'].encode()).hexdigest()[:16], company=posting['company'], lane=posting['lane'], remote=posting['remote'], title=posting['title'], location=posting['location'], url=posting['url'], sourceUrl=posting['api'], descriptionHash=hashlib.sha256(posting['description'].encode()).hexdigest(), excerpt=' '.join(re.sub(r'\[https?://[^\]\s]+\]', ' ', posting['description']).split()[:80]), fit=fit, compensation=dict(posting.get('compensation',dict(pay=[],equity=[])),checkedAt=stamp), lastConfirmedOpenAt=stamp, refreshState='Exact employer application evidence checked', publishedAt=posting['posted'], **({'roleName': role_name} if role_name else {}), **({'capturedDescription': True} if posting.get('employerDescription') else {})))
             if posting.get('employerDescription'):
                 captured[confirmed[-1]['id']] = posting['employerDescription']
     # A scan that could not reach the employers is not a check. Nothing is written, so the last real check keeps its

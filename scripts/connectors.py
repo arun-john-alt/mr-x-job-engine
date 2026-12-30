@@ -48,12 +48,18 @@ def exact_key(url):
 
 INDIANA=re.compile(r'indianapolis|fort wayne|carmel|bloomington|south bend|evansville|fishers|lafayette|noblesville|muncie|united states|\busa?\b',re.I)
 
+# "Bengaluru, IN" is India and "Columbus, IN" is Indiana; only a known Indian place, or no place at all, makes IN a country.
+INDIAN_PLACE=re.compile(r'\b(?:bengaluru|bangalore|chennai|mumbai|navi mumbai|thane|pune|hyderabad|secunderabad|gurgaon|gurugram|noida|delhi|ncr|kolkata|ahmedabad|gandhinagar|vadodara|surat|kochi|cochin|coimbatore|madurai|trichy|tiruchirappalli|salem|hosur|sriperumbudur|jaipur|udaipur|indore|bhopal|nagpur|nashik|lucknow|kanpur|chandigarh|mohali|ludhiana|bhubaneswar|visakhapatnam|vizag|vijayawada|mysore|mysuru|mangalore|mangaluru|hubli|goa|thiruvananthapuram|trivandrum|patna|ranchi|guwahati|dehradun|faridabad|karnataka|tamil nadu|maharashtra|telangana|andhra pradesh|haryana|kerala|gujarat|rajasthan|punjab|west bengal|uttar pradesh|KA|TN|MH|TS|TG|HR|UP|DL|GJ|KL|WB|AP|RJ)\b',re.I)
+
+def names_indian_place(part):
+    return bool(INDIAN_PLACE.search(part)) or not re.sub(r'\bremote\b|\bhybrid\b|\bwork from home\b|\bIN\b|[\W_]+','',part,flags=re.I)
+
 def india_code(location):
     """Spell out the country code IN as India, one place at a time; Indiana and the word "in" are left alone."""
     # "Bengaluru, IN", "IN - Bangalore", "IN-Pune" and "IN Bangalore" all carry the country code.
     # "CA - Remote; IN - Remote; TX - Remote" lists American states; there IN is Indiana.
     if len(re.findall(r'(?:^|;)\s*(?:A[LKZR]|C[AOT]|DE|FL|GA|HI|I[DLA]|K[SY]|LA|M[EDAINSOT]|N[EVHJMYCD]|O[HKR]|PA|RI|S[CD]|T[NX]|UT|V[TA]|W[AVIY])\s*[-\u2013]',location))>=1:return '; '.join(part.strip() for part in location.split(';'))
-    return '; '.join(part.strip() if INDIANA.search(part) else re.sub(r'(?<=[,(/\-] )IN\b|(?<=,)IN\b|^IN$|^IN(?=\s*[-\u2013\u2014:]\s*\S)|^IN(?=\s+[A-Z][a-z])','India',part.strip()) for part in location.split(';'))
+    return '; '.join(part.strip() if INDIANA.search(part) or re.search(r',\s*IN\b',part) and not names_indian_place(part) else 'India (Remote)' if re.fullmatch(r'\s*(?:remote\s*[(/]\s*IN\s*\)?|IN\s*/\s*remote)\s*',part,re.I) else re.sub(r'(?<=[,(/\-] )IN\b|(?<=,)IN\b|^IN$|^IN(?=\s*[-\u2013\u2014:]\s*\S)|^IN(?=\s+[A-Z][a-z])','India',part.strip()) for part in location.split(';'))
 
 COUNTRIES=re.compile(r'\b(?:ukraine|romania|georgia|bulgaria|egypt|serbia|azerbaijan|indonesia|germany|kazakhstan|united states|usa|spain|netherlands|armenia|hungary|portugal|moldova|philippines|poland|united kingdom|canada|australia|singapore|france|italy|ireland|brazil|mexico|argentina|colombia|chile|peru|turkey|israel|united arab emirates|nigeria|kenya|south africa|pakistan|bangladesh|sri lanka|nepal|vietnam|thailand|malaysia|japan|china|south korea|new zealand|sweden|norway|denmark|finland|switzerland|austria|belgium|czechia|czech republic|greece|croatia|estonia|latvia|lithuania|slovakia|slovenia|cyprus|malta|luxembourg)\b',re.I)
 
@@ -64,6 +70,8 @@ def several_countries(location):
 def excludes_india(location):
     """True for "APAC (excluding India)": the one place the location names India to leave out."""
     return bool(re.search(r'\b(?:excluding|except(?: for)?|excl\.?|outside(?: of)?|not in)\s+india\b',location,re.I))
+
+REMOTE=re.compile(r'\bremote\b|home.based|\bwork(?:ing)?[ -]from[ -]home\b|\bWFH\b|\btelecommut',re.I)
 
 def remote_label(location,remote):
     """Say in the location what the feed's remote flag says, so the place rules can read it."""
@@ -114,25 +122,27 @@ def normalize(board,row,scan):
     if row.get('active') is False:return None
     title=row.get('name') if kind=='smart' else row.get('text') if kind=='lever' else row.get('title')
     if kind=='smart':
-        l=row.get('location',{});loc=re.sub(r'(?:,\s*)+,', ',', l.get('fullLocation') or ', '.join(str(l[k]) for k in ['city','region','country'] if l.get(k))).strip(', ')
+        l=row.get('location') or {};loc=re.sub(r'(?:,\s*)+,', ',', l.get('fullLocation') or ', '.join(str(l[k]) for k in ['city','region','country'] if l.get(k))).strip(', ')
         remote=l.get('remote') is True
-        sections=row.get('jobAd',{}).get('sections',{})
+        sections=(row.get('jobAd') or {}).get('sections') or {}
         desc='\n'.join(scan.plain(v.get('text','')) for v in sections.values() if isinstance(v,dict))
         url=f'https://jobs.smartrecruiters.com/{slug}/{ident}'
         req=row.get('refNumber','');posted=row.get('releasedDate','')
         company=board['company']
     elif kind=='ashby':
-        loc='; '.join(dict.fromkeys([row.get('location','')] + [item.get('location','') for item in row.get('secondaryLocations',[]) if isinstance(item,dict)]));remote=row.get('workplaceType')=='Remote' or row.get('workplaceType')=='Hybrid' and row.get('isRemote') is True and says_remote(row.get('descriptionPlain') or scan.plain(row.get('descriptionHtml',''))) or row.get('workplaceType') not in ('Hybrid','OnSite') and (row.get('isRemote') is True or bool(re.search(r'\bremote\b|home.based',loc+' '+str(title),re.I)) or bool(board.get('remoteOnlyEvidence')))
+        loc='; '.join(dict.fromkeys(filter(None,[row.get('location') or ''] + [item.get('location') or '' for item in row.get('secondaryLocations') or [] if isinstance(item,dict)])));remote=row.get('workplaceType')=='Remote' or row.get('workplaceType')=='Hybrid' and row.get('isRemote') is True and says_remote(row.get('descriptionPlain') or scan.plain(row.get('descriptionHtml',''))) or row.get('workplaceType') not in ('Hybrid','OnSite') and (row.get('isRemote') is True or bool(REMOTE.search(loc+' '+str(title))) or bool(board.get('remoteOnlyEvidence')))
         desc=row.get('descriptionPlain') or scan.plain(row.get('descriptionHtml',''))
         url=row.get('jobUrl','');req=ident;posted=row.get('publishedAt','');company=board['company']
         if row.get('isListed') is False:return None
     elif kind=='lever':
-        loc=row.get('categories',{}).get('location','');remote=row.get('workplaceType')=='remote'
+        loc=(row.get('categories') or {}).get('location') or ''
+        # Lever's default workplace type is "unspecified"; then the location says it.
+        remote=row.get('workplaceType')=='remote' or row.get('workplaceType') not in ('on-site','onsite','hybrid') and bool(REMOTE.search(loc+' '+str(title)))
         # A Lever list keeps its heading ("Requirements", "Nice to have") beside its content; both belong to the text.
         desc='\n'.join(filter(None,[scan.plain(row.get('description',''))]+[scan.plain(x.get(part) or '') for x in (row.get('lists') or []) if isinstance(x,dict) for part in ('text','content')]+[scan.plain(row.get('additional',''))]))
         url=row.get('hostedUrl','');req=ident;posted=lever_date(row.get('createdAt'));company=board['company']
     else:
-        loc=(row.get('location') or {}).get('name') or '';remote=bool(re.search(r'\bremote\b|home.based',loc+' '+str(title),re.I)) or bool(board.get('remoteOnlyEvidence'))
+        loc=(row.get('location') or {}).get('name') or '';remote=bool(REMOTE.search(loc+' '+str(title))) or bool(board.get('remoteOnlyEvidence'))
         # Greenhouse sends its HTML escaped, so one pass only reveals the tags; the second removes them.
         desc=scan.plain(scan.plain(row.get('content','')));url=row.get('absolute_url','');req=ident;posted=row.get('first_published') or row.get('updated_at','');company=board['company']
         if urllib.parse.urlsplit(url).hostname in CUSTOM_GREENHOUSE and exact_key(url)==('greenhouse',slug.lower(),ident):
@@ -149,7 +159,7 @@ def normalize(board,row,scan):
         if isinstance(country,str) and country.strip():loc=f"Remote ({'India' if country.strip().upper() in ('IN','IND') else country.strip()})"
     loc=remote_label(india_code(loc),remote)
     if not ident or not title or not scan.valid_url(url,JOB_HOSTS):return None
-    return dict(id=ident,title=title.strip(),company=company,location=loc,remote=remote,description=desc,url=url,requisition=str(req),posted=posted[:10],api=api_url(kind,slug,ident),kind=kind,slug=slug,department=department_of(kind,row),employment=employment_of(kind,row),compensation=compensation_terms(row,desc))
+    return dict(id=ident,title=title.strip(),company=company,location=loc,remote=remote,description=desc,url=url,requisition=str(req),posted=str(posted or '')[:10],api=api_url(kind,slug,ident),kind=kind,slug=slug,department=department_of(kind,row),employment=employment_of(kind,row),compensation=compensation_terms(row,desc))
 
 def department_of(kind,row):
     """The employer's own department for the posting, in whichever field its feed uses; the team stands in where no department is given."""
@@ -194,11 +204,13 @@ def read_board(board,fetcher,scan):
 
 def application_evidence(board,row,item):
     kind=board['kind']
+    # Two addresses that carry no posting identity are not the same posting.
+    same=lambda url:exact_key(item['url']) is not None and exact_key(url or '')==exact_key(item['url'])
     if kind=='workday':return True  # read_board already requires canApply, posted and exact identity.
-    if kind=='smart':return row.get('active') is True and exact_key(row.get('applyUrl',''))==exact_key(item['url'])
-    if kind=='ashby':return row.get('isListed') is not False and exact_key(row.get('applyUrl',''))==exact_key(item['url'])
-    if kind=='lever':return exact_key(row.get('applyUrl',''))==exact_key(item['url'])
-    return str(row.get('id'))==item['id'] and (exact_key(row.get('absolute_url',''))==exact_key(item['url']) or own_page_posting(row.get('absolute_url',''),item['id']) and exact_key(item['url'])==('greenhouse',board['slug'].lower(),item['id']))
+    if kind=='smart':return row.get('active') is True and same(row.get('applyUrl'))
+    if kind=='ashby':return row.get('isListed') is not False and same(row.get('applyUrl'))
+    if kind=='lever':return same(row.get('applyUrl'))
+    return str(row.get('id'))==item['id'] and (same(row.get('absolute_url')) or own_page_posting(row.get('absolute_url',''),item['id']) and exact_key(item['url'])==('greenhouse',board['slug'].lower(),item['id']))
 
 def collect_kula(board, fetcher, scan):
     base = f"https://careers.kula.ai/{board['slug']}"
@@ -296,7 +308,10 @@ def collect_board(board,cfg,scan):
     raw,complete,status=read_board(board,fetcher,scan)
     selected=[];failures=[]
     for row in raw:
-        item=normalize(board,row,scan)
+        # One row with a missing or misshapen field does not cost the employer its other postings.
+        try:item=normalize(board,row,scan)
+        except (AttributeError,KeyError,TypeError,ValueError):
+            failures.append('Malformed posting');continue
         # These two feeds list roles without their text; a title that falls just short is read in full before it is judged.
         if not item or not (relevant(item,scan) or board['kind'] in ('smart','greenhouse') and getattr(scan,'worth_reading',lambda posting:False)(item)):continue
         if board['kind'] in ('smart','greenhouse'):

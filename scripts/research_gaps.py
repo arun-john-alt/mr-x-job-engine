@@ -16,18 +16,19 @@ def gaps(research, companies, today, stale_days=14):
     profiles = companies['companies']
     window = dt.timedelta(days=companies.get('newsWindowDays', 90))
 
-    def reviewed(name):
-        stamp = str(profiles[name].get('reviewedAt') or companies.get('reviewedAt') or '')[:10]
+    # A date that has not come yet is a mistyped one; it must not count as recent.
+    def past(stamp):
         try:
-            return dt.date.fromisoformat(stamp)
+            day = dt.date.fromisoformat(stamp)
         except ValueError:
             return None
+        return day if day <= today else None
+
+    def reviewed(name):
+        return past(str(profiles[name].get('reviewedAt') or companies.get('reviewedAt') or '')[:10])
 
     def dated(item):
-        try:
-            return dt.date.fromisoformat(str(item.get('date', ''))[:10])
-        except ValueError:
-            return None
+        return past(str(item.get('date', ''))[:10])
 
     missing = [name for name in listed if name not in profiles]
     stale = [name for name in listed if name in profiles and (reviewed(name) is None or (today - reviewed(name)).days > stale_days)]

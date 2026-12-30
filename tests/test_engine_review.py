@@ -64,6 +64,27 @@ class ScanTests(unittest.TestCase):
             self.assertEqual(engine.scan(root, 0.8)['observations'][-1]['sourceFailures'], 1)
         self.assertNotEqual(path.read_bytes(), before)
 
+    def test_e24_one_greenhouse_vacancy_under_two_addresses_is_listed_once(self):
+        now = dt.datetime(2026, 12, 30, 12, tzinfo=dt.timezone.utc)
+        job = lambda host, hours, number=123: dict(url=f'https://{host}/acme/jobs/{number}', company='Acme', title='Growth Marketing Manager', fit=dict(total=70), lastConfirmedOpenAt=(now - dt.timedelta(hours=hours)).isoformat())
+        merged = reconcile([job('boards.greenhouse.io', 6)], [job('job-boards.greenhouse.io', 0)], now)
+        self.assertEqual([entry['url'] for entry in merged], ['https://job-boards.greenhouse.io/acme/jobs/123'])
+        # Two addresses already stored collapse to the newer one; another posting id is another vacancy.
+        merged = reconcile([job('job-boards.greenhouse.io', 1), job('boards.greenhouse.io', 6), job('boards.greenhouse.io', 6, 124)], [], now)
+        self.assertEqual(sorted(entry['url'] for entry in merged), ['https://boards.greenhouse.io/acme/jobs/124', 'https://job-boards.greenhouse.io/acme/jobs/123'])
+
+    def test_e27_the_excerpt_keeps_text_after_a_less_than_sign(self):
+        root = self.project(['Read'])
+        posting = dict(url='https://jobs.ashbyhq.com/read/1', api='https://api.ashbyhq.com/posting-api/job-board/read', company='Read', title='Growth Marketing Manager', location='Bengaluru', remote=False, posted=today(),
+                       description='We keep CAC <LTV and grow fast. ' + description())
+        with patch.object(engine, 'collect', lambda board, profile: (board, [posting], [posting], 'Complete')):
+            job = engine.scan(root)['jobs'][0]
+        self.assertTrue(job['excerpt'].startswith('We keep CAC <LTV and grow fast.'))
+
+    def test_e31_a_review_or_news_date_in_the_future_is_reported_not_trusted(self):
+        found = research_gaps(dict(jobs=[dict(company='A', availability='confirmed')]), dict(newsWindowDays=90, companies={'A': dict(reviewedAt='2027-12-29', news=[dict(date='2027-03-01')])}), dt.date(2026, 12, 30))
+        self.assertEqual((found['stale'], found['oldNews']), (['A'], ['A']))
+
 
 class ExperienceTests(unittest.TestCase):
     def test_e2_a_two_to_three_year_horizon_is_not_an_entry_level_ask(self):
@@ -289,6 +310,69 @@ class ConnectorTests(unittest.TestCase):
         html = '<p>' + 'Own paid media, SEO, demand generation, pricing, analytics and budget for a B2B SaaS software company. ' * 8 + '</p><h3>Nice to have</h3><ul><li>MBA</li><li>Startup background</li></ul><h3>Requirements</h3><ul><li>6+ years in growth marketing</li><li>Hands-on experience with HubSpot and Salesforce</li></ul>'
         self.assertTrue(any('hubspot' in gap and 'salesforce' in gap for gap in fit(network.plain(html), 'Growth Marketing Manager')['gaps']))
         self.assertEqual(network.plain('<p>One <b>bold</b> word</p><ul><li>First</li><li>Second</li></ul>'), 'One bold word\nFirst\nSecond')
+
+    def test_e12_a_remote_location_is_remote_whatever_the_feeds_flag_says(self):
+        text = '<div>' + 'Own paid media, SEO, demand generation, pricing, analytics and budget for a B2B SaaS software company. ' * 8 + '</div>'
+        lever = lambda **extra: connectors.normalize(dict(kind='lever', slug='acme', company='Acme'), dict(dict(id='abc', text='Growth Marketing Manager', categories=dict(location='Remote - Worldwide'), workplaceType='unspecified', description=text, hostedUrl='https://jobs.lever.co/acme/abc'), **extra), network)
+        self.assertTrue(lever()['remote'])
+        self.assertEqual(search_lane(lever(), CURRENT), 'international')
+        self.assertFalse(lever(workplaceType='hybrid')['remote'])
+        self.assertFalse(lever(categories=dict(location='Mumbai'))['remote'])
+        green = dict(id=123, title='Growth Marketing Manager', location=dict(name='Work from home - India'), content=text.replace('<', '&lt;').replace('>', '&gt;'), absolute_url='https://job-boards.greenhouse.io/acme/jobs/123')
+        self.assertEqual(search_lane(connectors.normalize(dict(kind='greenhouse', slug='acme', company='Acme'), green, network), CURRENT), 'primary')
+
+    def test_e21_an_indiana_town_is_not_india(self):
+        place = lambda name: connectors.normalize(dict(kind='greenhouse', slug='acme', company='Acme'), dict(id=123, title='Growth Marketing Manager', location=dict(name=name), content='Employer description', absolute_url='https://job-boards.greenhouse.io/acme/jobs/123'), network)['location']
+        for name in ['Remote - Columbus, IN', 'Warsaw, IN (Remote)', 'Terre Haute, IN']:
+            self.assertNotIn('India', place(name), name)
+        for name in ['Remote, IN', 'Bengaluru, IN', 'IN - Remote', 'Remote (IN)', 'IN/Remote', 'Chennai, TN, IN', 'IN-Pune']:
+            self.assertIn('India', place(name), name)
+
+    def test_e25_one_malformed_row_does_not_lose_the_whole_board(self):
+        good = dict(id='1', title='Growth Marketing Manager', location='Bengaluru', descriptionPlain='Employer description', jobUrl='https://jobs.ashbyhq.com/acme/1', applyUrl='https://jobs.ashbyhq.com/acme/1/application', publishedAt='2026-12-01')
+
+        def read(bad):
+            class Stub:
+                def __init__(self, config): pass
+                def request(self, url, headers=None, payload=None): return json.dumps(dict(jobs=[bad, good])), 'HTTP 200'
+            with patch.object(network, 'Fetcher', Stub), patch.object(connectors, 'relevant', lambda posting, scan: posting['id'] == '1'):
+                return connectors.safe_collect(dict(kind='ashby', slug='acme', company='Acme'), dict(allowedHosts=[]), network)[2:]
+        selected, status = read(dict(good, id='2', location=None, publishedAt=None, secondaryLocations=None))
+        self.assertEqual(([item['id'] for item in selected], status), (['1'], 'Complete'))
+        # A row that cannot be read at all makes the read partial, so nothing is removed on its account.
+        selected, status = read(dict(good, id='2', compensation='on request'))
+        self.assertEqual(([item['id'] for item in selected], status), (['1'], 'Partial: Malformed posting'))
+        self.assertEqual(network.plain('<p>' * 1200 + 'Employer text'), 'Employer text')
+
+    def test_e26_application_evidence_needs_an_identified_posting(self):
+        self.assertFalse(connectors.application_evidence(dict(kind='lever', slug='acme', company='Acme'), dict(id='1'), dict(id='1', url='https://jobs.lever.co/acme')))
+        self.assertFalse(connectors.application_evidence(dict(kind='ashby', slug='acme', company='Acme'), dict(id='1', applyUrl='https://example.com/apply'), dict(id='1', url='https://jobs.ashbyhq.com/acme')))
+        self.assertTrue(connectors.application_evidence(dict(kind='lever', slug='acme', company='Acme'), dict(id='1', applyUrl='https://jobs.lever.co/acme/1/apply'), dict(id='1', url='https://jobs.lever.co/acme/1')))
+
+
+class CompensationTests(unittest.TestCase):
+    def test_e16_a_pay_range_keeps_its_upper_bound_and_an_lpa_line_is_read(self):
+        pay = lambda text: ' '.join(extract({}, text)['pay'])
+        self.assertEqual(pay('Base salary $100,000 to $130,000 annually'), 'Base salary $100,000 to $130,000 annually')
+        self.assertIn('160,000', pay('Base Salary Range $140,000\u2014$160,000 USD'))
+        self.assertIn('150,000', pay('The base salary range for this role is $120,000 - $150,000.'))
+        self.assertEqual(pay('CTC: 25-30 LPA'), 'CTC: 25-30 LPA')
+        self.assertIn('130,000', pay('Annual Salary:\n$100,000 - $130,000 USD'))
+        self.assertEqual(extract({}, 'Manage the $5M marketing budget. Company ARR is $35M.')['pay'], [])
+        self.assertEqual(extract({}, 'Our CTC philosophy is fair. 25 lakh users trust us.')['pay'], [])
+
+    def test_e17_the_pay_line_pattern_stays_linear_on_long_whitespace(self):
+        for text in ['Base salary' + ' ' * 50000 + 'is competitive.', 'CTC' + '\u00a0' * 50000 + 'x', 'salary range for ' * 4000, 'base salary $1' + ' ' * 50000 + '2']:
+            started = time.perf_counter()
+            extract({}, text)
+            self.assertLess(time.perf_counter() - started, 0.5, text[:20])
+
+    def test_e32_an_equity_software_product_is_not_an_equity_benefit(self):
+        for text in ['Our platform offers ESOP management and equity grants to startups.', 'We help founders manage ESOPs, cap tables and vesting schedules.']:
+            self.assertEqual(extract({}, text)['equity'], [], text)
+        labels = lambda text: [item['label'] for item in extract({}, text)['equity']]
+        self.assertEqual(labels('We offer competitive salary and ESOPs.'), ['ESOP'])
+        self.assertEqual(labels('Benefits\nHealth insurance\nNew hire stock equity (RSUs) and employee stock purchase plan'), ['RSUs'])
 
 
 if __name__ == '__main__':

@@ -42,7 +42,8 @@ class Page(HTMLParser):
         super().__init__();self.text=[];self.links=[];self.jsonld=[];self.capture=False;self.buf=[];self.skip=0
     def feed(self,source):
         super().feed(source)
-        node=read_microdata(source)
+        # Only a page that declares an item type can hold the microdata; ordinary descriptions are not walked at all.
+        node=read_microdata(source) if 'itemtype' in source.lower() else None
         if node:self.jsonld.append(node)
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
