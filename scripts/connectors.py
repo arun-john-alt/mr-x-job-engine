@@ -274,19 +274,22 @@ def collect_board(board,cfg,scan):
     if board['kind']=='kula':return collect_kula(board,fetcher,scan)
     if board['kind']=='workable':return collect_workable(board,fetcher,scan)
     raw,complete,status=read_board(board,fetcher,scan)
-    selected=[]
+    selected=[];failures=[]
     for row in raw:
         item=normalize(board,row,scan)
         # These two feeds list roles without their text; a title that falls just short is read in full before it is judged.
         if not item or not (relevant(item,scan) or board['kind'] in ('smart','greenhouse') and getattr(scan,'worth_reading',lambda posting:False)(item)):continue
         if board['kind'] in ('smart','greenhouse'):
             detail,detail_status=get_json(fetcher,item['api'])
-            if not detail:continue
+            # A posting the listing still carries but whose text could not be read is an incomplete read, not a closed vacancy.
+            if not detail:
+                failures.append(str(detail_status or 'No posting detail'));continue
             expected=exact_key(item['url'])
             item=normalize(board,detail,scan)
             if not item or exact_key(item['url'])!=expected:continue
             row=detail
         if item and relevant(item,scan) and item['description'] and application_evidence(board,row,item):selected.append(item)
+    if failures and status=='Complete':status='Partial: '+'; '.join(sorted(set(failures)))
     return board,raw,selected,status
 
 def safe_collect(board,cfg,scan):

@@ -123,5 +123,34 @@ class WrongFactsTests(unittest.TestCase):
         self.assertFalse(any('exceeds' in gap for gap in result['gaps']))
 
 
+class PipelineTests(unittest.TestCase):
+    def test_a_failed_detail_request_is_not_a_complete_read_and_never_removes_a_role(self):
+        import datetime as dt, shutil, tempfile
+        from scripts import engine
+        listing = 'https://boards-api.greenhouse.io/v1/boards/acme/jobs'
+        feed = dict(jobs=[dict(id=123, title='Growth Marketing Manager', location=dict(name='Bengaluru, India'), absolute_url='https://job-boards.greenhouse.io/acme/jobs/123', updated_at='2026-12-20T10:00:00Z')])
+
+        class Stub:
+            """Answers the board listing; the posting-detail request fails as a rate limit does. No network."""
+            def __init__(self, config): pass
+            def request(self, url, headers=None, payload=None):
+                return (json.dumps(feed), 'HTTP 200') if url == listing else (None, 'HTTP 429')
+
+        root = Path(tempfile.mkdtemp()); self.addCleanup(shutil.rmtree, root)
+        (root / 'config').mkdir(); (root / 'site/data').mkdir(parents=True)
+        (root / 'config/profile.json').write_text(json.dumps(CURRENT))
+        (root / 'config/sources.json').write_text(json.dumps(dict(boards=[dict(kind='greenhouse', slug='acme', company='Acme')])))
+        stamp = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).isoformat(timespec='seconds')
+        job = dict(id='x', url='https://job-boards.greenhouse.io/acme/jobs/123', company='Acme', title='Growth Marketing Manager', location='Bengaluru, India', lane='primary', remote=False, excerpt='',
+                   lastConfirmedOpenAt=stamp, fit=dict(total=70, categories=[], supported=[], gaps=[]))
+        # An older configuration hash is what a rule change leaves behind: the scan that follows prunes completely read feeds.
+        (root / 'site/data/jobs.json').write_text(json.dumps(dict(jobs=[job], observations=[], configurationHash='older-rules', checkedAt=stamp)))
+        real = network.Fetcher; network.Fetcher = Stub; self.addCleanup(setattr, network, 'Fetcher', real)
+        report = engine.scan(root)
+        self.assertEqual(report['sources'][0]['status'], 'Partial: HTTP 429')
+        self.assertEqual(report['observations'][-1]['sourceFailures'], 1)
+        self.assertEqual([entry['url'] for entry in report['jobs']], [job['url']])
+
+
 if __name__ == '__main__':
     unittest.main()
