@@ -822,3 +822,6 @@ nav{position:relative}
 /* The sticky tabs rest where their paper band reaches the top of the file, so no text shows above them. */
 .file-tabs{top:calc(14px - clamp(22px,4vw,40px))}
 @media(max-width:860px){.file-tabs{top:-8px}}
+
+/* Data more than 12 hours old: the check line says so in the warning colour. */
+.freshness.is-late{color:var(--amber)}
