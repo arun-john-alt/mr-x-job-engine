@@ -853,10 +853,10 @@ def assess(posting, profile):
             if index in optional or re.search(r'not required|nice.to.have|preferred|preferably|ideally|a (?:[\w-]+ )?plus\b|bonus|optional', sentence[max(0, place.start() - 250):place.end() + 60], re.I):
                 continue
             # "Salesforce, HubSpot or similar systems" names a kind of tool, not this one.
-            if re.search(r'^[^.;]{0,40}\bor (?:similar|equivalent|comparable)\b', sentence[place.end():], re.I):
+            if re.search(r'^(?:[^.;]{0,40}|(?:\s*,\s*[\w +/&-]{1,30}){1,12},?\s*(?:and/)?)\bor (?:similar|equivalent|comparable|related)\b', sentence[place.end():], re.I):
                 continue
             # "tools such as Braze" names an example, not a requirement.
-            if re.search(r'(?:such as|e\.g\.|for example|like)[^.;]{0,60}' + re.escape(tool), sentence, re.I):
+            if re.search(r'(?:(?:such as|e\.g\.|for example|like)[^.;]{0,60}|\(e\.g\.[^.;()]{0,200})' + re.escape(tool), sentence, re.I):
                 continue
             # Under a "Non-negotiable" or "Must-haves" heading every named tool is an ask, even in a list that never says "required".
             # There the alternative has to stand beside the tool ("Amplitude, Mixpanel or PostHog"), and a bracketed list gives examples.

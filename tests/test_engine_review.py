@@ -186,6 +186,14 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual((part(result, 'Responsibilities')['points'], part(result, 'Responsibilities')['evidence']), (0, 'No responsibility from the profile is named'))
         self.assertIsNone(fit('We are looking for an Influencer Marketing Manager to own creators across categories. ' * 10))
 
+    def test_a_long_list_of_examples_or_similar_tools_is_not_an_ask(self):
+        asks = lambda text: [gap for gap in fit(BASE + text)['gaps'] if gap.startswith('Asks for')]
+        for text in ['Hands-on with CRM tools (e.g. Outreach, Salesloft, Apollo, Clay, ZoomInfo, Sales Navigator, HubSpot, Salesforce or related tools).',
+                     'Experience with our tech stack: Iterable, Hubspot, Zapier, Segment, Salesforce, Pardot, Google Analytics, Looker, and/or similar tools.']:
+            self.assertEqual(asks(text), [], text)
+        self.assertEqual(asks('Hands-on experience with HubSpot, Outreach and Salesforce is required.'), ['Asks for hubspot, salesforce; not established by the CV'])
+        self.assertEqual(asks('Hands-on Salesforce experience is required, and you will present to the board, to clients and to partners or similar groups.'), ['Asks for salesforce; not established by the CV'])
+
 
 class PlaceTests(unittest.TestCase):
     def test_e7_living_in_india_or_knowing_ms_office_does_not_exclude_a_remote_india_role(self):
