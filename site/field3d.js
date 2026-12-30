@@ -89,7 +89,8 @@ export function createField(canvas, {onOpen, onHover}) {
 
   function draw(now) {
     const width = canvas.clientWidth;
-    if (!width) return;
+    // Nothing is drawn until the data and the palette have arrived: without colours the disc would be painted black.
+    if (!width || !palette.surface) return;
     SIZE = phone.matches ? TALL : WIDE;
     const ratio = Math.min(2, window.devicePixelRatio || 1);
     scale = width / SIZE.width;
