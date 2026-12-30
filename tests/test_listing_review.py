@@ -122,6 +122,32 @@ class WrongFactsTests(unittest.TestCase):
         self.assertTrue(part(result, 'Experience and scope')['evidence'].endswith('employer asks for: 4+ years'))
         self.assertFalse(any('exceeds' in gap for gap in result['gaps']))
 
+    def test_b8_sql_as_a_funnel_stage_and_excel_as_a_verb_are_not_tools(self):
+        tools = lambda text: part(fit(text), 'Tools and analysis')
+        for text in ['Own the funnel from first touch through MQL/SQL to closed-won.', 'Track CPL, CAC, conversion rates, MQL to SQL, pipeline contribution and ROI.',
+                     'Audit forms, routing, and the MQL-to-SQL handoff and meeting-to-SQL rates.', 'We provide every tool needed to excel at your job.',
+                     'You excel in a fast-paced environment.', 'Pick up new skills, and maybe even learn to love Excel (or at least tolerate it).']:
+            self.assertEqual((tools(text)['points'], tools(text)['evidence']), (6, 'The listing names no specific tools; neutral'), text)
+            self.assertEqual([item for item in fit(text)['supported'] if item in CURRENT['tools']], [], text)
+        for text, label in [('Basic SQL skills (SELECT, JOIN, WHERE) for audience validation.', 'SQL and BigQuery'), ('Proficient in Excel / Google Sheets / SQL.', 'SQL and BigQuery'),
+                            ('Proficiency in spreadsheet management (Excel).', 'Spreadsheet modelling'), ('Strong ms excel skills.', 'Spreadsheet modelling')]:
+            self.assertIn(label, tools(text)['evidence'], text)
+
+    def test_b8_an_investor_an_example_or_a_plus_is_not_a_required_tool(self):
+        asks = lambda text: [gap for gap in fit(text)['gaps'] if gap.startswith('Asks for')]
+        investors = 'Hands-on experience across channels is a must. Acme is backed by Tiger Global, MasterCard, and Salesforce Ventures, having raised over $740 million to date.'
+        self.assertEqual(asks(investors), [])
+        self.assertEqual(part(fit(investors), 'Tools and analysis')['evidence'], 'The listing names no specific tools; neutral')
+        self.assertEqual(asks('Working knowledge of a CRM and a marketing automation platform (e.g. Salesforce, Marketo), HubSpot expertise is a strong plus.'), [])
+        self.assertEqual(asks('Hands-on experience with Salesforce and Marketo is required.'), ['Asks for marketo, salesforce; not established by the CV'])
+
+    def test_b8_a_non_negotiable_tool_is_a_gap_even_inside_a_long_list(self):
+        text = ('What You Need to Bring Non-Negotiable 5–8 years across inbound at a B2B SaaS company Hands-on data background Behavioral analytics skills: Amplitude, Mixpanel, or PostHog for funnel and activation tracking, '
+                'plus Hotjar or FullStory for session analysis Experimentation discipline across content and product surfaces Fluency with Ahrefs, Semrush and Google Search Console')
+        self.assertIn('Asks for amplitude, mixpanel; not established by the CV', fit(text, 'Growth Marketing Manager')['gaps'])
+        # A tool the CV has, offered as an alternative beside it, still settles the ask.
+        self.assertEqual([gap for gap in fit('Hands-on experience with HubSpot or Zoho CRM is required.')['gaps'] if gap.startswith('Asks for')], [])
+
 
 class PipelineTests(unittest.TestCase):
     def test_a_failed_detail_request_is_not_a_complete_read_and_never_removes_a_role(self):

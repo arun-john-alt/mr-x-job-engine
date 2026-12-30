@@ -517,6 +517,9 @@ HOURS = re.compile(r"\b(?:night|evening|rotational|(?-i:US|UK|EST|PST))\s+shifts
                    r"|\b\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?\s*(?:to|[-\u2013\u2014])\s*\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?\s*(?:IST|EST|ET|PST|PT|GMT|BST|CET)\b"
                    r"|(?<!\bno )\boverlap(?:ping)?\b[^.\n]{0,60}(?:(?-i:\b(?:EST|ET|PST|PT|CET|GMT|BST)\b)|\b(?:(?-i:US|UK)|Eastern|Pacific|European)\b[^.\n]{0,20}?\b(?:time|hours|team|teams|time ?zones?|mornings?|afternoons?|evenings?|working day)\b)", re.I)
 OPTIONAL_HEADING = re.compile(r"nice[- ]to[- ]have|good[- ]to[- ]have|bonus points?|preferred (?:qualifications|skills|experience)|would be (?:a plus|great)|brownie points|plus points", re.I)
+STRICT_HEADING = re.compile(r'non[- ]negotiables?|must[- ]haves?', re.I)
+# A heading that ends a list of requirements.
+SECTION_HEADING = re.compile(OPTIONAL_HEADING.pattern + r"|tools you(?:'|\u2019)?ll (?:use|work with)|tools you will (?:use|work with)|what we offer|\bbenefits\b|\bperks\b|why (?:join|you(?:'|\u2019)?ll love)|about (?:us|the company)", re.I)
 REQUIRED_HEADING = re.compile(r"\brequirements?\b|\bqualifications\b|\brequired (?:skills|experience)\b|\bessentials?\b|must[- ]haves?|what you(?:'|\u2019)?ll (?:do|need|bring)|responsibilities|who you are|about you\b|what we(?:'|\u2019)?re looking for", re.I)
 
 
@@ -598,6 +601,33 @@ def posting_age_days(posted, now=None):
     return ((now or dt.datetime.now(dt.timezone.utc)).date() - day).days
 
 
+# Words that name a tool in one sense and something else in another.
+# "MQL to SQL", "meeting-to-SQL rates": a sales-qualified lead, not the query language.
+FUNNEL_SQL_BEFORE = re.compile(r'(?:\bMQLs?|\bSALs?|\bleads?|\bmeetings?|\bdemos?)\s*(?:/|-?\s*to\s*-?|\u2192|>|-)\s*$', re.I)
+FUNNEL_SQL_AFTER = re.compile(r's?\s*(?:rates?|hand-?offs?|conversions?|stage|volume|targets?|to (?:closed|opportunit|SQO|deal|customer)|/\s*SQO|\u2192)', re.I)
+# "needed to excel at your job", "you excel in ambiguity": the verb. "learn to love Excel" is a joke about the product, not an ask.
+EXCEL_VERB_BEFORE = re.compile(r"\b(?:to|who|you|they|we|will|can|and|love|hate|tolerate)\s+$", re.I)
+EXCEL_VERB_AFTER = re.compile(r'\s+(?:at|in|as|on|when|where|under)\b', re.I)
+EXCEL_PRODUCT_BEFORE = re.compile(r'\b(?:ms|microsoft|advanced|in|using|with|of)\s+$', re.I)
+# "Salesforce Ventures" is an investor; a tool named in a list of backers or customers is a company, not a requirement.
+COMPANY_NAME_AFTER = re.compile(r'\s+(?:Ventures|Capital|Tower|Foundation|Labs|Park)\b')
+BACKERS_BEFORE = re.compile(r'\b(?:backed by|investors?(?: include| like| such as)?|funded by|funding from|raised from|customers (?:include|like)|clients (?:include|like)|trusted by)\b[^.;\n]{0,160}$', re.I)
+
+
+def tool_named(text, term):
+    """The place where the text names the tool itself, or None: not "MQL to SQL", not the verb in "excel at", not "Salesforce Ventures"."""
+    for match in re.finditer(r'(?<!\w)' + re.escape(term) + r'(?!\w)', text, re.I):
+        before, after = text[max(0, match.start() - 170):match.start()], text[match.end():match.end() + 40]
+        if term == 'sql' and (FUNNEL_SQL_BEFORE.search(before[-20:]) or FUNNEL_SQL_AFTER.match(after)):
+            continue
+        if term == 'excel' and not EXCEL_PRODUCT_BEFORE.search(before[-12:]) and (EXCEL_VERB_AFTER.match(after) or EXCEL_VERB_BEFORE.search(before[-10:])):
+            continue
+        if COMPANY_NAME_AFTER.match(after) or BACKERS_BEFORE.search(before):
+            continue
+        return match
+    return None
+
+
 def assess(posting, profile):
     description = posting['description']
     international = posting.get('lane') == 'international'
@@ -607,8 +637,9 @@ def assess(posting, profile):
     matched = {label: terms for label, terms in matched.items() if terms}
     if not matched:
         return None
-    tools = [label for label, terms in profile['tools'].items() if any(contains(description, term) for term in terms)]
-    sentences = re.split(r'(?<=[.!?])\s+|[\n;•]', description)
+    tools = [label for label, terms in profile['tools'].items() if any(tool_named(description, term) for term in terms)]
+    # "(e.g. Salesforce, Marketo)" is one sentence: the full stops of an abbreviation do not end it.
+    sentences = re.split(r'(?<=[.!?])(?<!e\.g\.)(?<!i\.e\.)\s+|[\n;•]', description)
     missing = []
     # Everything after a "nice to have" heading stays optional until a requirements heading returns.
     optional, in_optional = set(), False
@@ -621,11 +652,11 @@ def assess(posting, profile):
             optional.add(index)
     for tool in profile['unconfirmedTools']:
         for index, sentence in enumerate(sentences):
-            if not contains(sentence, tool):
+            place = tool_named(sentence, tool)
+            if not place:
                 continue
             # A preference counts when it stands beside the tool, not anywhere in a run-on paragraph.
-            place = re.search(r'(?<!\w)' + re.escape(tool) + r'(?!\w)', sentence, re.I)
-            if index in optional or re.search(r'not required|nice.to.have|preferred|preferably|ideally|a plus|bonus|optional', sentence[max(0, place.start() - 250):place.end() + 60], re.I):
+            if index in optional or re.search(r'not required|nice.to.have|preferred|preferably|ideally|a (?:[\w-]+ )?plus\b|bonus|optional', sentence[max(0, place.start() - 250):place.end() + 60], re.I):
                 continue
             # "Salesforce, HubSpot or similar systems" names a kind of tool, not this one.
             if re.search(r'^[^.;]{0,40}\bor (?:similar|equivalent|comparable)\b', sentence[place.end():], re.I):
@@ -633,9 +664,18 @@ def assess(posting, profile):
             # "tools such as Braze" names an example, not a requirement.
             if re.search(r'(?:such as|e\.g\.|for example|like)[^.;]{0,60}' + re.escape(tool), sentence, re.I):
                 continue
-            if not re.search(r'requir|must|proficien|hands.on|experience (?:with|in|using)|expertise', sentence, re.I):
+            # Under a "Non-negotiable" or "Must-haves" heading every named tool is an ask, even in a list that never says "required".
+            # There the alternative has to stand beside the tool ("Amplitude, Mixpanel or PostHog"), and a bracketed list gives examples.
+            offset = description.find(sentence) + place.start()
+            strict = max((found.end() for found in STRICT_HEADING.finditer(description, 0, offset)), default=None)
+            later = max((found.start() for found in SECTION_HEADING.finditer(description, 0, offset)), default=-1)
+            in_strict_section = strict is not None and later < strict and offset - strict < 1500
+            if in_strict_section and re.search(r'\([^()]*[,/][^()]*$', sentence[:place.start()]) and ')' in sentence[place.end():place.end() + 80]:
                 continue
-            accepted_alternative = re.search(r'\bor\b', sentence, re.I) and any(contains(sentence, term) for terms in profile['tools'].values() for term in terms)
+            if not in_strict_section and not re.search(r'requir|must|proficien|hands.on|experience (?:with|in|using)|expertise', sentence, re.I):
+                continue
+            nearby = sentence[max(0, place.start() - 60):place.end() + 60] if in_strict_section else sentence
+            accepted_alternative = re.search(r'\bor\b', nearby, re.I) and any(tool_named(nearby, term) for terms in profile['tools'].values() for term in terms)
             if not accepted_alternative:
                 missing.append(tool)
                 break
@@ -697,7 +737,7 @@ def assess(posting, profile):
         requirements.append(f'Posted {round(age / 30)} months ago; confirm the role is still being filled')
     if international:
         requirements.append('Worldwide/APAC remote scope is stated; confirm India engagement, working hours and location-specific pay before pursuing')
-    names_tools = bool(tools or missing or re.search(r'\b(?:hubspot|marketo|salesforce|ga4|google analytics|semrush|ahrefs|google ads|meta ads|linkedin ads|tableau|looker|sql)\b', description, re.I))
+    names_tools = bool(tools or missing or any(tool_named(description, name) for name in ('hubspot', 'marketo', 'salesforce', 'ga4', 'google analytics', 'semrush', 'ahrefs', 'google ads', 'meta ads', 'linkedin ads', 'tableau', 'looker', 'sql')))
     industry = bool(re.search(r'\bsaas\b|\bsoftware\b|\b(?:our|the company.s|an?|its) (?:[\w-]+ ){0,3}platform\b|\bplatform (?:company|that|for|to)\b|\bapis?\b|\bcloud\b|\bfintech\b|\bAI.(?:powered|native|driven|platform|company)|technology company|tech company|product company', description, re.I))
     alignment, alignment_evidence = role_alignment(role_name or clean_title(posting['title']), profile)
     if stated_scope:
