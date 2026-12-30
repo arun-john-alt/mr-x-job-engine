@@ -331,9 +331,29 @@ def eligible(title, location, description, profile, role_name=None):
         return False
     if re.search(r'\bhybrid\b|\bon.?site\b|\brelocat', location, re.I):
         return False
-    return not re.search(r'(?:must|only|required to|need to).{0,45}(?:reside|relocat|office)|(?:hybrid|onsite)\s+(?:role|position)', description, re.I)
+    return not re.search(r'(?:hybrid|onsite)\s+(?:role|position)', description, re.I) and not tied_to_a_place(description)
 
 
+# A remote-India role that asks the person to live in India, or to know MS Office, is still a remote-India role.
+TIES = re.compile(r'must|only|required to|need to', re.I)
+PLACE_WORDS = re.compile(r'reside|relocat|office', re.I)
+IN_INDIA = re.compile(r'\s+(?:anywhere\s+)?(?:with)?in\s+India\b(?!\s*(?:[,(/-]\s*)?(?:(?:in|near|at|preferably)\s+)?(?-i:[A-Z]))', re.I)
+OFFICE_SOFTWARE = re.compile(r'\b(?:MS|Microsoft|Google|Open|Libre)[\s-]?$', re.I)
+
+
+def tied_to_a_place(description):
+    """True when the text asks the person to live in, move to or attend a place narrower than India."""
+    for tie in TIES.finditer(description):
+        for word in PLACE_WORDS.finditer(description, tie.end(), min(len(description), tie.end() + 52)):
+            if '\n' in description[tie.end():word.start()] or word.start() - tie.end() > 45:
+                break
+            kind = word.group(0).lower()
+            if kind == 'reside' and IN_INDIA.match(description, word.end()):
+                continue
+            if kind == 'office' and (OFFICE_SOFTWARE.search(description[max(0, word.start() - 12):word.start()]) or re.search(r'\bno (?:physical )?$', description[max(0, word.start() - 14):word.start()], re.I)):
+                continue
+            return True
+    return False
 
 SCOPE = re.compile('world[\\s-]?wide|\\bglobal\\b|anywhere(?! in (?!the world|india|asia|apac))|\\bAPAC\\b|\\bAPJ\\b|Asia.Pacific', re.I)
 # A stated place or work-authorisation limit; the country code is case-sensitive so the pronoun 'us' is not a country,
@@ -490,6 +510,9 @@ HISTORY_BEFORE = re.compile(r'(?:for|in|over|nearly|almost|after)\s+(?:more than
 # "20 years of growth" is history; "5 years of growth marketing experience" is an ask.
 HISTORY_AFTER = re.compile(r'\s*(?:later\b|,?\s*(?:we|our)\b|of (?:innovation|history|heritage|excellence|age|experience in business|employment|tenure)\b'
                            r'|of (?:service|growth)\b(?!\s+(?:marketing|experience|hacking|leadership|strategy|roles?|and\b|or\b|/)))', re.I)
+# "With over 20 years of experience, Acme is a leader in logistics": the sentence goes on to name the employer, not the reader.
+COMPANY_YEARS_BEFORE = re.compile(r'(?:^|[.!?\n\u2022]\s*)With\s+(?:(?:more than|over|nearly|almost)\s+)?$')
+COMPANY_YEARS_AFTER = re.compile(r'\s*of (?:[\w-]+\s+){0,3}(?:experience|expertise)\b[^.,;\n]{0,40},\s+(?!you\b|he\b|she\b|they\b|the (?:ideal|right|successful)\b|(?:this|the) (?:role|position|candidate)\b)(?:we|our|(?-i:[A-Z][\w&\'\u2019-]*)(?:\s+(?-i:[A-Z])[\w&\'\u2019-]*){0,3})\s+(?:is|are|has|have|helps?|serves?|provides?|offers?|delivers?|continues?)\b', re.I)
 # A team or founder biography: "Jane Doe [CFO/Legal] • 25+ years in Finance", "Our founders bring 25+ years", "10+ years as CTO".
 BIOGRAPHY_BEFORE = re.compile(r"\[[^\]\n]{2,40}\][\s\u2022*\u2013\u2014-]*$|\b(?:co-?founders?|founders?|founding team|leadership team)\s+(?:[\w']+\s+){0,3}$", re.I)
 BIOGRAPHY_AFTER = re.compile(r'\s*as\s+(?:an?\s+|the\s+)?(?:co-?founder|founder|chief|(?-i:C[A-Z]O\b))', re.I)
@@ -609,6 +632,8 @@ def experience_range(description):
         before, after = description[max(0, match.start() - 60):match.start()], description[match.end():match.end() + 24]
         # "For more than 25 years, we have..." is the employer's history, not an ask.
         if HISTORY_BEFORE.search(before[-24:]) or HISTORY_AFTER.match(after) or FIGURE_BEFORE.search(before) or match.start() in unrelated:
+            continue
+        if COMPANY_YEARS_BEFORE.search(before) and COMPANY_YEARS_AFTER.match(description, match.end()):
             continue
         # Years in a biography of the team or the founders are theirs; the rest of a short biography line is too.
         if BIOGRAPHY_BEFORE.search(before) or BIOGRAPHY_AFTER.match(after):

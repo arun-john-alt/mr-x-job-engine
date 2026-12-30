@@ -75,6 +75,17 @@ class ExperienceTests(unittest.TestCase):
         for text in ['0-2 years of experience is enough.', '1-2 years in digital marketing.', 'Experience: 2-3 years', 'Over the next 2-3 years we will grow. You bring 1-3 years of experience.']:
             self.assertIsNone(fit(description(text), 'Head of Marketing'), text)
 
+    def test_e6_the_founders_or_the_companys_years_are_not_the_ask(self):
+        for text, expected in {'Our founders bring 25+ years of experience building consumer apps. You have 3+ years in paid social.': (3, 0),
+                               'With over 20 years of experience, Acme is a leader in logistics. 5+ years of experience required.': (5, 0),
+                               'With more than 15 years of industry experience, Acme Labs helps brands grow. 5+ years of experience required.': (5, 0),
+                               'Stock options vest over 4 years. 2+ years of experience in SEO.': (2, 0),
+                               # The reader's years stay an ask, whatever follows the comma.
+                               'With over 10 years of experience, you have led teams.': (10, 0), 'With 10+ years of experience, You are a leader.': (10, 0),
+                               'A leader with over 10 years of experience, Python is a plus.': (10, 0)}.items():
+            self.assertEqual(experience_range(text), expected, text)
+        self.assertIsNone(fit(description('Stock options vest over 4 years. 2+ years of experience in paid media.'), 'Performance Marketing Specialist'))
+
 
 class TitleTests(unittest.TestCase):
     def test_e3_another_functions_title_with_a_marketing_part_is_not_a_marketing_contributor(self):
@@ -96,6 +107,16 @@ class ScopeTests(unittest.TestCase):
         for text in ['You will manage a team of four performance marketers.', 'Build and lead a high-performing growth team.', 'You will have three direct reports.', 'Lead the product marketing team.', 'You will not only manage a team but also run campaigns.',
                      'Team handling experience is a must.', 'Should have handled a team of 5+.', 'Lead a pod of 3 marketers.']:
             self.assertTrue(established(text), text)
+
+
+class PlaceTests(unittest.TestCase):
+    def test_e7_living_in_india_or_knowing_ms_office_does_not_exclude_a_remote_india_role(self):
+        place = 'India (fully remote India)'
+        for text in ['This is a fully remote role. You must reside in India.', 'You must reside in India and have a stable connection.', 'Must be proficient in Google Workspace and MS Office.', 'You only need a laptop; there is no office.']:
+            self.assertTrue(eligible('Growth Marketing Manager', place, description(text), CURRENT), text)
+        for text in ['Must relocate to our office.', 'You must reside in Mumbai and attend the office twice a week.', 'You must reside in India and attend the office twice a week.', 'You must reside in India, Mumbai preferred.',
+                     'You must reside in India (Pune).', 'Must know MS Office and come to the office on Mondays.', 'You are required to relocate to Delhi.', 'This is a hybrid role.']:
+            self.assertFalse(eligible('Growth Marketing Manager', place, description(text), CURRENT), text)
 
 
 if __name__ == '__main__':
