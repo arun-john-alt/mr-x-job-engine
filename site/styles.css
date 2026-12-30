@@ -825,3 +825,6 @@ nav{position:relative}
 
 /* Data more than 12 hours old: the check line says so in the warning colour. */
 .freshness.is-late{color:var(--amber)}
+
+/* Wide screens: the mast keeps to the same column as the page. */
+@media(min-width:861px){.mast{padding-inline:max(clamp(20px,4vw,56px),calc((100% - 1320px) / 2 + clamp(20px,4vw,56px)))}}
