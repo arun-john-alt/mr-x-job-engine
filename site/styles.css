@@ -815,3 +815,6 @@ nav{position:relative}
   .triage-count .text-button{justify-self:start;min-height:44px;min-width:44px}
   .research-methodology summary{padding-block:12px}
 }
+
+/* A role saved under the pointer turns yellow at once. */
+.file .save[aria-pressed="true"]:hover{background:var(--signal);border-color:var(--signal-ink)}
