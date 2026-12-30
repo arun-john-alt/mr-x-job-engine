@@ -802,3 +802,6 @@ nav{position:relative}
   .sources-table tbody th span{gap:6px}
   .sources-table .logo.small{width:22px;height:22px}
 }
+
+/* The toast is paper wherever it sits, so its focus ring is ink. */
+#toast :focus-visible{outline-color:var(--paper-ink)}
